@@ -754,6 +754,25 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
  .bigst span br{display:none}.wing .bigst{flex-wrap:wrap;gap:2px 8px}
  .pbeam{width:20vw}
 }
+
+@media (min-width:821px){
+ .wing.L .lres{flex:none;display:grid;grid-template-columns:auto 1fr;gap:4px 1.2vw;align-items:center}
+ .wing.L .lres .evh{grid-column:1/-1;margin:0}.wing.L .lres .bigst{margin:0}.wing.L .lres ul{gap:.3vh}
+ .wing.R .evx{flex:none}
+ .wing .posters{height:auto;flex:1;min-height:0}.wing.L figure.hv{flex:1}.wing.L .lres .bigst span{white-space:nowrap}.ex3 h4{margin-bottom:.4vh}.ex3 ul{grid-template-columns:repeat(3,auto);justify-content:start;gap:.4vh 1vw}
+ .sit1 h4{margin-bottom:.3vh}
+}
+
+@media (min-width:821px){
+ .wing.R{top:19vh;height:72vh;gap:1vh}
+ .wing.R .posters{min-height:31vh;gap:.6vw}
+ .wing .posters figure{cursor:zoom-in}
+ .wing .posters figure:hover{transform:scale(1.04);z-index:3;box-shadow:0 0 34px rgba(95,240,220,.7)}
+ .wing .posters figure{transition:transform .3s}
+ .sit1 li,.wing.R .evx.glow li{font-size:clamp(14px,1.02vw,16px)!important}
+ .wing.R .evx{padding:1vh .9vw}
+ .wing.R .evx h4{font-size:clamp(16px,1.25vw,21px)}
+}
 @media (max-width:820px){
   .panel,.panel.pr,.panel.pl{left:4vw;width:92vw;top:80px;transform:none;max-height:calc(100vh - 80px - 25vh);padding:20px 16px 18px;overflow:hidden;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(3,30,32,.9)}
   .gate,.gate.pr,.gate.pl{left:6vw;width:88vw;top:14vh;transform:none}
@@ -828,12 +847,14 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
   .wing.L figure:nth-of-type(2){display:none}.wing .posters{gap:6px}.wing .posters figure{aspect-ratio:.7}.ptsub{font-size:12.5px}
   .b3n{grid-template-columns:1fr;gap:10px}.spread{height:26vh}.tk{padding:8px 10px}.tk b{font-size:14px}.tk span{display:none}.b3tasks .meta,.b3tasks .cert,.fcap{display:none}.ftabs button{font-size:12px;padding:5px 10px}
 
-  .wing.L .evx,.wing.R .evx.glow,.evrow .evx:not(.res){display:none}.evrow{grid-template-columns:1fr}.wing .posters{height:14vh}.bigst b{font-size:22px}.evx.res ul{display:none}
+  .wing.R .evx,.wing.L .lres ul,.wing.L .ex3{display:none}.wing .posters{height:14vh;flex:none}.evrow{grid-template-columns:1fr}.wing .posters{height:14vh}.bigst b{font-size:22px}.evx.res ul{display:none}
   .cb{grid-template-columns:1fr;gap:8px}.cb .evx.white,.cb .evx.glow{display:none}.cbcol{gap:8px}.lead2{font-size:12.5px}.cb .evx{padding:8px 10px}
 
   .scr .vs2,.scr ul,.scr .sl,.scr .flow2{display:none}.scr .sh .ic.big{display:none}
 
   .easy,.face{display:none}
+
+  .ptsub{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -998,7 +1019,7 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
             <div class="hc" data-full="../assets/laka/samsung-cert.jpg" style="--n:2"><span class="no">03</span><span class="ic"><svg class="i"><use href="#i-card"/></svg></span><div><span class="y">2025</span><b>삼성금융아카데미 수료</b><span class="s">7기 전 과정</span></div><svg class="i zoom"><use href="#i-zoom"/></svg><span class="arw d"></span></div>
             <div class="hc" style="--n:3"><span class="no">04</span><span class="ic"><svg class="i"><use href="#i-school"/></svg></span><div><span class="y">2021 – 2024</span><b>강릉원주대 국제통상학과</b><span class="s">GPA 4.48 / 4.5 · 동국대 편입</span></div><span class="arw l"></span></div>
             <div class="hc" data-full="../assets/certificate.jpg" style="--n:4"><span class="no">05</span><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><div><span class="y">2022</span><b>미국 스타트업 원격 인턴</b><span class="s">영문 브로슈어 2종</span></div><svg class="i zoom"><use href="#i-zoom"/></svg><span class="arw l"></span></div>
-            <div class="hc" data-full="../assets/certs/award.jpg" style="--n:5"><span class="no">06</span><span class="ic"><svg class="i"><use href="#i-award"/></svg></span><div><span class="y">2021</span><b>글로벌마케팅대회 1위</b><span class="s">북미 진출 전략 제안</span></div><svg class="i zoom"><use href="#i-zoom"/></svg><span class="arw d"></span></div>
+            <div class="hc" data-full="../assets/certs/award.jpg" style="--n:5"><span class="no">06</span><span class="ic"><svg class="i"><use href="#i-award"/></svg></span><div><span class="y">2021</span><b>교내 글로벌마케팅대회 1위</b><span class="s">북미 진출 전략 제안</span></div><svg class="i zoom"><use href="#i-zoom"/></svg><span class="arw d"></span></div>
             <div class="hc" data-full="../assets/pyeongchang-volunteer.jpg" style="--n:6"><span class="no">07</span><span class="ic"><svg class="i"><use href="#i-mic"/></svg></span><div><span class="y">2018</span><b>평창올림픽 통역 봉사</b><span class="s">강릉역 영어 안내</span></div><svg class="i zoom"><use href="#i-zoom"/></svg><span class="arw r"></span></div>
             <div class="hc" style="--n:7"><span class="no">08</span><span class="ic"><svg class="i"><use href="#i-globe"/></svg></span><div><span class="y">2001 – 2012</span><b>미국에서 보낸 어린 시절</b><span class="s">11년 · 영어로 자란 환경</span></div></div>
             <div class="hc skill" data-full="../assets/certs/opic.jpg" style="--n:8"><span class="no">09</span><span class="ic"><svg class="i"><use href="#i-star"/></svg></span><div><span class="y">보유 자격 · Skills</span><b>OPIc AL · SQLD</b><span class="s">영어 최고 등급 · SQL 자격</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
@@ -1052,25 +1073,26 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
         <span class="wl"><i></i>LIVE · 행사 현장</span>
         <figure class="hv"><video src="../assets/party-live.mp4" poster="../assets/party-live.jpg" muted loop playsinline preload="none"></video><figcaption><i></i>행사 현장 1</figcaption></figure>
         <figure class="hv"><video src="../assets/party-live2.mp4" poster="../assets/party-live2.jpg" muted loop playsinline preload="none"></video><figcaption><i></i>행사 현장 2</figcaption></figure>
-        <div class="evx white"><div class="evh"><span class="n">01</span><span class="k">상황</span><svg class="i"><use href="#i-users"/></svg></div>
-          <h4>아는 사람끼리만 대화가 오갔어요</h4>
-          <ul><li><em class="tg">참여 구조</em><b>식음료 · 스몰토크 위주</b>라 새로운 교류로 이어지기 어려웠어요</li><li><em class="tg">홍보물</em><b>범용 템플릿 포스터</b>로는 컬컴 행사만의 특색이 전달되지 않았어요</li></ul></div>
+        <div class="evx ex3"><div class="evh"><span class="n">03</span><span class="k">실행</span><svg class="i"><use href="#i-repeat"/></svg></div>
+            <h4>회차마다 발전시켰어요</h4>
+            <ul><li><em class="tg">재참여</em><b>참여권 여러 장</b> 배부</li><li><em class="tg">홍보</em>마스코트 <b>'코코' 시리즈</b></li><li><em class="tg">운영</em><b>AI 스태프 시간표</b></li></ul></div>
+        <div class="evx res lres"><div class="evh"><span class="n">04</span><span class="k">결과</span><svg class="i"><use href="#i-award"/></svg></div>
+            <div class="bigst"><b>+<span class="count" data-to="66.7" data-dec="1">0</span>%</b><span>참여 인원<br>90명 → 150명</span></div>
+            <ul><li><svg class="i"><use href="#i-check"/></svg><b>4회 모두 흑자 운영</b></li><li><svg class="i"><use href="#i-check"/></svg>홍보 영상 <b>조회수 지점 1·2위</b></li></ul></div>
+        
       </div>
       <div class="wing R rv" data-at="0">
         <span class="wl"><i></i>직접 만든 포스터 · 기획 · 결과</span>
-        <div class="posters"><figure class="hv"><video src="../assets/christmas.mp4" poster="../assets/christmas.jpg" muted loop playsinline preload="none"></video><figcaption><i></i>애니메이션</figcaption></figure><figure class="hv" data-full="../assets/dreamhouse-poster.jpg"><img src="../assets/dreamhouse-poster.jpg" alt="드림하우스 행사 포스터" loading="lazy"><figcaption>드림하우스</figcaption></figure><figure class="hv" data-full="../assets/casino-poster.jpg"><img src="../assets/casino-poster.jpg" alt="카지노 행사 포스터" loading="lazy"><figcaption>카지노</figcaption></figure></div>
+        <div class="posters"><figure class="hv" data-full="../assets/christmas.jpg"><video src="../assets/christmas.mp4" poster="../assets/christmas.jpg" muted loop playsinline preload="none"></video><figcaption><i></i>애니메이션</figcaption></figure><figure class="hv" data-full="../assets/dreamhouse-poster.jpg"><img src="../assets/dreamhouse-poster.jpg" alt="드림하우스 행사 포스터" loading="lazy"><figcaption>드림하우스</figcaption></figure><figure class="hv" data-full="../assets/casino-poster.jpg"><img src="../assets/casino-poster.jpg" alt="카지노 행사 포스터" loading="lazy"><figcaption>카지노</figcaption></figure></div>
+        <div class="evx white sit1"><div class="evh"><span class="n">01</span><span class="k">상황</span><svg class="i"><use href="#i-users"/></svg></div>
+          <h4>아는 사람끼리만 대화가 오갔어요</h4>
+          <ul><li><em class="tg">참여 구조</em><b>식음료 · 스몰토크 위주</b>라 새 교류가 어려웠어요</li><li><em class="tg">홍보물</em><b>범용 템플릿 포스터</b>로는 컬컴만의 특색이 약했어요</li></ul></div>
         <div class="evx glow"><div class="evh"><span class="n">02</span><span class="k">기획</span><svg class="i"><use href="#i-hand"/></svg></div>
           <h4>게스트 커넥트 미션으로 <mark>네트워킹을 활성화</mark>했어요</h4>
           <ul><li><em class="tg">기획 권한</em>업무 밖이었지만 <b>직접 제안</b>해 기획을 맡았어요</li></ul>
           <div class="flow2"><span>같은 그림 짝 찾기</span><span>스태프 인증</span><span>사격 · 링 던지기 · 푸즈볼</span><span>경품 응모권</span></div></div>
-        <div class="evrow">
-          <div class="evx"><div class="evh"><span class="n">03</span><span class="k">실행</span><svg class="i"><use href="#i-repeat"/></svg></div>
-            <h4>회차마다 발전시켰어요</h4>
-            <ul><li><em class="tg">재참여</em><b>참여권 여러 장</b> 배부</li><li><em class="tg">홍보</em>마스코트 <b>'코코' 시리즈</b></li><li><em class="tg">운영</em><b>AI 스태프 시간표</b></li></ul></div>
-          <div class="evx res"><div class="evh"><span class="n">04</span><span class="k">결과</span><svg class="i"><use href="#i-award"/></svg></div>
-            <div class="bigst"><b>+<span class="count" data-to="66.7" data-dec="1">0</span>%</b><span>참여 인원<br>90명 → 150명</span></div>
-            <ul><li><svg class="i"><use href="#i-check"/></svg><b>4회 모두 흑자 운영</b></li><li><svg class="i"><use href="#i-check"/></svg>홍보 영상 <b>조회수 지점 1·2위</b></li></ul></div>
-        </div>
+        
+        
       </div>
     </div></div>
   </section>
