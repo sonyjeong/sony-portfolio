@@ -686,6 +686,35 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
 #av .p{filter:drop-shadow(0 0 1.2px rgba(191,255,244,.55)) drop-shadow(0 0 16px rgba(95,240,220,.22)) drop-shadow(0 16px 18px rgba(0,0,0,.45)) saturate(.97) brightness(.98) contrast(1.02)}
 #av::after{content:"";position:absolute;left:22%;right:22%;bottom:-.6%;height:2.6%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);pointer-events:none;z-index:-1}
 .hub .sit{filter:drop-shadow(0 0 1.2px rgba(191,255,244,.5)) drop-shadow(0 0 34px rgba(95,240,220,.38)) drop-shadow(0 20px 30px rgba(0,0,0,.5)) saturate(.97) brightness(.98)}
+
+/* ===== v9 ===== */
+@media (min-width:821px){
+ .scr.R{width:23vw;right:2vw}.scr.R.t1{top:15vh;min-height:0}.scr.R.t2{top:50vh;min-height:0}
+ .scr.R li{font-size:clamp(12.5px,.9vw,14.5px);line-height:1.4}.scr.R ul{gap:.5vh}.scr.R>b{font-size:clamp(20px,1.6vw,27px)}.scr li b{font-size:inherit!important;line-height:inherit}
+ .scr.R{padding:1.7vh 1.1vw;gap:.7vh}
+ .face canvas{height:17vh;width:auto;margin:0 auto}
+}
+.easy{display:grid;grid-template-columns:78px 1fr;gap:1vw;align-items:center;margin-top:.4vh}
+.phone2{position:relative;width:78px;height:132px;border-radius:16px;border:2px solid rgba(191,255,244,.75);background:#04191b;overflow:hidden;box-shadow:0 0 18px rgba(95,240,220,.45)}
+.phone2::before{content:"";position:absolute;left:50%;top:5px;width:22px;height:4px;margin-left:-11px;border-radius:2px;background:rgba(191,255,244,.5);z-index:2}
+.feed{position:absolute;left:6px;right:6px;top:0;display:grid;gap:6px;padding-top:14px;animation:feedS 6s cubic-bezier(.6,0,.3,1) infinite}
+.feed i{display:block;height:48px;border-radius:8px;background:linear-gradient(135deg,rgba(95,240,220,.18),rgba(95,240,220,.05));position:relative;overflow:hidden}
+.feed i.m{background:linear-gradient(135deg,rgba(95,240,220,.45),rgba(11,91,87,.6))}
+.feed i.m img{position:absolute;left:8px;bottom:3px;height:42px}
+.feed i.m u{position:absolute;left:22px;top:6px;width:40px;height:26px;background-image:radial-gradient(circle,#e8fffb 0 1.4px,transparent 2px);background-size:7px 6px;-webkit-mask:linear-gradient(90deg,#000,transparent);mask:linear-gradient(90deg,#000,transparent);animation:sprayM 1.2s ease-out infinite;transform-origin:left center}
+@keyframes feedS{0%,18%{transform:translateY(0)}30%,58%{transform:translateY(-54px)}70%,100%{transform:translateY(-162px)}}
+@keyframes sprayM{0%{opacity:0;transform:scaleX(.2)}30%{opacity:1}100%{opacity:0;transform:scaleX(1.15)}}
+.scr.sky{background:linear-gradient(135deg,rgba(130,205,255,.34),rgba(6,24,46,.9));border-color:#9fdcff;box-shadow:0 0 50px rgba(120,200,255,.5),inset 0 0 30px rgba(130,205,255,.2)}
+.scr.sky .kw{background:#9fdcff;color:#04203a;box-shadow:0 0 14px rgba(130,205,255,.8)}.scr.sky .no{color:#9fdcff}
+.scr.sky .ic{color:#bfe8ff;border-color:rgba(159,220,255,.55);background:rgba(130,205,255,.12)}.scr.sky .ic.big::before{border-color:rgba(159,220,255,.75)}
+.scr.sky mark{background:linear-gradient(transparent 52%,rgba(130,205,255,.55) 52%)}.scr.sky .tg{background:rgba(130,205,255,.22);color:#bfe8ff}
+.scr.sky::before{filter:drop-shadow(0 0 6px #9fdcff)}
+.wind svg path{stroke-dasharray:24;animation:windD 1.5s linear infinite}.wind svg path:nth-child(2){animation-delay:-.5s}.wind svg path:nth-child(3){animation-delay:-1s}
+@keyframes windD{from{stroke-dashoffset:48}to{stroke-dashoffset:0}}
+.face{position:relative;margin-top:.4vh;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,rgba(40,90,150,.35),rgba(2,10,24,.6));overflow:hidden}
+.face canvas{display:block;width:100%;height:auto;aspect-ratio:600/360}
+.face span{position:absolute;bottom:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:999px}
+.face .fl{left:6px;background:rgba(210,170,130,.25);color:#f1cfa8}.face .fr{right:6px;background:rgba(130,205,255,.3);color:#d9f3ff}
 @media (max-width:820px){
   .panel,.panel.pr,.panel.pl{left:4vw;width:92vw;top:80px;transform:none;max-height:calc(100vh - 80px - 25vh);padding:20px 16px 18px;overflow:hidden;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(3,30,32,.9)}
   .gate,.gate.pr,.gate.pl{left:6vw;width:88vw;top:14vh;transform:none}
@@ -764,6 +793,8 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
   .cb{grid-template-columns:1fr;gap:8px}.cb .evx.white,.cb .evx.glow{display:none}.cbcol{gap:8px}.lead2{font-size:12.5px}.cb .evx{padding:8px 10px}
 
   .scr .vs2,.scr ul,.scr .sl,.scr .flow2{display:none}.scr .sh .ic.big{display:none}
+
+  .easy,.face{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -851,8 +882,12 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
       <div class="portal"><div class="ring top"></div><div class="beam"></div><div class="ring base"></div><div class="ring base b2"></div><div class="motes"></div><img class="giant" src="img/mist-clean.webp" alt="아누아 PDRN 히알루론산 수분 캡슐 미스트"></div>
       <div class="scr L t1 white rv" data-at="0" style="--d:.15s"><div class="sh"><span class="no">01</span><span class="kw">SCENE</span><span class="ic big"><svg class="i"><use href="#i-drop"/></svg></span></div><b>뿌리는 순간이 <mark>장면</mark></b><div class="vs2"><div class="x"><svg class="i"><use href="#i-x"/></svg>크림 · 에센스<span>바르는 장면이 다 비슷해요</span></div><div class="o"><svg class="i"><use href="#i-check"/></svg>미스트<span>분사 순간부터 눈에 띄어요</span></div></div></div>
       <div class="scr L t2 glow rv" data-at="0" style="--d:.35s"><div class="sh"><span class="no">02</span><span class="kw">ALL DAY</span><span class="ic big"><svg class="i"><use href="#i-clock"/></svg></span></div><b>하루 종일 <mark>다용도</mark></b><p class="sl">루틴 어디에 넣어도 자연스러워 <b>크리에이터마다 다른 장면</b>이 나와요</p><div class="flow2 tags"><span>07:30 세안 후</span><span>08:10 퍼프</span><span>13:00 사무실</span><span>16:00 수정</span><span>19:30 기내</span></div></div>
-      <div class="scr R t1  rv" data-at="0" style="--d:.55s"><div class="sh"><span class="no">03</span><span class="kw">EASY START</span><span class="ic big"><svg class="i"><use href="#i-check"/></svg></span></div><b>부담 없는 <mark>시작</mark></b><ul><li><em class="tg">루틴 유지</em>지금 루틴은 그대로, <b>한 단계만 추가</b></li><li><em class="tg">사용법</em>뿌리기만 하면 끝이라 <b>처음 보는 시청자도 바로 이해</b></li></ul></div>
-      <div class="scr R t2 res rv" data-at="0" style="--d:.75s"><div class="sh"><span class="no">04</span><span class="kw">WINTER</span><span class="ic big"><svg class="i"><use href="#i-snow"/></svg></span></div><b>겨울철 바람 <mark>속건조</mark></b><ul><li><em class="tg">시즌</em>히터 · 찬 바람에 <b>피부가 마르는 지금</b></li><li><em class="tg">공감</em>올리는 순간 <b>"나도 그래" 반응</b>이 나오는 주제</li></ul></div>
+      <div class="scr R t1 rv" data-at="0" style="--d:.55s"><div class="sh"><span class="no">03</span><span class="kw">EASY START</span><span class="ic big"><svg class="i"><use href="#i-check"/></svg></span></div><b>부담 없는 <mark>시작</mark></b>
+        <div class="easy"><div class="phone2" aria-hidden="true"><div class="feed"><i></i><i class="m"><img src="img/mist-clean.webp" alt=""><u></u></i><i></i><i></i><i class="m"><img src="img/mist-clean.webp" alt=""><u></u></i><i></i></div></div>
+        <ul><li><em class="tg">사용법</em><b>칙 한 번</b>이면 끝</li><li><em class="tg">시청자</em>피드를 넘기다 <b>1초 만에 이해</b></li><li><em class="tg">크리에이터</em>설명 없이도 <b>찍기 쉬운 제품</b></li></ul></div></div>
+      <div class="scr R t2 sky rv" data-at="0" style="--d:.75s"><div class="sh"><span class="no">04</span><span class="kw">WINTER</span><span class="ic big wind"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></span></div><b>겨울철 바람 <mark>속건조</mark></b>
+        <ul><li><em class="tg">시즌</em>히터 · 찬 바람에 <b>마르는 피부</b></li><li><em class="tg">공감</em><b>일상과 밀접</b>한 공감 주제</li></ul>
+        <div class="face"><canvas id="faceCv" width="600" height="360" aria-label="반은 건조하고 반은 미스트로 수분이 채워진 홀로그램 얼굴"></canvas><span class="fl">BEFORE · 푸석</span><span class="fr">AFTER · 미스트 수분</span></div></div>
     </div></div>
   </section>
 
@@ -1144,6 +1179,28 @@ const bars=$$('#funnel .bar i');
 function fanOut_unused(q){$$('#fan figure').forEach((f,i)=>{const k=ease(clamp(q*1.7,0,1)),a=(i-1.5)*k;f.style.transform=`translateX(${a*(mob()?42:64)}px) translateY(${Math.abs(a)*10}px) rotate(${a*9}deg)`;f.style.zIndex=10-Math.round(Math.abs(a)*2)})}
 function bookOpen(q){$$('#book figure').forEach((f,i)=>{const k=ease(clamp(q*1.6-(3-i)*.1,0,1));f.style.transform=`rotateY(${-k*(i*24)}deg)`;f.style.zIndex=i})}
 const cfl=$$('#cflow li');
+/* hologram face */
+const fcv=$('#faceCv'),fx=fcv.getContext('2d'),FP=[],FE=[];
+(function(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const inHead=(x,y)=>{const hx=(x-300)/104,hy=(y-150)/128;if(hx*hx+hy*hy<=1)return true;if(y>230&&y<360&&Math.abs(x-300)<44+(y-230)*.5)return true;const ex=(Math.abs(x-300)-104)/14,ey=(y-158)/30;return ex*ex+ey*ey<=1};
+  for(let k=0;k<70;k++){const a=k/70*Math.PI*2;FP.push([300+Math.cos(a)*104,150+Math.sin(a)*128])}
+  while(FP.length<330){const x=170+rnd()*260,y=18+rnd()*342;if(inHead(x,y))FP.push([x,y])}
+  FP.forEach((p,i)=>{const d=FP.map((q,j)=>[(q[0]-p[0])**2+(q[1]-p[1])**2,j]).sort((a,b)=>a[0]-b[0]).slice(1,4);d.forEach(([dd,j])=>{if(j>i&&dd<2600)FE.push([i,j])})});
+  FP.forEach(p=>p.push(rnd()*6.28));
+})();
+const FEAT=[[262,140,22,9],[338,140,22,9],[300,200,10,22],[300,252,30,8]];
+function drawFace(now){const W=600,H=360,t=now/1000;fx.clearRect(0,0,W,H);const wave=(t%3)/3,wx=300+wave*170;
+  FE.forEach(([a,b])=>{const p=FP[a],q=FP[b],mx=(p[0]+q[0])/2,right=mx>300;let c;
+    if(right){const hyd=mx<wx?1:.35;c=`rgba(130,215,255,${.22+.45*hyd})`}else c='rgba(205,165,120,.22)';
+    fx.strokeStyle=c;fx.lineWidth=1.2;fx.beginPath();fx.moveTo(p[0],p[1]);fx.lineTo(q[0],q[1]);fx.stroke()});
+  FP.forEach(p=>{const right=p[0]>300;if(right){const hyd=p[0]<wx?1:.4,r=1.6+hyd*1.6+Math.sin(t*3+p[2])*.6;fx.fillStyle=`rgba(200,240,255,${.5+.5*hyd})`;fx.shadowColor='#7fd4ff';fx.shadowBlur=8*hyd;fx.beginPath();fx.arc(p[0],p[1],r,0,7);fx.fill()}
+    else{fx.shadowBlur=0;fx.fillStyle='rgba(225,185,140,.55)';fx.beginPath();fx.arc(p[0]+Math.sin(p[2])*1.2,p[1],1.5,0,7);fx.fill()}});
+  fx.shadowBlur=0;fx.strokeStyle='rgba(150,105,70,.75)';fx.lineWidth=1.6;[[250,90,232,112,246,124],[222,170,240,186,228,204],[270,280,252,296,262,312],[214,236,236,246]].forEach(c=>{fx.beginPath();fx.moveTo(c[0],c[1]);for(let k=2;k<c.length;k+=2)fx.lineTo(c[k],c[k+1]);fx.stroke()});
+  FEAT.forEach(([x,y,rx,ry])=>{fx.strokeStyle='rgba(220,245,255,.65)';fx.lineWidth=1.6;fx.beginPath();fx.ellipse(x,y,rx,ry,0,0,7);fx.stroke()});
+  fx.setLineDash([5,6]);fx.strokeStyle='rgba(255,255,255,.45)';fx.beginPath();fx.moveTo(300,10);fx.lineTo(300,350);fx.stroke();fx.setLineDash([]);
+  for(let k=0;k<26;k++){const ph=(t*.9+k/26)%1,x=585-ph*(585-wx+10),y=120+Math.sin(k*1.7)*70+ph*20;if(x<300)continue;fx.fillStyle=`rgba(210,245,255,${(1-ph)*.9})`;fx.beginPath();fx.arc(x,y,1.5+ph*2.4,0,7);fx.fill()}
+  const g=fx.createLinearGradient(wx-30,0,wx+4,0);g.addColorStop(0,'rgba(130,215,255,0)');g.addColorStop(1,'rgba(160,225,255,.35)');fx.fillStyle=g;fx.fillRect(Math.max(300,wx-30),10,Math.min(34,wx-300),340)}
+drawFace(0);
 /* B3 flip */
 const FLIP={brochure:Array.from({length:23},(_,i)=>`../assets/brochure/p-${String(i+1).padStart(2,'0')}.jpg`),ebook:Array.from({length:17},(_,i)=>`../assets/ebook/p-${String(i+1).padStart(2,'0')}.jpg`)};
 let flipK='brochure',flipI=0,flipT=0;const pgs=$$('#spread .pg');
@@ -1280,6 +1337,7 @@ function frame(now){
     if(i===5)bars.forEach((b,j)=>b.style.width=(b.dataset.w*clamp(t*2-j*.15,0,1))+'%');
     if(i===SIM&&now-simLock>6000&&now-simAuto>2600){simAuto=now;simStep((simCur+1)%5)}
     if(i===BOOK&&now-flipT>2600){flipT=now;flipNext()}
+    if(i===2&&!reduce)drawFace(now);
     if(i===7){const k=Math.floor(now/1300)%4;cfl.forEach((l,j)=>l.classList.toggle('on',j===k))}
     if(i===HUB)blind(now);
     if(side==='hub')gOp=0;
