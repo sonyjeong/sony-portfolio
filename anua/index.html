@@ -1329,11 +1329,11 @@ $$('#ftabs button').forEach(b=>b.onclick=()=>{flipK=b.dataset.k;flipI=0;flipT=pe
 flipShow();
 /* door trail */
 const pathEl=$('#path'),pathP=$('#pathP'),pathL=$('#pathL'),pE1=$('#pathE1'),pE2=$('#pathE2');
-function drawPath(op,phase){pathEl.style.opacity=op;if(op<=0.01)return;const W=innerWidth,H=innerHeight;pathEl.setAttribute('viewBox',`0 0 ${W} ${H}`);
+function drawPath(op,phase,pathGrow=1){pathEl.style.opacity=op;if(op<=0.01)return;const W=innerWidth,H=innerHeight;pathEl.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const tp=rooms[1].querySelector('.panel'),tr=tp?tp.getBoundingClientRect():null;const yt=clamp(tr?tr.bottom+4:H*.6,H*.42,H*.82);
-  const cx=W/2,yb=H*1.03,yh=yt-H*.09,wb=Math.max(W*.12,90),D=(yb-yh)/(yt-yh),P=d=>[yh+(yb-yh)/d,wb/d];const[ny,nw]=P(1),[fy,fw]=P(D);
+  const cx=W/2,yb=H*1.03,yh=yt-H*.09,wb=Math.max(W*.12,90),D=1+((yb-yh)/(yt-yh)-1)*pathGrow,P=d=>[yh+(yb-yh)/d,wb/d];const[ny,nw]=P(1),[fy,fw]=P(D);
   const pad=$('#pathPad'),ring=$('#pathRing');pad.setAttribute('cx',cx);pad.setAttribute('cy',fy);pad.setAttribute('rx',fw*2.6);pad.setAttribute('ry',fw*.7);
-  ring.setAttribute('cx',cx);ring.setAttribute('cy',fy);ring.setAttribute('rx',fw*1.25*(1+.15*Math.sin(performance.now()/300)));ring.setAttribute('ry',fw*.34);
+  pad.style.opacity=ring.style.opacity=pathGrow>.97?1:0;ring.setAttribute('cx',cx);ring.setAttribute('cy',fy);ring.setAttribute('rx',fw*1.25*(1+.15*Math.sin(performance.now()/300)));ring.setAttribute('ry',fw*.34);
   pathP.setAttribute('points',`${cx-nw},${ny} ${cx+nw},${ny} ${cx+fw},${fy} ${cx-fw},${fy}`);
   pE1.setAttribute('points',`${cx-nw},${ny} ${cx-fw},${fy}`);pE2.setAttribute('points',`${cx+nw},${ny} ${cx+fw},${fy}`);
   let g='';const NL=Math.max(4,Math.ceil(D*1.6));for(let k=0;k<NL;k++){const d=1+(((k-phase*.4)%NL)+NL)%NL*(D-1)/NL;const[y,w]=P(d);g+=`<line x1="${cx-w}" y1="${y}" x2="${cx+w}" y2="${y}" stroke="rgba(210,225,228,${(.55/Math.sqrt(d)).toFixed(3)})" stroke-width="${Math.max(1,4/d).toFixed(2)}"/>`}
@@ -1449,7 +1449,7 @@ function frame(now){
   const km=1-Math.pow(.94,dt/16.7);mx+=(tmx-mx)*km;my+=(tmy-my)*km;
   const seg=segAt(sY),t=clamp((sY-seg.y0)/(seg.y1-seg.y0),0,1);
   rig.style.transform='';fog.style.opacity=0;portal.style.opacity=0;doors.style.opacity=0;smokeT=-1;
-  let gx,gScale=1,gOp=1,face=1,moving=false,side,lift=0,backF=-1,pathOp=0,pathPh=0,gateOp=0,gateX=0;
+  let gx,gScale=1,gOp=1,face=1,moving=false,side,lift=0,backF=-1,pathOp=0,pathPh=0,pathGrow=1,gateOp=0,gateX=0;
   if(seg.type==='stay'){
     const i=seg.i,r=rooms[i];show([i]);r.style.transform='';r.style.opacity=1;r.style.zIndex='';layers(r,0);onStay(i);revealIn(r,t);side=r.dataset.side;gx=sideX(side);
     if(i===3&&now-scLock>1500){showScene(clamp(Math.floor(t*5),0,4));clockFromT(t)}
@@ -1476,10 +1476,10 @@ function frame(now){
       B.style.opacity=t>.4?1:0;B.style.transform=`scale(${.82+.18*ease(clamp((t-.42)/.58,0,1))})`;
       doors.style.opacity=clamp((t-.08)/.18,0,1)*(1-t3);doors.style.transform=`scale(${1+ease(t3)*.9})`;
       leaves[0].style.transform=`translateX(${-o*102}%)`;leaves[1].style.transform=`translateX(${o*102}%)`;
-      smokeT=t;face=-1;pathOp=clamp((t-.3)/.12,0,1)*(1-clamp((t-.86)/.07,0,1));pathPh=clamp((t-.45)/.45,0,1)*9;
+      smokeT=t;face=-1;pathOp=clamp((t-.5)/.05,0,1)*(1-clamp((t-.86)/.07,0,1));pathGrow=ease(clamp((t-.5)/.12,0,1));pathPh=clamp((t-.45)/.45,0,1)*9;
       if(t<.4){gx=lerp(72,50,ease(t1));gScale=1-ease(t1)*.2}
-      else if(t<.88){const p=clamp((t-.52)/.34,0,1);gx=50;gScale=.8-.48*ease(p);lift=-52*ease(p);gOp=1-clamp((p-.72)/.28,0,1);
-        backF=t<.52?0:Math.floor(p*40)%16;face=1}
+      else if(t<.88){const p=clamp((t-.58)/.28,0,1);gx=50;gScale=.8-.48*ease(p);lift=-52*ease(p);gOp=1-clamp((p-.72)/.28,0,1);
+        backF=t<.58?0:Math.floor(p*40)%16;face=1}
       else{gx=xb;gScale=1;gOp=clamp((t-.9)/.1,0,1)}}
     else if(k==='forward'){
       A.style.zIndex=2;B.style.zIndex=1;
@@ -1527,7 +1527,7 @@ function frame(now){
   const bob=reduce||walking?0:Math.sin(now/900)*.3;
   av.style.transform=`translateY(${bob+lift}%) scale(${gScale}) scaleX(${flip}) rotate(${walking?0:mx*1.5*flip}deg)`;
   const hubStay=seg.type==='stay'&&side==='hub';track.style.setProperty('--bx',beltX.toFixed(1)+'px');track.style.opacity=hubStay?0:(seg.type==='move'&&seg.kind==='capsule'?gOp:1);
-  gate.style.opacity=gateOp;if(gateOp>0)gate.style.transform=`translateX(${gateX.toFixed(1)}px)`;drawPath(pathOp,pathPh);placeDialog(gOp,hubStay);
+  gate.style.opacity=gateOp;if(gateOp>0)gate.style.transform=`translateX(${gateX.toFixed(1)}px)`;drawPath(pathOp,pathPh,pathGrow);placeDialog(gOp,hubStay);
   updateEyes();
   requestAnimationFrame(frame);
 }
