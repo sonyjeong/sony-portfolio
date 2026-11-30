@@ -375,6 +375,89 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
 .simcap{margin-top:10px;display:flex;align-items:center;gap:12px;font-size:16.5px;color:var(--ice);min-height:46px}
 
 /* ================= MOBILE ================= */
+
+/* ===== v4 ===== */
+#guide{bottom:5.6vh}
+#track{position:fixed;left:0;right:0;bottom:0;height:10vh;z-index:36;pointer-events:none;transition:opacity .45s}
+#track .belt{position:absolute;left:0;right:0;top:0;height:64%;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);border-top:2px solid rgba(191,255,244,.6);
+  background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 30%),repeating-linear-gradient(90deg,rgba(0,0,0,.5) 0 3px,rgba(255,255,255,.1) 3px 5px,transparent 5px 56px),linear-gradient(180deg,#7a878a,#465154 55%,#2a3234);
+  background-position:0 0,var(--bx,0px) 0,0 0;box-shadow:0 -8px 30px rgba(95,240,220,.25)}
+#track .lip{position:absolute;left:0;right:0;bottom:0;height:36%;border-top:3px solid #5ff0dc;box-shadow:0 -2px 18px rgba(95,240,220,.75);
+  background:radial-gradient(circle,#a9b6b9 0 2.2px,transparent 2.8px) 0 50%/72px 100% repeat-x,linear-gradient(180deg,#2d3638,#121819)}
+#track::before{content:"";position:absolute;left:0;right:0;bottom:36%;height:64%;background:linear-gradient(90deg,rgba(1,10,12,.7),transparent 8%,transparent 92%,rgba(1,10,12,.7));z-index:1}
+.panel.a2p{width:min(1220px,70vw);left:2vw;padding:26px 34px 22px}
+.a2{display:grid;grid-template-columns:auto auto;justify-content:center;gap:3vw;align-items:center;margin-top:8px}
+.bigclock{position:relative;width:min(54vh,31vw);aspect-ratio:1}
+.bigclock .face{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(95,240,220,.22),rgba(2,26,28,.95) 66%);box-shadow:0 0 80px rgba(95,240,220,.38),inset 0 0 60px rgba(95,240,220,.16)}
+.bigclock svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#hH,#hM{opacity:.75}
+.bigclock .ctr{position:absolute;left:17%;right:17%;top:20%;bottom:14%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7vh;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.ctr .si{font-size:3.4vh;color:var(--aqua)}
+.ctr #scTime{font-family:var(--tech);font-size:7vh;line-height:1;color:var(--ice);text-shadow:0 0 20px rgba(95,240,220,.8),0 2px 10px rgba(0,0,0,.9);margin-bottom:6.5vh}
+.ctr h3{font-size:2.5vh;font-weight:800;line-height:1.25}
+.ctr .cr2{display:flex;align-items:center;gap:6px;font-size:1.8vh;color:var(--aqua);font-weight:700}
+.ctr .hook{font-family:var(--tech);font-size:1.75vh;color:var(--ice);line-height:1.3}
+.ctr .ko{display:block;font-family:var(--sans);font-size:1.5vh;color:var(--ink-2);margin-top:2px}
+.ctr.swap>*{animation:ctrIn .55s both}.ctr.swap>*:nth-child(3){animation-delay:.08s}.ctr.swap>*:nth-child(4){animation-delay:.14s}.ctr.swap>*:nth-child(5){animation-delay:.2s}
+@keyframes ctrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.scimg{position:relative;height:min(60vh,41vw);aspect-ratio:3/4;border-radius:24px;overflow:hidden;border:1.5px solid rgba(95,240,220,.7);box-shadow:0 0 50px rgba(95,240,220,.35),0 20px 50px rgba(0,0,0,.5);background:#011}
+.scimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity .7s ease,transform 1.6s ease}
+.scimg img.on{opacity:1;transform:scale(1)}
+.scimg .badge{position:absolute;z-index:2;left:14px;top:14px;display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:rgba(1,20,22,.85);border:1px solid var(--aqua);color:var(--aqua);font-family:var(--tech);font-size:17px;box-shadow:0 0 16px rgba(95,240,220,.5)}
+.scimg .badge b{color:var(--ice)}
+.a2p .dots{justify-content:center;margin-top:14px}.a2p .dots button{font-size:16px;padding:9px 16px}
+.hub .sit{z-index:2}
+.hub .screen{position:absolute;left:33vw;right:2.5vw;top:4vh;height:88vh;--k:0;z-index:1}
+.screen .roller{position:absolute;left:-1vw;right:-1vw;top:0;height:26px;border-radius:13px;background:linear-gradient(180deg,#a3b0b3,#525e61 60%,#2a3234);box-shadow:0 8px 20px rgba(0,0,0,.55),0 0 0 1.5px rgba(95,240,220,.5);z-index:2}
+.screen .roller i{position:absolute;left:14px;right:14px;top:11px;height:3px;border-radius:2px;background:#5ff0dc;box-shadow:0 0 10px #5ff0dc}
+.screen .cloth{position:absolute;left:0;right:0;top:13px;bottom:0;clip-path:inset(0 0 calc((1 - var(--k)) * 100%) 0)}
+.screen .cl-in{position:absolute;inset:0;border-radius:0 0 22px 22px;background:linear-gradient(180deg,rgba(5,44,48,.93),rgba(2,24,26,.9));border:1.5px solid rgba(95,240,220,.5);border-top:0;box-shadow:inset 0 0 90px rgba(95,240,220,.14);padding:5vh 2.4vw 3vh;overflow:hidden}
+.screen .cl-in::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(95,240,220,.05) 0 1px,transparent 1px 4px);pointer-events:none}
+.screen .hem{position:absolute;left:-.4vw;right:-.4vw;top:calc(13px + var(--k) * (100% - 13px) - 9px);height:16px;border-radius:8px;background:linear-gradient(180deg,#8a979a,#2f383a);box-shadow:0 5px 14px rgba(0,0,0,.5),0 0 14px rgba(95,240,220,.45);z-index:2}
+.hub .screen .head{position:relative;left:auto;top:auto;padding:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;margin-bottom:3.2vh}
+.hub .screen .head h2{font-size:clamp(34px,3.4vw,54px)}
+.screen .holo{position:relative;left:auto;right:auto;top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.8vh 1.2vw}
+.screen .hc{flex-direction:column;align-items:flex-start;justify-content:center;gap:1.1vh;min-height:19vh;padding:2.2vh 1.3vw;position:relative;opacity:0;transform:translateY(18px) scale(.95);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.screen.open .hc{opacity:1;transform:none}
+.screen .hc .ic{width:54px;height:54px;font-size:26px}
+.screen .hc .y{font-size:15px}.screen .hc b{font-size:clamp(19px,1.55vw,27px)}.screen .hc span.s{font-size:clamp(14px,1.05vw,17px)}
+.screen .hc .zoom{position:absolute;right:14px;top:14px}
+.screen .hc:hover{border-color:var(--aqua);box-shadow:0 0 34px rgba(95,240,220,.45)}
+.hub .cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+#cordL{stroke:#cfdcde;stroke-width:3.2;stroke-dasharray:1 7;filter:drop-shadow(0 0 3px rgba(95,240,220,.8))}
+#cordH{fill:#5ff0dc;filter:drop-shadow(0 0 8px #5ff0dc)}
+.trendex{position:relative;border:1.5px solid rgba(95,240,220,.9);background:linear-gradient(160deg,rgba(95,240,220,.2),rgba(2,26,28,.55));box-shadow:0 0 44px rgba(95,240,220,.38),inset 0 0 30px rgba(95,240,220,.14)}
+.trendex .label{color:#bffff4;text-shadow:0 0 10px #5ff0dc}
+.tx figure{border:1.5px solid rgba(95,240,220,.9);box-shadow:0 0 28px rgba(95,240,220,.6);animation:holoF 4s ease-in-out infinite}
+.tx figure:nth-child(2){animation-delay:-2s}
+.tx img{filter:brightness(1.15) saturate(1.2)}
+.tx figure::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(191,255,244,.4) 50%,transparent 62%);background-size:260% 100%;animation:sheen 3.4s linear infinite;mix-blend-mode:screen;pointer-events:none}
+.tx figcaption{font-size:13px}.tx figcaption span{display:inline-block;margin:0 6px 4px 0;padding:2px 9px;border-radius:999px;background:#5ff0dc;color:#022;font-weight:800;box-shadow:0 0 12px #5ff0dc}
+@keyframes holoF{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sheen{0%{background-position:160% 0}100%{background-position:-110% 0}}
+.trendorb{border-color:rgba(95,240,220,.95)!important;box-shadow:0 0 34px rgba(95,240,220,.4);position:relative}
+.trendorb::after{content:"";position:absolute;right:-20px;top:50%;width:20px;height:2px;background:#5ff0dc;box-shadow:0 0 10px #5ff0dc}
+.a3wrap{grid-template-columns:.95fr 1.05fr}
+.media{grid-template-columns:1.7fr .95fr .8fr;gap:12px;align-items:stretch}
+.media .v1,.media .v2,.media .v3{aspect-ratio:auto;height:36vh;max-height:none}
+.b2{grid-template-columns:1.75fr .7fr}
+@media (min-width:821px){
+  .panel{top:50%;max-height:90vh;padding:36px 42px 30px}
+  .panel.pr{left:28.5vw;width:min(1260px,69vw)}.panel.pl{left:2vw;width:min(1260px,69vw)}
+  h2{font-size:clamp(30px,3.2vw,50px)}
+}
+
+@media (min-width:821px){#hint{bottom:11.5vh;left:calc(5vw + min(68vh,50vw)/2)}}
+.ctr svg.si{width:3.4vh;height:3.4vh;flex:none}
+.ctr #scTime{margin-bottom:5.2vh}
+.ctr .ko{display:none}
+.ctr .hook{font-size:1.6vh;max-width:92%}
+.bigclock{width:min(58vh,33vw)}
+.a3wrap{grid-template-columns:.8fr 1.2fr}
+.orbs.rows .orb{padding:10px 14px}.orbs.rows .chip{font-size:12px;padding:4px 9px}
+.trendex{padding:16px}.tx{gap:14px}
+@media (min-width:821px){.hero{top:45%}}
+.ctr svg.si{display:block;margin:0 auto}
 @media (max-width:820px){
   .panel,.panel.pr,.panel.pl{left:4vw;width:92vw;top:80px;transform:none;max-height:calc(100vh - 80px - 25vh);padding:20px 16px 18px;overflow:hidden;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(3,30,32,.9)}
   .gate,.gate.pr,.gate.pl{left:6vw;width:88vw;top:14vh;transform:none}
@@ -417,6 +500,22 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
   .media{grid-template-columns:1fr 1fr}.media .v2{max-height:150px}.thumbs{display:none}
   .simstage{height:34vh}.guest{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:11px}.zone b{font-size:8.5px;left:6px;top:5px}.zone b svg{display:none}.ticket b{font-size:26px}.simbar button{padding:6px 9px;font-size:11.5px}.simcap{font-size:13px;min-height:34px}
   .hub .head{left:5vw;padding:10px 14px}
+
+  #guide{bottom:3.4vh}#track{height:6.5vh}
+  .panel.a2p{left:4vw;width:92vw;padding:16px 14px}
+  .a2{grid-template-columns:1fr .78fr;gap:10px}.bigclock{width:50vw}.scimg{height:auto;width:100%}
+  .ctr #scTime{font-size:7vw;margin-bottom:1vh}.ctr .si{font-size:4vw}.ctr h3{font-size:3vw}.ctr .cr2,.ctr .hook{display:none}
+  .a2p .dots button{font-size:11px;padding:5px 9px}
+  .hub .screen{left:4vw;right:4vw;top:64px;height:60vh}.screen .cl-in{padding:14px 12px}.hub .screen .head{margin-bottom:10px}.hub .screen .head h2{font-size:22px}
+  .screen .holo{grid-template-columns:1fr 1fr;gap:6px}.screen .hc{min-height:0;padding:8px 10px;gap:4px}.screen .hc .ic{width:28px;height:28px;font-size:14px}.screen .hc b{font-size:12.5px}.screen .hc .y{font-size:10.5px}.screen .hc span.s{display:none}
+  .media{grid-template-columns:1fr 1fr 1fr}.media .v1,.media .v2,.media .v3{height:18vh}
+
+  .a2{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.bigclock{width:100%}.scimg{width:100%;height:auto}
+  .hub .screen .head{left:auto;right:auto;top:auto}.hub .cord{display:none}
+  .hero .to{white-space:normal;font-size:13px;line-height:1.5;padding:0 4vw}
+
+  #hint{top:57vh}
+  .hub .screen{height:68vh;top:58px}.screen .holo{gap:5px}.screen .hc{padding:6px 9px;gap:2px}.screen .hc .ic{width:24px;height:24px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -478,7 +577,7 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
           <div class="neon"><small>ANUA · NORTH AMERICA</small><span>Sony's Portfolio</span><span class="s">&amp;</span><span>Seeding Lab</span></div>
           <div class="shine"></div>
         </div>
-        <p class="to">To. <b>아누아 북미 인플루언서 시딩 마케팅 인턴</b> · From. 정수현</p>
+        <p class="to">Applying for <b>아누아 북미 인플루언서 시딩 마케팅 인턴</b> · 지원자: 정수현</p>
       </div>
     </div>
   </section>
@@ -509,35 +608,30 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
         <div class="tile rv" data-at=".08"><div class="ic"><svg class="i"><use href="#i-drop"/></svg></div><b>뿌리는 순간이 장면</b><span>촉촉함이 바로 보여요</span></div>
         <div class="tile rv" data-at=".2"><div class="ic"><svg class="i"><use href="#i-clock"/></svg></div><b>하루 종일 다용도</b><span>세안 후 · 근무 중 · 퍼프 · 여행</span></div>
         <div class="tile rv" data-at=".32"><div class="ic"><svg class="i"><use href="#i-check"/></svg></div><b>부담 없는 시작</b><span>루틴에 하나만 추가</span></div>
-        <div class="tile rv" data-at=".44"><div class="ic"><svg class="i"><use href="#i-snow"/></svg></div><b>지금, 겨울</b><span>히터 · 찬 바람 건조</span></div>
+        <div class="tile rv" data-at=".44"><div class="ic"><svg class="i"><use href="#i-snow"/></svg></div><b>겨울철 바람 속건조</b><span>히터 · 찬 바람에 마른 피부</span></div>
       </div>
       <div class="vs rv" data-at=".58"><div class="x"><svg class="i"><use href="#i-x"/></svg>크림·에센스 · 바르는 장면이 비슷</div><div class="o"><svg class="i"><use href="#i-check"/></svg>미스트 · 뿌리는 순간이 콘텐츠</div></div>
     </div></div>
   </section>
 
-  <section class="room" data-side="R" data-move="left" data-name="A2 Scenes" data-len="2" data-say="스크롤하시면 시간이 흘러요. 장면마다 어울리는 크리에이터가 달라집니다.">
+  <section class="room" data-side="R" data-move="left" data-name="A2 Scenes" data-len="2.2" data-say="스크롤하시면 시계가 돌아가요. 시간마다 미스트를 쓰는 장면이 달라집니다.">
     <div class="bg"></div><div class="pr0"></div><div class="shade"></div>
-    <div class="ct"><div class="panel pl">
+    <div class="ct"><div class="panel pl a2p">
       <div class="tag"><span class="dot"></span><span class="label">A2 · 하루 속 사용 장면</span></div>
       <h2>하루에 <em>다섯 번</em> 등장하는 미스트</h2>
-      <div class="clockwrap">
-        <div class="clock">
-          <svg class="arc" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(95,240,220,.18)" stroke-width="6"/><circle id="clockArc" cx="100" cy="100" r="88" fill="none" stroke="#5ff0dc" stroke-width="6" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553" transform="rotate(-90 100 100)" style="filter:drop-shadow(0 0 6px #5ff0dc);transition:stroke-dashoffset .6s"/></svg>
-          <div class="t"><div><svg class="i si" id="scIco"><use href="#i-sun"/></svg><b id="scTime">07:30</b></div></div>
-          <img class="bottle" src="img/mist-cut.webp" alt="">
-          <canvas id="spray" width="520" height="360"></canvas>
+      <div class="a2">
+        <div class="bigclock">
+          <div class="face"></div>
+          <svg viewBox="0 0 200 200" id="clockSvg"><circle cx="100" cy="100" r="94" fill="none" stroke="rgba(95,240,220,.16)" stroke-width="3"/><circle id="clockArc" cx="100" cy="100" r="94" fill="none" stroke="#5ff0dc" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="590.6" transform="rotate(-90 100 100)" style="filter:drop-shadow(0 0 5px #5ff0dc)"/><g id="ticks"></g><line id="hH" x1="100" y1="100" x2="100" y2="58" stroke="#e3fffa" stroke-width="4.5" stroke-linecap="round"/><line id="hM" x1="100" y1="100" x2="100" y2="30" stroke="#5ff0dc" stroke-width="2.6" stroke-linecap="round" style="filter:drop-shadow(0 0 4px #5ff0dc)"/><circle cx="100" cy="100" r="4.5" fill="#5ff0dc"/></svg>
+          <div class="ctr" id="scn"><svg class="i si" id="scIco"><use href="#i-sun"/></svg><b id="scTime">07:30</b><h3 id="scT"></h3><div class="cr2"><svg class="i"><use href="#i-user"/></svg><span id="scC"></span></div><div class="hook"><span id="scH"></span><span class="ko" id="scK"></span></div></div>
         </div>
-        <div class="scn" id="scn">
-          <h3 id="scT"></h3>
-          <div class="row"><span class="ic sm"><svg class="i"><use href="#i-user"/></svg></span><span id="scC"></span></div>
-          <div class="row"><span class="ic sm"><svg class="i"><use href="#i-chat"/></svg></span><span class="hook"><span id="scH"></span><span class="ko" id="scK"></span></span></div>
-        </div>
+        <div class="scimg" id="scImg"><span class="badge"><svg class="i"><use href="#i-clock"/></svg><b id="scBadge">07:30</b></span></div>
       </div>
       <div class="dots" id="scDots"></div>
     </div></div>
   </section>
 
-  <section class="room" data-side="R" data-move="forward" data-name="A3 Conditions" data-say="크리에이터는 공감, 트렌드, 전달력, 이 세 가지로 고르겠습니다.">
+  <section class="room" data-side="R" data-move="turnL" data-name="A3 Conditions" data-say="크리에이터는 공감, 트렌드, 전달력, 이 세 가지로 고르겠습니다.">
     <div class="bg"></div><div class="pr0"></div><div class="shade"></div>
     <div class="ct"><div class="panel pl">
       <div class="tag"><span class="dot"></span><span class="label">A3 · Q2 인플루언서 조건</span></div>
@@ -545,42 +639,18 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
       <div class="a3wrap">
         <div class="orbs rows">
           <div class="orb rv" data-at=".06"><div class="ring"><svg class="i"><use href="#i-heart"/></svg></div><div><h3>공감</h3><p>'내 이야기'처럼 느끼게 하는 크리에이터</p><div class="chips"><span class="chip"><svg class="i"><use href="#i-check"/></svg>피부 고민을 솔직하게</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>"제품 뭐예요?" 댓글</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>북미 시청자 다수</span></div></div></div>
-          <div class="orb rv" data-at=".2"><div class="ring"><svg class="i"><use href="#i-flame"/></svg></div><div><h3>트렌드</h3><p>유행 포맷을 빠르게 쓰는 크리에이터</p><div class="chips"><span class="chip"><svg class="i"><use href="#i-check"/></svg>밈 · 사운드 반영</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>K뷰티 단골 주제</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>빠른 업로드</span></div></div></div>
+          <div class="orb rv trendorb" data-at=".2"><div class="ring"><svg class="i"><use href="#i-flame"/></svg></div><div><h3>트렌드</h3><p>유행 포맷을 빠르게 쓰는 크리에이터</p><div class="chips"><span class="chip"><svg class="i"><use href="#i-check"/></svg>밈 · 사운드 반영</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>K뷰티 단골 주제</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>빠른 업로드</span></div></div></div>
           <div class="orb rv" data-at=".34"><div class="ring"><svg class="i"><use href="#i-eye"/></svg></div><div><h3>전달력</h3><p>한눈에 이해되게 보여주는 크리에이터</p><div class="chips"><span class="chip"><svg class="i"><use href="#i-check"/></svg>첫 3초에 핵심</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>사용 전후 비교</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>화면 텍스트</span></div></div></div>
         </div>
         <div class="trendex rv" data-at=".48">
           <div class="label"><svg class="i"><use href="#i-flame"/></svg>Trend example</div>
-          <p>지금 유행하는 밈 포맷에 미스트를 자연스럽게 녹인 예시입니다.</p>
+          <p>지금 뜨는 밈 포맷에 미스트를 자연스럽게 녹인 예시예요.</p>
           <div class="tx">
-            <figure data-full="img/trend-villain.webp"><img src="img/trend-villain.webp" alt="POV 빌런 밈 포맷 예시" loading="lazy"><figcaption>POV 밈 · 빌런의 스킨케어 데이</figcaption></figure>
-            <figure data-full="img/trend-gta.webp"><img src="img/trend-gta.webp" alt="GTA 그래픽 밈 예시" loading="lazy"><figcaption>게임 그래픽 밈 · GTA 감성</figcaption></figure>
+            <figure data-full="img/trend-villain.webp"><img src="img/trend-villain.webp" alt="POV 빌런밈 포맷 예시" loading="lazy"><figcaption><span>POV 빌런밈</span>빌런의 스킨케어 데이</figcaption></figure>
+            <figure data-full="img/trend-gta.webp"><img src="img/trend-gta.webp" alt="GTA 그래픽 밈 예시" loading="lazy"><figcaption><span>GTA 게임 그래픽밈</span>GTA 감성 미스트 루틴</figcaption></figure>
           </div>
         </div>
       </div>
-    </div></div>
-  </section>
-
-  <section class="room" data-side="L" data-move="turnL" data-name="A3 Screening" data-say="버튼을 직접 눌러 보세요. 기준을 켜고 끌 때마다 시딩 대상이 바뀝니다.">
-    <div class="bg"></div><div class="pr0"></div><div class="shade"></div>
-    <div class="ct"><div class="panel pr">
-      <div class="tag"><span class="dot"></span><span class="label">A3 · Screening demo</span></div>
-      <h2>기준을 켜면 <em>시딩 대상</em>이 걸러집니다</h2>
-      <div class="toggles" id="toggles">
-        <button class="tg on" data-k="e"><svg class="i"><use href="#i-heart"/></svg>공감</button>
-        <button class="tg on" data-k="t"><svg class="i"><use href="#i-flame"/></svg>트렌드</button>
-        <button class="tg on" data-k="d"><svg class="i"><use href="#i-eye"/></svg>전달력</button>
-      </div>
-      <div class="creators" id="creators"><div class="beam" id="beam"></div></div>
-      <p class="note">※ 계정과 수치는 선별 과정을 보여주기 위한 가상 예시입니다.</p>
-    </div></div>
-  </section>
-
-  <section class="room" data-side="L" data-move="right" data-name="A4 Content" data-len="1.8" data-say="크림으로는 못 만드는, 미스트만의 콘텐츠예요. 스크롤하면 카드가 돌아갑니다.">
-    <div class="bg"></div><div class="pr0"></div><div class="shade"></div>
-    <div class="ct"><div class="panel pr">
-      <div class="tag"><span class="dot"></span><span class="label">A4 · 콘텐츠 방향</span></div>
-      <h2>크리에이터에게 제안할 <em>미스트 전용</em> 콘텐츠</h2>
-      <div class="carwrap"><div class="marq"><span id="marq">MIST-ONLY CONTENT · MIST-ONLY CONTENT · MIST-ONLY CONTENT · MIST-ONLY CONTENT · MIST-ONLY CONTENT ·</span></div><div class="ringc" id="ringc"></div></div>
     </div></div>
   </section>
 
@@ -603,17 +673,25 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
     <div class="ct">
       <div class="glowball"></div>
       <img class="sit" src="img/sit.webp" alt="캡슐 위에 앉은 정수현 아바타">
-      <div class="head"><div class="label">Lab B · Capsule Lounge</div><h2>제가 해 온 <em>활동</em></h2></div>
-      <div class="holo">
-        <div class="hc rv" data-at=".04"><span class="ic"><svg class="i"><use href="#i-globe"/></svg></span><div><span class="y">2001 – 2012</span><b>미국 메릴랜드 11년</b><span class="s">현지에서 보낸 어린 시절</span></div></div>
-        <div class="hc rv" data-at=".1" data-full="../assets/pyeongchang-volunteer.jpg"><span class="ic"><svg class="i"><use href="#i-mic"/></svg></span><div><span class="y">2018</span><b>평창올림픽 통역 봉사</b><span class="s">강릉역 영어 안내</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
-        <div class="hc rv" data-at=".16" data-full="../assets/certs/award.jpg"><span class="ic"><svg class="i"><use href="#i-award"/></svg></span><div><span class="y">2021</span><b>글로벌마케팅대회 1위</b><span class="s">북미 진출 전략 제안</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
-        <div class="hc rv" data-at=".22" data-full="../assets/certificate.jpg"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><div><span class="y">2022</span><b>미국 스타트업 원격 인턴</b><span class="s">영문 브로슈어 2종</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
-        <div class="hc rv" data-at=".28"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><div><span class="y">2024 – 현재</span><b>컬컴 신촌점 조교</b><span class="s">회신 7,303건 · 파티 4회</span></div></div>
-        <div class="hc rv" data-at=".34" data-full="../assets/laka/samsung-cert.jpg"><span class="ic"><svg class="i"><use href="#i-card"/></svg></span><div><span class="y">2025</span><b>삼성금융아카데미 수료</b><span class="s">7기 전 과정</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
-        <div class="hc rv" data-at=".4"><span class="ic"><svg class="i"><use href="#i-school"/></svg></span><div><span class="y">2026</span><b>동국대 경제학과 졸업</b><span class="s">GPA 4.05 / 4.5</span></div></div>
-        <div class="hc rv" data-at=".46" data-full="../assets/certs/opic.jpg"><span class="ic"><svg class="i"><use href="#i-star"/></svg></span><div><span class="y">Skills</span><b>OPIc AL · SQLD</b><span class="s">영어 최고 등급 · SQL 자격</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
+      <div class="screen" id="screen">
+        <div class="cloth"><div class="cl-in">
+          <div class="head"><div class="label">Lab B · Capsule Lounge</div><h2>제가 해 온 <em>활동</em></h2></div>
+          <div class="holo">
+            <div class="hc"><span class="ic"><svg class="i"><use href="#i-globe"/></svg></span><div><span class="y">2001 – 2012</span><b>미국에서 보낸 어린 시절</b><span class="s">11년 · 영어로 자란 환경</span></div></div>
+            <div class="hc" data-full="../assets/pyeongchang-volunteer.jpg"><span class="ic"><svg class="i"><use href="#i-mic"/></svg></span><div><span class="y">2018</span><b>평창올림픽 통역 봉사</b><span class="s">강릉역 영어 안내</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
+            <div class="hc"><span class="ic"><svg class="i"><use href="#i-school"/></svg></span><div><span class="y">2021 – 2024</span><b>강릉원주대 국제통상학과</b><span class="s">GPA 4.48 / 4.5 · 동국대 편입</span></div></div>
+            <div class="hc" data-full="../assets/certs/award.jpg"><span class="ic"><svg class="i"><use href="#i-award"/></svg></span><div><span class="y">2021</span><b>글로벌마케팅대회 1위</b><span class="s">북미 진출 전략 제안</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
+            <div class="hc" data-full="../assets/certificate.jpg"><span class="ic"><svg class="i"><use href="#i-doc"/></svg></span><div><span class="y">2022</span><b>미국 스타트업 원격 인턴</b><span class="s">영문 브로슈어 2종</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
+            <div class="hc"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><div><span class="y">2024 – 현재</span><b>컬컴 신촌점 조교</b><span class="s">회신 7,303건 · 파티 4회</span></div></div>
+            <div class="hc" data-full="../assets/laka/samsung-cert.jpg"><span class="ic"><svg class="i"><use href="#i-card"/></svg></span><div><span class="y">2025</span><b>삼성금융아카데미 수료</b><span class="s">7기 전 과정</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
+            <div class="hc"><span class="ic"><svg class="i"><use href="#i-school"/></svg></span><div><span class="y">2024 – 2026</span><b>동국대 경제학과 졸업</b><span class="s">GPA 4.05 / 4.5</span></div></div>
+            <div class="hc" data-full="../assets/certs/opic.jpg"><span class="ic"><svg class="i"><use href="#i-star"/></svg></span><div><span class="y">Skills</span><b>OPIc AL · SQLD</b><span class="s">영어 최고 등급 · SQL 자격</span></div><svg class="i zoom"><use href="#i-zoom"/></svg></div>
+          </div>
+        </div></div>
+        <div class="roller"><i></i></div>
+        <div class="hem"></div>
       </div>
+      <svg class="cord" id="cord"><line id="cordL" stroke-linecap="round"/><circle id="cordH" r="9"/></svg>
     </div>
   </section>
 
@@ -649,12 +727,12 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
       <div class="b2">
         <div>
           <div class="media">
-            <figure class="v1"><video src="../assets/party-live.mp4" poster="../assets/party-live.jpg" muted loop playsinline preload="none"></video><figcaption><i></i>파티 현장</figcaption></figure>
+            <figure class="v1"><video src="../assets/party-live.mp4" poster="../assets/party-live.jpg" muted loop playsinline preload="none"></video><figcaption><i></i>파티 현장 1</figcaption></figure>
+            <figure class="v3"><video src="../assets/party-live2.mp4" poster="../assets/party-live2.jpg" muted loop playsinline preload="none"></video><figcaption><i></i>파티 현장 2</figcaption></figure>
             <figure class="v2"><video src="../assets/christmas.mp4" poster="../assets/christmas.jpg" muted loop playsinline preload="none"></video><figcaption><i></i>애니메이션 포스터</figcaption></figure>
           </div>
           <div class="thumbs">
             <figure data-full="../assets/dreamhouse-poster.jpg"><img src="../assets/dreamhouse-poster.jpg" alt="드림하우스 파티 포스터" loading="lazy"></figure>
-            <figure data-full="../assets/christmas.jpg"><img src="../assets/christmas.jpg" alt="크리스마스 파티 포스터" loading="lazy"></figure>
             <figure data-full="../assets/casino-poster.jpg"><img src="../assets/casino-poster.jpg" alt="카지노 파티 포스터" loading="lazy"></figure>
             <figure data-full="../assets/staff/p-1.jpg"><img src="../assets/staff/p-1.jpg" alt="스태프 근무표" loading="lazy"></figure>
           </div>
@@ -675,7 +753,7 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
     </div></div>
   </section>
 
-  <section class="room" data-side="R" data-move="left" data-name="B2 Simulation" data-len="2" data-say="파티 게임을 직접 시뮬레이션해 볼게요. 스크롤하거나 단계 버튼을 눌러 보세요.">
+  <section class="room" data-side="R" data-move="left" data-name="B2 Simulation" data-len="2" data-say="파티 게임이 자동으로 진행돼요. 단계 버튼을 눌러 직접 봐도 됩니다.">
     <div class="bg"></div><div class="pr0"></div><div class="shade"></div>
     <div class="ct"><div class="panel pl">
       <div class="tag"><span class="dot"></span><span class="label">B2 · Guest Connect Mission · Simulation</span></div>
@@ -739,6 +817,7 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
   <div id="av"><div class="pad"></div></div>
 </div>
 
+<div id="track"><div class="belt"></div><div class="lip"></div></div>
 <div id="doors"><div class="frame"></div><div class="leaf l"></div><div class="leaf r"></div><div class="scanpad"></div><div class="sign">LAB A · PRE-ASSIGNMENT</div></div>
 <div id="dialog" class="hide"><span class="face"></span><div><span class="who">SONY · GUIDE</span><div class="txt"><span id="say"></span><span class="caret"></span></div></div></div>
 <header class="topbar"><div class="name">SONY <b>×</b> ANUA</div><div class="loc">NOW · <b id="locName">LOBBY</b></div></header>
@@ -763,14 +842,6 @@ const RIG={"wave":[{"x0":206,"x1":230,"y0":80,"y1":96,"cx":218.2,"cy":86.6,"sc":
 const POSES={wave:'pose-wave',talk:'pose-talk',bow:'pose-bow',happy:'pose-happy',smile:'pose-smile'};for(let i=0;i<8;i++){POSES['w'+i]='walkc-'+i;POSES['b'+i]='back-'+i}
 const av=$('#av'),guide=$('#guide'),poseEl={},eyeSets={};
 Object.entries(POSES).forEach(([k,f])=>{const im=new Image();im.src=`img/${f}.webp`;im.className=(k==='smile'||k==='happy'||k==='talk')?'p fade':'p';im.alt='';im.draggable=false;av.appendChild(im);poseEl[k]=im});
-Object.entries(RIG).forEach(([k,eyes])=>{
-  const wrap=document.createElement('div');wrap.className='eyes';
-  eyes.forEach(e=>{const eye=document.createElement('div');eye.className='eye';
-    Object.assign(eye.style,{left:e.x0/FW*100+'%',top:e.y0/FH*100+'%',width:(e.x1-e.x0)/FW*100+'%',height:(e.y1-e.y0)/FH*100+'%',background:`radial-gradient(ellipse at 50% 40%,#fbf7f5,${e.sc})`});
-    const ir=document.createElement('div');ir.className='iris';const lid=document.createElement('div');lid.className='lid';lid.style.background=e.sk;
-    eye.appendChild(ir);eye.appendChild(lid);wrap.appendChild(eye);e.ir=ir});
-  av.appendChild(wrap);eyeSets[k]={wrap,eyes};
-});
 function layoutEyes(){const s=guide.clientHeight/FH;if(!s)return;
   Object.entries(eyeSets).forEach(([k,{eyes}])=>eyes.forEach(e=>{Object.assign(e.ir.style,{width:IR*2*s+'px',height:IR*2*s+'px',left:((e.cx-e.x0)-IR)*s+'px',top:((e.cy-e.y0)-IR)*s+'px',
     backgroundImage:`url(img/${POSES[k]}.webp)`,backgroundSize:`${FW*s}px ${FH*s}px`,backgroundPosition:`${-(e.cx-IR)*s}px ${-(e.cy-IR)*s}px`});e.s=s}))}
@@ -789,60 +860,44 @@ function hush(){clearInterval(typing);clearTimeout(hideT);bubble.classList.add('
 
 /* ================= DATA ================= */
 const scenes=[
- {t:'07:30',i:'sun',T:'세안 후 첫 수분 단계',C:'스킨케어 루틴 크리에이터',H:'"The first thing I do after washing my face"',K:'세안하고 가장 먼저 하는 일'},
- {t:'08:10',i:'brush',T:'퍼프에 뿌려 베이스 바르기',C:'메이크업 · GRWM 크리에이터',H:'"Spray this on your sponge, not your face"',K:'얼굴 말고 퍼프에 뿌리세요'},
- {t:'13:00',i:'building',T:'히터 아래 사무실',C:'직장인 일상 브이로거',H:'"Things my office heater did to my skin"',K:'오늘 사무실 히터가 내 피부에 한 짓'},
- {t:'16:00',i:'spark',T:'메이크업 위 수분 충전',C:'뷰티 · 일상 크리에이터',H:'"My makeup at 3PM vs. 10 seconds later"',K:'오후 3시의 내 화장 vs 10초 후'},
- {t:'19:30',i:'plane',T:'겨울 비행 · 여행 중',C:'여행 브이로거',H:'"POV: 6-hour flight and my skin looks like this"',K:'6시간 비행했는데 피부가 이 상태'}];
-const creators=[
- {h:'@dewy.commute',k:'직장인 일상 · 64K',e:1,t:1,d:1,m:['북미 78%','피부 고민 주 2회']},
- {h:'@glam.haul.daily',k:'하울 · 410K',e:0,t:1,d:1,m:['북미 31%','피부 고민 거의 없음']},
- {h:'@slowskin.notes',k:'성분 설명 · 38K',e:1,t:0,d:0,m:['북미 71%','핵심이 40초 뒤']},
- {h:'@jetset.jen',k:'여행 브이로그 · 120K',e:1,t:1,d:0,m:['북미 66%','제품이 영상 후반']}];
-const ideas=[
- {i:'brush',T:'퍼프에 뿌려 베이스 바르기',P:'얼굴 반쪽만 비교',E:'"Spray this on your sponge, not your face"',top:1},
- {i:'plane',T:'겨울 비행 기내 루틴',P:'기내 건조함 · 착륙 전 수정',E:'"POV: 6-hour flight and my skin looks like this"',top:1},
- {i:'building',T:'히터 때문에 건조한 하루',P:'건조할 때마다 뿌리는 브이로그',E:'"Things my office heater did to my skin"',top:1},
- {i:'spark',T:'메이크업 위 수분 충전',P:'들뜬 화장 전후 비교',E:'"My makeup at 3PM vs. 10 seconds later"'},
- {i:'hand',T:'손 대지 않는 수분 보충',P:'장갑 낀 스키장 · 네일 직후',E:'"When you can\'t touch your face"'},
- {i:'repeat',T:'하루 몇 번 뿌렸을까',P:'숫자를 띄우는 카운트형',E:'"Counting how many times I use this"'},
- {i:'sound',T:'분사 순간 ASMR',P:'캡슐 · 분사 슬로모션',E:'(말 없이 분사 클로즈업)'},
- {i:'bag',T:'가방 속 겨울 필수템',P:'들고 다니는 제품으로 소개',E:'"3 things in my bag every winter"'}];
+ {t:'07:30',img:'wash',i:'sun',T:'세안 후 첫 수분 단계',C:'스킨케어 루틴 크리에이터',H:'"The first thing I do after washing my face"',K:'세안하고 가장 먼저 하는 일'},
+ {t:'08:10',img:'puff',i:'brush',T:'퍼프에 뿌려 베이스 바르기',C:'메이크업 · GRWM 크리에이터',H:'"Spray this on your sponge, not your face"',K:'얼굴 말고 퍼프에 뿌리세요'},
+ {t:'13:00',img:'office',i:'building',T:'히터 아래 사무실',C:'직장인 일상 브이로거',H:'"Things my office heater did to my skin"',K:'오늘 사무실 히터가 내 피부에 한 짓'},
+ {t:'16:00',img:'touchup',i:'spark',T:'메이크업 위 수분 충전',C:'뷰티 · 일상 크리에이터',H:'"My makeup at 3PM vs. 10 seconds later"',K:'오후 3시의 내 화장 vs 10초 후'},
+ {t:'19:30',img:'flight',i:'plane',T:'겨울 비행 · 여행 중',C:'여행 브이로거',H:'"POV: 6-hour flight and my skin looks like this"',K:'6시간 비행했는데 피부가 이 상태'}];
 const funnel=[['send','DM 발송',100,'<b>회신율</b> = 회신 ÷ 발송'],['chat','회신',46,'<b>수락률</b> = 수락 ÷ 회신'],['box','발송',34,'배송 소요일 · 오류'],['upload','업로드',21,'<b>업로드율</b> = 게시 ÷ 발송'],['cart','매출 연결',9,'링크 매출 · 코드 사용']];
 
 /* A2 */
 let scCur=-1,scLock=0;
-scenes.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=ico(s.i)+s.t;b.onclick=()=>{scLock=performance.now();showScene(i,true)};$('#scDots').appendChild(b)});
-function showScene(i,spray){if(i===scCur)return;scCur=i;const s=scenes[i];
-  $('#scTime').textContent=s.t;$('#scIco').innerHTML=`<use href="#i-${s.i}"/>`;$('#scT').textContent=s.T;$('#scC').textContent=s.C;$('#scH').textContent=s.H;$('#scK').textContent=s.K;
-  const sc=$('#scn');sc.classList.remove('swap');void sc.offsetWidth;sc.classList.add('swap');
-  $$('#scDots button').forEach((b,j)=>b.classList.toggle('on',i===j));$('#clockArc').style.strokeDashoffset=553-553*(i+1)/5;if(spray)puff()}
-showScene(0,false);
-const spc=$('#spray'),spx=spc.getContext('2d');let drops=[],spOn=false;
-function puff(){for(let i=0;i<70;i++){const v=2.5+Math.random()*5;drops.push({x:spc.width*.02,y:spc.height*.55,vx:v*.8,vy:-1.2-Math.random()*2.6,r:1+Math.random()*3.4,l:1})}if(!spOn){spOn=true;requestAnimationFrame(spLoop)}}
-function spLoop(){spx.clearRect(0,0,spc.width,spc.height);drops.forEach(d=>{d.x+=d.vx;d.y+=d.vy;d.vy+=.03;d.vx*=.985;d.l-=.013;spx.beginPath();spx.arc(d.x,d.y,d.r,0,7);spx.fillStyle=`rgba(150,255,238,${Math.max(d.l,0)*.85})`;spx.fill()});drops=drops.filter(d=>d.l>0);if(drops.length)requestAnimationFrame(spLoop);else{spOn=false;spx.clearRect(0,0,spc.width,spc.height)}}
+const tk=$('#ticks');let tks='';for(let h=0;h<60;h++){const a=h*6*Math.PI/180,big=h%5===0,r1=big?80:85,r2=89;tks+=`<line x1="${100+Math.sin(a)*r1}" y1="${100-Math.cos(a)*r1}" x2="${100+Math.sin(a)*r2}" y2="${100-Math.cos(a)*r2}" stroke="${big?'#5ff0dc':'rgba(95,240,220,.35)'}" stroke-width="${big?2.2:1}"/>`}tk.innerHTML=tks;
+scenes.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=ico(s.i)+s.t;b.onclick=()=>{scLock=performance.now();showScene(i,true);clockTo(i)};$('#scDots').appendChild(b);
+  const im=document.createElement('img');im.src=`img/scene-${s.img}.webp`;im.alt=s.T;im.loading=i?'lazy':'eager';$('#scImg').appendChild(im)});
+const scImgs=$$('#scImg img');
+const tmin=s=>{const[h,m]=s.t.split(':').map(Number);return h*60+m};
+function setHands(mins){const h=(mins/60)%12,m=mins%60;$('#hH').setAttribute('transform',`rotate(${h*30} 100 100)`);$('#hM').setAttribute('transform',`rotate(${m*6} 100 100)`)}
+let clockMin=tmin(scenes[0]),clockTarget=clockMin;
+function clockTo(i){clockTarget=tmin(scenes[i])}
+function clockFromT(t){const q=clamp(t*5,0,4.999),i=Math.floor(q),f=ease(clamp((q-i-.55)/.45,0,1));const a=tmin(scenes[i]),b=i<4?tmin(scenes[i+1]):a;clockTarget=a+(b-a)*f;$('#clockArc').style.strokeDashoffset=590.6-590.6*clamp(q/5+.02,0,1)}
+(function tickClock(){clockMin+=(clockTarget-clockMin)*.12;setHands(clockMin);requestAnimationFrame(tickClock)})();
+function showScene(i){if(i===scCur)return;scCur=i;const s=scenes[i];
+  $('#scTime').textContent=s.t;$('#scBadge').textContent=s.t;$('#scIco').innerHTML=`<use href="#i-${s.i}"/>`;$('#scT').textContent=s.T;$('#scC').textContent=s.C;$('#scH').textContent=s.H;$('#scK').textContent=s.K;
+  const sc=$('#scn');sc.classList.remove('swap');void sc.offsetWidth;sc.classList.add('swap');scImgs.forEach((m,j)=>m.classList.toggle('on',j===i));
+  $$('#scDots button').forEach((b,j)=>b.classList.toggle('on',i===j));if(performance.now()-scLock<1500)$('#clockArc').style.strokeDashoffset=590.6-590.6*(i+1)/5}
+showScene(0);
 
-/* A3b */
-const on={e:1,t:1,d:1},beamEl=$('#beam');
-function renderCreators(){
-  $('#creators').innerHTML=creators.map(c=>{const need=['e','t','d'].filter(k=>on[k]),pass=need.every(k=>c[k]);const bd=k=>`<b class="${c[k]?'o':'x'}">${c[k]?'✓':'✕'}</b>`;
-    return `<div class="cr ${need.length?(pass?'pass':'fail'):''}"><div class="av">${ico('user')}</div><div class="h">${c.h}</div><div class="k">${c.k}</div>
-    <div class="m"><span>공감</span>${bd('e')}</div><div class="m"><span>트렌드</span>${bd('t')}</div><div class="m"><span>전달력</span>${bd('d')}</div>
-    <div class="k" style="margin:6px 0 0">${c.m.join(' · ')}</div><div class="res">${need.length?(pass?'SEED ✓':'HOLD'):'기준 선택'}</div></div>`}).join('');
-  $('#creators').appendChild(beamEl)}
-$$('#toggles .tg').forEach(b=>b.onclick=()=>{on[b.dataset.k]^=1;b.classList.toggle('on');renderCreators()});renderCreators();
-
-/* A4 */
-ideas.forEach(d=>{const c=document.createElement('div');c.className='card3';c.innerHTML=`${d.top?'<span class="top">TOP</span>':''}<span class="ic">${ico(d.i)}</span><h3>${d.T}</h3><div class="p">${d.P}</div><div class="en">${d.E}</div>`;$('#ringc').appendChild(c)});
-const cards3=$$('.card3');
-function ringRot(rot){const R=mob()?190:310;let front=0,best=999;cards3.forEach((c,i)=>{const a=i*45+rot;c.style.transform=`rotateY(${a}deg) translateZ(${R}px)`;const n=((a%360)+540)%360-180;if(Math.abs(n)<best){best=Math.abs(n);front=i}});cards3.forEach((c,i)=>c.classList.toggle('front',i===front))}
-ringRot(0);
 /* A5 */
 $('#funnel').innerHTML=funnel.map(f=>`<div class="fs"><div class="nm"><span class="ic sm">${ico(f[0])}</span>${f[1]}</div><div class="bar"><i data-w="${f[2]}"></i><span>${f[2]}명</span></div><div class="kpi">${f[3]}</div></div>`).join('');
 const bars=$$('#funnel .bar i');
 function fanOut_unused(q){$$('#fan figure').forEach((f,i)=>{const k=ease(clamp(q*1.7,0,1)),a=(i-1.5)*k;f.style.transform=`translateX(${a*(mob()?42:64)}px) translateY(${Math.abs(a)*10}px) rotate(${a*9}deg)`;f.style.zIndex=10-Math.round(Math.abs(a)*2)})}
 function bookOpen(q){$$('#book figure').forEach((f,i)=>{const k=ease(clamp(q*1.6-(3-i)*.1,0,1));f.style.transform=`rotateY(${-k*(i*24)}deg)`;f.style.zIndex=i})}
 bookOpen(0);
+/* LOUNGE blind */
+const scr=$('#screen'),cordSvg=$('#cord'),cordL=$('#cordL'),cordH=$('#cordH'),sitEl=$('.hub .sit');let blindT0=0;
+function blind(now){if(!blindT0)blindT0=now;const k=reduce?1:ease(clamp((now-blindT0-450)/1500,0,1));scr.style.setProperty('--k',k.toFixed(4));scr.classList.toggle('open',k>.9);
+  const cv=cordSvg.getBoundingClientRect(),sr=scr.getBoundingClientRect(),ir=sitEl.getBoundingClientRect();
+  const x1=sr.left+18-cv.left,y1=sr.top+14-cv.top,tug=k>0&&k<1?Math.sin(now/70)*4+6:0,hx=ir.left+ir.width*.755-cv.left,hy=ir.top+ir.height*.168-cv.top+tug;
+  cordL.setAttribute('x1',x1);cordL.setAttribute('y1',y1);cordL.setAttribute('x2',hx);cordL.setAttribute('y2',hy);cordL.style.strokeDashoffset=(-k*160).toFixed(1);cordH.setAttribute('cx',hx);cordH.setAttribute('cy',hy)}
+function blindReset(){blindT0=0;scr.style.setProperty('--k',0);scr.classList.remove('open')}
 $$('.dropsign .bub').forEach(b=>{b.innerHTML=Array.from({length:16},()=>{const s=6+Math.random()*22;return `<i style="left:${5+Math.random()*90}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*10}s"></i>`}).join('')});
 
 
@@ -858,7 +913,7 @@ const SIMSTEPS=[
  {i:'star',n:'미니게임',c:'사격 · 링 던지기를 통과하면 스태프가 인증하고 응모권을 줍니다.'},
  {i:'repeat',n:'재참여',c:'카드를 여러 장 준비해 새 파트너와 다시 참여 · 참여할수록 당첨 확률 ↑'}];
 const simbar=$('#simbar');SIMSTEPS.forEach((st,k)=>{const b=document.createElement('button');b.innerHTML=`<i>0${k+1}</i>${st.n}`;b.onclick=()=>{simLock=performance.now();simStep(k)};simbar.appendChild(b)});
-let simCur=-1,simLock=0,tixN=0;
+let simCur=-1,simLock=0,tixN=0,simAuto=0;
 function pairPos(k,i,base){return base}
 function simStep(k){if(k===simCur)return;simCur=k;
   $$('#simbar button').forEach((b,j)=>b.classList.toggle('on',j===k));$('#simCap').textContent=SIMSTEPS[k].c;$('#simIco').innerHTML=ico(SIMSTEPS[k].i);
@@ -880,15 +935,15 @@ function simStep(k){if(k===simCur)return;simCur=k;
 simStep(0);
 
 /* ================= ROOMS ================= */
-const rooms=$$('.room'),N=rooms.length,ROWB=8;
+const rooms=$$('.room'),N=rooms.length,ROWB=6,HUB=6,SIM=9,BOOK=10;
 const sideX=s=>mob()?({hero:50,hub:16,L:16,R:16}[s]):({hero:72,hub:19,L:17,R:83}[s]);
 function dnaSVG(){const W=84,H=280;let a='',b='',r='';for(let k=0;k<=40;k++){const y=k/40*H,s=Math.sin(k/40*Math.PI*4)*30,x1=W/2+s,x2=W/2-s;a+=(k?'L':'M')+x1.toFixed(1)+' '+y.toFixed(1);b+=(k?'L':'M')+x2.toFixed(1)+' '+y.toFixed(1);if(k%2==0)r+=`<line x1="${x1.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(191,255,244,.5)" stroke-width="1.5"/>`}
   return `<svg class="dna" viewBox="0 0 ${W} ${H}"><path d="${a}" fill="none" stroke="#5ff0dc" stroke-width="2.4"/><path d="${b}" fill="none" stroke="#1fb3a6" stroke-width="2.4"/>${r}</svg>`}
-const tags=['LOBBY','LAB A','PRODUCT','SCENES','CREATORS','SCREENING','CONTENT','METRICS','LOUNGE','CALLBACK','EVENTS','MISSION','U.S. INTERN','THANK YOU'];
+const tags=['LOBBY','LAB A','PRODUCT','SCENES','CREATORS','METRICS','LOUNGE','CALLBACK','EVENTS','MISSION','U.S. INTERN','THANK YOU'];
 rooms.forEach((r,i)=>{
   const labB=i>=ROWB,bg=r.querySelector('.bg');
   bg.style.backgroundImage=`url(img/${labB?'labB':'labA'}-tile.webp)`;bg.style.backgroundPosition=`${-((i*733)%2688)}px 0`;
-  bg.style.filter=`hue-rotate(${[0,-8,6,-4,10,-12,4,-6,14,0,-8,6,8,4][i]}deg) brightness(${i===8?1.1:.95})`;
+  bg.style.filter=`hue-rotate(${[0,-8,6,-4,10,-6,14,0,-8,6,8,4][i]}deg) brightness(${i===HUB?1.1:.95})`;
   const pr=r.querySelector('.pr0'),rnd=k=>((i+1)*(k+3)*7919%1000)/1000;
   pr.innerHTML=`<div class="floor"></div>
    <div class="prop pillar" style="left:${2+rnd(1)*3}vw"></div><div class="prop pillar" style="left:${92-rnd(2)*3}vw"></div>
@@ -916,6 +971,7 @@ function countUp(c){if(c.dataset.done)return;c.dataset.done=1;const to=parseFloa
 
 let curStay=-1,bowUntil=0;
 function onStay(i){if(i===curStay)return;curStay=i;const el=rooms[i];$('#locName').textContent=el.dataset.name.toUpperCase();mapBtns.forEach((b,j)=>b.classList.toggle('on',j===i));
+  if(i===HUB)blindT0=0;else blindReset();if(i===SIM)simAuto=performance.now();
   talk(el.dataset.say,true);smileUntil=performance.now()+1600;playVids(el);if(el.dataset.pose==='bow')bowUntil=performance.now()+2200}
 
 const rig=$('#rig'),fog=$('#fog'),portal=$('#portal'),hint=$('#hint'),doors=$('#doors'),leaves=$$('#doors .leaf');let smokeT=-1,smileUntil=0;
@@ -930,7 +986,7 @@ const shown=new Set();
 function show(list){rooms.forEach((r,i)=>{const on=list.includes(i);if(on&&!shown.has(i)){r.classList.add('show');shown.add(i)}if(!on&&shown.has(i)){r.classList.remove('show');resetRoom(r);shown.delete(i)}})}
 
 /* ================= LOOP ================= */
-let tY=scrollY,sY=tY,mx=0,my=0,tmx=0,tmy=0,lastT=0,walkAcc=0,wf=0,lastProg=null,hoverHappy=false,waveUntil=0,scrollDir=1,prevSY=sY;
+let beltX=0;const track=$('#track');let tY=scrollY,sY=tY,mx=0,my=0,tmx=0,tmy=0,lastT=0,walkAcc=0,wf=0,lastProg=null,hoverHappy=false,waveUntil=0,scrollDir=1,prevSY=sY;
 addEventListener('scroll',()=>{tY=scrollY;hint.classList.toggle('off',scrollY>40)},{passive:true});
 
 function frame(now){
@@ -943,11 +999,11 @@ function frame(now){
   let gx,gScale=1,gOp=1,face=1,moving=false,side,lift=0,backF=-1;
   if(seg.type==='stay'){
     const i=seg.i,r=rooms[i];show([i]);r.style.transform='';r.style.opacity=1;r.style.zIndex='';layers(r,0);onStay(i);revealIn(r,t);side=r.dataset.side;gx=sideX(side);
-    if(i===3&&now-scLock>1500)showScene(clamp(Math.floor(t*5),0,4),true);
-    if(i===5)beamEl.style.left=(Math.sin(now/900)*.5+.5)*100+'%';
-    if(i===6){ringRot(-t*315);$('#marq').style.transform=`translateX(${-t*900}px)`}
-    if(i===7)bars.forEach((b,j)=>b.style.width=(b.dataset.w*clamp(t*2-j*.15,0,1))+'%');
-    if(i===11&&performance.now()-simLock>2500)simStep(clamp(Math.floor(t*5),0,4));if(i===12)bookOpen(t);
+    if(i===3&&now-scLock>1500){showScene(clamp(Math.floor(t*5),0,4));clockFromT(t)}
+    if(i===5)bars.forEach((b,j)=>b.style.width=(b.dataset.w*clamp(t*2-j*.15,0,1))+'%');
+    if(i===SIM&&now-simLock>6000&&now-simAuto>2600){simAuto=now;simStep((simCur+1)%5)}
+    if(i===BOOK)bookOpen(t);
+    if(i===HUB)blind(now);
     if(side==='hub')gOp=0;
   }else{
     moving=true;if(curStay!==-1){curStay=-1;hush()}
@@ -995,7 +1051,7 @@ function frame(now){
   const prog=seg.type==='move'?seg.i+ease(t):null;
   if(moving&&backF>=0){setPose('b'+backF,1)}
   else if(moving&&!(seg.kind==='capsule'&&t>.25)){
-    if(lastProg!==null)walkAcc+=Math.abs(prog-lastProg)*VW*(seg.kind==='right'||seg.kind==='left'?1:.75);
+    if(lastProg!==null){const dd=Math.abs(prog-lastProg)*VW*(seg.kind==='right'||seg.kind==='left'?1:.75);walkAcc+=dd;beltX-=dd*.9*(flip||1)}
     const step=Math.max(30,guide.clientHeight*.1);while(walkAcc>step){walkAcc-=step;wf=(wf+1)%8}
     setPose('w'+wf,face);
   }else if(moving){setPose('happy',1)}
@@ -1015,7 +1071,8 @@ function frame(now){
   const walking=(pose[0]==='w'&&pose!=='wave')||pose[0]==='b';
   const BOB=[0,-.7,-1.3,-.7,0,-.7,-1.3,-.7];const bob=reduce?0:walking?BOB[pose[0]==='b'?+pose[1]:wf]:Math.sin(now/900)*.3;
   av.style.transform=`translateY(${bob+lift}%) scale(${gScale}) scaleX(${flip}) rotate(${walking?0:mx*1.5*flip}deg)`;
-  placeDialog(gOp);
+  const hubStay=seg.type==='stay'&&side==='hub';track.style.setProperty('--bx',beltX.toFixed(1)+'px');track.style.opacity=hubStay?0:(seg.type==='move'&&seg.kind==='capsule'?gOp:1);
+  placeDialog(gOp,hubStay);
   updateEyes();
   requestAnimationFrame(frame);
 }
@@ -1042,8 +1099,8 @@ function draw(){if(vis&&!reduce){c2.clearRect(0,0,W,H);const d=Math.min(devicePi
 
 /* eyes / cursor */
 let cx=innerWidth*.5,cy=innerHeight*.4;
-function placeDialog(op){const head=!mob()&&op>.5;bubble.classList.toggle('head',head);if(!head){bubble.style.left=bubble.style.top='';return}
-  const r=av.getBoundingClientRect(),bw=bubble.offsetWidth,bh=bubble.offsetHeight,cxp=r.left+r.width/2,top=r.top+r.height*.01;
+function placeDialog(op,hub){const head=!mob()&&(op>.5||hub);bubble.classList.toggle('head',head);if(!head){bubble.style.left=bubble.style.top='';return}
+  const q=hub?sitEl.getBoundingClientRect():null,r=hub?{left:q.left+q.width*.08,width:q.width*.5,top:q.top+q.height*.06,height:q.height}:av.getBoundingClientRect(),bw=bubble.offsetWidth,bh=bubble.offsetHeight,cxp=r.left+r.width/2,top=r.top+r.height*.01;
   const L=clamp(cxp-bw/2,12,innerWidth-bw-12);bubble.style.left=L+'px';bubble.style.top=Math.max(10,top-bh-18)+'px';bubble.style.setProperty('--tx',clamp(cxp-L,26,bw-26)+'px')}
 function updateEyes(){const set=eyeSets[pose];if(!set||reduce)return;const r=guide.getBoundingClientRect();
   set.eyes.forEach(e=>{const fx=e.cx/FW,ex=r.left+(flip===1?fx:1-fx)*r.width,ey=r.top+e.cy/FH*r.height;let vx=cx-ex,vy=cy-ey;const L=Math.hypot(vx,vy)||1,k=Math.min(1,L/240);vx=vx/L*k;vy=vy/L*k;const s=e.s||r.height/FH;
