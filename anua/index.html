@@ -1536,25 +1536,22 @@ function frame(now){
 const cv=$('#fx'),c2=cv.getContext('2d');let W,H,parts=[],burstT=-1,caps=[];
 function size(){const d=Math.min(devicePixelRatio,1.5);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'}
 for(let i=0;i<(innerWidth<820?26:56);i++)parts.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.6,v:.0006+Math.random()*.0016,ph:Math.random()*6.28,z:.4+Math.random()*.9});
-const smoke=[],NS=innerWidth<820?70:150;for(let i=0;i<NS;i++){const kind=i%3;smoke.push({kind,side:Math.random()<.5?-1:1,sp:.35+Math.random()*.9,r:40+Math.random()*90,d:Math.random(),y0:kind===0?.82+Math.random()*.18:.3+Math.random()*.6,rot:Math.random()*6.28,vr:(Math.random()-.5)*.8,img:Math.floor(Math.random()*3)})}
-const puffs=[0,1,2].map(n=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
-  for(let i=0;i<46;i++){const a=Math.random()*6.28,rr=Math.random()*70,px=128+Math.cos(a)*rr,py=128+Math.sin(a)*rr*.8,r=22+Math.random()*48;
-    const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(225,255,250,.11)');g.addColorStop(.55,'rgba(120,235,220,.05)');g.addColorStop(1,'rgba(95,240,220,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
-  return c});
+const smoke=[],NS=innerWidth<820?90:220;for(let i=0;i<NS;i++){const kind=i%5<3?0:(i%5===3?1:2);smoke.push({kind,side:Math.random()<.5?-1:1,sp:.35+Math.random()*.9,r:40+Math.random()*90,d:Math.random(),y0:kind===0?.82+Math.random()*.18:.3+Math.random()*.6,rot:Math.random()*6.28,vr:(Math.random()-.5)*.8,img:Math.floor(Math.random()*4),ox:(Math.random()-.5)})}
+const puffs=[0,1,2,3].map(n=>{const im=new Image();im.src=`img/smoke-${n}.webp`;return im});
 for(let i=0;i<70;i++)caps.push({a:Math.random()*Math.PI*2,sp:.3+Math.random(),r:6+Math.random()*40,d:Math.random()});
 let vis=true;document.addEventListener('visibilitychange',()=>vis=!document.hidden);
 function draw(){if(vis&&!reduce){c2.clearRect(0,0,W,H);const d=Math.min(devicePixelRatio,1.5);
   parts.forEach(p=>{p.y-=p.v*p.z;p.ph+=.01;if(p.y<-.05){p.y=1.05;p.x=Math.random()}
     const x=(((p.x+Math.sin(p.ph)*.01-mx*.02*p.z)%1)+1)%1*W,y=(p.y-my*.015*p.z)*H,r=p.r*p.z*d*2;
     const g=c2.createRadialGradient(x-r*.3,y-r*.3,0,x,y,r);g.addColorStop(0,'rgba(230,255,250,.95)');g.addColorStop(.35,'rgba(95,240,220,.5)');g.addColorStop(1,'rgba(31,179,166,0)');c2.fillStyle=g;c2.beginPath();c2.arc(x,y,r,0,7);c2.fill()});
-  if(smokeT>.36){const k0=clamp((smokeT-.38)/.6,0,1),tt=performance.now()/1000;
+  if(smokeT>.36){const k0=clamp((smokeT-.38)/.62,0,1),tt=performance.now()/1000;
     if(smokeT<.5){const f=1-Math.abs(smokeT-.44)/.06;if(f>0){c2.fillStyle=`rgba(220,255,250,${(.28*f).toFixed(3)})`;c2.fillRect(0,0,W,H)}}
     c2.globalCompositeOperation='screen';
     smoke.forEach(p=>{const k=clamp(k0*1.3-p.d*.3,0,1);if(k<=0||k>=1)return;let x,y,r,a;
       if(p.kind===0){x=W/2+p.side*k*W*.55*p.sp+Math.sin(tt*.7+p.d*9)*20*d;y=H*p.y0-k*H*.04;r=p.r*d*(1+k*2);a=Math.sin(k*Math.PI)*.9}
       else if(p.kind===1){x=W/2+p.side*(k*W*.32*p.sp+14*d)+Math.sin(tt+p.d*7)*14*d;y=H*p.y0-k*H*.28*p.sp;r=p.r*d*(.6+k*2.2);a=Math.sin(k*Math.PI)*.55}
       else{x=W/2+(p.d-.5)*W*.22+Math.sin(tt*1.3+p.d*11)*26*d;y=H*(.95-k*.75*p.sp);r=p.r*d*(.4+k*1.3);a=Math.sin(k*Math.PI)*.45}
-      c2.save();c2.globalAlpha=a;c2.translate(x,y);c2.rotate(p.rot+tt*p.vr*.4+k*p.vr);c2.drawImage(puffs[p.img],-r,-r,r*2,r*2);c2.restore()});
+      c2.save();c2.globalAlpha=a;c2.translate(x,y);c2.rotate(p.rot+tt*p.vr*.4+k*p.vr);puffs[p.img].complete&&c2.drawImage(puffs[p.img],-r,-r*(p.kind===0?.62:1),r*2,r*2*(p.kind===0?.62:1));c2.restore()});
     c2.globalCompositeOperation='source-over'}
   if(burstT>=0){const ox=W*(mob()?.2:.17),oy=H*.6;
     caps.forEach(c=>{const k=clamp(burstT*1.6-c.d*.4,0,1);if(k<=0)return;const dist=k*Math.max(W,H)*.9*c.sp,x=ox+Math.cos(c.a)*dist,y=oy+Math.sin(c.a)*dist*.7-k*H*.2,r=c.r*d*(.4+k*1.6);
