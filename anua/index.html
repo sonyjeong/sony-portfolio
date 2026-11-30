@@ -653,6 +653,39 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
 .cflow li{counter-increment:c;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;border:1px solid rgba(95,240,220,.35);font-size:clamp(12.5px,.95vw,14.5px);color:var(--ink-2);transition:.35s}
 .cflow li::before{content:counter(c);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(95,240,220,.2);color:var(--aqua);font-family:var(--tech);font-size:11px;font-weight:800}
 .cflow li.on{background:rgba(95,240,220,.22);border-color:#5ff0dc;color:#fff;transform:translateX(4px)}.cflow li.on::before{background:#5ff0dc;color:#022}
+
+/* ===== v8 ===== */
+.scr{gap:1vh;padding:2.2vh 1.4vw}
+.scr .sh .ic.big{margin-left:auto;width:46px;height:46px;font-size:21px}
+.scr b{font-size:clamp(22px,1.9vw,32px)}
+.scr .tg{font-size:11px}
+.scr ul{list-style:none;display:grid;gap:.8vh;margin:0;padding:0}
+.scr li{font-size:clamp(13.5px,1.02vw,16px);line-height:1.5;color:var(--ink-2)}.scr li b{font-size:inherit;color:#fff;font-weight:800}
+.scr .sl{font-size:clamp(13.5px,1.02vw,16px);line-height:1.5;color:var(--ink-2)}.scr .sl b{font-size:inherit;color:#fff}
+.scr .flow2 span{font-size:clamp(11.5px,.85vw,13.5px);padding:3px 9px}
+.vs2{display:grid;gap:.7vh}
+.vs2>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:.9vh .8vw;border-radius:10px;font-size:clamp(14px,1.05vw,16.5px);font-weight:800}
+.vs2 span{flex-basis:100%;font-size:clamp(12.5px,.92vw,14.5px);font-weight:500;padding-left:22px}
+.vs2 .x{border:1px dashed rgba(11,91,87,.45);color:#5c7c7a}.vs2 .x svg{color:#d0566e}
+.vs2 .o{background:linear-gradient(135deg,#1fb3a6,#0b6d67);color:#fff;box-shadow:0 0 18px rgba(95,240,220,.45)}
+.scr.white{background:linear-gradient(140deg,rgba(240,255,252,.96),rgba(196,238,231,.92));border-color:#fff}
+.scr.white b{color:#062726}.scr.white .no{color:#0b6d67}.scr.white .kw{background:#0b5b57;color:#fff;box-shadow:none}
+.scr.white .ic{color:#0b6d67;border-color:rgba(11,91,87,.4);background:rgba(11,91,87,.08)}.scr.white .ic.big::before{border-color:rgba(11,109,103,.6)}
+.scr.white mark{background:linear-gradient(transparent 55%,rgba(31,179,166,.45) 55%);color:inherit}
+.scr.white::after{display:none}
+.scr.glow{background:linear-gradient(135deg,rgba(95,240,220,.38),rgba(2,40,42,.9));border-color:#5ff0dc;box-shadow:0 0 50px rgba(95,240,220,.55),inset 0 0 30px rgba(95,240,220,.22)}
+.scr.res{background:linear-gradient(135deg,rgba(255,126,182,.28),rgba(32,10,28,.9));border-color:rgba(255,126,182,.85);box-shadow:0 0 40px rgba(255,126,182,.4)}
+.scr.res .kw{background:#ff7eb6;color:#2a0718;box-shadow:0 0 14px rgba(255,126,182,.7)}.scr.res .no{color:#ff9ccb}.scr.res .ic{color:#ff9ccb;border-color:rgba(255,126,182,.5);background:rgba(255,126,182,.1)}.scr.res .ic.big::before{border-color:rgba(255,126,182,.7)}
+.scr.res mark{background:linear-gradient(transparent 52%,rgba(255,126,182,.5) 52%)}.scr.res .tg{background:rgba(255,126,182,.22);color:#ffb3d4}
+.scr.res::before{filter:drop-shadow(0 0 6px #ff7eb6)}
+.eyeorb .ring{color:#ffa94d}
+.eyeorb .ring::before{border-top-color:#ffa94d;border-right-color:#ffa94d;filter:drop-shadow(0 0 8px #ff8a1f);animation:spin 1.6s linear infinite}
+.eyeorb .ring::after{border-color:rgba(255,169,77,.55);animation:spin 4s linear infinite reverse}
+.eyeorb .ring svg{filter:drop-shadow(0 0 8px #ff8a1f);animation:eyeG 2s ease-in-out infinite}
+@keyframes eyeG{0%,100%{opacity:1;transform:scale(1)}45%{opacity:1;transform:scale(1.12)}50%{opacity:.35;transform:scaleY(.15)}55%{opacity:1;transform:scale(1)}}
+#av .p{filter:drop-shadow(0 0 1.2px rgba(191,255,244,.55)) drop-shadow(0 0 16px rgba(95,240,220,.22)) drop-shadow(0 16px 18px rgba(0,0,0,.45)) saturate(.97) brightness(.98) contrast(1.02)}
+#av::after{content:"";position:absolute;left:22%;right:22%;bottom:-.6%;height:2.6%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);pointer-events:none;z-index:-1}
+.hub .sit{filter:drop-shadow(0 0 1.2px rgba(191,255,244,.5)) drop-shadow(0 0 34px rgba(95,240,220,.38)) drop-shadow(0 20px 30px rgba(0,0,0,.5)) saturate(.97) brightness(.98)}
 @media (max-width:820px){
   .panel,.panel.pr,.panel.pl{left:4vw;width:92vw;top:80px;transform:none;max-height:calc(100vh - 80px - 25vh);padding:20px 16px 18px;overflow:hidden;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(3,30,32,.9)}
   .gate,.gate.pr,.gate.pl{left:6vw;width:88vw;top:14vh;transform:none}
@@ -729,6 +762,8 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
 
   .wing.L .evx,.wing.R .evx.glow,.evrow .evx:not(.res){display:none}.evrow{grid-template-columns:1fr}.wing .posters{height:14vh}.bigst b{font-size:22px}.evx.res ul{display:none}
   .cb{grid-template-columns:1fr;gap:8px}.cb .evx.white,.cb .evx.glow{display:none}.cbcol{gap:8px}.lead2{font-size:12.5px}.cb .evx{padding:8px 10px}
+
+  .scr .vs2,.scr ul,.scr .sl,.scr .flow2{display:none}.scr .sh .ic.big{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -813,11 +848,11 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
     <div class="bg"></div><div class="pr0"></div><div class="shade"></div>
     <div class="ct"><div class="a1">
       <div class="a1head"><div class="tag"><span class="dot"></span><span class="label">A1 · Q1 제품 선정</span></div><h2>아누아 PDRN 히알루론산 <em>수분 캡슐 미스트</em></h2><p>언제 어디서든 쓰는 미스트라, <b>크리에이터마다 다른 장면</b>이 됩니다.</p></div>
-      <div class="portal"><div class="ring top"></div><div class="beam"></div><div class="ring base"></div><div class="ring base b2"></div><div class="motes"></div><img class="giant" src="img/mist-cut.webp" alt="아누아 PDRN 히알루론산 수분 캡슐 미스트"></div>
-      <div class="scr L t1 rv" data-at="0" style="--d:.15s"><div class="sh"><span class="no">01</span><span class="kw">SCENE</span></div><span class="ic big"><svg class="i"><use href="#i-drop"/></svg></span><b>뿌리는 순간이 <mark>장면</mark></b><span class="sub">바르는 크림·에센스와 달리<br><strong>분사 순간 자체가 콘텐츠</strong></span></div>
-      <div class="scr L t2 rv" data-at="0" style="--d:.35s"><div class="sh"><span class="no">02</span><span class="kw">ALL DAY</span></div><span class="ic big"><svg class="i"><use href="#i-clock"/></svg></span><b>하루 종일 <mark>다용도</mark></b><span class="sub">세안 후 · 근무 중 · 퍼프 · 여행<br><strong>쓸 때마다 새 장면</strong></span></div>
-      <div class="scr R t1 rv" data-at="0" style="--d:.55s"><div class="sh"><span class="no">03</span><span class="kw">EASY START</span></div><span class="ic big"><svg class="i"><use href="#i-check"/></svg></span><b>부담 없는 <mark>시작</mark></b><span class="sub">루틴을 바꾸지 않고<br><strong>하나만 추가하면 끝</strong></span></div>
-      <div class="scr R t2 rv" data-at="0" style="--d:.75s"><div class="sh"><span class="no">04</span><span class="kw">WINTER</span></div><span class="ic big"><svg class="i"><use href="#i-snow"/></svg></span><b>겨울철 바람 <mark>속건조</mark></b><span class="sub">히터 · 찬 바람에 마른 피부<br><strong>지금 바로 필요한 시즌</strong></span></div>
+      <div class="portal"><div class="ring top"></div><div class="beam"></div><div class="ring base"></div><div class="ring base b2"></div><div class="motes"></div><img class="giant" src="img/mist-clean.webp" alt="아누아 PDRN 히알루론산 수분 캡슐 미스트"></div>
+      <div class="scr L t1 white rv" data-at="0" style="--d:.15s"><div class="sh"><span class="no">01</span><span class="kw">SCENE</span><span class="ic big"><svg class="i"><use href="#i-drop"/></svg></span></div><b>뿌리는 순간이 <mark>장면</mark></b><div class="vs2"><div class="x"><svg class="i"><use href="#i-x"/></svg>크림 · 에센스<span>바르는 장면이 다 비슷해요</span></div><div class="o"><svg class="i"><use href="#i-check"/></svg>미스트<span>분사 순간부터 눈에 띄어요</span></div></div></div>
+      <div class="scr L t2 glow rv" data-at="0" style="--d:.35s"><div class="sh"><span class="no">02</span><span class="kw">ALL DAY</span><span class="ic big"><svg class="i"><use href="#i-clock"/></svg></span></div><b>하루 종일 <mark>다용도</mark></b><p class="sl">루틴 어디에 넣어도 자연스러워 <b>크리에이터마다 다른 장면</b>이 나와요</p><div class="flow2 tags"><span>07:30 세안 후</span><span>08:10 퍼프</span><span>13:00 사무실</span><span>16:00 수정</span><span>19:30 기내</span></div></div>
+      <div class="scr R t1  rv" data-at="0" style="--d:.55s"><div class="sh"><span class="no">03</span><span class="kw">EASY START</span><span class="ic big"><svg class="i"><use href="#i-check"/></svg></span></div><b>부담 없는 <mark>시작</mark></b><ul><li><em class="tg">루틴 유지</em>지금 루틴은 그대로, <b>한 단계만 추가</b></li><li><em class="tg">사용법</em>뿌리기만 하면 끝이라 <b>처음 보는 시청자도 바로 이해</b></li></ul></div>
+      <div class="scr R t2 res rv" data-at="0" style="--d:.75s"><div class="sh"><span class="no">04</span><span class="kw">WINTER</span><span class="ic big"><svg class="i"><use href="#i-snow"/></svg></span></div><b>겨울철 바람 <mark>속건조</mark></b><ul><li><em class="tg">시즌</em>히터 · 찬 바람에 <b>피부가 마르는 지금</b></li><li><em class="tg">공감</em>올리는 순간 <b>"나도 그래" 반응</b>이 나오는 주제</li></ul></div>
     </div></div>
   </section>
 
@@ -847,7 +882,7 @@ h2 em{font-style:normal;color:var(--aqua);text-shadow:0 0 18px rgba(95,240,220,.
         <div class="orbs rows">
           <div class="orb rv heartorb" data-at=".06"><div class="ring"><svg class="i"><use href="#i-heart"/></svg></div><div><h3>공감</h3><p>'내 이야기'처럼 느끼게 하는 크리에이터</p><div class="chips"><span class="chip"><svg class="i"><use href="#i-check"/></svg>피부 고민을 솔직하게</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>"제품 뭐예요?" 댓글</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>북미 시청자 다수</span></div></div></div>
           <div class="orb rv trendorb" data-at=".2"><div class="ring"><svg class="i"><use href="#i-flame"/></svg></div><div><h3>트렌드</h3><p>유행 포맷을 빠르게 쓰는 크리에이터</p><div class="chips"><span class="chip"><svg class="i"><use href="#i-check"/></svg>밈 · 사운드 반영</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>K뷰티 단골 주제</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>빠른 업로드</span></div></div></div>
-          <div class="orb rv" data-at=".34"><div class="ring"><svg class="i"><use href="#i-eye"/></svg></div><div><h3>전달력</h3><p>한눈에 이해되게 보여주는 크리에이터</p><div class="chips"><span class="chip"><svg class="i"><use href="#i-check"/></svg>첫 3초에 핵심</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>사용 전후 비교</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>화면 텍스트</span></div></div></div>
+          <div class="orb rv eyeorb" data-at=".34"><div class="ring"><svg class="i"><use href="#i-eye"/></svg></div><div><h3>전달력</h3><p>한눈에 이해되게 보여주는 크리에이터</p><div class="chips"><span class="chip"><svg class="i"><use href="#i-check"/></svg>첫 3초에 핵심</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>사용 전후 비교</span><span class="chip"><svg class="i"><use href="#i-check"/></svg>화면 텍스트</span></div></div></div>
         </div>
         <div class="trendex rv" data-at=".48">
           <div class="label"><svg class="i"><use href="#i-flame"/></svg>Trend example</div>
