@@ -413,6 +413,14 @@ ul.pl li span{display:block;font-size:12.5px;font-weight:600;color:#5a4d3f;margi
 .vc.y .i{color:#ffd98f}
 @media (prefers-reduced-motion:reduce){.vtrack{animation:none}}
 
+
+.proofs{display:flex;align-items:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
+.proofs .pt{width:100%;font-size:12.5px;font-weight:700;color:var(--gold-l);letter-spacing:.02em}
+.pf{margin:0;width:92px;cursor:zoom-in;transition:transform .4s var(--ease)}
+.pf:hover{transform:translateY(-4px)}
+.pf img{display:block;width:92px;height:66px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid rgba(255,214,150,.7);box-shadow:0 0 10px rgba(255,200,120,.25);background:#fff}
+.pf figcaption{margin-top:5px;font-size:11px;font-weight:700;line-height:1.3;color:rgba(244,237,225,.85);word-break:keep-all}
+
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   nav.quick{position:fixed;top:70px;left:16px;right:16px;overflow-x:auto;scrollbar-width:none}
@@ -752,9 +760,9 @@ ul.pl li span{display:block;font-size:12.5px;font-weight:600;color:#5a4d3f;margi
           <ul class="pl">
             <li><b>OPIc AL</b><span>2026.09 · 최고 등급</span></li>
             <li><b>SQLD (SQL 개발자)</b><span>2026.06</span></li>
-            <li><b>TESAT 3급</b><span>경제이해력검증시험</span></li>
           </ul></div>
       </div>
+      <div class="proofs rv"><span class="pt">증빙 자료 · 클릭해서 크게 보기</span><figure class="pf" data-zoom="../assets/certs/award.jpg"><img src="../assets/certs/award.jpg" alt="글로벌마케팅대회 상장" loading="lazy"><figcaption>글로벌마케팅대회 상장</figcaption></figure><figure class="pf" data-zoom="../assets/certificate.jpg"><img src="../assets/certificate.jpg" alt="인턴십 수료증" loading="lazy"><figcaption>인턴십 수료증</figcaption></figure><figure class="pf" data-zoom="../assets/pyeongchang-badge.jpg"><img src="../assets/pyeongchang-badge.jpg" alt="평창올림픽 봉사" loading="lazy"><figcaption>평창올림픽 봉사</figcaption></figure><figure class="pf" data-zoom="../assets/certs/opic.jpg"><img src="../assets/certs/opic.jpg" alt="OPIc AL 성적표" loading="lazy"><figcaption>OPIc AL 성적표</figcaption></figure><figure class="pf" data-zoom="../assets/certs/sqld.jpg"><img src="../assets/certs/sqld.jpg" alt="SQLD 자격증" loading="lazy"><figcaption>SQLD 자격증</figcaption></figure></div>
     </div>
   </section>
 
@@ -1348,7 +1356,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>
 document.getElementById('nextBtn').addEventListener('click',e=>{e.stopPropagation(); go(cur===scenes.length-1?0:cur+1)});
 // click anywhere (not on interactive / text cards) -> next scene
 scroller.addEventListener('click',e=>{
-  if(e.target.closest('a,button,.card,.flow,.chip,.ph,.contact,.stats,p,h2,.hp,.holo-ctl,.book,.views,.gal-head,.ic,.kpis,.flow4,.star,.screen,.simstage,.simbar,.pillars,.prof,.vlanes')) return;
+  if(e.target.closest('a,button,.card,.flow,.chip,.ph,.contact,.stats,p,h2,.hp,.holo-ctl,.book,.views,.gal-head,.ic,.kpis,.flow4,.star,.screen,.simstage,.simbar,.pillars,.prof,.vlanes,.proofs')) return;
   go(cur===scenes.length-1?0:cur+1);
 });
 addEventListener('keydown',e=>{
