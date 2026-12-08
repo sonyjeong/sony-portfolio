@@ -50,8 +50,11 @@ header>*{pointer-events:auto}
 .brand{font-family:var(--latin);font-size:14px;letter-spacing:.3em;font-weight:700}
 .brand small{display:block;font-size:11px;letter-spacing:.22em;color:var(--ink-2);margin-top:4px;font-weight:600}
 nav.quick{display:flex;gap:4px;padding:5px;border:1px solid rgba(22,18,14,.12);border-radius:99px;background:rgba(244,237,225,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-nav.quick button{font-family:var(--latin);font-size:12.5px;font-weight:600;letter-spacing:.06em;padding:9px 14px;border-radius:99px;color:var(--ink-2);transition:all .4s var(--ease);white-space:nowrap}
+nav.quick button{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:-.01em;padding:7px 13px;line-height:1.2;text-align:center;display:flex;flex-direction:column;justify-content:center;border-radius:99px;color:var(--ink-2);transition:all .4s var(--ease);white-space:nowrap}
 nav.quick button:hover{color:var(--ink)}
+nav.quick button b{font-weight:800;font-size:13px}
+nav.quick button small{font-size:10.5px;font-weight:600;opacity:.75;margin-top:2px}
+nav.quick{border-radius:20px}
 nav.quick button.on{background:var(--ink);color:var(--ivory)}
 .apply{font-family:var(--sans);font-size:13.5px;font-weight:700;letter-spacing:.02em;padding:12px 20px;border-radius:99px;background:var(--ink);color:var(--ivory);display:flex;gap:8px;align-items:center;transition:background .4s}
 .apply:hover{background:var(--bronze)}
@@ -272,6 +275,70 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
   .flow4>div:after{display:none}
 }
 
+
+/* holograms over roman columns */
+.intro-h{font-size:clamp(30px,2.8vw,44px)}
+.intro-h .ko{font-size:.92em}
+.pillars{display:flex;gap:clamp(18px,3vw,44px);margin-top:20px;align-items:flex-end}
+.pillar{position:relative;width:clamp(110px,10vw,150px);display:flex;flex-direction:column;align-items:center}
+.pillar .column{width:44%;height:auto;display:block;filter:drop-shadow(0 14px 14px rgba(60,40,20,.25))}
+.pillar .beamup{position:relative;display:block;width:60%;height:34px;margin-bottom:-3px;
+  background:linear-gradient(0deg,rgba(255,226,160,.6),rgba(255,226,160,0));clip-path:polygon(38% 100%,62% 100%,100% 0,0 0);filter:blur(1px);animation:flick 2.4s infinite}
+.pillar .hg{position:relative;margin-bottom:0;padding:12px 10px 10px;width:100%;text-align:center;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,244,214,.38),rgba(255,236,196,.14));border:1px solid rgba(214,180,110,.75);
+  box-shadow:0 0 22px rgba(255,214,140,.55),inset 0 0 18px rgba(255,236,196,.35);backdrop-filter:blur(6px);animation:hover 4s ease-in-out infinite}
+.pillar:nth-child(2) .hg{animation-delay:-1.3s}.pillar:nth-child(3) .hg{animation-delay:-2.6s}
+.pillar .hg:after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(0deg,rgba(255,240,210,.18) 0 1px,transparent 1px 4px);pointer-events:none}
+.pillar .hg b{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(34px,3vw,46px);line-height:1;color:var(--ink);text-shadow:0 0 14px rgba(255,220,150,.9)}
+.pillar .hg b sup{font-family:var(--sans);font-size:.36em;font-weight:800;color:var(--bronze);margin-left:2px}
+.pillar .hg span{display:block;margin-top:6px;font-size:12.5px;font-weight:700;line-height:1.4;color:var(--ink-2)}
+@keyframes hover{50%{transform:translateY(-7px)}}
+@keyframes flick{0%,100%{opacity:.85}50%{opacity:.55}62%{opacity:.95}}
+
+/* roll-down presentation screen (blind) */
+.blind .screen{position:relative;width:min(880px,66vw);margin-top:-8px}
+.blind .roller{position:relative;height:22px;margin:0 -14px;border-radius:11px;z-index:3;
+  background:linear-gradient(180deg,#e9d4a6,#a9844d 55%,#6c5230);box-shadow:0 8px 18px rgba(60,40,20,.35),0 0 18px rgba(230,195,130,.5)}
+.blind .roller i{position:absolute;left:16px;right:16px;top:9px;height:3px;border-radius:2px;background:#fff3d2;box-shadow:0 0 10px #ffe3a8}
+.blind .cloth{position:relative;margin-top:-11px;clip-path:inset(0 0 100% 0);transition:clip-path 1.5s cubic-bezier(.6,.05,.25,1) .35s}
+.blind.in .cloth{clip-path:inset(0 0 0 0)}
+.blind .cl-in{padding:26px 26px 24px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,rgba(252,248,240,.96),rgba(244,236,222,.94));
+  border:1px solid rgba(141,115,84,.25);border-top:0;box-shadow:0 40px 70px -30px rgba(60,40,20,.5),inset 0 0 60px rgba(214,190,150,.25)}
+.blind .cl-in .col.wide{width:100%}
+.blind .hem{position:absolute;left:-6px;right:-6px;top:6px;height:14px;border-radius:7px;z-index:3;
+  background:linear-gradient(180deg,#d9c191,#8c6c3e);box-shadow:0 6px 14px rgba(60,40,20,.35);transition:top 1.5s cubic-bezier(.6,.05,.25,1) .35s}
+.blind.in .hem{top:calc(100% - 8px)}
+.blind .rv{transition-delay:1.3s!important}
+.blind .cl-in .ic,.blind .cl-in .kpis>div,.blind .cl-in .flow4>div:not(.ok){background:rgba(255,255,255,.7)}
+
+/* guest connect simulation */
+.simstage{position:relative;height:min(40vh,360px);margin-top:16px;border-radius:18px;border:1px solid rgba(141,115,84,.3);
+  background:radial-gradient(ellipse at 45% 50%,rgba(255,240,210,.9),rgba(232,220,198,.92) 70%);overflow:hidden;box-shadow:inset 0 0 50px rgba(160,130,90,.25)}
+.zone{position:absolute;border:1.5px dashed rgba(141,115,84,.45);border-radius:16px;transition:.4s}
+.zone.on{border-style:solid;border-color:var(--gold);background:rgba(216,187,132,.16);box-shadow:0 0 24px rgba(216,187,132,.35)}
+.zone b{position:absolute;left:10px;top:8px;display:flex;align-items:center;gap:6px;font-family:var(--latin);font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--bronze)}
+.zone b svg{font-size:15px}
+.guest{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:800;
+  background:radial-gradient(circle at 35% 30%,#3a3128,#16120e);border:2px solid rgba(216,187,132,.8);color:#fff;
+  transition:left .9s cubic-bezier(.4,.1,.2,1),top .9s cubic-bezier(.4,.1,.2,1),background .4s;z-index:2}
+.guest.s0,.guest.s3{color:#f3d48f}.guest.s1,.guest.s4{color:#ff9fb1}.guest.s2,.guest.s5{color:#9fe3ff}
+.guest.ok::after{content:"✓";position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:11px;display:grid;place-items:center}
+#simLines{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.ticket{position:absolute;right:5%;bottom:10%;text-align:center;z-index:3}
+.ticket b{display:block;font-family:var(--serif);font-weight:700;font-size:46px;color:var(--bronze);line-height:1}
+.ticket span{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.simbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.simbar button{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid rgba(141,115,84,.35);font-size:14px;font-weight:700;color:var(--ink-2);background:rgba(250,246,238,.8)}
+.simbar button i{font-style:normal;font-family:var(--latin);font-weight:800;color:var(--bronze)}
+.simbar button.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}.simbar button.on i{color:var(--gold-l)}
+.simcap{margin-top:10px;display:flex;align-items:center;gap:12px;font-size:16.5px;font-weight:600;color:var(--ink);min-height:46px;word-break:keep-all}
+@media (max-width:900px){
+  .blind .screen{width:100%}
+  .simstage{height:34vh}.guest{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:11px}.zone b{font-size:8.5px;left:6px;top:5px}.zone b svg{display:none}.ticket b{font-size:28px}
+  .pillars{gap:10px}.pillar{width:30%}
+  nav.quick button small{display:none}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   nav.quick{position:fixed;top:70px;left:16px;right:16px;overflow-x:auto;scrollbar-width:none}
@@ -355,13 +422,13 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
 <header>
   <div class="brand">SONY JEONG<small>정수현 · PORTFOLIO</small></div>
   <nav class="quick" aria-label="바로가기">
-    <button data-go="0">Cover</button>
-    <button data-go="1">Intro</button>
-    <button data-go="2">01 Communication</button>
-    <button data-go="4">02 Operation</button>
-    <button data-go="6">On Site</button>
-    <button data-go="7">03 Adaptability</button>
-    <button data-go="8">Contact</button>
+    <button data-go="0"><b>표지</b></button>
+    <button data-go="1"><b>소개</b><small>고객에서 조력자로</small></button>
+    <button data-go="2"><b>포트폴리오 1</b><small>현장 응대 · 문의 회신</small></button>
+    <button data-go="4"><b>포트폴리오 2</b><small>행사 기획 · 예약 운영</small></button>
+    <button data-go="7"><b>포트폴리오 3</b><small>현장 영상 · 포스터</small></button>
+    <button data-go="8"><b>포트폴리오 4</b><small>새로운 툴 습득</small></button>
+    <button data-go="9"><b>연락처</b></button>
   </nav>
   <a class="apply" href="mailto:sonyjsunny@gmail.com"><i></i>교육운영 담당 지원</a>
 </header>
@@ -379,7 +446,7 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
         <div class="tags"><span>EDUCATION OPERATIONS</span><span>2 YRS ON-SITE</span><span>OPIc AL</span></div>
       </div>
       <div class="enter rv">
-        <button class="btn" data-go="8">CONTACT</button>
+        <button class="btn" data-go="9">CONTACT</button>
         <button class="btn solid" data-go="1">ENTER ↓</button>
       </div>
     </div>
@@ -389,15 +456,15 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
   <section class="scene" data-pose="wave" data-nav="1" data-ax="0.74" data-ah="0.7">
     <div class="col">
       <div class="eyebrow rv">INTRO</div>
-      <h2 class="rv">From a client<br><em>to a supporter.</em><span class="ko">고객으로 경험한 준오의 교육,<br>이제 현장에서 뒷받침하겠습니다</span></h2>
+      <h2 class="rv intro-h">From a client <em>to a supporter.</em><span class="ko">고객으로 경험한 준오의 교육,<br>이제 현장에서 뒷받침하겠습니다</span></h2>
       <p class="lead rv">평소 여러 매장을 이용하며, 매장이 달라도 믿고 방문할 수 있는 서비스 기준은 <b>체계적인 교육</b>에서 나온다고 생각했습니다. 평생교육원 소속 영어회화 스터디 <b>컬컴 신촌점에서 2년간</b> 교육 현장을 운영한 경험으로, 그 교육이 원활하게 운영되도록 지원하겠습니다.</p>
       <div class="chips rv">
         <span class="chip">가든 강남구청점</span><span class="chip">홍대연남점</span><span class="chip">명동2호점</span><span class="chip">가든 서울역점</span><span class="chip">성수역2호점</span>
       </div>
-      <div class="stats rv">
-        <div><b>2<sup>YRS</sup></b><span>교육 현장 운영<br>컬컴 신촌점 조교</span></div>
-        <div><b>80</b><span>세션당 최대<br>현장 응대 인원</span></div>
-        <div><b>4<sup>회</sup></b><span>지점 행사<br>공동 기획·운영</span></div>
+      <div class="pillars rv">
+        <div class="pillar"><div class="hg"><b>2<sup>YRS</sup></b><span>교육 현장 운영<br>컬컴 신촌점 조교</span></div><i class="beamup"></i><svg class="column" viewBox="0 0 60 120" aria-hidden="true"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#cdb995"/><stop offset=".45" stop-color="#f3eadb"/><stop offset="1" stop-color="#bba57f"/></linearGradient></defs><rect x="4" y="0" width="52" height="7" rx="1" fill="url(#cg)"/><path d="M8 7h44l-4 8H12z" fill="url(#cg)"/><rect x="13" y="15" width="34" height="90" fill="url(#cg)"/><g stroke="#a88f68" stroke-opacity=".45" stroke-width="1.2"><line x1="19" y1="16" x2="19" y2="104"/><line x1="25" y1="16" x2="25" y2="104"/><line x1="31" y1="16" x2="31" y2="104"/><line x1="37" y1="16" x2="37" y2="104"/><line x1="42" y1="16" x2="42" y2="104"/></g><path d="M10 105h40l4 7H6z" fill="url(#cg)"/><rect x="2" y="112" width="56" height="8" rx="1" fill="url(#cg)"/></svg></div>
+        <div class="pillar"><div class="hg"><b>80<sup>명</sup></b><span>세션당 최대<br>현장 응대 인원</span></div><i class="beamup"></i><svg class="column" viewBox="0 0 60 120" aria-hidden="true"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#cdb995"/><stop offset=".45" stop-color="#f3eadb"/><stop offset="1" stop-color="#bba57f"/></linearGradient></defs><rect x="4" y="0" width="52" height="7" rx="1" fill="url(#cg)"/><path d="M8 7h44l-4 8H12z" fill="url(#cg)"/><rect x="13" y="15" width="34" height="90" fill="url(#cg)"/><g stroke="#a88f68" stroke-opacity=".45" stroke-width="1.2"><line x1="19" y1="16" x2="19" y2="104"/><line x1="25" y1="16" x2="25" y2="104"/><line x1="31" y1="16" x2="31" y2="104"/><line x1="37" y1="16" x2="37" y2="104"/><line x1="42" y1="16" x2="42" y2="104"/></g><path d="M10 105h40l4 7H6z" fill="url(#cg)"/><rect x="2" y="112" width="56" height="8" rx="1" fill="url(#cg)"/></svg></div>
+        <div class="pillar"><div class="hg"><b>4<sup>회</sup></b><span>지점 행사<br>공동 기획 · 운영</span></div><i class="beamup"></i><svg class="column" viewBox="0 0 60 120" aria-hidden="true"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#cdb995"/><stop offset=".45" stop-color="#f3eadb"/><stop offset="1" stop-color="#bba57f"/></linearGradient></defs><rect x="4" y="0" width="52" height="7" rx="1" fill="url(#cg)"/><path d="M8 7h44l-4 8H12z" fill="url(#cg)"/><rect x="13" y="15" width="34" height="90" fill="url(#cg)"/><g stroke="#a88f68" stroke-opacity=".45" stroke-width="1.2"><line x1="19" y1="16" x2="19" y2="104"/><line x1="25" y1="16" x2="25" y2="104"/><line x1="31" y1="16" x2="31" y2="104"/><line x1="37" y1="16" x2="37" y2="104"/><line x1="42" y1="16" x2="42" y2="104"/></g><path d="M10 105h40l4 7H6z" fill="url(#cg)"/><rect x="2" y="112" width="56" height="8" rx="1" fill="url(#cg)"/></svg></div>
       </div>
     </div>
   </section>
@@ -423,7 +490,10 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
   </section>
 
   <!-- 2 COMMUNICATION B -->
-  <section class="scene" data-pose="talk" data-ax="0.87" data-ah="0.56" data-nav="2">
+  <section class="scene blind" data-pose="talk" data-ax="0.87" data-ah="0.56" data-nav="2">
+    <div class="screen">
+      <div class="roller"><i></i></div>
+      <div class="cloth"><div class="cl-in">
     <div class="col wide">
       <div class="eyebrow rv">01 · COMMUNICATION — 신규 문의 회신</div>
       <h2 class="rv"><span class="ko">7,303건의 회신, 망설이는 이유별로<br>안내해 예약 전환율 5% → 7%</span></h2>
@@ -444,6 +514,9 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
         <div><span class="ib"><svg class="i"><use href="#i-check"/></svg></span><b>5% → 7%</b><small>상담 예약 전환율 (1년차 지점 평균 4%)</small></div>
         <div><span class="ib"><svg class="i"><use href="#i-award"/></svg></span><b>No.1</b><small>2026 상반기 조교 중 최다 회신 · 최고 전환율</small></div>
       </div>
+    </div>
+      </div></div>
+      <div class="hem"></div>
     </div>
   </section>
 
@@ -480,8 +553,29 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
     </div>
   </section>
 
+  <!-- 3 SIMULATION -->
+  <section class="scene" data-pose="smile" data-ax="0.9" data-ah="0.5" data-nav="4" id="simScene">
+    <div class="col wide">
+      <div class="eyebrow rv">02 · GUEST CONNECT MISSION — 시뮬레이션</div>
+      <h2 class="rv"><span class="ko">처음 만난 사람끼리<br>말을 걸게 만드는 구조</span></h2>
+      <div class="simstage rv" id="sim">
+        <div class="zone" id="zEnt" style="left:2%;top:6%;width:17%;height:88%"><b><svg class="i"><use href="#i-card"/></svg>ENTRANCE</b></div>
+        <div class="zone" id="zFloor" style="left:22%;top:6%;width:44%;height:88%"><b><svg class="i"><use href="#i-users"/></svg>EVENT FLOOR</b></div>
+        <div class="zone" id="zGame" style="left:69%;top:6%;width:29%;height:46%"><b><svg class="i"><use href="#i-star"/></svg>MINI GAME · STAFF ✓</b></div>
+        <div class="zone" id="zDraw" style="left:69%;top:56%;width:29%;height:38%"><b><svg class="i"><use href="#i-gift"/></svg>LUCKY DRAW</b></div>
+        <svg id="simLines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        <div class="ticket"><b id="tix">0</b><span>응모권</span></div>
+      </div>
+      <div class="simbar rv" id="simbar"></div>
+      <div class="simcap rv"><span class="ib" id="simIco"><svg class="i"><use href="#i-card"/></svg></span><span id="simCap"></span></div>
+    </div>
+  </section>
+
   <!-- 3 OPERATION B -->
-  <section class="scene" data-pose="talk" data-ax="0.87" data-ah="0.58" data-nav="4">
+  <section class="scene blind" data-pose="talk" data-ax="0.87" data-ah="0.58" data-nav="4">
+    <div class="screen">
+      <div class="roller"><i></i></div>
+      <div class="cloth"><div class="cl-in">
     <div class="col wide">
       <div class="eyebrow rv">02 · OPERATION — 예약 운영 개선</div>
       <h2 class="rv"><span class="ko">일정이 복잡해져도<br>혼선 없는 운영 체계</span></h2>
@@ -497,10 +591,13 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
         <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-check"/></svg></span><b>업무 체크리스트</b></div><p>매니저님 의견을 반영해 조교 업무 체크리스트를 함께 만들어 누락 방지</p></div>
       </div>
     </div>
+      </div></div>
+      <div class="hem"></div>
+    </div>
   </section>
 
   <!-- 4 ON SITE GALLERY -->
-  <section class="scene gal" data-nav="6" data-pose="wave" data-ax="0.12" data-ah="0.46" data-noscrim>
+  <section class="scene gal" data-nav="7" data-pose="wave" data-ax="0.12" data-ah="0.46" data-noscrim>
     <div class="gal-head rv">
       <div class="eyebrow">ON SITE · 행사 현장 &amp; 홍보물</div>
       <h2><span class="ko">직접 기획하고, 직접 만든 현장</span></h2>
@@ -521,7 +618,7 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
   </section>
 
   <!-- 4 ADAPTABILITY -->
-  <section class="scene" data-pose="talk" data-ax="0.91" data-ah="0.56" data-nav="7">
+  <section class="scene" data-pose="talk" data-ax="0.91" data-ah="0.56" data-nav="8">
     <div class="col wide">
       <div class="eyebrow rv">03 · ADAPTABILITY — 빠른 업무 습득</div>
       <h2 class="rv"><span class="ko">낯선 툴도 빠르게 익혀<br>결과물로 완성합니다</span></h2>
@@ -546,7 +643,7 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
   </section>
 
   <!-- 5 CONTACT -->
-  <section class="scene" data-pose="bow" data-nav="8" data-ax="0.72" data-ah="0.62">
+  <section class="scene" data-pose="bow" data-nav="9" data-ax="0.72" data-ah="0.62">
     <div class="col">
       <div class="eyebrow rv">CONTACT</div>
       <h2 class="rv">So the class<br><em>can simply begin.</em><span class="ko">강사와 참석자가 교육에만<br>집중할 수 있도록 준비하겠습니다</span></h2>
@@ -562,7 +659,7 @@ ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);wo
 
 <div class="lb" id="lb" aria-hidden="true"><button class="lb-x" aria-label="닫기">✕</button><button class="lb-p" aria-label="이전">‹</button><div class="lb-in" id="lbIn"></div><button class="lb-n" aria-label="다음">›</button><span class="lb-c" id="lbC"></span></div>
 <div class="foot">
-  <div class="count"><b id="cNow">01</b><span class="bar"><i id="cBar" style="width:14%"></i></span><span id="cAll">09</span></div>
+  <div class="count"><b id="cNow">01</b><span class="bar"><i id="cBar" style="width:14%"></i></span><span id="cAll">10</span></div>
   <div class="hint"><span class="mouse"></span>SCROLL · CLICK</div>
   <button class="next" id="nextBtn" aria-label="다음 장면">NEXT<span class="c">↓</span></button>
 </div>
@@ -581,6 +678,8 @@ const mouse={x:-9999,y:-9999,tx:0,ty:0,px:0,py:0};
 // camera
 const cam={z:1,tz:1,y:0,ty:0};
 const kal={k:0,tk:0};
+const env={e:0,te:0};
+let hall=null, burstUntil=0, lastMouseMove=0;
 // beam floor x (fraction)
 const beam={x:.5,tx:.5};
 
@@ -687,6 +786,7 @@ function resize(){
   W=innerWidth; H=innerHeight;
   for(const c of [dome,dust]){c.width=W*DPR;c.height=H*DPR;}
   cache=buildDome();
+  hall=buildHall();
   buildText();
 }
 
@@ -731,15 +831,114 @@ function drawKaleido(t,k){
   g.fillStyle=lw; g.fillRect(0,0,W*.45,H);
   g.restore();
 }
+
+/* ============ ROMAN HALL (museum gallery) ============ */
+function buildHall(){
+  const S=1.22, cw=Math.round(W*S*DPR), ch=Math.round(H*S*DPR);
+  const c=document.createElement('canvas'); c.width=cw; c.height=ch;
+  const g=c.getContext('2d'), w=cw, h=ch;
+  const VP={x:w*.6,y:h*.47};
+  const Wn=w*.64, N=10;
+  const sk=k=>1/(1+k*.5);
+  const ringP=k=>{const s=sk(k);return {s,L:VP.x-Wn*s,R:VP.x+Wn*s,sp:VP.y+(h*.34-VP.y)*s,fl:VP.y+(h*1.1-VP.y)*s,ah:Wn*s*.82}};
+  // base
+  let bg=g.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#bfa98a'); bg.addColorStop(.5,'#d9c8ab'); bg.addColorStop(1,'#e8dcc6');
+  g.fillStyle=bg; g.fillRect(0,0,w,h);
+  const shade=(c,f)=>`rgb(${c.map(v=>Math.round(Math.max(0,Math.min(255,v*f)))).join(',')})`;
+  const trav=[226,212,186], travD=[188,168,138];
+  // far end wall + glowing arch doorway
+  const E=ringP(N);
+  g.fillStyle=shade(travD,.86); g.fillRect(E.L,E.sp-E.ah,E.R-E.L,E.fl-(E.sp-E.ah));
+  const dw=(E.R-E.L)*.34, dh=(E.fl-E.sp)*.95;
+  const dg=g.createRadialGradient(VP.x,E.fl-dh*.4,0,VP.x,E.fl-dh*.4,dh*1.6);
+  dg.addColorStop(0,'#fffaf0');dg.addColorStop(.5,'#fbefd6');dg.addColorStop(1,'rgba(251,239,214,0)');
+  g.fillStyle=dg; g.beginPath(); g.moveTo(VP.x-dw/2,E.fl); g.lineTo(VP.x-dw/2,E.fl-dh); g.ellipse(VP.x,E.fl-dh,dw/2,dw*.55,0,Math.PI,0); g.lineTo(VP.x+dw/2,E.fl); g.closePath(); g.fill();
+  // bands from far to near
+  for(let k=N-1;k>=0;k--){
+    const a=ringP(k), b=ringP(k+1), depth=k/N, lt=.78+.22*(1-depth);
+    // floor
+    g.beginPath(); g.moveTo(a.L,a.fl); g.lineTo(a.R,a.fl); g.lineTo(b.R,b.fl); g.lineTo(b.L,b.fl); g.closePath();
+    g.fillStyle=shade(k%2?[234,226,212]:[214,202,182],lt); g.fill();
+    // floor tile lines
+    g.strokeStyle='rgba(120,100,72,.18)'; g.lineWidth=Math.max(1,w/2600);
+    for(let t=1;t<6;t++){const f=t/6; g.beginPath(); g.moveTo(lerp(a.L,a.R,f),a.fl); g.lineTo(lerp(b.L,b.R,f),b.fl); g.stroke();}
+    // walls (left & right)
+    for(const side of [-1,1]){
+      const ax=side<0?a.L:a.R, bx=side<0?b.L:b.R, edge=side<0?0:w;
+      g.beginPath(); g.moveTo(ax,a.sp); g.lineTo(bx,b.sp); g.lineTo(bx,b.fl); g.lineTo(ax,a.fl); g.closePath();
+      g.fillStyle=shade(trav,(side<0?.9:.82)*lt); g.fill();
+      // niche (arched recess) with warm light
+      const nx0=lerp(ax,bx,.22), nx1=lerp(ax,bx,.78);
+      const ny0=lerp(a.sp,b.sp,.22)+(lerp(a.fl,b.fl,.22)-lerp(a.sp,b.sp,.22))*.18;
+      const ny1=lerp(a.fl,b.fl,.22)-(lerp(a.fl,b.fl,.22)-lerp(a.sp,b.sp,.22))*.22;
+      const ny0b=lerp(a.sp,b.sp,.78)+(lerp(a.fl,b.fl,.78)-lerp(a.sp,b.sp,.78))*.18;
+      const ny1b=lerp(a.fl,b.fl,.78)-(lerp(a.fl,b.fl,.78)-lerp(a.sp,b.sp,.78))*.22;
+      g.beginPath(); g.moveTo(nx0,ny1); g.lineTo(nx0,ny0); g.quadraticCurveTo((nx0+nx1)/2,Math.min(ny0,ny0b)-Math.abs(nx1-nx0)*.35,nx1,ny0b); g.lineTo(nx1,ny1b); g.closePath();
+      const ng=g.createLinearGradient(0,Math.min(ny0,ny0b),0,ny1);
+      ng.addColorStop(0,'rgba(255,236,196,.85)'); ng.addColorStop(.45,shade(travD,.8*lt)); ng.addColorStop(1,shade(travD,.62*lt));
+      g.fillStyle=ng; g.fill();
+      // pilaster at ring k
+      const pw=Wn*a.s*.07;
+      g.fillStyle=shade([238,228,210],lt); g.fillRect(ax-(side<0?0:pw),a.sp-a.ah*.05,pw,a.fl-a.sp);
+      g.fillStyle='rgba(90,70,45,.18)'; g.fillRect(ax+(side<0?pw:-pw)-(side<0?0:pw*.25),a.sp,pw*.25,a.fl-a.sp);
+    }
+    // barrel vault coffers between arch k and k+1
+    const M=9;
+    for(let m=0;m<M;m++){
+      const t0=Math.PI+m/M*Math.PI, t1=Math.PI+(m+1)/M*Math.PI;
+      const P=(r,t)=>[VP.x+Wn*r.s*Math.cos(t), r.sp+r.ah*Math.sin(t)];
+      const q=(f0,f1,u0,u1)=>{const tA=lerp(t0,t1,u0),tB=lerp(t0,t1,u1);
+        const A=P(a,tA),B=P(a,tB),C=P(b,tB),D=P(b,tA);
+        const L1=(p,q2,f)=>[lerp(p[0],q2[0],f),lerp(p[1],q2[1],f)];
+        g.beginPath(); const p1=L1(A,D,f0),p2=L1(B,C,f0),p3=L1(B,C,f1),p4=L1(A,D,f1); g.moveTo(...p1);g.lineTo(...p2);g.lineTo(...p3);g.lineTo(...p4);g.closePath();};
+      q(0,1,0,1); g.fillStyle=shade([232,220,198],lt*.97); g.fill();
+      const Lm=.55+.45*Math.sin((m+.5)/M*Math.PI);
+      for(let st=0;st<3;st++){ const f=.12+st*.1, u=.12+st*.09;
+        q(f,1-f*.8,u,1-u); g.fillStyle=shade(st%2?[214,200,176]:[186,166,136],(.8+.25*Lm)*lt); g.fill(); }
+    }
+    // arch rib
+    g.beginPath(); g.ellipse(VP.x,a.sp,Wn*a.s,a.ah,0,Math.PI,0); g.strokeStyle=shade([240,230,212],lt); g.lineWidth=Wn*a.s*.035; g.stroke();
+    // cornice line
+    g.strokeStyle='rgba(100,80,52,.28)'; g.lineWidth=Math.max(1,w/1800);
+    g.beginPath(); g.moveTo(a.L,a.sp); g.lineTo(b.L,b.sp); g.moveTo(a.R,a.sp); g.lineTo(b.R,b.sp); g.stroke();
+  }
+  // warm light from far door + floor reflection
+  let lg=g.createRadialGradient(VP.x,VP.y+h*.05,0,VP.x,VP.y+h*.05,w*.55);
+  lg.addColorStop(0,'rgba(255,246,224,.55)'); lg.addColorStop(1,'rgba(255,246,224,0)');
+  g.globalCompositeOperation='screen'; g.fillStyle=lg; g.fillRect(0,0,w,h); g.globalCompositeOperation='source-over';
+  // cave vignette
+  const vg=g.createRadialGradient(VP.x,VP.y,Math.min(w,h)*.25,VP.x,VP.y,Math.max(w,h)*.85);
+  vg.addColorStop(0,'rgba(60,42,22,0)'); vg.addColorStop(1,'rgba(60,42,22,.5)'); g.fillStyle=vg; g.fillRect(0,0,w,h);
+  return {c,S,VP:{x:VP.x/DPR/S,y:VP.y/DPR/S}};
+}
+function drawHall(t,a){
+  const S=hall.S, z=hall_z;
+  const dw=W*S*z, dh=H*S*z;
+  const vx=W*.6, vy=H*.47;
+  const ox=vx - hall.VP.x*S*z + mouse.px*1.4, oy=vy - hall.VP.y*S*z + mouse.py*1.4;
+  dctx.save(); dctx.globalAlpha=a; dctx.drawImage(hall.c,ox,oy,dw,dh); dctx.restore();
+}
+let hall_z=1;
+
 function drawDome(t){
-  const S=cache.S,z=cam.z;
+  const S=cache.S,z=cam.z*(1+env.e*env.e*3.2);
   dctx.setTransform(DPR,0,0,DPR,0,0);
   const dw=W*S*z, dh=H*S*z;
+  const domeA=1-Math.min(1,env.e*1.15);
   const ox=W/2 - dw/2 + mouse.px, oy=H*.15 - H*.15*S*z + cam.y + mouse.py;
-  if(kal.k<.995){ dctx.globalAlpha=1; dctx.drawImage(cache.c,ox,oy,dw,dh); }
+  if(env.e>.01){ hall_z = lerp(1.9,1,env.e) * (1+Math.max(0,cur-1)*.035); drawHall(t,Math.min(1,env.e*1.25)); }
+  if(kal.k<.995 && domeA>0){ dctx.globalAlpha=domeA; dctx.drawImage(cache.c,ox,oy,dw,dh); dctx.globalAlpha=1; }
   // oculus in screen space
   const Ox=ox+cache.O.x*S*z, Oy=oy+cache.O.y*S*z, rx=cache.ro.x*S*z, ry=cache.ro.y*S*z;
-  if(kal.k<.98){ dctx.save(); dctx.globalAlpha=1-kal.k; drawBeam(Ox,Oy,rx,ry,t); dctx.restore(); }
+  if(kal.k<.98){
+    dctx.save(); dctx.globalAlpha=(1-kal.k);
+    if(env.e<.5) drawBeam(Ox,Oy,rx,ry,t);
+    else drawBeam(W*beam.x, -H*.04, 34, 20, t);  // ceiling spotlight in the hall
+    dctx.restore();
+  }
+  // white flash at the peak of the dive
+  const fl=Math.sin(Math.min(1,env.e)*Math.PI)*(env.te>0?.55:.25);
+  if(fl>.01){ dctx.fillStyle=`rgba(255,251,242,${fl})`; dctx.fillRect(0,0,W,H); }
   if(kal.k>.01) drawKaleido(t,kal.k);
   return {Ox,Oy,rx,ry};
 }
@@ -822,6 +1021,8 @@ function setScene(i){
   beam.tx = mobile? .5 : ax;
   cam.tz = 1+ i*0.035; cam.ty = -i*H*.012;
   kal.tk = s.classList.contains('gal') ? 1 : 0;
+  env.te = i===0 ? 0 : 1;
+  if(prev===0 && i!==0) burstUntil=performance.now()+1300;
   // particles
   streamUntil = performance.now()+ (prev===i?0:1100);
   mode = i===0 ? 'text' : 'dust';
@@ -856,11 +1057,21 @@ function stepParticles(now,dt){
       p.v += (.00035+p.s*.0002)*dt*.06; if(p.v>1){p.v=0;p.u=Math.random();}
       const d=dustTarget(p); tx=d[0]+Math.sin(tt*.7+p.ph)*14; ty=d[1]; k=.03;
     }
+    if(now<burstUntil){
+      const bx=p.x-W/2, by=p.y-H*.34, bl=Math.sqrt(bx*bx+by*by)+1;
+      p.vx += bx/bl*3.2 + bx*.012; p.vy += by/bl*3.2 + by*.012; k*=.05;
+    }
     if(streaming){
       // ribbon swirl like a comet stream
       const a=Math.sin(p.ph+tt*2.2)*1.6 + (p.y/H)*3.1 + tt;
       p.vx += Math.cos(a)*1.25; p.vy += Math.sin(a*1.3)*1.0 - .15;
       k*=.25;
+    }
+    // auto shimmer sweep on the cover when the mouse is idle
+    if(mode==='text' && now-lastMouseMove>1800){
+      const sx=W/2+Math.sin(tt*.55)*W*.32, sy=H*(W<900?.25:.36)+Math.sin(tt*1.3)*H*.05;
+      const ax=p.x-sx, ay=p.y-sy, ad=ax*ax+ay*ay;
+      if(ad<9000){const f=(9000-ad)/9000; p.vx+=ax/Math.sqrt(ad+1)*f*2.2; p.vy+=ay/Math.sqrt(ad+1)*f*2.2;}
     }
     // cursor
     const dx=p.x-mouse.x, dy=p.y-mouse.y, dd=dx*dx+dy*dy;
@@ -889,7 +1100,8 @@ function frame(now){
   cam.z=lerp(cam.z,cam.tz,.04); cam.y=lerp(cam.y,cam.ty,.04);
   beam.x=lerp(beam.x,beam.tx,.035);
   kal.k=lerp(kal.k,kal.tk,.035); if(Math.abs(kal.k-kal.tk)<.002) kal.k=kal.tk;
-  holoTick(now);
+  env.e += (env.te-env.e)*Math.min(1,dt/16.7*.045); if(Math.abs(env.e-env.te)<.002) env.e=env.te;
+  holoTick(now); simTick(now);
   mouse.px=lerp(mouse.px,mouse.tx,.05); mouse.py=lerp(mouse.py,mouse.ty,.05);
   dctx.setTransform(DPR,0,0,DPR,0,0); dctx.clearRect(0,0,W,H);
   drawDome(now);
@@ -923,6 +1135,42 @@ function playScene(i){
   if(scenes[i].classList.contains('gal')) holoGo(hIdx);
 }
 
+
+/* ============ GUEST CONNECT SIMULATION ============ */
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const ico=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const SUITS=['♠','♥','♦','♣','★','●'];
+const simEl=$('#sim'),guests=[];
+for(let i=0;i<12;i++){const g=document.createElement('div');g.className='guest';g.textContent='?';simEl.appendChild(g);guests.push(g)}
+const rnd0=i=>((i*9301+49297)%233280)/233280;
+const SIMSTEPS=[
+ {i:'card',n:'입장',c:'입장할 때 회차 테마 그림 카드를 한 장씩 받습니다.'},
+ {i:'users',n:'행사 플로어',c:'처음 만난 사람들 사이에서 같은 그림 카드를 가진 짝을 찾아 말을 겁니다.'},
+ {i:'heart',n:'짝 인증',c:'같은 그림끼리 짝이 되면 함께 미니게임 존으로 이동합니다.'},
+ {i:'star',n:'미니게임',c:'사격 · 링 던지기를 통과하면 스태프가 인증하고 응모권을 줍니다.'},
+ {i:'repeat',n:'재참여',c:'같은 그림 카드를 여러 게스트에게 분산해, 새 파트너를 계속 찾으며 교류 · 참여할수록 당첨 확률 ↑'}];
+const simbar=$('#simbar');SIMSTEPS.forEach((st,k)=>{const b=document.createElement('button');b.innerHTML=`<i>0${k+1}</i>${st.n}`;b.onclick=e=>{e.stopPropagation();simLock=performance.now();simStep(k)};simbar.appendChild(b)});
+let simCur=-1,simLock=0,tixN=0,simAuto=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function simStep(k){if(k===simCur)return;simCur=k;
+  $$('#simbar button').forEach((b,j)=>b.classList.toggle('on',j===k));$('#simCap').textContent=SIMSTEPS[k].c;$('#simIco').innerHTML=ico(SIMSTEPS[k].i);
+  ['zEnt','zFloor','zGame','zDraw'].forEach((z,j)=>$('#'+z).classList.toggle('on',[[0],[1,2],[2],[3],[1,3]][k].includes(j)));
+  const shuffle=k===4;let lines='';
+  guests.forEach((g,i)=>{let x,y;const p=shuffle?((i+3)%6):(i%6),m=i<6?0:1;
+    g.className='guest s'+(k===0?'x':p)+(k===3?' ok':'');g.textContent=k===0?'?':SUITS[p];
+    if(k===0){x=7+(i%2)*7;y=14+Math.floor(i/2)*14}
+    else if(k===1){x=26+rnd0(i+1)*36;y=16+rnd0(i+7)*72}
+    else if(k===2||k===4){const c=p%3,r=Math.floor(p/3);x=30+c*13+(m?4:-4);y=30+r*40}
+    else{const c=p%3,r=Math.floor(p/3);x=73+c*8.5;y=(r?36:20)+(m?6:0)}
+    g.style.left=x+'%';g.style.top=y+'%';g.dataset.x=x;g.dataset.y=y;});
+  if(k>=2){for(let p=0;p<6;p++){const a=guests.find((g,i)=>(shuffle?((i+3)%6):(i%6))===p&&i<6),b=guests.find((g,i)=>(shuffle?((i+3)%6):(i%6))===p&&i>=6);
+    lines+=`<line x1="${a.dataset.x}" y1="${a.dataset.y}" x2="${b.dataset.x}" y2="${b.dataset.y}" stroke="#b8955a" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" opacity=".9"/>`}}
+  setTimeout(()=>{if(simCur===k)$('#simLines').innerHTML=lines},k>=2?900:0);if(k<2)$('#simLines').innerHTML='';
+  const target=k<3?0:k===3?12:24;const from=tixN,t0=performance.now();(function f(t){const q=clamp((t-t0)/900,0,1);tixN=Math.round(from+(target-from)*q);$('#tix').textContent=tixN;if(q<1)requestAnimationFrame(f)})(t0);
+}
+simStep(0);
+function simTick(now){ if(scenes[cur]&&scenes[cur].id==='simScene'&&now-simLock>6000&&now-simAuto>2600){simAuto=now;simStep((simCur+1)%5)} }
+
 /* ============ HOLOGRAM CAROUSEL ============ */
 const ringEl=document.getElementById('ring'), hps=[...ringEl.children], hCap=document.getElementById('hCap');
 let hIdx=0, hAuto=0;
@@ -949,7 +1197,7 @@ hps.forEach((el,k)=>el.addEventListener('click',e=>{ if(k!==hIdx){e.stopPropagat
 
 /* ============ INTERACTION ============ */
 addEventListener('mousemove',e=>{
-  mouse.x=e.clientX; mouse.y=e.clientY;
+  mouse.x=e.clientX; mouse.y=e.clientY; lastMouseMove=performance.now();
   mouse.tx=(e.clientX/W-.5)*-18; mouse.ty=(e.clientY/H-.5)*-12;
   const r=avWrap.getBoundingClientRect(); const ax=(e.clientX-(r.left+r.width/2))/W;
   tilt.style.transform=`perspective(900px) rotateY(${ax*10}deg)`;
@@ -960,7 +1208,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>
 document.getElementById('nextBtn').addEventListener('click',e=>{e.stopPropagation(); go(cur===scenes.length-1?0:cur+1)});
 // click anywhere (not on interactive / text cards) -> next scene
 scroller.addEventListener('click',e=>{
-  if(e.target.closest('a,button,.card,.flow,.chip,.ph,.contact,.stats,p,h2,.hp,.holo-ctl,.book,.views,.gal-head,.ic,.kpis,.flow4,.star')) return;
+  if(e.target.closest('a,button,.card,.flow,.chip,.ph,.contact,.stats,p,h2,.hp,.holo-ctl,.book,.views,.gal-head,.ic,.kpis,.flow4,.star,.screen,.simstage,.simbar,.pillars')) return;
   go(cur===scenes.length-1?0:cur+1);
 });
 addEventListener('keydown',e=>{
