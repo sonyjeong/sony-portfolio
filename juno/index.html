@@ -396,6 +396,23 @@ ul.pl li b{display:block;font-size:14.5px;font-weight:800;color:var(--ink);lette
 ul.pl li span{display:block;font-size:12.5px;font-weight:600;color:#5a4d3f;margin-top:1px}
 @media (max-width:900px){.prof{grid-template-columns:1fr}}
 
+
+/* voices marquee */
+.voices{flex-direction:column;justify-content:center;align-items:flex-start}
+.vlanes{position:relative;width:calc(100% + 2*clamp(20px,5vw,80px));margin:26px calc(-1*clamp(20px,5vw,80px)) 0;display:grid;gap:14px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 70%,transparent 86%);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 70%,transparent 86%)}
+.vlane{overflow:hidden}
+.vtrack{display:flex;gap:14px;width:max-content;animation:vscroll 70s linear infinite}
+.vlane.l2 .vtrack{animation-direction:reverse;animation-duration:80s}
+.vlanes:hover .vtrack{animation-play-state:paused}
+@keyframes vscroll{to{transform:translateX(-50%)}}
+.vc{display:flex;align-items:center;gap:10px;max-width:420px;padding:14px 18px;border-radius:16px;background:rgba(250,246,238,.96);color:var(--ink);
+  font-size:15px;font-weight:700;line-height:1.45;word-break:keep-all;border:1px solid rgba(255,214,150,.6);box-shadow:0 0 14px rgba(255,200,120,.2)}
+.vc .i{color:var(--bronze);font-size:18px}
+.vc.y{background:#16120e;color:#ffe3a8;border-color:rgba(255,214,150,.85);box-shadow:0 0 20px rgba(255,200,110,.45)}
+.vc.y .i{color:#ffd98f}
+@media (prefers-reduced-motion:reduce){.vtrack{animation:none}}
+
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   nav.quick{position:fixed;top:70px;left:16px;right:16px;overflow-x:auto;scrollbar-width:none}
@@ -485,8 +502,8 @@ ul.pl li span{display:block;font-size:12.5px;font-weight:600;color:#5a4d3f;margi
     <button data-go="4"><b>포트폴리오 2</b><small>행사 기획 · 예약 운영</small></button>
     <button data-go="7"><b>포트폴리오 3</b><small>현장 영상 · 포스터</small></button>
     <button data-go="8"><b>포트폴리오 4</b><small>새로운 툴 습득</small></button>
-    <button data-go="9"><b>이력 요약</b><small>학력 · 활동 · 자격</small></button>
-    <button data-go="10"><b>연락처</b></button>
+    <button data-go="9"><b>평판 · 이력</b><small>동료 피드백 · 학력 · 자격</small></button>
+    <button data-go="11"><b>연락처</b></button>
   </nav>
   <a class="apply" href="mailto:sonyjsunny@gmail.com"><i></i>교육운영 담당 지원</a>
 </header>
@@ -504,7 +521,7 @@ ul.pl li span{display:block;font-size:12.5px;font-weight:600;color:#5a4d3f;margi
         <div class="tags"><span>EDUCATION OPERATIONS</span><span>2 YRS ON-SITE</span><span>OPIc AL</span></div>
       </div>
       <div class="enter rv">
-        <button class="btn" data-go="10">CONTACT</button>
+        <button class="btn" data-go="11">CONTACT</button>
         <button class="btn solid" data-go="1">ENTER ↓</button>
       </div>
     </div>
@@ -695,6 +712,19 @@ ul.pl li span{display:block;font-size:12.5px;font-weight:600;color:#5a4d3f;margi
     </div>
   </section>
 
+  <!-- VOICES -->
+  <section class="scene voices" data-pose="wave" data-ax="0.88" data-ah="0.5" data-nav="9">
+    <div class="col wide">
+      <div class="eyebrow rv">VOICES — 함께한 사람들의 한마디</div>
+      <h2 class="rv"><span class="ko">멤버와 동료가 기억하는<br>정수현은 <b>이런 사람</b>입니다</span></h2>
+      <p class="lead rv">인스타그램 스토리로 "저는 어떤 사람이었나요?"라고 물었을 때 컬컴 멤버와 동료들이 보내준 답장입니다.</p>
+    </div>
+    <div class="vlanes rv">
+      <div class="vlane l1"><div class="vtrack"><div class="vc y"><svg class="i"><use href="#i-chat"/></svg><span>햇살같이 환한 미소로 반겨주는, 늘 빛나는 사람</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>You were always brightening the mood and fun to chat with when the classes were boring haha</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>일을 찾아서 하는 적극적인 사람</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>몸을 두, 세 개로 쪼갤 각오로 주어진 일을 다하려는 모습을 보인 인상적인 조교</span></div><div class="vc y"><svg class="i"><use href="#i-chat"/></svg><span>정말 섬세하고 다정하면서 일잘러</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>항상 밝은 얼굴로 인사해주시고, 모르는 걸 물어봐도 친절하게 대답해주시는 좋은 분</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>믿을 수 있는 조교님!</span></div><div class="vc y"><svg class="i"><use href="#i-chat"/></svg><span>항상 밝고, 컬컴의 활기찬 분위기를 유지하는 데 핵심적인 역할을 했습니다</span></div><div class="vc y"><svg class="i"><use href="#i-chat"/></svg><span>햇살같이 환한 미소로 반겨주는, 늘 빛나는 사람</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>You were always brightening the mood and fun to chat with when the classes were boring haha</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>일을 찾아서 하는 적극적인 사람</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>몸을 두, 세 개로 쪼갤 각오로 주어진 일을 다하려는 모습을 보인 인상적인 조교</span></div><div class="vc y"><svg class="i"><use href="#i-chat"/></svg><span>정말 섬세하고 다정하면서 일잘러</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>항상 밝은 얼굴로 인사해주시고, 모르는 걸 물어봐도 친절하게 대답해주시는 좋은 분</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>믿을 수 있는 조교님!</span></div><div class="vc y"><svg class="i"><use href="#i-chat"/></svg><span>항상 밝고, 컬컴의 활기찬 분위기를 유지하는 데 핵심적인 역할을 했습니다</span></div></div></div>
+      <div class="vlane l2"><div class="vtrack"><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>경청 및 공감을 잘 해줌! 또, 일 머리가 좋아서 누구보다 빠르게</span></div><div class="vc y"><svg class="i"><use href="#i-chat"/></svg><span>Always super friendly, kind, welcoming. Someone I knew would be helpful!!</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>언제나 맑은 웃음과! 사람들을 편하게 해주려고 노력하는 모습이 좋았어요</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>부담없이 곁을 내어주는 방법을 아는 사람</span></div><div class="vc y"><svg class="i"><use href="#i-chat"/></svg><span>늘 해피바이러스 뿜뿜한 러블리 조교</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>주말 아침마다 기분좋게 인사해주는, 괜히 말 한 번이라도 더 걸고 싶었던 조교</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>늘 밝은 웃음으로 컬컴을 환하게 밝혀주는 햇살 같은 사람</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>밝고 긍정적이고 에너지가 넘치는</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>경청 및 공감을 잘 해줌! 또, 일 머리가 좋아서 누구보다 빠르게</span></div><div class="vc y"><svg class="i"><use href="#i-chat"/></svg><span>Always super friendly, kind, welcoming. Someone I knew would be helpful!!</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>언제나 맑은 웃음과! 사람들을 편하게 해주려고 노력하는 모습이 좋았어요</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>부담없이 곁을 내어주는 방법을 아는 사람</span></div><div class="vc y"><svg class="i"><use href="#i-chat"/></svg><span>늘 해피바이러스 뿜뿜한 러블리 조교</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>주말 아침마다 기분좋게 인사해주는, 괜히 말 한 번이라도 더 걸고 싶었던 조교</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>늘 밝은 웃음으로 컬컴을 환하게 밝혀주는 햇살 같은 사람</span></div><div class="vc"><svg class="i"><use href="#i-chat"/></svg><span>밝고 긍정적이고 에너지가 넘치는</span></div></div></div>
+    </div>
+  </section>
+
   <!-- PROFILE SUMMARY -->
   <section class="scene" data-pose="smile" data-ax="0.88" data-ah="0.56" data-nav="9">
     <div class="col wide">
@@ -730,7 +760,7 @@ ul.pl li span{display:block;font-size:12.5px;font-weight:600;color:#5a4d3f;margi
   </section>
 
   <!-- 5 CONTACT -->
-  <section class="scene" data-pose="bow" data-nav="10" data-ax="0.72" data-ah="0.62">
+  <section class="scene" data-pose="bow" data-nav="11" data-ax="0.72" data-ah="0.62">
     <div class="col">
       <div class="eyebrow rv">CONTACT</div>
       <h2 class="rv">So the class<br><em>can simply begin.</em><span class="ko">강사와 참석자가 교육에만<br>집중할 수 있도록 준비하겠습니다</span></h2>
@@ -745,7 +775,7 @@ ul.pl li span{display:block;font-size:12.5px;font-weight:600;color:#5a4d3f;margi
 
 <div class="lb" id="lb" aria-hidden="true"><button class="lb-x" aria-label="닫기">✕</button><button class="lb-p" aria-label="이전">‹</button><div class="lb-in" id="lbIn"></div><button class="lb-n" aria-label="다음">›</button><span class="lb-c" id="lbC"></span></div>
 <div class="foot">
-  <div class="count"><b id="cNow">01</b><span class="bar"><i id="cBar" style="width:14%"></i></span><span id="cAll">11</span></div>
+  <div class="count"><b id="cNow">01</b><span class="bar"><i id="cBar" style="width:14%"></i></span><span id="cAll">12</span></div>
   <div class="hint"><span class="mouse"></span>SCROLL · CLICK</div>
   <button class="next" id="nextBtn" aria-label="다음 장면">NEXT<span class="c">↓</span></button>
 </div>
@@ -1319,7 +1349,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>
 document.getElementById('nextBtn').addEventListener('click',e=>{e.stopPropagation(); go(cur===scenes.length-1?0:cur+1)});
 // click anywhere (not on interactive / text cards) -> next scene
 scroller.addEventListener('click',e=>{
-  if(e.target.closest('a,button,.card,.flow,.chip,.ph,.contact,.stats,p,h2,.hp,.holo-ctl,.book,.views,.gal-head,.ic,.kpis,.flow4,.star,.screen,.simstage,.simbar,.pillars,.prof')) return;
+  if(e.target.closest('a,button,.card,.flow,.chip,.ph,.contact,.stats,p,h2,.hp,.holo-ctl,.book,.views,.gal-head,.ic,.kpis,.flow4,.star,.screen,.simstage,.simbar,.pillars,.prof,.vlanes')) return;
   go(cur===scenes.length-1?0:cur+1);
 });
 addEventListener('keydown',e=>{
