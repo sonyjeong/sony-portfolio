@@ -77,7 +77,7 @@ nav.quick button.on{background:var(--ink);color:var(--ivory)}
   padding:96px clamp(20px,5vw,80px) 90px}
 .scene .col{width:min(560px,48vw);position:relative}
 .scene:not(.cover):before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(244,237,225,.93) 0%,rgba(244,237,225,.82) 36%,rgba(244,237,225,.0) 62%)}
+  background:linear-gradient(90deg,rgba(244,237,225,.94) 0%,rgba(244,237,225,.84) 45%,rgba(244,237,225,.0) 72%)}
 .cover:before{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
   background:linear-gradient(0deg,rgba(244,237,225,.85),rgba(244,237,225,0))}
 
@@ -189,7 +189,7 @@ p.lead b{color:var(--ink);font-weight:800}
 .views span{display:block;margin-top:6px;font-size:12.5px;font-weight:600;line-height:1.45}
 
 /* brochure book */
-.book{position:absolute;right:clamp(150px,19vw,300px);top:50%;width:min(250px,18vw);aspect-ratio:.77;transform:translateY(-55%);cursor:zoom-in}
+.book{position:absolute;right:clamp(150px,14.5vw,260px);top:56%;width:min(230px,14.5vw);aspect-ratio:.77;transform:translateY(-55%);cursor:zoom-in}
 .book .pg{position:absolute;inset:0;margin:0;border-radius:6px;overflow:hidden;box-shadow:0 26px 40px -22px rgba(50,32,14,.6);background:#fff;transition:transform .8s var(--ease)}
 .book .pg img{width:100%;height:100%;object-fit:cover;display:block}
 .book .g1{transform:rotate(-10deg) translate(-28%,4%)}
@@ -214,6 +214,62 @@ p.lead b{color:var(--ink);font-weight:800}
   .gal{padding-top:132px}
   .holo{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:62vh;margin:10px -22px 0}
   .book{position:relative;right:auto;top:auto;transform:none;width:52%;margin:50px auto 70px}
+}
+
+
+/* icon cards */
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scene .col.wide{width:min(780px,62vw)}
+.scene .col.wide h2 .ko{font-size:.68em}
+.ib{width:34px;height:34px;border-radius:10px;display:inline-grid;place-items:center;background:var(--ink);color:var(--gold-l);font-size:17px;flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.ic{padding:16px 18px;border-radius:16px;background:rgba(250,246,238,.86);border:1px solid rgba(141,115,84,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ic-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ic-h b{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.ic-h em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;color:var(--bronze);border:1px solid rgba(141,115,84,.4);padding:3px 9px;border-radius:99px}
+.ic p{font-size:14.5px;font-weight:500;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.ic p b{color:var(--ink);font-weight:800}
+.ic.dark{background:var(--ink);border-color:var(--ink)}
+.ic.dark .ic-h b,.ic.dark p,.ic.dark p b{color:var(--ivory)}
+.ic.dark .ib{background:var(--gold);color:var(--ink)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;counter-reset:st}
+.steps span{counter-increment:st;font-size:13px;font-weight:700;padding:6px 10px 6px 6px;border-radius:99px;background:rgba(22,18,14,.07);display:flex;align-items:center;gap:6px}
+.steps span:before{content:counter(st);width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--ivory);display:grid;place-items:center;font-size:11px}
+ul.tags{list-style:none;display:grid;gap:8px}
+ul.tags li{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.tg{font-style:normal;display:inline-block;margin-right:6px;font-size:12px;font-weight:800;color:var(--ivory);background:var(--bronze);padding:2px 8px;border-radius:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.kpis.four{grid-template-columns:repeat(4,1fr)}
+.kpis>div{padding:14px;border-radius:16px;background:rgba(250,246,238,.86);border:1px solid rgba(141,115,84,.2);display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.kpis .ib{grid-row:1/3;width:30px;height:30px;font-size:15px}
+.kpis b{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.05;letter-spacing:-.01em}
+.kpis small{font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.4;word-break:keep-all}
+.kpis.four>div{grid-template-columns:1fr}
+.kpis.four .ib{grid-row:auto;margin-bottom:8px}
+.star{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.star .ic p{font-size:13.5px}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;margin-top:12px}
+.split .card{margin-top:0;padding:16px 18px}
+.note{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-top:10px}
+.ilist{list-style:none;display:grid;gap:9px}
+.ilist li{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.ilist li .i{color:var(--bronze);font-size:18px;margin-top:1px}
+.ilist b{color:var(--ink);font-weight:800}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;position:relative}
+.flow4>div{padding:14px;border-radius:16px;background:rgba(250,246,238,.88);border:1px solid rgba(141,115,84,.2);position:relative}
+.flow4>div:not(:last-child):after{content:"→";position:absolute;right:-12px;top:22px;z-index:2;width:16px;height:16px;font-size:13px;font-weight:800;color:var(--bronze)}
+.flow4 b{display:block;margin:10px 0 4px;font-size:14px;font-weight:800}
+.flow4 p{font-size:13.5px;font-weight:500;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.flow4 .ok{background:var(--ink);border-color:var(--ink)}
+.flow4 .ok b,.flow4 .ok p{color:var(--ivory)}
+.flow4 p b{display:inline;margin:0;font-size:inherit}
+.flow4 .ok .ib{background:var(--gold);color:var(--ink)}
+@media (max-width:900px){
+  .scene .col.wide{width:100%}
+  .grid2,.split{grid-template-columns:1fr}
+  .star,.flow4,.kpis.four{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:1fr 1fr 1fr}
+  .flow4>div:after{display:none}
 }
 
 /* ---------- responsive ---------- */
@@ -241,6 +297,48 @@ p.lead b{color:var(--ink);font-weight:800}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5c3.2 4.2 6 7.6 6 11.2a6 6 0 0 1-12 0c0-3.6 2.8-7 6-11.2z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-3 2-4.5 2.5-7 1.3 1.2 2 2.6 2 4.2C12 7.5 12.5 5.5 12 3z"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20c0-2.8-1.6-4.9-4-5.7"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></symbol>
+ <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-4.2 0l-1.8-1.8a3 3 0 0 1 0-4.2z"/><path d="M4 20l2.5-2.5"/></symbol>
+ <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2M2 21h20"/></symbol>
+ <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+ <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l5-5"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+ <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></symbol>
+ <symbol id="i-school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></symbol>
+ <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+ <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V5.5a1.5 1.5 0 0 1 3 0V11M10 10V4a1.5 1.5 0 0 1 3 0v7M13 10.5V5.5a1.5 1.5 0 0 1 3 0V12M16 9a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7c-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 0 1 2.5-1.5L7 14"/></symbol>
+ <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8M12 8v13M12 8C10 4 6 4.5 7 7c.5 1 5 1 5 1s4.5 0 5-1c1-2.5-3-3-5 1"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+ <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+ <symbol id="i-en" viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M7 9h3M7 12h2.5M7 15h3M7 9v6M13 15V9l4 6V9"/></symbol>
+</svg>
 <canvas id="dome" aria-hidden="true"></canvas>
 <div id="avatarWrap" aria-hidden="true">
   <div class="shadow"></div>
@@ -260,17 +358,17 @@ p.lead b{color:var(--ink);font-weight:800}
     <button data-go="0">Cover</button>
     <button data-go="1">Intro</button>
     <button data-go="2">01 Communication</button>
-    <button data-go="3">02 Operation</button>
-    <button data-go="4">On Site</button>
-    <button data-go="5">03 Adaptability</button>
-    <button data-go="6">Contact</button>
+    <button data-go="4">02 Operation</button>
+    <button data-go="6">On Site</button>
+    <button data-go="7">03 Adaptability</button>
+    <button data-go="8">Contact</button>
   </nav>
   <a class="apply" href="mailto:sonyjsunny@gmail.com"><i></i>교육운영 담당 지원</a>
 </header>
 
 <main id="scroller">
   <!-- 0 COVER -->
-  <section class="scene cover" data-pose="talk" data-ax="0.5" data-ah="0.56">
+  <section class="scene cover" data-nav="0" data-pose="talk" data-ax="0.5" data-ah="0.56">
     <h1 class="title-sr">JUNO ACADEMY 교육운영 지원 포트폴리오 · 정수현</h1>
     <div class="side-w l rv">EDUCATION</div>
     <div class="side-w r rv">SUPPORT</div>
@@ -281,14 +379,14 @@ p.lead b{color:var(--ink);font-weight:800}
         <div class="tags"><span>EDUCATION OPERATIONS</span><span>2 YRS ON-SITE</span><span>OPIc AL</span></div>
       </div>
       <div class="enter rv">
-        <button class="btn" data-go="6">CONTACT</button>
+        <button class="btn" data-go="8">CONTACT</button>
         <button class="btn solid" data-go="1">ENTER ↓</button>
       </div>
     </div>
   </section>
 
   <!-- 1 INTRO -->
-  <section class="scene" data-pose="wave" data-ax="0.74" data-ah="0.7">
+  <section class="scene" data-pose="wave" data-nav="1" data-ax="0.74" data-ah="0.7">
     <div class="col">
       <div class="eyebrow rv">INTRO</div>
       <h2 class="rv">From a client<br><em>to a supporter.</em><span class="ko">고객으로 경험한 준오의 교육,<br>이제 현장에서 뒷받침하겠습니다</span></h2>
@@ -304,54 +402,105 @@ p.lead b{color:var(--ink);font-weight:800}
     </div>
   </section>
 
-  <!-- 2 COMMUNICATION -->
-  <section class="scene" data-pose="talk" data-ax="0.76" data-ah="0.7">
-    <div class="col">
-      <div class="eyebrow rv">01 · COMMUNICATION</div>
+  <!-- 2 COMMUNICATION A -->
+  <section class="scene" data-pose="talk" data-ax="0.86" data-ah="0.58" data-nav="2">
+    <div class="col wide">
+      <div class="eyebrow rv">01 · COMMUNICATION — 현장 응대</div>
       <h2 class="rv"><span class="ko">처음 온 참석자와 진행자를<br>먼저 안내합니다</span></h2>
-      <div class="card rv">
-        <ul class="list">
-          <li><span><b>상담 방문자</b> 현장 안내와 레벨테스트 연결</span></li>
-          <li><span><b>첫날 · 복귀 · 지점 이동 회원</b>에게 배정 테이블과 세션 진행 방식 안내</span></li>
-          <li><span><b>새로 합류한 스터디 리더</b>에게 커리큘럼과 진행 방식 안내</span></li>
-          <li><span><b>외국인 참석자</b> 영어 응대, 진행자 부재 시 초급~프리토킹 세션 대행</span></li>
-        </ul>
+      <p class="lead rv">컬컴 신촌점에서 전화·문자 회신뿐 아니라 <b>매 세션 최대 80명</b>이 모이는 현장 안내를 맡았습니다. 교육운영의 <b>참석자 안내 · 출결관리 · 강의 진행 지원</b>과 같은 일입니다.</p>
+      <div class="grid2 rv">
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-user"/></svg></span><b>상담 방문자 안내</b></div><p>상담 예약자의 방문을 맞이하고 레벨테스트와 상담으로 연결</p></div>
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-repeat"/></svg></span><b>첫날 · 복귀 · 지점 이동 회원</b></div><p>배정 테이블과 세션 진행 방식을 안내해 처음 와도 헤매지 않게</p></div>
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-mic"/></svg></span><b>새 스터디 리더 인수인계</b></div><p>커리큘럼과 첫 세션 진행 방식을 직접 보여주며 진행 준비 지원</p></div>
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-globe"/></svg></span><b>외국인 참석자 · 세션 대행</b></div><p>외국인 참석자 영어 응대, 리더 부재 시 초급~프리토킹 세션 진행</p></div>
       </div>
-      <div class="stats rv">
-        <div><b>7,303</b><span>신규 문의<br>전화·문자 회신</span></div>
-        <div><b>5→7<sup>%</sup></b><span>상담 예약<br>전환율 상승</span></div>
-        <div><b>No.1</b><span>2026 상반기 조교 중<br>최다 회신·최고 전환율</span></div>
+      <div class="kpis rv">
+        <div><span class="ib"><svg class="i"><use href="#i-users"/></svg></span><b>80명</b><small>세션당 최대 응대</small></div>
+        <div><span class="ib"><svg class="i"><use href="#i-clock"/></svg></span><b>2년</b><small>최장기 근무 조교</small></div>
+        <div><span class="ib"><svg class="i"><use href="#i-en"/></svg></span><b>OPIc AL</b><small>외국인 응대 영어</small></div>
       </div>
-      <p class="lead rv" style="font-size:15.5px;margin-top:18px">미확정 사유를 <b>타지점 희망 · 사정상 거절 · 허수</b>로 분류해 경우별로 안내했습니다.</p>
     </div>
   </section>
 
-  <!-- 3 OPERATION -->
-  <section class="scene" data-pose="smile" data-ax="0.76" data-ah="0.68">
-    <div class="col">
-      <div class="eyebrow rv">02 · OPERATION</div>
-      <h2 class="rv"><span class="ko">인원 · 물품 · 동선까지<br>먼저 계산해 두는 운영</span></h2>
-      <div class="card rv">
-        <div class="bars">
-          <div class="r"><span>1회차</span><span class="t"><i style="--w:60%"></i></span><span class="v">90</span></div>
-          <div class="r"><span>2회차</span><span class="t"><i style="--w:73%"></i></span><span class="v">110</span></div>
-          <div class="r hi"><span>3회차</span><span class="t"><i style="--w:100%"></i></span><span class="v">150</span></div>
-          <div class="r"><span>4회차*</span><span class="t"><i style="--w:53%"></i></span><span class="v">80</span></div>
-        </div>
-        <p style="font-size:13px;font-weight:600;color:var(--ink-2);margin-top:12px">참석 인원(명) · *설 연휴 직전 비수기 · 1→3회차 66.7% 증가</p>
+  <!-- 2 COMMUNICATION B -->
+  <section class="scene" data-pose="talk" data-ax="0.87" data-ah="0.56" data-nav="2">
+    <div class="col wide">
+      <div class="eyebrow rv">01 · COMMUNICATION — 신규 문의 회신</div>
+      <h2 class="rv"><span class="ko">7,303건의 회신, 망설이는 이유별로<br>안내해 예약 전환율 5% → 7%</span></h2>
+      <div class="grid2 rv">
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-phone"/></svg></span><b>회신 스크립트 재구성</b><em>신뢰</em></div>
+          <p>광고 전화로 오인해 끊는 사례가 많아 첫마디 순서를 바꿨습니다.</p>
+          <div class="steps"><span>이름 확인</span><span>문의 경로 안내</span><span>1분 통화 양해</span><span>가장 빠른 상담 일정 제안</span></div></div>
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-filter"/></svg></span><b>미확정 사유 분류 · 맞춤 안내</b><em>데이터</em></div>
+          <ul class="tags">
+            <li><em class="tg">타지점 희망</em>편의가 우선이면 가까운 지점, 언어교환을 원하면 외국인 최다 신촌점 추천</li>
+            <li><em class="tg">사정상 거절</em>나이 · 영어 실력 부담엔 레벨테스트 후 팀 배정, 20~80대 회원 안내</li>
+            <li><em class="tg">허수</em>허수 비중이 높은 광고를 매니저님께 공유해 광고 운영에 반영</li>
+          </ul></div>
       </div>
-      <div class="card rv">
-        <ul class="list">
-          <li><span>워크인까지 고려한 <b>예상 인원으로 물품·예산 산정</b></span></li>
-          <li><span>체크인 · 식음 · 게임 역할 분담, <b>45분 단위 교대표</b> 공지</span></li>
-          <li><span>언어 확대 시 예약을 <b>사전 확인 방식</b>으로 바꾸고 구글 캘린더로 중복·초과 점검</span></li>
-        </ul>
+      <div class="kpis four rv">
+        <div><span class="ib"><svg class="i"><use href="#i-send"/></svg></span><b>7,303건</b><small>2년 누적 신규 문의 회신</small></div>
+        <div><span class="ib"><svg class="i"><use href="#i-chart"/></svg></span><b>2.3배</b><small>회신량 1년차 2,241 → 2년차 5,062</small></div>
+        <div><span class="ib"><svg class="i"><use href="#i-check"/></svg></span><b>5% → 7%</b><small>상담 예약 전환율 (1년차 지점 평균 4%)</small></div>
+        <div><span class="ib"><svg class="i"><use href="#i-award"/></svg></span><b>No.1</b><small>2026 상반기 조교 중 최다 회신 · 최고 전환율</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 OPERATION A -->
+  <section class="scene" data-pose="smile" data-ax="0.87" data-ah="0.58" data-nav="4">
+    <div class="col wide">
+      <div class="eyebrow rv">02 · OPERATION — 지점 행사 4회</div>
+      <h2 class="rv"><span class="ko">업무 범위 밖의 행사를 직접 제안해<br>참여 인원 66.7% 증가</span></h2>
+      <div class="star rv">
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-eye"/></svg></span><b>상황</b></div><p>식음료 · 스몰토크 중심이라 <b>기존 팀 멤버끼리만 교류</b>, 홍보물은 범용 템플릿</p></div>
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-spark"/></svg></span><b>기획</b></div><p>매니저님께 참여형 네트워킹을 <b>직접 제안</b>하고 동료와 공동 호스트</p></div>
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-layers"/></svg></span><b>실행</b></div><p>같은 그림 카드 미션 → 미니게임 → 응모권, 마스코트 '코코' 시리즈 포스터</p></div>
+        <div class="ic dark"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-star"/></svg></span><b>결과</b></div><p><b>90 → 150명</b>, 설 연휴 직전에도 80명, 회원 지인의 신규 등록</p></div>
+      </div>
+      <div class="split rv">
+        <div class="card">
+          <div class="bars">
+            <div class="r"><span>1회차</span><span class="t"><i style="--w:60%"></i></span><span class="v">90</span></div>
+            <div class="r"><span>2회차</span><span class="t"><i style="--w:73%"></i></span><span class="v">110</span></div>
+            <div class="r hi"><span>3회차</span><span class="t"><i style="--w:100%"></i></span><span class="v">150</span></div>
+            <div class="r"><span>4회차*</span><span class="t"><i style="--w:53%"></i></span><span class="v">80</span></div>
+          </div>
+          <p class="note">참석 인원(명) · *설 연휴 직전 비수기</p>
+        </div>
+        <div class="card">
+          <ul class="ilist">
+            <li><svg class="i"><use href="#i-users"/></svg><span>워크인까지 고려한 <b>예상 인원으로 물품 · 예산 산정</b></span></li>
+            <li><svg class="i"><use href="#i-clock"/></svg><span>체크인 · 식음 · 게임 역할 분담, <b>45분 단위 교대표</b> 공지</span></li>
+            <li><svg class="i"><use href="#i-doc"/></svg><span>품목 · 링크 · 비용을 <b>구글 시트로 추적</b>하고 행사 후 정산</span></li>
+            <li><svg class="i"><use href="#i-spark"/></svg><span>생성형 AI로 <b>스태프 시간표 · 물품량</b> 초안 작성</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 OPERATION B -->
+  <section class="scene" data-pose="talk" data-ax="0.87" data-ah="0.58" data-nav="4">
+    <div class="col wide">
+      <div class="eyebrow rv">02 · OPERATION — 예약 운영 개선</div>
+      <h2 class="rv"><span class="ko">일정이 복잡해져도<br>혼선 없는 운영 체계</span></h2>
+      <p class="lead rv">2025년 11월 일본어 · 중국어 스터디가 추가되며 언어별 상담 시간과 정원이 달라졌습니다. 교육 일정이 바뀌는 상황에서도 참석자 안내가 흔들리지 않도록 기준을 먼저 정리했습니다.</p>
+      <div class="flow4 rv">
+        <div><span class="ib"><svg class="i"><use href="#i-globe"/></svg></span><b>01 변화</b><p>영어 단일 → 영·일·중 3개 언어, 언어별 상담 시간 · 정원 상이</p></div>
+        <div><span class="ib"><svg class="i"><use href="#i-x"/></svg></span><b>02 위험</b><p>네이버 예약이 영어 기준으로 자동 확정돼 중복 · 초과 예약 가능</p></div>
+        <div><span class="ib"><svg class="i"><use href="#i-filter"/></svg></span><b>03 개선</b><p>매니저님과 협의해 사전 확인 방식으로 전환, 구글 캘린더로 중복 · 초과 점검</p></div>
+        <div class="ok"><span class="ib"><svg class="i"><use href="#i-check"/></svg></span><b>04 결과</b><p>언어 확대 이후에도 예약 혼선 없이 운영</p></div>
+      </div>
+      <div class="grid2 rv">
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-doc"/></svg></span><b>공용 안내 템플릿</b></div><p>언어별 상담 가능 시간대 · 수용 인원을 Google Docs 템플릿으로 정리해 조교 전원이 같은 기준으로 안내</p></div>
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-check"/></svg></span><b>업무 체크리스트</b></div><p>매니저님 의견을 반영해 조교 업무 체크리스트를 함께 만들어 누락 방지</p></div>
       </div>
     </div>
   </section>
 
   <!-- 4 ON SITE GALLERY -->
-  <section class="scene gal" data-pose="wave" data-ax="0.12" data-ah="0.46" data-noscrim>
+  <section class="scene gal" data-nav="6" data-pose="wave" data-ax="0.12" data-ah="0.46" data-noscrim>
     <div class="gal-head rv">
       <div class="eyebrow">ON SITE · 행사 현장 &amp; 홍보물</div>
       <h2><span class="ko">직접 기획하고, 직접 만든 현장</span></h2>
@@ -372,21 +521,21 @@ p.lead b{color:var(--ink);font-weight:800}
   </section>
 
   <!-- 4 ADAPTABILITY -->
-  <section class="scene" data-pose="talk" data-ax="0.9" data-ah="0.6">
-    <div class="col">
-      <div class="eyebrow rv">03 · ADAPTABILITY</div>
+  <section class="scene" data-pose="talk" data-ax="0.91" data-ah="0.56" data-nav="7">
+    <div class="col wide">
+      <div class="eyebrow rv">03 · ADAPTABILITY — 빠른 업무 습득</div>
       <h2 class="rv"><span class="ko">낯선 툴도 빠르게 익혀<br>결과물로 완성합니다</span></h2>
-      <div class="flow rv">
-        <div><b>STEP 1</b>미국 교육 스타트업 인턴십, 미리캔버스로 자료 제작 시작</div>
-        <div class="arr">→</div>
-        <div><b>STEP 2</b>현지 상사 권유로 미국에서 더 널리 쓰는 <strong>Visme</strong>를 단기간에 습득</div>
-        <div class="arr">→</div>
-        <div class="end"><b>RESULT</b>흩어진 프로그램 정보를 영문 브로슈어 2종으로 완성</div>
+      <p class="lead rv">미국 교육 스타트업 Educanspire에서 원격 마케팅 인턴(2022.01–02)으로 일하며, 현지에서 쓰는 툴을 단기간에 익혀 영문 홍보 자료를 완성했습니다.</p>
+      <div class="flow4 rv">
+        <div><span class="ib"><svg class="i"><use href="#i-doc"/></svg></span><b>01 원자료</b><p>텍스트로 빼곡하고 항목이 흩어진 구글 시트</p></div>
+        <div><span class="ib"><svg class="i"><use href="#i-brush"/></svg></span><b>02 시작</b><p>익숙한 미리캔버스로 초안 제작</p></div>
+        <div><span class="ib"><svg class="i"><use href="#i-repeat"/></svg></span><b>03 전환</b><p>상사가 미국에서 더 널리 쓰는 <b>Visme</b>를 권하자 단기간에 습득</p></div>
+        <div class="ok"><span class="ib"><svg class="i"><use href="#i-layers"/></svg></span><b>04 결과</b><p>프로그램 구분 · 디자인 · 폰트 · 색상을 통일한 영문 자료 2종 (23p · 17p)</p></div>
       </div>
-      <p class="lead rv">준오 아카데미에서도 사내 시스템과 업무 도구를 빠르게 익혀, 기존 PPT 자료를 교육 목적에 맞게 정확히 수정하겠습니다.</p>
       <div class="chips rv">
         <span class="chip dark">Visme</span><span class="chip dark">Canva</span><span class="chip">생성형 AI</span><span class="chip">PowerPoint</span><span class="chip">Google Sheets · Docs · Calendar</span><span class="chip">네이버 예약</span>
       </div>
+      <p class="lead rv" style="font-size:16px">준오 아카데미에서도 사내 시스템과 업무 도구를 빠르게 익혀, <b>기존 PPT 자료를 교육 목적에 맞게 정확히 수정</b>하겠습니다.</p>
     </div>
     <div class="book rv" data-gallery="brochure" title="브로슈어 넘겨보기">
       <figure class="pg g1"><img src="../assets/brochure/p-05.jpg" alt="" loading="lazy"></figure>
@@ -397,7 +546,7 @@ p.lead b{color:var(--ink);font-weight:800}
   </section>
 
   <!-- 5 CONTACT -->
-  <section class="scene" data-pose="bow" data-ax="0.72" data-ah="0.62">
+  <section class="scene" data-pose="bow" data-nav="8" data-ax="0.72" data-ah="0.62">
     <div class="col">
       <div class="eyebrow rv">CONTACT</div>
       <h2 class="rv">So the class<br><em>can simply begin.</em><span class="ko">강사와 참석자가 교육에만<br>집중할 수 있도록 준비하겠습니다</span></h2>
@@ -413,7 +562,7 @@ p.lead b{color:var(--ink);font-weight:800}
 
 <div class="lb" id="lb" aria-hidden="true"><button class="lb-x" aria-label="닫기">✕</button><button class="lb-p" aria-label="이전">‹</button><div class="lb-in" id="lbIn"></div><button class="lb-n" aria-label="다음">›</button><span class="lb-c" id="lbC"></span></div>
 <div class="foot">
-  <div class="count"><b id="cNow">01</b><span class="bar"><i id="cBar" style="width:14%"></i></span><span id="cAll">07</span></div>
+  <div class="count"><b id="cNow">01</b><span class="bar"><i id="cBar" style="width:14%"></i></span><span id="cAll">09</span></div>
   <div class="hint"><span class="mouse"></span>SCROLL · CLICK</div>
   <button class="next" id="nextBtn" aria-label="다음 장면">NEXT<span class="c">↓</span></button>
 </div>
@@ -678,7 +827,7 @@ function setScene(i){
   mode = i===0 ? 'text' : 'dust';
   // nav
   playScene(i);
-  document.querySelectorAll('nav.quick button').forEach(b=>b.classList.toggle('on',+b.dataset.go===i));
+  const ng=+(s.dataset.nav||i); document.querySelectorAll('nav.quick button').forEach(b=>b.classList.toggle('on',+b.dataset.go===ng));
   document.getElementById('cNow').textContent=String(i+1).padStart(2,'0');
   document.getElementById('cBar').style.width=((i+1)/scenes.length*100)+'%';
   document.getElementById('nextBtn').querySelector('.c').textContent = i===scenes.length-1?'↑':'↓';
@@ -811,7 +960,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>
 document.getElementById('nextBtn').addEventListener('click',e=>{e.stopPropagation(); go(cur===scenes.length-1?0:cur+1)});
 // click anywhere (not on interactive / text cards) -> next scene
 scroller.addEventListener('click',e=>{
-  if(e.target.closest('a,button,.card,.flow,.chip,.ph,.contact,.stats,p,h2,.hp,.holo-ctl,.book,.views,.gal-head')) return;
+  if(e.target.closest('a,button,.card,.flow,.chip,.ph,.contact,.stats,p,h2,.hp,.holo-ctl,.book,.views,.gal-head,.ic,.kpis,.flow4,.star')) return;
   go(cur===scenes.length-1?0:cur+1);
 });
 addEventListener('keydown',e=>{
