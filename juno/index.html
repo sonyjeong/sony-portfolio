@@ -389,6 +389,13 @@ body.dark .ib{box-shadow:0 0 10px rgba(255,200,110,.35)}
 body.dark .simstage{border-color:rgba(255,214,150,.7);box-shadow:0 0 20px rgba(255,200,120,.3),inset 0 0 50px rgba(160,130,90,.25)}
 body.dark .tile figcaption,body.dark .hp figcaption{box-shadow:0 0 12px rgba(255,200,120,.35)}
 
+
+.prof{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+ul.pl{list-style:none;display:grid;gap:9px}
+ul.pl li b{display:block;font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+ul.pl li span{display:block;font-size:12.5px;font-weight:600;color:#5a4d3f;margin-top:1px}
+@media (max-width:900px){.prof{grid-template-columns:1fr}}
+
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   nav.quick{position:fixed;top:70px;left:16px;right:16px;overflow-x:auto;scrollbar-width:none}
@@ -478,7 +485,8 @@ body.dark .tile figcaption,body.dark .hp figcaption{box-shadow:0 0 12px rgba(255
     <button data-go="4"><b>포트폴리오 2</b><small>행사 기획 · 예약 운영</small></button>
     <button data-go="7"><b>포트폴리오 3</b><small>현장 영상 · 포스터</small></button>
     <button data-go="8"><b>포트폴리오 4</b><small>새로운 툴 습득</small></button>
-    <button data-go="9"><b>연락처</b></button>
+    <button data-go="9"><b>이력 요약</b><small>학력 · 활동 · 자격</small></button>
+    <button data-go="10"><b>연락처</b></button>
   </nav>
   <a class="apply" href="mailto:sonyjsunny@gmail.com"><i></i>교육운영 담당 지원</a>
 </header>
@@ -496,7 +504,7 @@ body.dark .tile figcaption,body.dark .hp figcaption{box-shadow:0 0 12px rgba(255
         <div class="tags"><span>EDUCATION OPERATIONS</span><span>2 YRS ON-SITE</span><span>OPIc AL</span></div>
       </div>
       <div class="enter rv">
-        <button class="btn" data-go="9">CONTACT</button>
+        <button class="btn" data-go="10">CONTACT</button>
         <button class="btn solid" data-go="1">ENTER ↓</button>
       </div>
     </div>
@@ -687,8 +695,42 @@ body.dark .tile figcaption,body.dark .hp figcaption{box-shadow:0 0 12px rgba(255
     </div>
   </section>
 
+  <!-- PROFILE SUMMARY -->
+  <section class="scene" data-pose="smile" data-ax="0.88" data-ah="0.56" data-nav="9">
+    <div class="col wide">
+      <div class="eyebrow rv">PROFILE — 이력 요약</div>
+      <h2 class="rv"><span class="ko">학력 · 경험 · 자격 한눈에 보기</span></h2>
+      <div class="prof rv">
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-school"/></svg></span><b>학력</b></div>
+          <ul class="pl">
+            <li><b>동국대학교(서울) 경제학과</b><span>2024.03 편입 – 2026.08 졸업 · 학점 4.05 / 4.5</span></li>
+            <li><b>국립강릉원주대학교 강릉캠퍼스 국제통상학과</b><span>2021.03 – 2024.02 · 학점 4.48 / 4.5</span></li>
+          </ul></div>
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-globe"/></svg></span><b>해외 · 인턴 · 교육</b></div>
+          <ul class="pl">
+            <li><b>미국에서 보낸 어린 시절 11년</b><span>메릴랜드 · 현지 초등학교 5학년 과정까지</span></li>
+            <li><b>Educanspire 원격 마케팅 인턴</b><span>미국 교육 스타트업 · 2022.01 – 02 · 수료</span></li>
+            <li><b>삼성금융아카데미 7기 수료</b><span>삼성생명 · 2025.01</span></li>
+            <li><b>UVic 집중 영어 과정 수료</b><span>캐나다 빅토리아 대학 · 2023.07 – 08</span></li>
+          </ul></div>
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-award"/></svg></span><b>수상 · 봉사</b></div>
+          <ul class="pl">
+            <li><b>교내 글로벌마케팅대회 최우수상(1위)</b><span>LINC+ 사업단 · 2021.12 · 해외 진출 전략 발표</span></li>
+            <li><b>2018 평창동계올림픽 자원봉사</b><span>강릉역 외국인 방문객 교통 · 길 안내 통역 · 32시간</span></li>
+            <li><b>강릉종합사회복지관 봉사</b><span>어르신 무료급식 지원 · 2023 · 26시간</span></li>
+          </ul></div>
+        <div class="ic"><div class="ic-h"><span class="ib"><svg class="i"><use href="#i-en"/></svg></span><b>어학 · 자격</b></div>
+          <ul class="pl">
+            <li><b>OPIc AL</b><span>2026.09 · 최고 등급</span></li>
+            <li><b>SQLD (SQL 개발자)</b><span>2026.06</span></li>
+            <li><b>TESAT 3급</b><span>경제이해력검증시험</span></li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
   <!-- 5 CONTACT -->
-  <section class="scene" data-pose="bow" data-nav="9" data-ax="0.72" data-ah="0.62">
+  <section class="scene" data-pose="bow" data-nav="10" data-ax="0.72" data-ah="0.62">
     <div class="col">
       <div class="eyebrow rv">CONTACT</div>
       <h2 class="rv">So the class<br><em>can simply begin.</em><span class="ko">강사와 참석자가 교육에만<br>집중할 수 있도록 준비하겠습니다</span></h2>
@@ -697,14 +739,13 @@ body.dark .tile figcaption,body.dark .hp figcaption{box-shadow:0 0 12px rgba(255
         <a href="mailto:sonyjsunny@gmail.com">sonyjsunny@gmail.com<span>EMAIL</span></a>
         <a href="#" data-go="0">처음으로 돌아가기<span>BACK TO TOP ↑</span></a>
       </div>
-      <div class="chips rv"><span class="chip">동국대학교 경제학과</span><span class="chip">OPIc AL (2026.09)</span><span class="chip">SQLD (2026.06)</span></div>
     </div>
   </section>
 </main>
 
 <div class="lb" id="lb" aria-hidden="true"><button class="lb-x" aria-label="닫기">✕</button><button class="lb-p" aria-label="이전">‹</button><div class="lb-in" id="lbIn"></div><button class="lb-n" aria-label="다음">›</button><span class="lb-c" id="lbC"></span></div>
 <div class="foot">
-  <div class="count"><b id="cNow">01</b><span class="bar"><i id="cBar" style="width:14%"></i></span><span id="cAll">10</span></div>
+  <div class="count"><b id="cNow">01</b><span class="bar"><i id="cBar" style="width:14%"></i></span><span id="cAll">11</span></div>
   <div class="hint"><span class="mouse"></span>SCROLL · CLICK</div>
   <button class="next" id="nextBtn" aria-label="다음 장면">NEXT<span class="c">↓</span></button>
 </div>
@@ -1278,7 +1319,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>
 document.getElementById('nextBtn').addEventListener('click',e=>{e.stopPropagation(); go(cur===scenes.length-1?0:cur+1)});
 // click anywhere (not on interactive / text cards) -> next scene
 scroller.addEventListener('click',e=>{
-  if(e.target.closest('a,button,.card,.flow,.chip,.ph,.contact,.stats,p,h2,.hp,.holo-ctl,.book,.views,.gal-head,.ic,.kpis,.flow4,.star,.screen,.simstage,.simbar,.pillars')) return;
+  if(e.target.closest('a,button,.card,.flow,.chip,.ph,.contact,.stats,p,h2,.hp,.holo-ctl,.book,.views,.gal-head,.ic,.kpis,.flow4,.star,.screen,.simstage,.simbar,.pillars,.prof')) return;
   go(cur===scenes.length-1?0:cur+1);
 });
 addEventListener('keydown',e=>{
