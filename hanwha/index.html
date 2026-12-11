@@ -512,6 +512,47 @@ header .apply,header .brand{white-space:nowrap}
 @media (max-height:760px){.cover .welcome{width:clamp(150px,11vw,190px)!important}}
 .cover .tags span{font-weight:800!important;background:rgba(16,8,34,.62)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff!important}
 @media (max-width:900px){.cover .welcome{display:none}}
+
+/* ===== night-glass cards: translucent orange × purple, matching the city ===== */
+body.dark .ic,body.dark .kpis>div,body.dark .card,body.dark .flow4>div,body.dark .flow>div,body.dark .jr,body.dark .simbar button{
+  background:linear-gradient(155deg,rgba(255,140,70,.17),rgba(130,90,220,.10) 70%),rgba(22,14,40,.52)!important;
+  border:1px solid rgba(255,165,105,.42)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,220,190,.18),0 0 18px rgba(255,120,50,.10),0 24px 40px -26px rgba(0,0,0,.7)}
+body.dark .vit .cl-in{background:linear-gradient(160deg,rgba(255,140,70,.12),rgba(120,80,210,.10) 60%),rgba(18,12,34,.62)!important;
+  border:1px solid rgba(255,165,105,.5)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 26px rgba(255,130,60,.22),inset 0 1px 0 rgba(255,220,190,.2),0 50px 90px -30px rgba(0,0,0,.8)}
+body.dark .vit .cl-in h2,body.dark .vit .cl-in h2 .ko{color:#fff6ef}
+body.dark .vit .cl-in h2 b{color:#ffb27a;text-shadow:0 0 18px rgba(255,130,60,.55)}
+body.dark .vit .cl-in .eyebrow{color:#ffb27a}body.dark .vit .cl-in .eyebrow:before{background:#ffb27a}
+body.dark .vit .cl-in .lead{color:rgba(246,236,228,.86)}
+/* text inside */
+body.dark .ic-h b,body.dark .kpis b,body.dark .flow4 b,body.dark .jq,body.dark .ic p b,body.dark .ilist b,body.dark .bars .r,body.dark .bars .v{color:#fff6ef!important}
+body.dark .ic p,body.dark .kpis small,body.dark .flow4 p,body.dark .ja,body.dark ul.tags li,body.dark .ilist li,body.dark .note,body.dark .flow>div{color:rgba(246,236,228,.84)!important}
+body.dark .ja:before,body.dark .flow4>div:not(:last-child):after,body.dark .ilist li .i{color:#ffb27a!important}
+body.dark .ic-h em{color:#ffcfa6;border-color:rgba(255,170,110,.5)}
+body.dark .tg{background:rgba(255,122,46,.75);color:#fff}
+body.dark .steps span{background:rgba(255,255,255,.08);color:#fff6ef}
+body.dark .steps span:before{background:#ff7a2e;color:#fff}
+body.dark .ib{background:rgba(255,122,46,.2);color:#ffb27a;border:1px solid rgba(255,170,110,.45);box-shadow:0 0 12px rgba(255,122,46,.25)}
+body.dark .bars .t{background:rgba(255,255,255,.1)}
+/* highlighted card (result / outcome) */
+body.dark .ic.dark,body.dark .flow4 .ok{background:linear-gradient(155deg,rgba(255,122,46,.62),rgba(200,80,60,.38))!important;border-color:rgba(255,190,140,.8)!important;box-shadow:0 0 26px rgba(255,122,46,.4),inset 0 1px 0 rgba(255,230,200,.35)!important}
+body.dark .ic.dark .ib,body.dark .flow4 .ok .ib{background:#fff;color:#ff7a2e;border-color:#fff}
+body.dark .ic.dark p,body.dark .ic.dark p b,body.dark .ic.dark .ic-h b,body.dark .flow4 .ok b,body.dark .flow4 .ok p{color:#fff!important}
+/* simulation stage */
+body.dark .simstage{background:radial-gradient(ellipse at 45% 50%,rgba(255,140,70,.16),rgba(22,14,40,.55) 70%)!important;border:1px solid rgba(255,165,105,.42)!important;box-shadow:inset 0 0 50px rgba(120,80,210,.25);backdrop-filter:blur(14px)}
+body.dark .zone{border-color:rgba(255,180,130,.4)}body.dark .zone b{color:#ffb27a}
+body.dark .ticket b{color:#ffb27a}body.dark .ticket span{color:rgba(246,236,228,.8)}
+body.dark .simbar button.on{background:#ff7a2e!important;color:#fff!important;border-color:#ff7a2e!important}
+
+body.dark ul.pl li b{color:#fff6ef}
+body.dark ul.pl li span{color:rgba(246,236,228,.72)}
+body.dark .vc{background:linear-gradient(155deg,rgba(255,140,70,.18),rgba(130,90,220,.12) 70%),rgba(22,14,40,.58);color:#fff6ef;border-color:rgba(255,165,105,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body.dark .vc .i{color:#ffb27a}
+body.dark .vc.y{background:linear-gradient(155deg,rgba(255,122,46,.62),rgba(200,80,60,.4));color:#fff;border-color:rgba(255,190,140,.85)}
+body.dark .vc.y .i{color:#fff}
+.proofs{flex-wrap:wrap;gap:7px}
+.pf{width:68px;flex:none}.pf img{width:68px;height:50px}
+.pf figcaption{font-size:10.5px}
 </style>
 </head>
 <body class="dark">
