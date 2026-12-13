@@ -238,7 +238,7 @@ function frame() {
 addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   U.uPix.value = DPR * innerHeight * .5; U.uHero.value.copy(heroOffset());
-  sizeFloor();
+  sizeFloor(); fitScenes(); ScrollTrigger.refresh();
 });
 
 
@@ -565,12 +565,104 @@ function coverflow() {
   gsap.from(el, { y: 160, opacity: 0, rotateX: 40, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
 }
 
+let lbList = [], lbI = 0;
 function lightbox() {
-  const lb = document.getElementById('lb'), img = lb.querySelector('img');
+  const lb = document.getElementById('lb'), img = lb.querySelector('img'), cnt = document.getElementById('lbC');
+  const show = () => { img.src = lbList[lbI]; cnt.textContent = lbList.length > 1 ? `${lbI + 1} / ${lbList.length}` : ''; };
+  const open = (list, i, alt) => { lbList = list; lbI = i; img.alt = alt || ''; lb.classList.toggle('multi', list.length > 1); show(); lb.classList.add('on'); lenis.stop(); };
   const close = () => { lb.classList.remove('on'); lenis.start(); };
-  document.querySelectorAll('[data-zoom]').forEach(f => f.addEventListener('click', () => { img.src = f.dataset.zoom; img.alt = f.querySelector('img').alt; lb.classList.add('on'); lenis.stop(); }));
+  const step = d => { lbI = (lbI + d + lbList.length) % lbList.length; show(); };
+  document.querySelectorAll('[data-zoom]').forEach(f => f.addEventListener('click', () => open([f.dataset.zoom], 0, f.querySelector('img').alt)));
+  const BOOK = Array.from({ length: 23 }, (_, i) => `../assets/brochure/p-${String(i + 1).padStart(2, '0')}.jpg`);
+  document.getElementById('book').addEventListener('click', () => open(BOOK, 0, 'Visme 영문 브로슈어'));
+  document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); step(-1); });
+  document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); step(1); });
   lb.addEventListener('click', close);
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight' && lbList.length > 1) step(1); if (e.key === 'ArrowLeft' && lbList.length > 1) step(-1); });
+}
+
+/* ================= Guest Connect Mission simulation ================= */
+function guestSim() {
+  const sim = document.getElementById('sim'), bar = document.getElementById('simbar'), cap = document.getElementById('simCap'), icoEl = document.getElementById('simIco'), tix = document.getElementById('tix'), linesEl = document.getElementById('simLines');
+  const SUITS = ['♠', '♥', '♦', '♣', '★', '●'], guests = [];
+  for (let i = 0; i < 12; i++) { const g = document.createElement('div'); g.className = 'guest'; g.textContent = '?'; sim.appendChild(g); guests.push(g); }
+  const r0 = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const I = { card: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M12 8l2 3-2 3-2-3z"/>', users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.3 2.4 3.5 5.5"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', repeat: '<path d="M4 9a7 7 0 0 1 12-3l2 2M20 15a7 7 0 0 1-12 3l-2-2M18 4v4h-4M6 20v-4h4"/>' };
+  const STEPS = [
+    { i: 'card', n: '입장', c: '입장할 때 회차 테마 그림 카드를 한 장씩 받습니다.' },
+    { i: 'users', n: '행사 플로어', c: '처음 만난 사람들 사이에서 같은 그림 카드를 가진 짝을 찾아 말을 겁니다.' },
+    { i: 'heart', n: '짝 인증', c: '같은 그림끼리 짝이 되면 함께 미니게임 존으로 이동합니다.' },
+    { i: 'star', n: '미니게임', c: '사격·링 던지기를 통과하면 스태프가 인증하고 응모권을 줍니다.' },
+    { i: 'repeat', n: '재참여', c: '같은 그림 카드를 여러 장 나눠, 새 파트너를 계속 찾으며 교류합니다. 참여할수록 당첨 확률이 올라갑니다.' }];
+  STEPS.forEach((st, k) => { const b = document.createElement('button'); b.innerHTML = `<i>0${k + 1}</i>${st.n}`; b.onclick = () => { lock = performance.now(); go(k); }; bar.appendChild(b); });
+  let cur = -1, lock = 0, tn = 0, visible = false;
+  function go(k) {
+    if (k === cur) return; cur = k;
+    [...bar.children].forEach((b, j) => b.classList.toggle('on', j === k));
+    cap.textContent = STEPS[k].c; icoEl.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[STEPS[k].i]}</svg>`;
+    ['zEnt', 'zFloor', 'zGame', 'zDraw'].forEach((z, j) => document.getElementById(z).classList.toggle('on', [[0], [1, 2], [2], [3], [1, 3]][k].includes(j)));
+    const shuffle = k === 4; let lines = '';
+    guests.forEach((g, i) => {
+      let x, y; const p = shuffle ? ((i + 3) % 6) : (i % 6), m = i < 6 ? 0 : 1;
+      g.className = 'guest s' + (k === 0 ? 'x' : p) + (k === 3 ? ' ok' : ''); g.textContent = k === 0 ? '?' : SUITS[p];
+      if (k === 0) { x = 7 + (i % 2) * 7; y = 14 + Math.floor(i / 2) * 14; }
+      else if (k === 1) { x = 26 + r0(i + 1) * 36; y = 16 + r0(i + 7) * 72; }
+      else if (k === 2 || k === 4) { const c = p % 3, r = Math.floor(p / 3); x = 30 + c * 13 + (m ? 4 : -4); y = 30 + r * 40; }
+      else { const c = p % 3, r = Math.floor(p / 3); x = 73 + c * 8.5; y = (r ? 36 : 20) + (m ? 6 : 0); }
+      g.style.left = x + '%'; g.style.top = y + '%'; g.dataset.x = x; g.dataset.y = y;
+    });
+    if (k >= 2) for (let q = 0; q < 6; q++) {
+      const a = guests.find((g, i) => (shuffle ? ((i + 3) % 6) : (i % 6)) === q && i < 6), b = guests.find((g, i) => (shuffle ? ((i + 3) % 6) : (i % 6)) === q && i >= 6);
+      lines += `<line x1="${a.dataset.x}" y1="${a.dataset.y}" x2="${b.dataset.x}" y2="${b.dataset.y}" stroke="#5ED3FF" stroke-width="2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" opacity=".85"/>`;
+    }
+    linesEl.innerHTML = ''; if (k >= 2) setTimeout(() => { if (cur === k) linesEl.innerHTML = lines; }, 900);
+    const target = k < 3 ? 0 : k === 3 ? 12 : 24, o = { v: tn };
+    gsap.to(o, { v: target, duration: .9, onUpdate: () => { tn = Math.round(o.v); tix.textContent = tn; } });
+  }
+  go(0);
+  new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting), { threshold: .4 }).observe(sim);
+  setInterval(() => { if (visible && performance.now() - lock > 6000) go((cur + 1) % 5); }, 2600);
+}
+
+/* ================= One scene per scroll (desktop) + fit each scene to the screen ================= */
+const sceneTops = () => [0, document.getElementById('intro'), ...document.querySelectorAll('.blk'), document.getElementById('contact')]
+  .map(el => el === 0 ? 0 : el.getBoundingClientRect().top + scrollY).sort((a, b) => a - b);
+function fitScenes() {
+  if (isMobile) return;
+  document.querySelectorAll('.blk').forEach(b => {
+    b.style.zoom = ''; b.style.minHeight = '';
+    const prev = b.style.minHeight; b.style.minHeight = '0'; const h = b.offsetHeight; b.style.minHeight = prev;
+    const z = Math.max(.72, Math.min(1, (innerHeight - 4) / h));
+    if (z < 1) { b.style.zoom = z.toFixed(3); b.style.minHeight = (100 / z).toFixed(2) + 'svh'; }
+  });
+}
+function fullpage() {
+  if (isMobile || reduce) return;
+  let busy = false, quietUntil = 0, lastT = 0;
+  const go = dir => {
+    const y = lenis.scroll ?? scrollY, list = sceneTops();
+    const t = dir > 0 ? list.find(a => a > y + 8) : [...list].reverse().find(a => a < y - 8);
+    if (t === undefined) return;
+    busy = true;
+    const dist = Math.abs(t - y) / innerHeight, dur = Math.min(1.7, .85 + dist * .3);
+    lenis.scrollTo(t, { duration: dur, lock: true, force: true, onComplete: () => { busy = false; quietUntil = performance.now() + 380; } });
+  };
+  addEventListener('wheel', e => {
+    if (document.getElementById('lb').classList.contains('on')) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;          // leave sideways scrolling (proof strip) alone
+    e.preventDefault(); e.stopImmediatePropagation();
+    const now = performance.now(), gap = now - lastT; lastT = now;
+    if (busy) return;
+    if (now < quietUntil && gap < 120) { quietUntil = now + 120; return; }   // swallow trackpad inertia
+    if (Math.abs(e.deltaY) < 6) return;
+    go(Math.sign(e.deltaY));
+  }, { passive: false, capture: true });
+  addEventListener('keydown', e => {
+    if (document.getElementById('lb').classList.contains('on')) return;
+    if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); if (!busy) go(1); }
+    if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); if (!busy) go(-1); }
+  });
 }
 
 function videos() {
@@ -582,8 +674,7 @@ function videos() {
 /* ================= Next-scene button ================= */
 function nextBtn() {
   const btn = document.getElementById('nextBtn'), t = document.getElementById('nextT'), c = document.getElementById('nextC');
-  const anchors = () => [document.getElementById('intro'), ...document.querySelectorAll('.blk'), document.getElementById('contact')]
-    .map(el => el.getBoundingClientRect().top + scrollY).sort((a, b) => a - b);
+  const anchors = sceneTops;
   const nextY = () => { const y = (lenis.scroll ?? scrollY) + 24; return anchors().find(a => a > y); };
   btn.addEventListener('click', () => { const y = nextY(); lenis.scrollTo(y === undefined ? 0 : y, { duration: 1.1 }); });
   lenis.on('scroll', () => { const end = nextY() === undefined; t.textContent = end ? 'TOP' : 'NEXT'; c.textContent = end ? '↑' : '↓'; });
@@ -592,7 +683,7 @@ function nextBtn() {
 const vt = document.getElementById('vtrack'); vt.innerHTML += vt.innerHTML;
 
 function start() {
-  guide(); ops(); coverflow(); lightbox(); videos(); reveals(); nextBtn();
+  fitScenes(); guide(); ops(); coverflow(); lightbox(); guestSim(); videos(); reveals(); nextBtn(); fullpage();
   ScrollTrigger.addEventListener('refresh', measure);
   ScrollTrigger.refresh(); measure();
   requestAnimationFrame(frame);
