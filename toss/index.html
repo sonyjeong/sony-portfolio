@@ -527,6 +527,45 @@ body.on-blue .next{color:#1534C8}body.on-blue .next .c{border-color:rgba(31,69,2
 .pc.c-violet{--rgb:60,72,210;--rgb2:150,160,255;--tint:.55}
 .pc.c-teal{--rgb:170,200,255;--rgb2:240,246,255;--tint:.12}
 
+/* ---------- operations scene: solid white / blue boxes for readability ---------- */
+.ops2 .flow4 .f{background:#fff;color:#191F28;border:0;box-shadow:0 24px 50px -24px rgba(0,10,60,.8),0 0 0 1px rgba(255,255,255,.6);animation:none}
+.ops2 .flow4 .f::before{display:none}
+.ops2 .flow4 .f p{color:#4E5968;font-size:13.8px}
+.ops2 .flow4 .f b{color:#191F28}
+.ops2 .flow4 .w2{box-shadow:0 24px 50px -24px rgba(0,10,60,.8),inset 0 0 0 2px #F04452}
+.ops2 .flow4 .w2 b{color:#E42939}
+.ops2 .flow4 .b1{background:linear-gradient(150deg,#3182F6,#1B64DA);color:#fff}
+.ops2 .flow4 .b2{background:linear-gradient(150deg,#1B3FD8,#0E2AA8);color:#fff;box-shadow:0 0 0 2px #7FB2FF,0 24px 60px -20px rgba(49,130,246,.9)}
+.ops2 .flow4 .b1 b,.ops2 .flow4 .b2 b{color:#fff}.ops2 .flow4 .b1 p,.ops2 .flow4 .b2 p{color:#E3EEFF}
+.ops2 .nic{background:#EAF2FF;box-shadow:none}
+.ops2 .nic svg{transform-origin:50% 50%}
+.ops2 .nic svg{stroke:#1B64DA;filter:none}
+.ops2 .w2 .nic{background:#FFEEF0}.ops2 .w2 .nic svg{stroke:#E42939}
+.ops2 .b1 .nic,.ops2 .b2 .nic{background:rgba(255,255,255,.2)}.ops2 .b1 .nic svg,.ops2 .b2 .nic svg{stroke:#fff}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mini span{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;background:#F2F4F6;color:#4E5968}
+.mini .nw{background:#E8F3FF;color:#1B64DA;animation:pop 2.4s ease-in-out infinite}.mini .nw+.nw{animation-delay:.4s}
+.mini .bk{background:#F2F4F6}.mini .bk.x{background:#FFEEF0;color:#E42939;animation:shake 2.6s ease-in-out infinite}
+.mini .tg{background:rgba(255,255,255,.2);color:#fff}.mini .tg s{opacity:.7}
+.mini .okc{background:rgba(255,255,255,.18);color:#fff}.mini .okc::after{content:" ✓";color:#9CE3FF}
+@keyframes pop{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.15)}}
+@keyframes shake{0%,80%,100%{transform:translateX(0)}84%{transform:translateX(-3px)}88%{transform:translateX(3px)}92%{transform:translateX(-2px)}}
+/* icon motion */
+.ops2 .w1 .nic svg{animation:swapx 2.4s ease-in-out infinite}
+.ops2 .w2 .nic svg{animation:pulseW 1.8s ease-in-out infinite}
+.ops2 .b1 .nic svg{animation:spin 6s linear infinite}
+.ops2 .b2 .nic svg path{stroke-dasharray:20;stroke-dashoffset:20;animation:draw 2.8s ease-in-out infinite}
+@keyframes swapx{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes pulseW{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes draw{0%{stroke-dashoffset:20}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:20}}
+/* flowing arrows between steps */
+.ops2 .flow4 .f:not(:last-child)::after{content:"";right:-14px;width:14px;height:2px;background:linear-gradient(90deg,transparent,#9CC8FF);text-shadow:none}
+.ops2 .flow4 .f:not(:last-child) i.flowdot{display:none}
+.ops2 .grid2 .g{background:#fff;color:#191F28;border:0;box-shadow:0 24px 50px -24px rgba(0,10,60,.8)}
+.ops2 .grid2 .g b{color:#191F28}.ops2 .grid2 .g p{color:#4E5968}
+.ops2 .grid2 .g:last-child{background:linear-gradient(150deg,#E8F3FF,#FFFFFF)}
+.ops2 .tie{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(49,130,246,.18);border:1px solid rgba(120,170,255,.45);color:#DCEBFF;text-shadow:none}
+
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .top nav{display:none}
@@ -770,19 +809,19 @@ body.on-blue .next{color:#1534C8}body.on-blue .next .c{border-color:rgba(31,69,2
     </div>
 
    </div>
-   <div class="blk">
+   <div class="blk ops2">
     <div class="eyebrow" data-r="up">Operations — 3개 언어 예약 운영</div>
     <h2 class="ttl" data-r="mask">운영 방식이 바뀌어도,<br><b>예약 혼선 없이</b></h2>
     <p class="desc" data-r="up">2025년 11월 일본어·중국어 스터디가 신설되며 언어별 상담 시간과 정원이 달라졌습니다. 매니저와 기준을 먼저 정하고, 모든 조교가 같은 기준으로 안내했습니다.</p>
-    <div class="flow4" data-r="up">
-      <div class="f holo"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></i><b>01 변화</b><p>영어 단일 → 영·일·중 3개 언어, 언어별 상담 시간·정원 상이</p></div>
-      <div class="f holo red"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.2"/></svg></i><b>02 위험</b><p>네이버 예약이 영어 기준으로 자동 확정돼 중복·초과 예약 가능</p></div>
-      <div class="f holo"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></i><b>03 개선</b><p>매니저와 협의해 사전 확인 방식으로 전환, Google Calendar로 중복·초과 점검</p></div>
-      <div class="f holo ok"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg></i><b>04 결과</b><p>3개 언어 상담 예약을 중복·초과 없이 운영</p></div>
+    <div class="flow4 lit" data-r="up">
+      <div class="f w1"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></i><b>01 변화</b><p>영어 단일 → 영·일·중 3개 언어, 언어별 상담 시간·정원 상이</p><div class="mini"><span>EN</span><span class="nw">JP</span><span class="nw">CN</span></div></div>
+      <div class="f w2"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.2"/></svg></i><b>02 위험</b><p>네이버 예약이 영어 기준으로 자동 확정돼 중복·초과 예약 가능</p><div class="mini"><span class="bk">EN 19:00 확정</span><span class="bk x">JP 19:00 중복</span></div></div>
+      <div class="f b1"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></i><b>03 개선</b><p>매니저와 협의해 사전 확인 방식으로 전환, Google Calendar로 중복·초과 점검</p><div class="mini"><span class="tg"><s>자동 확정</s> → 사전 확인</span></div></div>
+      <div class="f b2"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg></i><b>04 결과</b><p>3개 언어 상담 예약을 중복·초과 없이 운영</p><div class="mini"><span class="okc">EN</span><span class="okc">JP</span><span class="okc">CN</span></div></div>
     </div>
     <div class="grid2" data-r="up">
-      <div class="g holo"><div class="gh"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></svg></i><b>표준 안내 문자 점검</b></div><p>언어별 상담 가능 시간을 안내하는 한글 표준 문자 템플릿을 수시로 점검해, 조교 누구나 같은 기준으로 안내</p></div>
-      <div class="g holo"><div class="gh"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></i><b>업무 체크리스트</b></div><p>매니저 의견을 반영해 조교 업무 체크리스트를 함께 만들어 누락 방지</p></div>
+      <div class="g"><div class="gh"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></svg></i><b>표준 안내 문자 점검</b></div><p>언어별 상담 가능 시간을 안내하는 한글 표준 문자 템플릿을 수시로 점검해, 조교 누구나 같은 기준으로 안내</p></div>
+      <div class="g"><div class="gh"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></i><b>업무 체크리스트</b></div><p>제 의견이 조교 업무 체크리스트에 반영되어, 문의 회신 업무에서 놓치기 쉬운 항목이 빠지지 않도록 보완</p></div>
     </div>
     <p class="tie" data-r="up">→ 인터뷰 운영에서도 리서처·참가자 일정이 바뀌면 기준부터 맞추고, 같은 기준으로 안내하겠습니다.</p>
    </div>
