@@ -32,46 +32,39 @@ const shapes = Array.from({ length: 8 }, () => new Float32Array(N * 3));
 const set = (s, i, x, y, z) => { s[i * 3] = x; s[i * 3 + 1] = y; s[i * 3 + 2] = z; };
 const onSphere = r => { const u = rnd(-1, 1), t = rnd(0, Math.PI * 2), q = Math.sqrt(1 - u * u); return [r * q * Math.cos(t), r * u, r * q * Math.sin(t)]; };
 
-/* 0 · the word, written in dots (rebuilt on resize) */
-const TEXT = { cx: 0, cy: 0, hw: 3 };
+/* 0 · loose dust (the hero itself is a DOM scene; dots fade in as it ends) */
 let geo = null;
-function buildText() {
-  const halfH = CAMZ * Math.tan(THREE.MathUtils.degToRad(FOV / 2)), halfW = halfH * innerWidth / innerHeight;
-  const worldW = innerWidth < 900 ? halfW * 2 * .84 : Math.min(halfW * 2 * .66, 12.5);
-  const c = document.createElement('canvas'), g = c.getContext('2d');
-  const fs = 360; c.width = 1500; c.height = 420;
-  g.font = `800 ${fs}px "Pretendard Variable", Pretendard, "Helvetica Neue", Arial, sans-serif`;
-  if ('letterSpacing' in g) g.letterSpacing = `${fs * .03}px`;
-  const tw = g.measureText('TOSS').width;
-  g.fillStyle = '#000'; g.textBaseline = 'middle'; g.textAlign = 'center';
-  g.fillText('TOSS', c.width / 2, c.height * .53);
-  const d = g.getImageData(0, 0, c.width, c.height).data, pts = [];
-  for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) if (d[(y * c.width + x) * 4 + 3] > 140) pts.push([x, y]);
-  const sc = worldW / tw;
-  TEXT.cx = 0; TEXT.cy = innerWidth < 900 ? .55 : .25; TEXT.hw = worldW / 2;
-  const s = shapes[0];
-  for (let i = 0; i < N; i++) {
-    const q = pts[(Math.random() * pts.length) | 0];
-    set(s, i, (q[0] - c.width / 2 + rnd(-1, 1)) * sc, -(q[1] - c.height * .53 + rnd(-1, 1)) * sc + TEXT.cy, gauss() * .06);
-  }
-  if (geo) geo.attributes.p0.needsUpdate = true;
-}
+for (let i = 0; i < N; i++) set(shapes[0], i, rnd(-14, 14), rnd(-8, 8), rnd(-10, 2));
 
-/* 1 & 7 · a precise sphere of dots with three orbit rings */
-function orbShape(s) {
-  const nS = Math.floor(N * .58), golden = Math.PI * (3 - Math.sqrt(5));
-  const rings = [[2.55, .42, .18], [3.05, -.62, .55], [3.6, 1.15, -.35]];
+/* 1 · a phone drawn in dots — the app the participant reads */
+const rrPoint = (w, h, r) => { // random point on a rounded-rect outline centred at 0
+  const hw = w / 2 - r, hh = h / 2 - r, segs = [2 * hw, Math.PI * r / 2, 2 * hh, Math.PI * r / 2, 2 * hw, Math.PI * r / 2, 2 * hh, Math.PI * r / 2];
+  let d = Math.random() * segs.reduce((x, y) => x + y), k = 0; while (k < 7 && d > segs[k]) { d -= segs[k]; k++; }
+  const arc = (ox, oy, a0) => [ox + r * Math.cos(a0), oy + r * Math.sin(a0)];
+  if (k === 0) return [-hw + d, h / 2]; if (k === 1) return arc(hw, hh, Math.PI / 2 - d / r);
+  if (k === 2) return [w / 2, hh - d]; if (k === 3) return arc(hw, -hh, -d / r);
+  if (k === 4) return [hw - d, -h / 2]; if (k === 5) return arc(-hw, -hh, -Math.PI / 2 - d / r);
+  if (k === 6) return [-w / 2, -hh + d]; return arc(-hw, hh, Math.PI - d / r);
+};
+{ const s1 = shapes[1];
   for (let i = 0; i < N; i++) {
-    if (i < nS) { const y = 1 - 2 * (i + .5) / nS, r = Math.sqrt(1 - y * y), t = i * golden, R = 1.85; set(s, i, R * r * Math.cos(t), R * y, R * r * Math.sin(t)); }
-    else {
-      const [R, ax, az] = rings[i % 3], a = rnd(0, Math.PI * 2);
-      const x = R * Math.cos(a), y = gauss() * .025, z = R * Math.sin(a);
-      const y1 = y * Math.cos(ax) - z * Math.sin(ax), z1 = y * Math.sin(ax) + z * Math.cos(ax);
-      set(s, i, x * Math.cos(az) - y1 * Math.sin(az), x * Math.sin(az) + y1 * Math.cos(az), z1);
-    }
-  }
-}
-orbShape(shapes[1]); orbShape(shapes[7]);
+    const u = Math.random(); let x, y, z = gauss() * .015;
+    if (u < .3) { [x, y] = rrPoint(2.4, 4.8, .42); if (Math.random() < .5) { x *= .985; y *= .99; } }        // body
+    else if (u < .36) { [x, y] = rrPoint(.7, .16, .08); y += 2.12; }                                         // island
+    else if (u < .44) { x = rnd(-.95, -.2); y = 1.55 + gauss() * .02; if (Math.random() < .5) { x = rnd(-.95, .05); y = 1.25 + gauss() * .03; } } // title lines
+    else if (u < .78) { const k = (Math.random() * 3) | 0, cy = .55 - k * .72; [x, y] = rrPoint(1.9, .56, .14); y += cy;      // three list cards
+      if (Math.random() < .35) { const [cx2, cy2] = [-.62, cy], a2 = rnd(0, 6.283); x = cx2 + .14 * Math.cos(a2); y = cy2 + .14 * Math.sin(a2); }
+      else if (Math.random() < .3) { x = rnd(-.35, .6); y = cy + (Math.random() < .5 ? .07 : -.1); } }
+    else { x = rnd(-.92, .92); y = -1.78 + rnd(-.16, .16); }                                                     // filled button
+    set(s1, i, x, y, z);
+  } }
+/* 7 · a check mark in a circle — "done" */
+{ const s7 = shapes[7];
+  for (let i = 0; i < N; i++) {
+    if (i < N * .55) { const a = rnd(0, 6.283), r = 2 + gauss() * .03; set(s7, i, r * Math.cos(a), r * Math.sin(a), gauss() * .04); }
+    else { const t = Math.random(); let x, y;
+      if (t < .38) { const q = t / .38; x = -.95 + q * .7; y = .05 - q * .7; } else { const q = (t - .38) / .62; x = -.25 + q * 1.35; y = -.65 + q * 1.4; }
+      set(s7, i, x + gauss() * .035, y + gauss() * .035, gauss() * .04); } } }
 // 2 · terrain grid
 { const cols = Math.ceil(Math.sqrt(N * 1.6)), rows = Math.ceil(N / cols);
   for (let i = 0; i < N; i++) { const c = i % cols, r = Math.floor(i / cols); set(shapes[2], i, (c / cols - .5) * 22, -1.4, (r / rows - .5) * 14); } }
@@ -100,7 +93,6 @@ for (let i = 0; i < N; i++) { const a = rnd(0, 6.283), r = 3.2 + Math.abs(gauss(
 for (let i = 0; i < N; i++) set(shapes[6], i, rnd(-22, 22), rnd(-13, 13), rnd(-26, -6));
 
 const aR = new Float32Array(N * 4); for (let i = 0; i < N * 4; i++) aR[i] = Math.random();
-buildText();
 geo = new THREE.BufferGeometry();
 geo.setAttribute('position', new THREE.BufferAttribute(shapes[0], 3));
 shapes.forEach((s, k) => geo.setAttribute('p' + k, new THREE.BufferAttribute(s, 3)));
@@ -108,34 +100,27 @@ geo.setAttribute('aR', new THREE.BufferAttribute(aR, 4));
 
 const U = {
   uTime: { value: 0 }, uStage: { value: 0 }, uIntro: { value: 0 }, uPix: { value: DPR * innerHeight * .5 },
-  uSize: { value: isMobile ? .05 : .04 }, uHero: { value: new THREE.Vector3() }, uOut: { value: new THREE.Vector3(0, 1.1, -6) },
-  uMouse: { value: new THREE.Vector2() }, uMW: { value: new THREE.Vector3(99, 99, 0) }, uTC: { value: new THREE.Vector2() }
+  uSize: { value: isMobile ? .05 : .04 }, uHero: { value: new THREE.Vector3() }, uOut: { value: new THREE.Vector3(0, 1.3, -5) },
+  uMouse: { value: new THREE.Vector2() }
 };
 const pMat = new THREE.ShaderMaterial({
   uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   vertexShader: `
-  uniform float uTime,uStage,uIntro,uPix,uSize; uniform vec3 uHero,uOut,uMW; uniform vec2 uMouse,uTC;
+  uniform float uTime,uStage,uIntro,uPix,uSize; uniform vec3 uHero,uOut; uniform vec2 uMouse;
   attribute vec3 p0,p1,p2,p3,p4,p5,p6,p7; attribute vec4 aR;
   varying vec3 vC; varying float vA;
   vec2 rot(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x-s*v.y,s*v.x+c*v.y);}
   vec3 orb(vec3 q,float spd){ q.xz=rot(q.xz,uTime*spd); q.yz=rot(q.yz,.18); return q; }
   vec3 shp(int i){
     vec3 p;
-    if(i==0){
-      p=p0;
-      p.xy+=vec2(sin(uTime*1.3+aR.x*6.28),cos(uTime*1.1+aR.y*6.28))*.012;
-      vec3 sc=vec3(rot(vec2(aR.y-.5,aR.z-.5)*16.,aR.w*6.28),(aR.x-.5)*10.);
-      p=mix(sc,p,smoothstep(aR.x*.55,aR.x*.55+.45,uIntro));
-      vec2 d=p.xy-uMW.xy; float r=length(d); float f=smoothstep(1.25,0.,r);
-      p.xy+=d/(r+1e-3)*f*.8; p.z+=f*.9;
-    }
-    else if(i==1){p=orb(p1,.16)+uHero;}
+    if(i==0){p=p0; p.xy=rot(p.xy,uTime*.02); p.y+=sin(uTime*.4+aR.x*6.28)*.15;}
+    else if(i==1){p=p1; p.xz=rot(p.xz,-.42+sin(uTime*.45)*.22); p.yz=rot(p.yz,.08); p.y+=sin(uTime*.9)*.08; p+=uHero;}
     else if(i==2){p=p2; p.y+=sin(p.x*.55+uTime*.9)*.55+cos(p.z*.7+uTime*.65)*.35+sin((p.x+p.z)*.3-uTime*.5)*.25;}
     else if(i==3){p=p3; p.y+=sin(uTime*.7+p.x*.35)*.18; p.x+=cos(uTime*.5+p.y*.4)*.08;}
     else if(i==4){p=p4; p.y+=sin(uTime*1.2+aR.x*6.28)*.05;}
     else if(i==5){p=p5; p.z=mod(p.z+uTime*2.6+30.,36.)-30.; p.xy=rot(p.xy,uTime*.06+p.z*.015);}
     else if(i==6){p=p6; p.xy=rot(p.xy,uTime*.012); p.z+=sin(uTime*.3+aR.y*6.28)*.3;}
-    else {p=orb(p7,-.1)*1.6+uOut;}
+    else {p=p7*1.25; p.xz=rot(p.xz,sin(uTime*.4)*.3); p+=uOut;}
     return p;
   }
   void main(){
@@ -145,25 +130,22 @@ const pMat = new THREE.ShaderMaterial({
     vec3 p=mix(shp(i0),shp(i0+1),ff);
     float bump=sin(ff*3.14159);
     vec3 rn=normalize(vec3(aR.y-.5,aR.z-.5,aR.w-.5)+1e-4);
-    if(i0==0){ vec2 c=mix(uTC,uHero.xy,ff); vec2 q=p.xy-c;
-      q=rot(q,bump*(3.2+aR.x*4.5))*(1.-bump*.25); p.xy=c+q; p.z+=bump*(aR.y-.5)*3.5; }
+    if(i0==0){ vec2 q=p.xy-uHero.xy; q=rot(q,bump*(3.2+aR.x*4.5))*(1.-bump*.25); p.xy=uHero.xy+q; p.z+=bump*(aR.y-.5)*3.5; }
     else if(i0==1){ p+=normalize(p-uHero+1e-4)*bump*3.4; p.xz=rot(p.xz,bump*(aR.y-.5)*3.); }
     else if(i0==2){ p.y+=bump*(aR.z-.5)*10.; p.x*=1.-bump*.3; }
     else if(i0==3){ p.xy=rot(p.xy,bump*6.283*(aR.x-.3)); }
     else if(i0==4){ p.z-=bump*aR.w*16.; p.xy*=1.+bump*.6; }
     else if(i0==5){ p+=rn*bump*7.; }
     else { p=mix(p,uOut,bump*.55); }
-    float w0=1.-clamp(st,0.,1.);
-    p.xy+=uMouse*.25*(1.+aR.z)*(1.-w0);
+    p.xy+=uMouse*.25*(1.+aR.z);
     vec4 mv=modelViewMatrix*vec4(p,1.);
     gl_Position=projectionMatrix*mv;
     float w1=1.-clamp(abs(st-1.),0.,1.);
-    gl_PointSize=uSize*(.55+aR.y*1.25)*mix(1.,.82,w0)*mix(1.,.65,w1*.6)*(1.+bump*.9)*uPix/-mv.z;
+    gl_PointSize=uSize*(.55+aR.y*1.25)*mix(1.,.7,w1)*(1.+bump*.9)*uPix/-mv.z;
     vec3 c1=vec3(.19,.51,.96), c2=vec3(.55,.76,1.), c3=vec3(.92,.96,1.), c4=vec3(.37,.83,1.);
     vC = aR.w<.45?c1:(aR.w<.75?c2:(aR.w<.92?c4:c3));
     vC = mix(vC,c4,bump*.5);
-    vC = mix(vC,mix(vec3(.62,.8,1.),vec3(1.),aR.z*.6),w0*.75);
-    vA=(.35+.65*aR.z)*smoothstep(32.,6.,-mv.z)*(.75+bump*.5)*mix(1.,2.3,w0);
+    vA=(.35+.65*aR.z)*smoothstep(32.,6.,-mv.z)*(.75+bump*.5)*mix(1.,1.7,w1);
   }`,
   fragmentShader: `
   varying vec3 vC; varying float vA;
@@ -183,8 +165,8 @@ const K = [
   [[0, 2.6, 11], [0, -.4, -1]], [[0, 0, 7], [0, 0, -10]], [[0, 0, 11], [0, 0, 0]], [[0, .2, 8.5], [0, 0, 0]]
 ].map(([p, l]) => [new THREE.Vector3(...p), new THREE.Vector3(...l)]);
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
-function heroOffset() { const a = innerWidth / innerHeight; return a > 1.1 ? new THREE.Vector3(Math.min(3.8, a * 1.9), 0, 0) : new THREE.Vector3(0, 2.4, -2); }
-U.uHero.value.copy(heroOffset()); U.uTC.value.set(TEXT.cx, TEXT.cy);
+function heroOffset() { const a = innerWidth / innerHeight; return a > 1.1 ? new THREE.Vector3(Math.min(3.6, a * 1.8), -.1, 0) : new THREE.Vector3(0, 2.2, -3); }
+U.uHero.value.copy(heroOffset());
 
 /* ================= Scroll → stage ================= */
 const stageEls = [...document.querySelectorAll('[data-stage]')];
@@ -215,23 +197,17 @@ function setHud(i) {
 }
 
 /* ================= Pointer ================= */
-const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2(), mw = new THREE.Vector3(99, 99, 0), mwT = new THREE.Vector3(99, 99, 0);
-let lastMove = -1e9;
-const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(), ndc = new THREE.Vector2();
-addEventListener('pointermove', e => {
-  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-  if (e.pointerType === 'mouse') mouse.set(e.clientX / innerWidth - .5, -(e.clientY / innerHeight - .5));
-  ray.setFromCamera(ndc, camera); if (ray.ray.intersectPlane(plane, hit)) { mwT.copy(hit); lastMove = performance.now(); }
-});
+const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2();
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse.set(e.clientX / innerWidth - .5, -(e.clientY / innerHeight - .5)); });
 
 /* ================= Loop ================= */
 const clock = new THREE.Clock();
 const prog = document.getElementById('prog'), topBar = document.getElementById('top');
-let stageS = 0, introT = 0;
+let stageS = 0;
 function frame() {
-  const dt = Math.min(clock.getDelta(), .05), now = performance.now();
+  const dt = Math.min(clock.getDelta(), .05);
   U.uTime.value += dt;
-  introT = Math.min(1, introT + dt / 2.6); U.uIntro.value = 1 - Math.pow(1 - introT, 3);
+  heroTick(dt);
   const y = lenis.scroll ?? scrollY;
   const st = computeStage(y);
   stageS += (st.stage - stageS) * Math.min(1, dt * 4.2);
@@ -244,14 +220,12 @@ function frame() {
   readout.textContent = `SCN ${String(st.idx).padStart(2, '0')} / 07 · ${String(Math.round(pct * 100)).padStart(3, '0')}%`;
   topBar.classList.toggle('solid', y > 40);
 
-  if (now - lastMove > 1800) { const tt = U.uTime.value; mwT.set(Math.sin(tt * .5) * TEXT.hw * 1.1, TEXT.cy + Math.sin(tt * 1.25) * .45, 0); }
-  mw.lerp(mwT, Math.min(1, dt * 6)); U.uMW.value.copy(mw);
   mouseS.lerp(mouse, Math.min(1, dt * 3)); U.uMouse.value.copy(mouseS);
 
   const s = Math.min(6.9999, stageS), i0 = Math.floor(s), f = s - i0, e = f * f * (3 - 2 * f);
   camPos.copy(K[i0][0]).lerp(K[i0 + 1][0], e); camLook.copy(K[i0][1]).lerp(K[i0 + 1][1], e);
   if (stageS > 2.4 && stageS < 3.6) camPos.x += Math.sin(U.uTime.value * .2) * 1.2 * (1 - Math.abs(stageS - 3) / .6);
-  const pw = Math.min(1, stageS); camPos.x += mouseS.x * .8 * pw; camPos.y += mouseS.y * .5 * pw;
+  camPos.x += mouseS.x * .8; camPos.y += mouseS.y * .5;
   camera.position.copy(camPos); camera.lookAt(camLook);
 
   const h1 = Math.max(0, 1 - Math.abs(stageS - 1) * 1.6), h7 = Math.max(0, (stageS - 6.3) / .7);
@@ -261,12 +235,118 @@ function frame() {
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-let lastW = innerWidth;
 addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   U.uPix.value = DPR * innerHeight * .5; U.uHero.value.copy(heroOffset());
-  if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; buildText(); U.uTC.value.set(TEXT.cx, TEXT.cy); }
+  sizeFloor();
 });
+
+
+/* ================= Hero: walking through a blue app world ================= */
+const stageEl = document.getElementById('stage'), heroEl = document.getElementById('hero');
+const floorC = document.getElementById('floor'), fg = floorC.getContext('2d');
+const avC = document.getElementById('avatar'), ag = avC.getContext('2d');
+const walker = document.getElementById('walker'), aphone = document.getElementById('aphone'), dim = document.getElementById('dim');
+const sprite = new Image(); sprite.src = 'img/walk.webp';
+const FR = 39, COLS = 13, FW = 256, FH = 560;
+let walkT = 0, floorX = 0, heroP = 0, lastFrame = -1;
+function sizeFloor() { const d = Math.min(devicePixelRatio, 2); floorC.width = innerWidth * d; floorC.height = innerHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
+sizeFloor();
+function drawFloor() {
+  const W = innerWidth, H = innerHeight, hz = H * (isMobile ? .66 : .62), vx = W * .5, vy = hz - H * .9;
+  fg.clearRect(0, 0, W, H);
+  const g = fg.createLinearGradient(0, hz, 0, H); g.addColorStop(0, '#F2F5FF'); g.addColorStop(1, '#FFFFFF');
+  fg.fillStyle = g; fg.beginPath(); fg.moveTo(0, hz + 16); fg.bezierCurveTo(W * .3, hz - 10, W * .7, hz - 10, W, hz + 16); fg.lineTo(W, H); fg.lineTo(0, H); fg.closePath(); fg.fill();
+  fg.save(); fg.clip();
+  fg.strokeStyle = 'rgba(31,69,255,.16)'; fg.lineWidth = 1;
+  const step = 110, off = ((floorX % step) + step) % step;               // lines slide left = she walks right
+  for (let x = -W * 1.5 - off; x < W * 2.5; x += step) { fg.beginPath(); fg.moveTo(vx + (x - vx) * .06, hz - 30); fg.lineTo(x, H); fg.stroke(); }
+  for (let k = 0; k < 9; k++) { const t = Math.pow(k / 8, 1.8), y = hz + (H - hz) * t; fg.globalAlpha = .4 + t * .6; fg.beginPath(); fg.moveTo(0, y); fg.lineTo(W, y); fg.stroke(); }
+  fg.globalAlpha = 1; fg.restore();
+  fg.strokeStyle = 'rgba(255,255,255,.95)'; fg.lineWidth = 2; fg.beginPath(); fg.moveTo(0, hz + 16); fg.bezierCurveTo(W * .3, hz - 10, W * .7, hz - 10, W, hz + 16); fg.stroke();
+}
+// floating app cards — far ones slow and small, near ones fast and large
+const IC = {
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5h4" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+  user: '<circle cx="9" cy="8" r="3.5" fill="none" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M17 11v6M14 14h6" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  chat: '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z" fill="none" stroke-width="2" stroke-linejoin="round"/>',
+  won: '<path d="M4 7l3 10 3-8 2 0 3 8 3-10M3 11h18M3 14h18" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="2.5" fill="none" stroke-width="2"/><path d="M16 10.5l5-3v9l-5-3" fill="none" stroke-width="2" stroke-linejoin="round"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
+const CARDS = [
+  `<div class="card"><span class="ic ok">${svg('check')}</span><span><b>사례비 지급 완료</b><small>참가자 5명 · 방금</small></span></div>`,
+  `<div class="card"><span class="ic">${svg('cal')}</span><span><b>인터뷰 일정 확정</b><small>12월 18일(목) 오후 2:00</small></span></div>`,
+  `<div class="card"><span class="ic">${svg('bell')}</span><span><b>리마인드 발송</b><small>내일 참여자 8명에게</small></span></div>`,
+  `<div class="card"><span class="ic">${svg('user')}</span><span><b>새 참가자 신청 +12</b><small>조건 충족 9명</small></span></div>`,
+  `<div class="card"><span class="ic">${svg('chat')}</span><span><b>참가자 문의 답변 완료</b><small>녹화 여부 · 소요 시간 안내</small></span></div>`,
+  `<div class="tile">${svg('won')}</div>`, `<div class="tile">${svg('video')}</div>`, `<div class="tile">${svg('cal')}</div>`,
+  `<div class="dark"><small class="mono">THIS WEEK</small><b style="font-size:20px">인터뷰 12건 운영</b><div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:88%"></i><i style="height:70%"></i></div></div>`
+];
+const lanes = [];
+function makeLane(el, n, near) {
+  for (let k = 0; k < n; k++) {
+    const d = document.createElement('div'); d.className = 'fc'; d.innerHTML = CARDS[(k * 3 + (near ? 1 : 0)) % CARDS.length]; el.appendChild(d);
+    const depth = near ? rnd(0, .25) : rnd(.35, 1);
+    lanes.push({ el: d, depth, o: 1, x: rnd(0, 1.4), y: near ? rnd(.08, .26) : rnd(.12, .5), ry: rnd(-32, -12), rx: rnd(2, 10), bob: rnd(0, 6.28) });
+  }
+}
+makeLane(document.getElementById('laneBack'), isMobile ? 5 : 9, false);
+makeLane(document.getElementById('laneFront'), isMobile ? 1 : 3, true);
+// the phone in her hand-space: notifications keep arriving
+const NOTI = [['✓', '인터뷰 참여가 확정되었어요', '12/18 오후 2시 · 화상'], ['!', '내일 인터뷰가 있어요', '접속 링크를 확인해 주세요'], ['₩', '사례비를 보내드렸어요', '참가자 확인 완료'], ['+', '새 참가자 신청 3건', '조건 확인이 필요해요'], ['?', '문의가 도착했어요', '카메라를 꼭 켜야 하나요?']];
+const aList = document.getElementById('aList'), aCount = document.getElementById('aCount');
+let notiK = 0;
+function pushNoti() {
+  const [i, t, sub] = NOTI[notiK++ % NOTI.length];
+  const r = document.createElement('div'); r.className = 'a-row'; r.innerHTML = `<i>${i}</i><span>${t}<small>${sub}</small></span>`;
+  aList.prepend(r); gsap.from(r, { y: -30, opacity: 0, scale: .9, duration: .7, ease: 'back.out(1.7)' });
+  while (aList.children.length > 4) aList.lastChild.remove();
+  aCount.textContent = 3 + (notiK % 3);
+}
+for (let k = 0; k < 3; k++) pushNoti();
+setInterval(() => { if (heroP < .9) pushNoti(); }, 1900);
+
+function heroTick(dt) {
+  const r = heroEl.getBoundingClientRect(), span = heroEl.offsetHeight - innerHeight;
+  heroP = Math.min(1, Math.max(0, -r.top / span));
+  const p = heroP, ease = x => x * x * (3 - 2 * x);
+  const speed = 1 + ease(Math.min(1, p / .7)) * 3.2;
+  if (r.bottom > 0) {
+    walkT += dt * speed; floorX += dt * 150 * speed;
+    drawFloor();
+    const f = Math.floor(walkT * 30) % FR;
+    if (f !== lastFrame && sprite.complete) { lastFrame = f; ag.clearRect(0, 0, FW, FH); ag.drawImage(sprite, (f % COLS) * FW, Math.floor(f / COLS) * FH, FW, FH, 0, 0, FW, FH); }
+    const bob = Math.abs(Math.sin(walkT * 30 / FR * Math.PI * 2)) * 4;
+    const out = ease(Math.max(0, (p - .45) / .45));
+    walker.style.transform = `translate3d(${out * innerWidth * .55}px, ${-bob}px, 0) scale(${1 + p * .15})`;
+    walker.style.opacity = 1 - Math.max(0, (p - .7) / .25);
+    aphone.style.transform = `rotateY(${-26 + mouseS.x * 14}deg) rotateX(${6 + mouseS.y * 8}deg) translateY(${-bob * .6}px)`;
+    const W = innerWidth, H = innerHeight;
+    lanes.forEach(c => {
+      const sp = (.05 + (1 - c.depth) * .09) * speed;
+      c.x -= dt * sp; if (c.x < -.35) { c.x = 1.15 + Math.random() * .3; c.y = c.depth < .3 ? rnd(.08, .26) : rnd(.12, .5); }
+      const sc = (1.15 - c.depth * .6) * (1 + p * (1 - c.depth) * 1.2);
+      const spread = 1 + p * (1 - c.depth) * .8;
+      const x = W * .5 + (c.x * W - W * .5) * spread, y = H * .5 + (c.y * H - H * .5) * spread + Math.sin(U.uTime.value * .8 + c.bob) * 8;
+      c.el.style.transform = `translate3d(${x}px,${y}px,0) rotateY(${c.ry + mouseS.x * 10}deg) rotateX(${c.rx}deg) scale(${sc})`;
+      const inCopy = (isMobile ? c.y < .44 : (c.x < .47 && c.y < .52)) ? .1 : 1;  // keep the headline clean
+      c.o = (c.o ?? 1) + (inCopy - (c.o ?? 1)) * Math.min(1, dt * 5);
+      c.el.style.opacity = Math.min(1, (1 - c.depth * .35)) * (1 - out * .9) * c.o;
+      c.el.style.filter = c.depth > .7 ? `blur(${(c.depth - .7) * 4}px)` : '';
+    });
+    stageEl.style.setProperty('--p', p);
+    document.querySelector('.billboard').style.transform = `translate3d(${-p * innerWidth * .35}px,${p * 40}px,0) rotateY(${-24 + mouseS.x * 8}deg) rotateX(4deg) scale(${1 + p * .3})`;
+    document.querySelector('.h-copy').style.transform = `translate3d(0,${-p * 120}px,0)`;
+    document.querySelector('.h-copy').style.opacity = 1 - ease(Math.min(1, p / .45));
+    dim.style.opacity = ease(Math.min(1, Math.max(0, (p - .5) / .42)));
+    document.body.classList.toggle('on-blue', p < .62);
+  }
+  if (r.bottom <= 0) document.body.classList.remove('on-blue');
+  canvas.style.opacity = Math.min(1, Math.max(0, (p - .62) / .3));
+}
 
 /* ================= DOM animations ================= */
 function split(el) {
@@ -296,11 +376,15 @@ document.querySelectorAll('[data-r="mask"]').forEach(h => {
 
 function intro() {
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.from('[data-hero]', { y: 30, opacity: 0, duration: 1.4, stagger: .15 }, 1.2)
-    .from('.top', { y: -30, opacity: 0, duration: 1.2 }, .8)
+  tl.from('#avatar,.shadow', { x: -260, opacity: 0, duration: 1.8 }, .2)
+    .from('.ascreen', { scale: .6, opacity: 0, duration: 1.4 }, .9)
+    .from('.bb,.pole', { y: 220, opacity: 0, duration: 1.8, stagger: .1 }, .4)
+    .from('.lane', { opacity: 0, duration: 1.6 }, .5)
+    .from('[data-hero]', { y: 40, opacity: 0, duration: 1.4, stagger: .12 }, .5)
+    .from('.bigtype', { opacity: 0, x: 120, duration: 2 }, .3)
+    .from('.top', { y: -30, opacity: 0, duration: 1.2 }, .6)
     .from('.frame i', { opacity: 0, scale: 2.2, duration: 1.4, stagger: .08 }, .6)
-    .from('.cross,.hud,.readout', { opacity: 0, duration: 1.2 }, 1.4);
-  gsap.to('.hero-top,.hero-bot,.cross', { scrollTrigger: { trigger: '#hero', start: 'top top', end: '60% top', scrub: true }, opacity: 0, y: -40, ease: 'none' });
+    .from('.hud,.readout', { opacity: 0, duration: 1.2 }, 1.2);
   gsap.from(heroChars, { yPercent: 120, rotateX: -90, opacity: 0, filter: 'blur(12px)', duration: 1.5, stagger: .026, ease: 'expo.out', scrollTrigger: { trigger: '#intro', start: 'top 62%' } });
   gsap.to('#intro .hero-in', { scrollTrigger: { trigger: '#intro', start: '55% top', end: 'bottom top', scrub: true }, yPercent: -14, opacity: 0, filter: 'blur(6px)', ease: 'none' });
 }
@@ -487,5 +571,4 @@ function start() {
   intro();
   window.__lenis = lenis;
 }
-const fontReady = document.fonts ? Promise.all([document.fonts.ready, document.fonts.load('800 100px "Pretendard Variable"', 'TOSS').catch(() => {})]) : Promise.resolve();
-fontReady.then(() => { buildText(); U.uTC.value.set(TEXT.cx, TEXT.cy); setTimeout(start, 120); });
+Promise.all([document.fonts ? document.fonts.ready : 0, sprite.decode ? sprite.decode().catch(() => {}) : 0]).then(() => setTimeout(start, 120));

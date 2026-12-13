@@ -271,6 +271,62 @@ h2.ttl b{font-weight:800;background:linear-gradient(100deg,#fff 0%,var(--sky) 45
 @keyframes mq{to{transform:translateX(-50%)}}
 footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;color:var(--dim);text-align:center;line-height:1.7}
 
+/* ---------- hero: blue walking scene ---------- */
+.hero2{position:relative;height:260svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1400px}
+.sky{position:absolute;inset:0;background:radial-gradient(110% 90% at 72% 18%,#4A7BFF 0%,#1F45FF 42%,#0B24E6 78%,#0919C4 100%)}
+.sky::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 120px);mask:linear-gradient(#000,transparent 70%);-webkit-mask:linear-gradient(#000,transparent 70%)}
+.bigtype{position:absolute;right:-1vw;top:8vh;font-size:clamp(90px,15vw,260px);font-weight:800;line-height:.86;letter-spacing:-.06em;text-align:right;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);pointer-events:none}
+#floor{position:absolute;inset:0;width:100%;height:100%}
+.billboard{position:absolute;right:9vw;bottom:30vh;width:clamp(220px,19vw,320px);transform:rotateY(-24deg) rotateX(4deg);transform-style:preserve-3d;z-index:1}
+.bb{position:relative;background:#0A1440;border-radius:6px;padding:18px 20px 14px;color:#fff;box-shadow:0 30px 60px -20px rgba(0,0,30,.7),inset 0 0 0 1px rgba(255,255,255,.15)}
+.bb .mono{color:#9CC8FF;font-size:10px}
+.bb b{display:block;font-size:clamp(44px,4.2vw,70px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:8px 0 6px}
+.bb em{display:block;font-style:normal;font-size:13px;line-height:1.35;color:#C9D6FF;letter-spacing:.02em}
+.bb-foot{display:flex;gap:4px;margin-top:14px;border-top:1px solid rgba(255,255,255,.3);padding-top:8px}
+.bb-foot i{flex:1;height:10px;border-left:1px solid rgba(255,255,255,.35)}
+.pole{position:absolute;left:50%;top:100%;width:8px;height:30vh;margin-left:-4px;background:linear-gradient(90deg,#C9D3EA,#fff 45%,#AEB9D6)}
+.lane{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+#laneBack{z-index:2}#laneFront{z-index:6}
+.fc{position:absolute;left:0;top:0;will-change:transform;transform-style:preserve-3d}
+.fc .card{display:flex;align-items:center;gap:12px;padding:14px 18px 14px 14px;border-radius:18px;background:#fff;color:#191F28;box-shadow:0 24px 50px -18px rgba(0,10,80,.55);white-space:nowrap}
+.fc .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#E8F0FF;flex:0 0 38px}
+.fc .ic svg{width:20px;height:20px;stroke:#1F45FF}
+.fc .ic.ok{background:#1F45FF}.fc .ic.ok svg{stroke:#fff}
+.fc b{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.fc small{display:block;font-size:12.5px;color:#6B7684;margin-top:2px}
+.fc .tile{width:86px;height:86px;border-radius:24px;background:#fff;display:grid;place-items:center;box-shadow:0 24px 50px -18px rgba(0,10,80,.55)}
+.fc .tile svg{width:40px;height:40px;stroke:#1F45FF}
+.fc .dark{padding:16px 18px;border-radius:18px;background:#0A1440;color:#fff;box-shadow:0 24px 50px -18px rgba(0,0,40,.7);width:210px}
+.fc .dark small{color:#9CC8FF}
+.fc .bars{display:flex;align-items:flex-end;gap:6px;height:46px;margin-top:10px}
+.fc .bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#5E8BFF,#1F45FF)}
+.walker{position:absolute;left:33vw;bottom:9vh;height:58vh;aspect-ratio:256/560;z-index:4;will-change:transform}
+.walker canvas{position:relative;width:100%;height:100%;display:block}
+.shadow{position:absolute;left:8%;right:2%;bottom:-1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(10,30,140,.35),transparent)}
+.aphone{position:absolute;left:92%;top:18%;width:clamp(150px,11.5vw,200px);aspect-ratio:9/18;border-radius:26px;padding:7px;background:linear-gradient(160deg,#E9EEFF,#B8C4E8);box-shadow:0 40px 70px -25px rgba(0,10,90,.75),0 0 0 1px rgba(255,255,255,.6);transform:rotateY(-26deg) rotateX(6deg);transform-origin:0 50%}
+.ascreen{height:100%;border-radius:20px;background:#F4F6FA;overflow:hidden;display:flex;flex-direction:column;color:#191F28}
+.a-sb{display:flex;justify-content:space-between;font-size:9px;font-weight:700;padding:8px 14px 2px}
+.a-h{padding:8px 14px 10px}
+.a-h small{font-size:10px;color:#6B7684;display:block}
+.a-h b{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.a-list{flex:1;display:flex;flex-direction:column;gap:6px;padding:0 8px;overflow:hidden}
+.a-row{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:8px}
+.a-row i{flex:0 0 22px;height:22px;border-radius:8px;background:#1F45FF;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800}
+.a-row span{font-size:10px;line-height:1.35;font-weight:600}
+.a-row span small{display:block;color:#8B95A1;font-weight:500;font-size:9px}
+.a-btn{margin:8px;padding:9px;border-radius:10px;background:#1F45FF;color:#fff;text-align:center;font-size:10.5px;font-weight:700}
+.h-copy{position:absolute;left:var(--pad);top:clamp(96px,14vh,140px);z-index:7;max-width:640px}
+.h-eye{color:#CFE0FF}
+.h-big{font-size:clamp(46px,7.2vw,118px);line-height:.92;font-weight:800;letter-spacing:-.055em;margin:16px 0 18px;color:#fff}
+.h-sub{font-size:clamp(15.5px,1.35vw,19px);line-height:1.6;color:#E3ECFF;font-weight:500}
+.h-meta{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;display:flex;justify-content:space-between;z-index:7}
+.h-meta .mono{color:#DCE7FF}
+.dim{position:absolute;inset:0;background:var(--bg);opacity:0;z-index:9;pointer-events:none}
+body.on-blue .hud,body.on-blue .readout{color:#2B47D8;mix-blend-mode:normal}
+body.on-blue .hud .n{color:#1534C8}body.on-blue .hud .bar{background:rgba(31,69,255,.25)}body.on-blue .hud .bar i{background:#1F45FF}
+body.on-blue .frame i{border-color:rgba(255,255,255,.6)}
+
 /* ---------- HUD / mono details ---------- */
 .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
 .frame i{position:fixed;z-index:40;width:16px;height:16px;pointer-events:none;border:0 solid rgba(156,200,255,.45)}
@@ -335,6 +391,10 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
 @media (max-width:640px){
   .brand span{display:none}
   .hud,.cue,.frame,.readout{display:none}
+  .billboard{display:none}
+  .walker{left:6vw;height:46vh;bottom:8vh}
+  .aphone{left:70%;top:14%;width:132px}
+  .bigtype{top:auto;bottom:40vh;font-size:26vw}
   .hero-top{flex-direction:column;gap:6px;top:84px}
   .hero-bot{flex-direction:column;align-items:flex-start}
   .field-g{grid-template-columns:1fr}
@@ -372,13 +432,34 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
 <div class="hud" id="hud"><span class="n" id="hudN">00</span><span class="bar"><i id="hudBar"></i></span><span class="l"><span id="hudL">INTRO</span></span></div>
 
 <main>
-<!-- 0 · HERO (dot text) -->
-<section class="sec hero" id="hero" data-stage="0" data-label="TOSS">
-  <div class="hero-top" data-hero><span class="mono">USER INTERVIEW ASSISTANT</span><span class="mono">APPLICANT — 정수현 · SONY JEONG</span></div>
-  <div class="cross" aria-hidden="true"></div>
-  <div class="hero-bot" data-hero>
-    <p class="hero-q">사용자의 목소리를 듣는 일,<br>그 과정을 정확하게 운영하겠습니다</p>
-    <span class="mono hint">커서나 손가락으로 점을 흩어 보세요 · SCROLL ↓</span>
+<!-- 0 · HERO (blue walk scene) -->
+<section class="hero2" id="hero" data-stage="0" data-label="TOSS">
+  <div class="stage" id="stage">
+    <div class="sky"></div>
+    <div class="bigtype" aria-hidden="true">USER<br>INTERVIEW</div>
+    <canvas id="floor" aria-hidden="true"></canvas>
+    <div class="billboard" id="billboard" aria-hidden="true">
+      <div class="bb"><span class="mono">APPLICANT · 2026</span><b>TOSS</b><em>User Interview<br>Assistant</em><div class="bb-foot"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <i class="pole"></i>
+    </div>
+    <div class="lane" id="laneBack" aria-hidden="true"></div>
+    <div class="walker" id="walker">
+      <div class="shadow"></div>
+      <canvas id="avatar" width="256" height="560" role="img" aria-label="걸으며 앱을 확인하는 정수현 아바타"></canvas>
+      <div class="aphone" id="aphone" aria-hidden="true"><div class="ascreen">
+        <div class="a-sb"><span>9:41</span><span>●●</span></div>
+        <div class="a-h"><small>오늘 진행할 인터뷰</small><b><span id="aCount">4</span>건</b></div>
+        <div class="a-list" id="aList"></div>
+        <div class="a-btn">참가자 안내 보내기</div>
+      </div></div>
+    </div>
+    <div class="lane" id="laneFront" aria-hidden="true"></div>
+    <div class="h-copy">
+      <div class="mono h-eye" data-hero>APPLICANT — 정수현 · SONY JEONG</div>
+      <h1 class="h-big" data-hero>User Interview<br>Assistant</h1>
+      <p class="h-sub" data-hero>걸으면서도 확인하는 앱처럼,<br>참가자에게 필요한 안내를 제때, 정확하게.</p>
+    </div>
+    <div class="dim" id="dim"></div>
   </div>
 </section>
 
