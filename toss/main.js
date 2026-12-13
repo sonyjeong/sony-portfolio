@@ -34,7 +34,12 @@ const onSphere = r => { const u = rnd(-1, 1), t = rnd(0, Math.PI * 2), q = Math.
 
 /* 0 · loose dust (the hero itself is a DOM scene; dots fade in as it ends) */
 let geo = null;
-for (let i = 0; i < N; i++) set(shapes[0], i, rnd(-14, 14), rnd(-8, 8), rnd(-10, 2));
+{ // 0 · the hero floor redrawn as a dotted grid (same perspective) — lines become dots
+  const FY = -2.4, step = 1.1;
+  for (let i = 0; i < N; i++) {
+    if (i % 2) { const k = Math.floor(rnd(-9, 10)); set(shapes[0], i, k * step + gauss() * .012, FY, rnd(-15, 6)); }
+    else { const k = Math.floor(rnd(-14, 6)); set(shapes[0], i, rnd(-11, 11), FY, k * step + gauss() * .012); }
+  } }
 
 /* 1 · a phone drawn in dots — the app the participant reads */
 const rrPoint = (w, h, r) => { // random point on a rounded-rect outline centred at 0
@@ -113,7 +118,7 @@ const pMat = new THREE.ShaderMaterial({
   vec3 orb(vec3 q,float spd){ q.xz=rot(q.xz,uTime*spd); q.yz=rot(q.yz,.18); return q; }
   vec3 shp(int i){
     vec3 p;
-    if(i==0){p=p0; p.xy=rot(p.xy,uTime*.02); p.y+=sin(uTime*.4+aR.x*6.28)*.15;}
+    if(i==0){p=p0; p.z=mod(p.z+15.+uTime*1.1,22.)-15.;}
     else if(i==1){p=p1; p.xz=rot(p.xz,-.42+sin(uTime*.45)*.22); p.yz=rot(p.yz,.08); p.y+=sin(uTime*.9)*.08; p+=uHero;}
     else if(i==2){p=p2; p.y+=sin(p.x*.55+uTime*.9)*.55+cos(p.z*.7+uTime*.65)*.35+sin((p.x+p.z)*.3-uTime*.5)*.25;}
     else if(i==3){p=p3; p.y+=sin(uTime*.7+p.x*.35)*.18; p.x+=cos(uTime*.5+p.y*.4)*.08;}
@@ -130,7 +135,7 @@ const pMat = new THREE.ShaderMaterial({
     vec3 p=mix(shp(i0),shp(i0+1),ff);
     float bump=sin(ff*3.14159);
     vec3 rn=normalize(vec3(aR.y-.5,aR.z-.5,aR.w-.5)+1e-4);
-    if(i0==0){ vec2 q=p.xy-uHero.xy; q=rot(q,bump*(3.2+aR.x*4.5))*(1.-bump*.25); p.xy=uHero.xy+q; p.z+=bump*(aR.y-.5)*3.5; }
+    if(i0==0){ vec2 q=p.xy-uHero.xy; q=rot(q,bump*(.9+aR.x*1.3)); p.xy=uHero.xy+q; p.y+=bump*(1.2+aR.z*1.5); }
     else if(i0==1){ p+=normalize(p-uHero+1e-4)*bump*3.4; p.xz=rot(p.xz,bump*(aR.y-.5)*3.); }
     else if(i0==2){ p.y+=bump*(aR.z-.5)*10.; p.x*=1.-bump*.3; }
     else if(i0==3){ p.xy=rot(p.xy,bump*6.283*(aR.x-.3)); }
@@ -145,7 +150,7 @@ const pMat = new THREE.ShaderMaterial({
     vec3 c1=vec3(.19,.51,.96), c2=vec3(.55,.76,1.), c3=vec3(.92,.96,1.), c4=vec3(.37,.83,1.);
     vC = aR.w<.45?c1:(aR.w<.75?c2:(aR.w<.92?c4:c3));
     vC = mix(vC,c4,bump*.5);
-    vA=(.35+.65*aR.z)*smoothstep(32.,6.,-mv.z)*(.75+bump*.5)*mix(1.,1.7,w1);
+    vA=(.35+.65*aR.z)*smoothstep(32.,6.,-mv.z)*(.75+bump*.5)*mix(1.,1.7,w1)*mix(1.,1.8,1.-clamp(st,0.,1.));
   }`,
   fragmentShader: `
   varying vec3 vC; varying float vA;
@@ -161,7 +166,7 @@ const haloMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
 const halo = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), haloMat); scene.add(halo);
 
 const K = [
-  [[0, 0, 9], [0, 0, 0]], [[0, .2, 9.5], [0, 0, 0]], [[0, 6, 8.5], [0, -1.2, 0]], [[0, 0, 10.5], [0, .2, -1]],
+  [[0, 2.2, 7], [0, -2.4, -1]], [[0, .2, 9.5], [0, 0, 0]], [[0, 6, 8.5], [0, -1.2, 0]], [[0, 0, 10.5], [0, .2, -1]],
   [[0, 2.6, 11], [0, -.4, -1]], [[0, 0, 7], [0, 0, -10]], [[0, 0, 11], [0, 0, 0]], [[0, .2, 8.5], [0, 0, 0]]
 ].map(([p, l]) => [new THREE.Vector3(...p), new THREE.Vector3(...l)]);
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
@@ -179,7 +184,7 @@ function computeStage(y) {
   const a = y + innerHeight * .5;
   let i = 0; while (i < stageEls.length - 1 && a >= tops[i + 1]) i++;
   const t = Math.min(1, Math.max(0, (a - tops[i]) / (tops[i + 1] - tops[i])));
-  const hold = i === 0 ? .5 : .62;
+  const hold = i === 0 ? .8 : .62;
   return { stage: Math.min(7, i + Math.min(1, Math.max(0, (t - hold) / (1 - hold)))), idx: i, t };
 }
 
@@ -363,7 +368,8 @@ function heroTick(dt) {
     document.body.classList.toggle('on-blue', p < .62);
   }
   if (r.bottom <= 0) document.body.classList.remove('on-blue');
-  const go = Math.min(1, Math.max(0, (p - .62) / .3)); canvas.style.opacity = go > 0 ? go.toFixed(3) : '0';
+  const go = Math.min(1, Math.max(0, (p - .55) / .3)); canvas.style.opacity = go > 0 ? go.toFixed(3) : '0';
+  stageEl.style.opacity = (1 - Math.min(1, Math.max(0, (p - .74) / .22))).toFixed(3);
 }
 
 /* ================= DOM animations ================= */
