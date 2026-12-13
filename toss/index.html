@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>정수현 · User Interview Assistant 지원 포트폴리오</title>
-<meta name="description" content="토스 User Interview Assistant 지원자 정수현의 포트폴리오 — 인터뷰 운영 흐름, 참가자 안내 템플릿, 운영 개선 데모">
+<meta name="description" content="토스 User Interview Assistant 지원자 정수현의 포트폴리오 — 참가자 안내 템플릿, 불참 기록 분석 데모, 고객 응대·행사 운영 경험">
 <meta name="theme-color" content="#050A18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F45FF'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ESJ%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="정수현 · 토스 User Interview Assistant 지원 포트폴리오">
+<meta property="og:description" content="고객 응대와 일정 운영 2년, 신규 문의 회신 7,303건 — 참가자 안내 템플릿과 불참 기록 분석 데모">
+<meta property="og:url" content="https://sony-jeong-portfolio.vercel.app/toss/">
+<meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/toss/img/og.jpg">
+
 <link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
 <style>
 :root{
@@ -212,6 +219,7 @@ h2.ttl b{font-weight:800;background:linear-gradient(100deg,#fff 0%,var(--sky) 45
 .sc .line em{font-style:normal;flex:0 0 auto;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--mute);margin-top:2px}
 .sc.after .line em{background:rgba(49,130,246,.2);color:var(--sky)}
 .sc.before .line span{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,120,120,.6)}
+.sc.before .line.res span{text-decoration:none;color:#FFB4BC}
 .bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 .bar-c{padding:22px 24px}
 .bar-c h4{font-size:13.5px;color:var(--mute);font-weight:600;margin-bottom:16px}
@@ -586,7 +594,7 @@ body.on-blue .next{color:#1534C8}body.on-blue .next .c{border-color:rgba(31,69,2
     </div>
     <div class="stats">
       <div class="stat glass holo" data-r="flip"><div class="k"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></svg></i>2년간 신규 문의 회신</div><div class="v"><span data-count="7303" data-fmt="comma">0</span><small>건</small></div><div class="c">1년 차 2,241건 → 2년 차 <b>5,062건</b>으로 늘었고<br>2026년 상반기 조교 중 <b>최다 회신</b>을 기록했습니다</div></div>
-      <div class="stat glass holo" data-r="flip"><div class="k"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg></i>상담 예약 전환율</div><div class="v"><span data-count="5">0</span>%<span class="arrow">→</span><span data-count="7">0</span>%</div><div class="c">통화 순서를 바꿔 같은 기간 <b>조교 중 최고 전환율</b>.<br>문의자가 궁금한 것을 먼저 안내한 결과입니다</div></div>
+      <div class="stat glass holo" data-r="flip"><div class="k"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg></i>상담 예약 전환율</div><div class="v"><span data-count="5">0</span>%<span class="arrow">→</span><span data-count="7">0</span>%</div><div class="c">통화 순서를 바꿔 2026년 상반기 <b>조교 중 최고 전환율</b>.<br>문의자가 궁금한 것을 먼저 안내한 결과입니다</div></div>
       <div class="stat glass holo" data-r="flip"><div class="k"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-12 7.5 7.5zM14 4l1 2M19 6l-2 1M18 11l2 .5M11 3.5l.5 2"/></svg></i>행사 참석 인원 (2인 공동 운영, 4회)</div><div class="v"><span data-count="90">0</span><span class="arrow">→</span><span data-count="150">0</span><small>명</small></div><div class="c">역할 분담과 실시간 공유로 혼선 없이 운영해<br>참석 인원 <b>66.7% 증가</b></div></div>
     </div>
   </div>
@@ -670,7 +678,7 @@ body.on-blue .next{color:#1534C8}body.on-blue .next .c{border-color:rgba(31,69,2
           <label><input type="checkbox">테스트 과제 화면·링크 사전 점검</label>
           <label><input type="checkbox">종료 후 사례비 지급과 감사 안내</label>
         </div>
-        <p class="learn">미국 상사가 권한 편집 툴 <b>Visme를 단기간에 익혀</b> 영문 브로슈어 2종을 완성했듯, 리서치 교육 내용도 빠르게 익혀 데스크 리서치와 UT 지원에 적용하겠습니다.</p>
+        <p class="learn">미국 상사가 추천한 편집 툴 <b>Visme를 단기간에 익혀</b> 영문 브로슈어 2종을 완성했듯, 리서치 교육 내용도 빠르게 익혀 데스크 리서치와 UT 지원에 적용하겠습니다.</p>
       </div>
     </div>
   </div>
@@ -687,7 +695,7 @@ body.on-blue .next{color:#1534C8}body.on-blue .next .c{border-color:rgba(31,69,2
       <div class="sc before glass holo red" data-r="up">
         <div class="t"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></i>BEFORE</div>
         <div class="line"><em>시작</em><span>“안녕하세요, 컬컴입니다.”</span></div>
-        <div class="line"><em>설명</em><span>프로그램 구성부터 길게 설명</span></div>
+        <div class="line res"><em>결과</em><span>광고 전화로 오인해 통화가 끊기는 사례 다수</span></div>
       </div>
       <div class="sc after glass holo" data-r="up">
         <div class="t"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg></i>AFTER · 직접 재구성한 순서</div>
@@ -729,10 +737,10 @@ body.on-blue .next{color:#1534C8}body.on-blue .next .c{border-color:rgba(31,69,2
       </div>
     </div>
     <div class="field blk">
-      <div class="field-h"><div class="eyebrow" data-r="up">Field footage — 행사 현장</div><span class="mono" data-r="up">REC ● LIVE · CULCOM SINCHON</span></div>
+      <div class="field-h"><div class="eyebrow" data-r="up">Field footage — 행사 현장</div><span class="mono" data-r="up">REC ● 행사 현장 기록 · 컬컴 신촌점</span></div>
       <div class="field-g">
         <figure class="fv wide" data-r="scan"><video src="../assets/party-live.mp4" poster="../assets/party-live.jpg" muted loop playsinline autoplay preload="metadata"></video><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><figcaption><span class="mono">CAM 01</span>직접 기획·운영한 네트워킹 행사 현장</figcaption></figure>
-        <figure class="fv" data-r="scan"><video src="../assets/party-live2.mp4" poster="../assets/party-live2.jpg" muted loop playsinline autoplay preload="metadata"></video><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><figcaption><span class="mono">CAM 02</span>미니게임으로 처음 만난 참석자끼리 교류</figcaption></figure>
+        <figure class="fv" data-r="scan"><video src="../assets/party-live2.mp4" poster="../assets/party-live2.jpg" muted loop playsinline autoplay preload="metadata"></video><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><figcaption><span class="mono">CAM 02</span>참석자들이 함께 어울린 행사 현장</figcaption></figure>
       </div>
     </div>
   </div>
