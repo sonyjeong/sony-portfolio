@@ -14,97 +14,128 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
   e.preventDefault(); lenis.scrollTo(t, { duration: 2.2 });
 }));
 
-/* ================= Three.js scene ================= */
+/* ================= Three.js ================= */
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 const DPR = Math.min(devicePixelRatio, isMobile ? 1.5 : 1.75);
 renderer.setPixelRatio(DPR);
 renderer.setSize(innerWidth, innerHeight);
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 200);
-camera.position.set(0, 0, 9);
+const FOV = 50, CAMZ = 9;
+const camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(0, 0, CAMZ);
 
-const N = isMobile ? 7000 : 15000;
+const N = isMobile ? 9000 : 18000;
 const rnd = (a = 0, b = 1) => a + Math.random() * (b - a);
 const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 const shapes = Array.from({ length: 8 }, () => new Float32Array(N * 3));
 const set = (s, i, x, y, z) => { s[i * 3] = x; s[i * 3 + 1] = y; s[i * 3 + 2] = z; };
-const onSphere = (r) => { const u = rnd(-1, 1), t = rnd(0, Math.PI * 2), q = Math.sqrt(1 - u * u); return [r * q * Math.cos(t), r * u, r * q * Math.sin(t)]; };
+const onSphere = r => { const u = rnd(-1, 1), t = rnd(0, Math.PI * 2), q = Math.sqrt(1 - u * u); return [r * q * Math.cos(t), r * u, r * q * Math.sin(t)]; };
 
-// 0 · hero — voices orbiting the core (shell + galaxy disc)
-for (let i = 0; i < N; i++) {
-  if (i < N * 0.3) set(shapes[0], i, ...onSphere(rnd(1.55, 2.1)));
-  else { const r = 2.2 + Math.pow(Math.random(), 1.8) * 5.2, a = rnd(0, Math.PI * 2) + r * 0.35, y = gauss() * 0.14 * r; set(shapes[0], i, r * Math.cos(a), y, r * Math.sin(a)); }
+/* 0 · the word, written in dots (rebuilt on resize) */
+const TEXT = { cx: 0, cy: 0, hw: 3 };
+let geo = null;
+function buildText() {
+  const halfH = CAMZ * Math.tan(THREE.MathUtils.degToRad(FOV / 2)), halfW = halfH * innerWidth / innerHeight;
+  const worldW = innerWidth < 900 ? halfW * 2 * .84 : Math.min(halfW * 2 * .66, 12.5);
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  const fs = 360; c.width = 1500; c.height = 420;
+  g.font = `800 ${fs}px "Pretendard Variable", Pretendard, "Helvetica Neue", Arial, sans-serif`;
+  if ('letterSpacing' in g) g.letterSpacing = `${fs * .03}px`;
+  const tw = g.measureText('TOSS').width;
+  g.fillStyle = '#000'; g.textBaseline = 'middle'; g.textAlign = 'center';
+  g.fillText('TOSS', c.width / 2, c.height * .53);
+  const d = g.getImageData(0, 0, c.width, c.height).data, pts = [];
+  for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) if (d[(y * c.width + x) * 4 + 3] > 140) pts.push([x, y]);
+  const sc = worldW / tw;
+  TEXT.cx = 0; TEXT.cy = innerWidth < 900 ? .55 : .25; TEXT.hw = worldW / 2;
+  const s = shapes[0];
+  for (let i = 0; i < N; i++) {
+    const q = pts[(Math.random() * pts.length) | 0];
+    set(s, i, (q[0] - c.width / 2 + rnd(-1, 1)) * sc, -(q[1] - c.height * .53 + rnd(-1, 1)) * sc + TEXT.cy, gauss() * .06);
+  }
+  if (geo) geo.attributes.p0.needsUpdate = true;
 }
-// 1 · terrain grid (animated wave in shader)
+
+/* 1 & 7 · a precise sphere of dots with three orbit rings */
+function orbShape(s) {
+  const nS = Math.floor(N * .58), golden = Math.PI * (3 - Math.sqrt(5));
+  const rings = [[2.55, .42, .18], [3.05, -.62, .55], [3.6, 1.15, -.35]];
+  for (let i = 0; i < N; i++) {
+    if (i < nS) { const y = 1 - 2 * (i + .5) / nS, r = Math.sqrt(1 - y * y), t = i * golden, R = 1.85; set(s, i, R * r * Math.cos(t), R * y, R * r * Math.sin(t)); }
+    else {
+      const [R, ax, az] = rings[i % 3], a = rnd(0, Math.PI * 2);
+      const x = R * Math.cos(a), y = gauss() * .025, z = R * Math.sin(a);
+      const y1 = y * Math.cos(ax) - z * Math.sin(ax), z1 = y * Math.sin(ax) + z * Math.cos(ax);
+      set(s, i, x * Math.cos(az) - y1 * Math.sin(az), x * Math.sin(az) + y1 * Math.cos(az), z1);
+    }
+  }
+}
+orbShape(shapes[1]); orbShape(shapes[7]);
+// 2 · terrain grid
 { const cols = Math.ceil(Math.sqrt(N * 1.6)), rows = Math.ceil(N / cols);
-  for (let i = 0; i < N; i++) { const c = i % cols, r = Math.floor(i / cols); set(shapes[1], i, (c / cols - .5) * 22, -1.4, (r / rows - .5) * 14); } }
-// 2 · journey path with 7 nodes
-const pathPt = x => [x, Math.sin(x * 0.32) * 1.1, Math.cos(x * 0.22) * 1.2 - 0.6];
-for (let i = 0; i < N; i++) {
-  if (i < N * 0.42) { const k = i % 7, [px, py, pz] = pathPt(-9 + k * 3), [ox, oy, oz] = onSphere(Math.cbrt(Math.random()) * 0.55); set(shapes[2], i, px + ox, py + oy, pz + oz); }
-  else { const [px, py, pz] = pathPt(rnd(-13, 13)); set(shapes[2], i, px + gauss() * .07, py + gauss() * .07, pz + gauss() * .07); }
-}
-// 3 · speech bubbles — rounded-rect outlines with tails
+  for (let i = 0; i < N; i++) { const c = i % cols, r = Math.floor(i / cols); set(shapes[2], i, (c / cols - .5) * 22, -1.4, (r / rows - .5) * 14); } }
+// 3 · speech-bubble outlines
 { const B = [[-7.5, 3.2, -6, 3.4, 1.6], [-1.5, 4.4, -8, 2.8, 1.3], [5.5, 3.4, -6, 3.6, 1.7], [-6.5, -3.2, -7, 3.0, 1.4], [1.5, -3.8, -9, 3.8, 1.8], [7.5, -2.6, -5.5, 2.6, 1.2]];
   for (let i = 0; i < N; i++) {
-    const [cx, cy, cz, w, h] = B[i % B.length], rr = Math.min(w, h) * 0.38, hw = w / 2 - rr, hh = h / 2 - rr;
-    if (Math.random() < 0.1) { const t = Math.random(); set(shapes[3], i, cx - w / 2 + 0.55 + t * 0.15, cy - h / 2 - t * 0.55, cz); continue; }
+    const [cx, cy, cz, w, h] = B[i % B.length], rr = Math.min(w, h) * .38, hw = w / 2 - rr, hh = h / 2 - rr;
+    if (Math.random() < .1) { const t = Math.random(); set(shapes[3], i, cx - w / 2 + .55 + t * .15, cy - h / 2 - t * .55, cz); continue; }
     const segs = [2 * hw, Math.PI * rr / 2, 2 * hh, Math.PI * rr / 2, 2 * hw, Math.PI * rr / 2, 2 * hh, Math.PI * rr / 2];
     let d = Math.random() * segs.reduce((a, b) => a + b), k = 0; while (k < 7 && d > segs[k]) { d -= segs[k]; k++; }
     let x, y; const arc = (ox, oy, a) => [ox + rr * Math.cos(a), oy + rr * Math.sin(a)];
-    if (k === 0) [x, y] = [-hw + d, h / 2];
-    else if (k === 1) [x, y] = arc(hw, hh, Math.PI / 2 - d / rr);
-    else if (k === 2) [x, y] = [w / 2, hh - d];
-    else if (k === 3) [x, y] = arc(hw, -hh, -d / rr);
-    else if (k === 4) [x, y] = [hw - d, -h / 2];
-    else if (k === 5) [x, y] = arc(-hw, -hh, -Math.PI / 2 - d / rr);
-    else if (k === 6) [x, y] = [-w / 2, -hh + d];
-    else [x, y] = arc(-hw, hh, Math.PI - d / rr);
+    if (k === 0) [x, y] = [-hw + d, h / 2]; else if (k === 1) [x, y] = arc(hw, hh, Math.PI / 2 - d / rr);
+    else if (k === 2) [x, y] = [w / 2, hh - d]; else if (k === 3) [x, y] = arc(hw, -hh, -d / rr);
+    else if (k === 4) [x, y] = [hw - d, -h / 2]; else if (k === 5) [x, y] = arc(-hw, -hh, -Math.PI / 2 - d / rr);
+    else if (k === 6) [x, y] = [-w / 2, -hh + d]; else [x, y] = arc(-hw, hh, Math.PI - d / rr);
     set(shapes[3], i, cx + x + gauss() * .03, cy + y + gauss() * .03, cz + gauss() * .05);
   } }
 // 4 · five clusters sized by the demo's reason counts (4,3,2,2,1)
 { const cnt = [4, 3, 2, 2, 1], xs = [-6, -3, 0, 3, 6], cum = []; let c = 0; cnt.forEach(v => { c += v / 12; cum.push(c); });
   for (let i = 0; i < N; i++) { const p = Math.random(); let k = cum.findIndex(v => p <= v); if (k < 0) k = 4;
-    const [ox, oy, oz] = onSphere((0.55 + Math.sqrt(cnt[k]) * 0.55) * Math.cbrt(Math.random()));
-    set(shapes[4], i, xs[k] + ox, -0.6 + oy, oz - 1.5); } }
+    const [ox, oy, oz] = onSphere((.55 + Math.sqrt(cnt[k]) * .55) * Math.cbrt(Math.random()));
+    set(shapes[4], i, xs[k] + ox, -.6 + oy, oz - 1.5); } }
 // 5 · tunnel
-for (let i = 0; i < N; i++) { const a = rnd(0, 6.283), r = 3.2 + Math.abs(gauss()) * 0.9; set(shapes[5], i, r * Math.cos(a), r * Math.sin(a), rnd(-30, 6)); }
+for (let i = 0; i < N; i++) { const a = rnd(0, 6.283), r = 3.2 + Math.abs(gauss()) * .9; set(shapes[5], i, r * Math.cos(a), r * Math.sin(a), rnd(-30, 6)); }
 // 6 · calm deep field
 for (let i = 0; i < N; i++) set(shapes[6], i, rnd(-22, 22), rnd(-13, 13), rnd(-26, -6));
-// 7 · outro — shell + ring around the core
-for (let i = 0; i < N; i++) {
-  if (i < N * 0.45) set(shapes[7], i, ...onSphere(rnd(1.7, 2.0)));
-  else { const a = rnd(0, 6.283), r = 2.8 + Math.abs(gauss()) * 0.45; set(shapes[7], i, r * Math.cos(a), gauss() * 0.05, r * Math.sin(a)); }
-}
-const aR = new Float32Array(N * 4); for (let i = 0; i < N * 4; i++) aR[i] = Math.random();
 
-const geo = new THREE.BufferGeometry();
+const aR = new Float32Array(N * 4); for (let i = 0; i < N * 4; i++) aR[i] = Math.random();
+buildText();
+geo = new THREE.BufferGeometry();
 geo.setAttribute('position', new THREE.BufferAttribute(shapes[0], 3));
 shapes.forEach((s, k) => geo.setAttribute('p' + k, new THREE.BufferAttribute(s, 3)));
 geo.setAttribute('aR', new THREE.BufferAttribute(aR, 4));
 
 const U = {
-  uTime: { value: 0 }, uStage: { value: 0 }, uPix: { value: DPR * innerHeight * 0.5 },
-  uSize: { value: isMobile ? 0.05 : 0.042 }, uHero: { value: new THREE.Vector3() }, uOut: { value: new THREE.Vector3(0, 1.2, -7) }, uMouse: { value: new THREE.Vector2() }
+  uTime: { value: 0 }, uStage: { value: 0 }, uIntro: { value: 0 }, uPix: { value: DPR * innerHeight * .5 },
+  uSize: { value: isMobile ? .05 : .04 }, uHero: { value: new THREE.Vector3() }, uOut: { value: new THREE.Vector3(0, 1.1, -6) },
+  uMouse: { value: new THREE.Vector2() }, uMW: { value: new THREE.Vector3(99, 99, 0) }, uTC: { value: new THREE.Vector2() }
 };
 const pMat = new THREE.ShaderMaterial({
   uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   vertexShader: `
-  uniform float uTime,uStage,uPix,uSize; uniform vec3 uHero,uOut; uniform vec2 uMouse;
+  uniform float uTime,uStage,uIntro,uPix,uSize; uniform vec3 uHero,uOut,uMW; uniform vec2 uMouse,uTC;
   attribute vec3 p0,p1,p2,p3,p4,p5,p6,p7; attribute vec4 aR;
   varying vec3 vC; varying float vA;
   vec2 rot(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x-s*v.y,s*v.x+c*v.y);}
+  vec3 orb(vec3 q,float spd){ q.xz=rot(q.xz,uTime*spd); q.yz=rot(q.yz,.18); return q; }
   vec3 shp(int i){
     vec3 p;
-    if(i==0){p=p0; float r=length(p.xz); p.xz=rot(p.xz,uTime*(0.05+0.35/(r+0.6))); p.y+=sin(uTime*.8+r)*.06; p+=uHero;}
-    else if(i==1){p=p1; p.y+=sin(p.x*.55+uTime*.9)*.55+cos(p.z*.7+uTime*.65)*.35+sin((p.x+p.z)*.3-uTime*.5)*.25;}
-    else if(i==2){p=p2; p.y+=sin(uTime*1.6+aR.w*6.28)*.04;}
+    if(i==0){
+      p=p0;
+      p.xy+=vec2(sin(uTime*1.3+aR.x*6.28),cos(uTime*1.1+aR.y*6.28))*.012;
+      vec3 sc=vec3(rot(vec2(aR.y-.5,aR.z-.5)*16.,aR.w*6.28),(aR.x-.5)*10.);
+      p=mix(sc,p,smoothstep(aR.x*.55,aR.x*.55+.45,uIntro));
+      vec2 d=p.xy-uMW.xy; float r=length(d); float f=smoothstep(1.25,0.,r);
+      p.xy+=d/(r+1e-3)*f*.8; p.z+=f*.9;
+    }
+    else if(i==1){p=orb(p1,.16)+uHero;}
+    else if(i==2){p=p2; p.y+=sin(p.x*.55+uTime*.9)*.55+cos(p.z*.7+uTime*.65)*.35+sin((p.x+p.z)*.3-uTime*.5)*.25;}
     else if(i==3){p=p3; p.y+=sin(uTime*.7+p.x*.35)*.18; p.x+=cos(uTime*.5+p.y*.4)*.08;}
     else if(i==4){p=p4; p.y+=sin(uTime*1.2+aR.x*6.28)*.05;}
     else if(i==5){p=p5; p.z=mod(p.z+uTime*2.6+30.,36.)-30.; p.xy=rot(p.xy,uTime*.06+p.z*.015);}
     else if(i==6){p=p6; p.xy=rot(p.xy,uTime*.012); p.z+=sin(uTime*.3+aR.y*6.28)*.3;}
-    else {p=p7*1.7; p.xz=rot(p.xz,uTime*.2*(aR.z>.5?1.:-.6)); p+=uOut;}
+    else {p=orb(p7,-.1)*1.6+uOut;}
     return p;
   }
   void main(){
@@ -114,22 +145,25 @@ const pMat = new THREE.ShaderMaterial({
     vec3 p=mix(shp(i0),shp(i0+1),ff);
     float bump=sin(ff*3.14159);
     vec3 rn=normalize(vec3(aR.y-.5,aR.z-.5,aR.w-.5)+1e-4);
-    // a different transition for every scene change
-    if(i0==0){ p+=normalize(p-uHero+1e-4)*bump*3.2; }                 // burst outward
-    else if(i0==1){ p.xz=rot(p.xz,bump*(aR.y-.5)*5.); p.y+=bump*1.5; } // twist up
-    else if(i0==2){ p.y+=bump*(aR.z-.5)*10.; p.x*=1.-bump*.3; }        // vertical rain
-    else if(i0==3){ p.xy=rot(p.xy,bump*6.283*(aR.x-.3)); }             // spiral
-    else if(i0==4){ p.z-=bump*aR.w*16.; p.xy*=1.+bump*.6; }            // warp into depth
-    else if(i0==5){ p+=rn*bump*7.; }                                    // scatter
-    else { p=mix(p,uOut,bump*.55); }                                    // implode to core
-    p.xy+=uMouse*.25*(1.+aR.z);
+    if(i0==0){ vec2 c=mix(uTC,uHero.xy,ff); vec2 q=p.xy-c;
+      q=rot(q,bump*(3.2+aR.x*4.5))*(1.-bump*.25); p.xy=c+q; p.z+=bump*(aR.y-.5)*3.5; }
+    else if(i0==1){ p+=normalize(p-uHero+1e-4)*bump*3.4; p.xz=rot(p.xz,bump*(aR.y-.5)*3.); }
+    else if(i0==2){ p.y+=bump*(aR.z-.5)*10.; p.x*=1.-bump*.3; }
+    else if(i0==3){ p.xy=rot(p.xy,bump*6.283*(aR.x-.3)); }
+    else if(i0==4){ p.z-=bump*aR.w*16.; p.xy*=1.+bump*.6; }
+    else if(i0==5){ p+=rn*bump*7.; }
+    else { p=mix(p,uOut,bump*.55); }
+    float w0=1.-clamp(st,0.,1.);
+    p.xy+=uMouse*.25*(1.+aR.z)*(1.-w0);
     vec4 mv=modelViewMatrix*vec4(p,1.);
     gl_Position=projectionMatrix*mv;
-    gl_PointSize=uSize*(.55+aR.y*1.25)*(1.+bump*.9)*uPix/-mv.z;
+    float w1=1.-clamp(abs(st-1.),0.,1.);
+    gl_PointSize=uSize*(.55+aR.y*1.25)*mix(1.,.82,w0)*mix(1.,.65,w1*.6)*(1.+bump*.9)*uPix/-mv.z;
     vec3 c1=vec3(.19,.51,.96), c2=vec3(.55,.76,1.), c3=vec3(.92,.96,1.), c4=vec3(.37,.83,1.);
     vC = aR.w<.45?c1:(aR.w<.75?c2:(aR.w<.92?c4:c3));
     vC = mix(vC,c4,bump*.5);
-    vA=(.35+.65*aR.z)*smoothstep(32.,6.,-mv.z)*(.75+bump*.5);
+    vC = mix(vC,mix(vec3(.62,.8,1.),vec3(1.),aR.z*.6),w0*.75);
+    vA=(.35+.65*aR.z)*smoothstep(32.,6.,-mv.z)*(.75+bump*.5)*mix(1.,2.3,w0);
   }`,
   fragmentShader: `
   varying vec3 vC; varying float vA;
@@ -139,78 +173,36 @@ const points = new THREE.Points(geo, pMat);
 points.frustumCulled = false;
 scene.add(points);
 
-// glossy core — an original abstract form
-const NOISE = `
-vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
-vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
-float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
-vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
-i=mod289(i);vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
-float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
-vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
-vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
-vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
-vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
-vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}`;
-const oU = { uTime: U.uTime, uAmp: { value: 1 }, uAlpha: { value: 1 } };
-const orbMat = new THREE.ShaderMaterial({
-  uniforms: oU, transparent: true,
-  vertexShader: NOISE + `
-  uniform float uTime,uAmp; varying vec3 vN; varying vec3 vV; varying float vD;
-  float disp(vec3 n){ return snoise(n*.85+vec3(0.,uTime*.2,0.))*.2*uAmp + snoise(n*1.7-uTime*.12)*.045*uAmp; }
-  void main(){
-    vec3 n=normalize(position); float dd=disp(n); vec3 p=n*(1.+dd);
-    vec3 t=normalize(cross(n,vec3(0.,1.,.01))); vec3 bt=normalize(cross(n,t)); float e=.04;
-    vec3 pa=normalize(n+t*e); pa*=1.+disp(pa); vec3 pb=normalize(n+bt*e); pb*=1.+disp(pb);
-    vec3 nn=normalize(cross(pa-p,pb-p)); if(dot(nn,n)<0.) nn=-nn;
-    vN=normalize(normalMatrix*nn); vec4 mv=modelViewMatrix*vec4(p,1.); vV=normalize(-mv.xyz); vD=dd;
-    gl_Position=projectionMatrix*mv; }`,
-  fragmentShader: `
-  uniform float uAlpha; varying vec3 vN; varying vec3 vV; varying float vD;
-  void main(){
-    vec3 N=normalize(vN), V=normalize(vV);
-    float fr=pow(1.-max(dot(N,V),0.),2.4);
-    vec3 deep=vec3(.03,.18,.55), mid=vec3(.19,.51,.96), light=vec3(.62,.82,1.);
-    vec3 col=mix(deep,mid,smoothstep(-.9,.9,N.y*.7+N.x*.3));
-    vec3 L=normalize(vec3(-.4,.8,.6)); vec3 H=normalize(L+V);
-    float sp=pow(max(dot(N,H),0.),60.)*1.2; float sp2=pow(max(dot(N,normalize(vec3(.7,-.2,.7)+V)),0.),18.)*.25;
-    col+=light*fr*.9 + vec3(.35,.85,1.)*smoothstep(.1,.25,vD)*.25 + sp + sp2*vec3(.5,.8,1.);
-    col+=vec3(.5,.3,1.)*pow(fr,3.)*.25;
-    gl_FragColor=vec4(col,uAlpha*(.92+fr*.08)); }`
-});
-const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, isMobile ? 28 : 48), orbMat);
-scene.add(orb);
-const haloMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uA: { value: 1 } },
+const haloMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uA: { value: 0 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform float uA; varying vec2 vUv; void main(){ float d=length(vUv-.5)*2.; float a=exp(-d*d*4.)*.55; gl_FragColor=vec4(vec3(.2,.5,1.)*a*uA,a*uA); }` });
-const halo = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), haloMat); scene.add(halo);
+  fragmentShader: `uniform float uA; varying vec2 vUv; void main(){ float d=length(vUv-.5)*2.; float a=exp(-d*d*5.)*.45; gl_FragColor=vec4(vec3(.15,.42,1.)*a*uA,a*uA); }` });
+const halo = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), haloMat); scene.add(halo);
 
-/* camera keyframes per stage: [position, look-at] */
 const K = [
-  [[0, .2, 9], [0, 0, 0]], [[0, 6, 8.5], [0, -1.2, 0]], [[0, .9, 7.5], [0, .2, 0]], [[0, 0, 10.5], [0, .2, -1]],
+  [[0, 0, 9], [0, 0, 0]], [[0, .2, 9.5], [0, 0, 0]], [[0, 6, 8.5], [0, -1.2, 0]], [[0, 0, 10.5], [0, .2, -1]],
   [[0, 2.6, 11], [0, -.4, -1]], [[0, 0, 7], [0, 0, -10]], [[0, 0, 11], [0, 0, 0]], [[0, .2, 8.5], [0, 0, 0]]
 ].map(([p, l]) => [new THREE.Vector3(...p), new THREE.Vector3(...l)]);
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
-function heroOffset() { const a = innerWidth / innerHeight; return a > 1.1 ? new THREE.Vector3(Math.min(3.6, a * 1.85), .2, 0) : new THREE.Vector3(0, 1.9, 0); }
-U.uHero.value.copy(heroOffset());
+function heroOffset() { const a = innerWidth / innerHeight; return a > 1.1 ? new THREE.Vector3(Math.min(3.8, a * 1.9), 0, 0) : new THREE.Vector3(0, 2.4, -2); }
+U.uHero.value.copy(heroOffset()); U.uTC.value.set(TEXT.cx, TEXT.cy);
 
 /* ================= Scroll → stage ================= */
 const stageEls = [...document.querySelectorAll('[data-stage]')];
 let tops = [];
 function measure() {
-  tops = stageEls.map(el => { const host = el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el; return host.getBoundingClientRect().top + scrollY; });
+  tops = stageEls.map(el => el.getBoundingClientRect().top + scrollY);
   tops.push(document.documentElement.scrollHeight);
 }
 function computeStage(y) {
   const a = y + innerHeight * .5;
   let i = 0; while (i < stageEls.length - 1 && a >= tops[i + 1]) i++;
   const t = Math.min(1, Math.max(0, (a - tops[i]) / (tops[i + 1] - tops[i])));
-  const hold = stageEls[i].id === 'flow' ? .86 : .62;
+  const hold = i === 0 ? .5 : .62;
   return { stage: Math.min(7, i + Math.min(1, Math.max(0, (t - hold) / (1 - hold)))), idx: i, t };
 }
 
-/* ================= HUD / nav ================= */
-const hudN = document.getElementById('hudN'), hudL = document.getElementById('hudL'), hudBar = document.getElementById('hudBar');
+/* ================= HUD ================= */
+const hudN = document.getElementById('hudN'), hudL = document.getElementById('hudL'), hudBar = document.getElementById('hudBar'), readout = document.getElementById('readout');
 const navLinks = [...document.querySelectorAll('#nav a')];
 let curIdx = -1;
 function setHud(i) {
@@ -222,52 +214,58 @@ function setHud(i) {
   navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + stageEls[i].id));
 }
 
-/* ================= Render loop ================= */
-const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2();
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse.set(e.clientX / innerWidth - .5, -(e.clientY / innerHeight - .5)); });
+/* ================= Pointer ================= */
+const mouse = new THREE.Vector2(), mouseS = new THREE.Vector2(), mw = new THREE.Vector3(99, 99, 0), mwT = new THREE.Vector3(99, 99, 0);
+let lastMove = -1e9;
+const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit = new THREE.Vector3(), ndc = new THREE.Vector2();
+addEventListener('pointermove', e => {
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  if (e.pointerType === 'mouse') mouse.set(e.clientX / innerWidth - .5, -(e.clientY / innerHeight - .5));
+  ray.setFromCamera(ndc, camera); if (ray.ray.intersectPlane(plane, hit)) { mwT.copy(hit); lastMove = performance.now(); }
+});
+
+/* ================= Loop ================= */
 const clock = new THREE.Clock();
 const prog = document.getElementById('prog'), topBar = document.getElementById('top');
-let flowST = null, stageS = 0;
+let stageS = 0, introT = 0;
 function frame() {
-  const dt = Math.min(clock.getDelta(), .05);
+  const dt = Math.min(clock.getDelta(), .05), now = performance.now();
   U.uTime.value += dt;
+  introT = Math.min(1, introT + dt / 2.6); U.uIntro.value = 1 - Math.pow(1 - introT, 3);
   const y = lenis.scroll ?? scrollY;
   const st = computeStage(y);
   stageS += (st.stage - stageS) * Math.min(1, dt * 4.2);
   if (Math.abs(st.stage - stageS) < 1e-4) stageS = st.stage;
-  if (window.__forceStage !== undefined) stageS = window.__forceStage;
   U.uStage.value = stageS;
   setHud(st.idx);
   hudBar.style.transform = `scaleX(${st.t})`;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  const max = document.documentElement.scrollHeight - innerHeight, pct = max > 0 ? y / max : 0;
+  prog.style.transform = `scaleX(${pct})`;
+  readout.textContent = `SCN ${String(st.idx).padStart(2, '0')} / 07 · ${String(Math.round(pct * 100)).padStart(3, '0')}%`;
   topBar.classList.toggle('solid', y > 40);
 
+  if (now - lastMove > 1800) { const tt = U.uTime.value; mwT.set(Math.sin(tt * .5) * TEXT.hw * 1.1, TEXT.cy + Math.sin(tt * 1.25) * .45, 0); }
+  mw.lerp(mwT, Math.min(1, dt * 6)); U.uMW.value.copy(mw);
   mouseS.lerp(mouse, Math.min(1, dt * 3)); U.uMouse.value.copy(mouseS);
+
   const s = Math.min(6.9999, stageS), i0 = Math.floor(s), f = s - i0, e = f * f * (3 - 2 * f);
   camPos.copy(K[i0][0]).lerp(K[i0 + 1][0], e); camLook.copy(K[i0][1]).lerp(K[i0 + 1][1], e);
-  const pan = flowST ? flowST.progress : 0;
-  const px = (-9 + pan * 18) * Math.max(0, 1 - Math.abs(stageS - 2) * 1.4);
-  camPos.x += px; camLook.x += px;
   if (stageS > 2.4 && stageS < 3.6) camPos.x += Math.sin(U.uTime.value * .2) * 1.2 * (1 - Math.abs(stageS - 3) / .6);
-  camPos.x += mouseS.x * .8; camPos.y += mouseS.y * .5;
+  const pw = Math.min(1, stageS); camPos.x += mouseS.x * .8 * pw; camPos.y += mouseS.y * .5 * pw;
   camera.position.copy(camPos); camera.lookAt(camLook);
 
-  const ow = Math.max(1 - Math.min(1, stageS / .55), Math.min(1, Math.max(0, (stageS - 6.35) / .65)));
-  const late = stageS > 4, hero = late ? U.uOut.value : U.uHero.value;
-  orb.position.copy(hero); halo.position.copy(hero);
-  orb.scale.setScalar(.0001 + ow * (late ? 1.7 : 1) * (1 + Math.sin(U.uTime.value * 1.3) * .015));
-  halo.scale.setScalar(late ? 1.9 : 1);
-  orb.visible = ow > .002; halo.visible = orb.visible;
-  orb.rotation.y += dt * .18; orb.rotation.x = mouseS.y * .4; orb.rotation.z = -mouseS.x * .3;
-  oU.uAmp.value = 1 + (1 - ow) * 2.2; oU.uAlpha.value = Math.min(1, ow * 1.6) * (late ? .55 : 1);
-  haloMat.uniforms.uA.value = ow; halo.quaternion.copy(camera.quaternion);
+  const h1 = Math.max(0, 1 - Math.abs(stageS - 1) * 1.6), h7 = Math.max(0, (stageS - 6.3) / .7);
+  if (h7 > 0) { halo.position.copy(U.uOut.value); halo.scale.setScalar(1.9); haloMat.uniforms.uA.value = h7 * .8; }
+  else { halo.position.copy(U.uHero.value); halo.scale.setScalar(1); haloMat.uniforms.uA.value = h1; }
+  halo.quaternion.copy(camera.quaternion);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
+let lastW = innerWidth;
 addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   U.uPix.value = DPR * innerHeight * .5; U.uHero.value.copy(heroOffset());
+  if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; buildText(); U.uTC.value.set(TEXT.cx, TEXT.cy); }
 });
 
 /* ================= DOM animations ================= */
@@ -298,11 +296,13 @@ document.querySelectorAll('[data-r="mask"]').forEach(h => {
 
 function intro() {
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.from(heroChars, { yPercent: 120, rotateX: -90, opacity: 0, filter: 'blur(12px)', duration: 1.5, stagger: .028 }, .2)
-    .from('[data-hero]', { y: 40, opacity: 0, duration: 1.3, stagger: .12 }, .5)
-    .from('.top', { y: -30, opacity: 0, duration: 1.2 }, .6)
-    .from('.cue,.hud', { opacity: 0, duration: 1.2 }, 1);
-  gsap.to('.hero-in', { scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }, yPercent: -18, opacity: 0, scale: .94, filter: 'blur(6px)', ease: 'none' });
+  tl.from('[data-hero]', { y: 30, opacity: 0, duration: 1.4, stagger: .15 }, 1.2)
+    .from('.top', { y: -30, opacity: 0, duration: 1.2 }, .8)
+    .from('.frame i', { opacity: 0, scale: 2.2, duration: 1.4, stagger: .08 }, .6)
+    .from('.cross,.hud,.readout', { opacity: 0, duration: 1.2 }, 1.4);
+  gsap.to('.hero-top,.hero-bot,.cross', { scrollTrigger: { trigger: '#hero', start: 'top top', end: '60% top', scrub: true }, opacity: 0, y: -40, ease: 'none' });
+  gsap.from(heroChars, { yPercent: 120, rotateX: -90, opacity: 0, filter: 'blur(12px)', duration: 1.5, stagger: .026, ease: 'expo.out', scrollTrigger: { trigger: '#intro', start: 'top 62%' } });
+  gsap.to('#intro .hero-in', { scrollTrigger: { trigger: '#intro', start: '55% top', end: 'bottom top', scrub: true }, yPercent: -14, opacity: 0, filter: 'blur(6px)', ease: 'none' });
 }
 
 const GLYPH = '가나다라마바사아자차카타파하ABCDEFGHJKLMN0123456789';
@@ -325,32 +325,18 @@ function reveals() {
     const to = +el.dataset.count, obj = { v: 0 };
     ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(obj, { v: to, duration: 2, ease: 'power3.out', onUpdate: () => { el.textContent = el.dataset.fmt ? Math.round(obj.v).toLocaleString('ko-KR') : Math.round(obj.v); } }) });
   });
+  gsap.utils.toArray('[data-r="scan"]').forEach((el, k) => {
+    const line = document.createElement('div'); line.className = 'scanline'; el.appendChild(line);
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 82%' }, delay: k * .15 });
+    tl.fromTo(el, { clipPath: 'inset(0 0 100% 0 round 18px)' }, { clipPath: 'inset(0 0 0% 0 round 18px)', duration: 1.4, ease: 'expo.inOut' })
+      .fromTo(line, { top: '0%', opacity: 1 }, { top: '100%', duration: 1.4, ease: 'expo.inOut' }, 0)
+      .to(line, { opacity: 0, duration: .3 });
+  });
   gsap.from('[data-r="depth"]', { z: -400, rotateX: 25, y: 80, opacity: 0, filter: 'blur(10px)', duration: 1.4, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.prof', start: 'top 82%' } });
   document.querySelectorAll('.tr i').forEach(b => gsap.to(b, { scaleX: +b.dataset.w, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 92%' } }));
   ScrollTrigger.create({ trigger: '.sc.after', start: 'top 80%', once: true, onEnter: () => document.querySelectorAll('.scr').forEach((el, k) => setTimeout(() => scramble(el), k * 260)) });
   gsap.from(outroChars, { opacity: 0, x: () => gsap.utils.random(-200, 200), y: () => gsap.utils.random(-120, 120), rotate: () => gsap.utils.random(-90, 90), scale: () => gsap.utils.random(.3, 1.8), filter: 'blur(14px)', ease: 'power3.out', stagger: { each: .015, from: 'random' },
     scrollTrigger: { trigger: '#contact', start: 'top 85%', end: 'top 25%', scrub: 1 } });
-}
-
-// FLOW — pinned horizontal travel
-function flow() {
-  const track = document.getElementById('track'), steps = [...track.children], rail = document.getElementById('rail');
-  steps.forEach((_, k) => { const t = document.createElement('span'); t.className = 'tick'; t.style.left = (k / (steps.length - 1) * 100) + '%'; rail.appendChild(t); });
-  const ticks = [...rail.querySelectorAll('.tick')], fill = document.getElementById('railFill'), num = document.getElementById('flowN');
-  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-  let last = -1;
-  const tween = gsap.to(track, { x: () => -dist(), ease: 'none' });
-  flowST = ScrollTrigger.create({
-    trigger: '#flow', start: 'top top', end: () => '+=' + (dist() + innerHeight * .9), pin: '.flow-pin', scrub: 1, animation: tween, invalidateOnRefresh: true,
-    onUpdate: self => {
-      const p = self.progress; fill.style.transform = `scaleX(${p})`;
-      const k = Math.min(steps.length - 1, Math.round(p * (steps.length - 1)));
-      if (k !== last) { last = k; steps.forEach((s, j) => s.classList.toggle('on', j === k)); ticks.forEach((t, j) => t.classList.toggle('on', j <= k)); num.textContent = String(k + 1).padStart(2, '0'); }
-    }
-  });
-  steps[0].classList.add('on'); ticks[0].classList.add('on');
-  gsap.from('.flow-head > div:first-child > *', { y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '#flow', start: 'top 70%' } });
-  gsap.from(track.querySelectorAll('.step > *'), { y: 50, opacity: 0, duration: 1.2, stagger: .035, ease: 'expo.out', scrollTrigger: { trigger: '#flow', start: 'top 60%' } });
 }
 
 // GUIDE — phone + messages
@@ -397,7 +383,7 @@ function guide() {
   gsap.to('.phone-wrap', { rotateY: 14, rotateX: -6, y: -60, ease: 'none', scrollTrigger: { trigger: '#guide', start: 'bottom 75%', end: 'bottom top', scrub: 1.2 } });
 }
 
-// OPS — classify board (FLIP)
+// OPS — classification plays by itself when the board comes into view
 const CATS = [{ n: '리마인드 미확인', c: '#5ED3FF' }, { n: '일정 충돌', c: '#3182F6' }, { n: '접속 문제', c: '#9CC8FF' }, { n: '연락 두절', c: '#7C8CFF' }, { n: '개인 사정', c: '#C4D3EA' }];
 const RECS = [
   ['A님 · 전날 안내 문자 확인 못 함', 0], ['B님 · 회사 회의와 겹침', 1], ['C님 · 화상 링크 접속 오류', 2], ['D님 · 당일 연락 닿지 않음', 3],
@@ -409,37 +395,46 @@ const INS = [
   { t: '세 번째 · 2건 (17%)', b: '접속 문제', p: '접속 링크와 함께 카메라·마이크 점검 방법을 전날 미리 안내합니다.' }];
 function ops() {
   const board = document.getElementById('board'), pool = document.getElementById('pool'), cols = document.getElementById('cols'), ins = document.getElementById('insights');
-  const sortB = document.getElementById('sortB'), resetB = document.getElementById('resetB'), T = document.getElementById('boardT'), S = document.getElementById('boardS');
-  let state = 0;
+  const resetB = document.getElementById('resetB'), T = document.getElementById('boardT'), S = document.getElementById('boardS'), A = document.getElementById('autoS');
   const chips = RECS.map(([txt, c]) => { const el = document.createElement('div'); el.className = 'chip'; el.dataset.c = c; el.innerHTML = `<i style="background:${CATS[c].c};box-shadow:0 0 10px ${CATS[c].c}"></i>${txt}`; return el; });
   const colEls = CATS.map(c => { const d = document.createElement('div'); d.className = 'col'; d.innerHTML = `<h4>${c.n}<em>0</em></h4>`; cols.appendChild(d); return d; });
-  const build = () => { pool.innerHTML = ''; chips.forEach(ch => pool.appendChild(ch)); };
-  build();
-  ScrollTrigger.create({ trigger: board, start: 'top 80%', once: true, onEnter: () => gsap.from(chips, { opacity: 0, y: 30, scale: .7, duration: .8, ease: 'back.out(1.8)', stagger: { each: .05, from: 'random' } }) });
-  sortB.addEventListener('click', () => {
-    if (state === 0) {
-      const first = chips.map(c => c.getBoundingClientRect());
-      board.classList.add('sorted');
-      chips.forEach(ch => colEls[+ch.dataset.c].appendChild(ch));
-      chips.forEach((ch, k) => { const l = ch.getBoundingClientRect(); gsap.fromTo(ch, { x: first[k].left - l.left, y: first[k].top - l.top, rotate: gsap.utils.random(-12, 12) }, { x: 0, y: 0, rotate: 0, duration: 1.1, ease: 'expo.inOut', delay: k * .03 }); });
-      colEls.forEach(c => { const em = c.querySelector('em'), n = c.querySelectorAll('.chip').length, o = { v: 0 }; gsap.to(o, { v: n, duration: 1.2, delay: .5, onUpdate: () => em.textContent = Math.round(o.v) }); });
-      T.textContent = '사유별 분류 결과'; S.textContent = '12건 중 리마인드 미확인이 가장 많아요';
-      sortB.textContent = '다음 모집에 반영할 점 보기'; state = 1; ScrollTrigger.refresh();
-    } else if (state === 1) {
-      ins.innerHTML = INS.map(i => `<div class="ins"><div class="t">${i.t}</div><b>${i.b} → 이렇게 바꿉니다</b><p>${i.p}</p></div>`).join('');
-      ins.style.display = 'grid';
-      gsap.from(ins.children, { opacity: 0, y: 40, rotateX: -30, transformOrigin: '50% 0', duration: 1, ease: 'expo.out', stagger: .12 });
-      T.textContent = '다음 모집에 반영할 점'; S.textContent = '기록이 쌓일수록 안내가 정확해집니다';
-      sortB.style.display = 'none'; resetB.style.display = ''; state = 2; ScrollTrigger.refresh();
-    }
-  });
-  resetB.addEventListener('click', () => {
-    board.classList.remove('sorted'); ins.style.display = 'none'; ins.innerHTML = ''; build();
+  let timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const status = (t, on) => { A.textContent = t; A.classList.toggle('run', !!on); };
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    board.classList.remove('sorted'); ins.style.display = 'none'; ins.innerHTML = '';
+    pool.innerHTML = ''; chips.forEach(ch => { gsap.killTweensOf(ch); gsap.set(ch, { clearProps: 'all' }); pool.appendChild(ch); });
     colEls.forEach(c => c.querySelector('em').textContent = '0');
-    gsap.from(chips, { opacity: 0, scale: .6, duration: .7, ease: 'back.out(1.8)', stagger: { each: .04, from: 'random' } });
-    T.textContent = '불참·일정 변경 기록 12건'; S.textContent = '가상 데이터로 만든 예시입니다';
-    sortB.textContent = '사유별로 분류하기'; sortB.style.display = ''; resetB.style.display = 'none'; state = 0; ScrollTrigger.refresh();
-  });
+    T.textContent = '불참·일정 변경 기록 12건'; S.textContent = '가상 데이터로 만든 예시입니다'; resetB.style.display = 'none';
+  }
+  function sort() {
+    const first = chips.map(c => c.getBoundingClientRect());
+    board.classList.add('sorted');
+    chips.forEach(ch => colEls[+ch.dataset.c].appendChild(ch));
+    chips.forEach((ch, k) => { const l = ch.getBoundingClientRect(); gsap.fromTo(ch, { x: first[k].left - l.left, y: first[k].top - l.top, rotate: gsap.utils.random(-12, 12) }, { x: 0, y: 0, rotate: 0, duration: 1.2, ease: 'expo.inOut', delay: k * .04 }); });
+    colEls.forEach(c => { const em = c.querySelector('em'), n = c.querySelectorAll('.chip').length, o = { v: 0 }; gsap.to(o, { v: n, duration: 1.2, delay: .6, onUpdate: () => em.textContent = Math.round(o.v) }); });
+    T.textContent = '사유별 분류 결과'; S.textContent = '12건 중 리마인드 미확인이 가장 많아요';
+    ScrollTrigger.refresh();
+  }
+  function insights() {
+    ins.innerHTML = INS.map(i => `<div class="ins"><div class="t">${i.t}</div><b>${i.b} → 이렇게 바꿉니다</b><p>${i.p}</p></div>`).join('');
+    ins.style.display = 'grid';
+    gsap.from(ins.children, { opacity: 0, y: 40, rotateX: -30, transformOrigin: '50% 0', duration: 1, ease: 'expo.out', stagger: .14 });
+    T.textContent = '다음 모집에 반영할 점'; S.textContent = '기록이 쌓일수록 안내가 정확해집니다';
+    ScrollTrigger.refresh();
+  }
+  function run() {
+    reset();
+    status('AUTO · 기록 수집', true);
+    gsap.from(chips, { opacity: 0, y: 30, scale: .7, duration: .8, ease: 'back.out(1.8)', stagger: { each: .07, from: 'random' } });
+    later(() => { status('AUTO · 사유별 분류', true); sort(); }, 1900);
+    later(() => { status('AUTO · 반영할 점 도출', true); insights(); }, 4000);
+    later(() => { status('AUTO · 완료'); resetB.style.display = ''; }, 5200);
+  }
+  reset(); status('AUTO · 대기');
+  ScrollTrigger.create({ trigger: board, start: 'top 72%', once: true, onEnter: run });
+  resetB.addEventListener('click', run);
   document.querySelectorAll('.q').forEach(q => q.querySelector('button').addEventListener('click', () => {
     const open = !q.classList.contains('open'); q.classList.toggle('open', open);
     gsap.to(q.querySelector('.a'), { height: open ? 'auto' : 0, duration: .55, ease: 'expo.out', onComplete: () => ScrollTrigger.refresh() });
@@ -476,10 +471,15 @@ function lightbox() {
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 }
 
+function videos() {
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .15 });
+  document.querySelectorAll('video').forEach(v => io.observe(v));
+}
+
 const vt = document.getElementById('vtrack'); vt.innerHTML += vt.innerHTML;
 
 function start() {
-  flow(); guide(); ops(); coverflow(); lightbox(); reveals();
+  guide(); ops(); coverflow(); lightbox(); videos(); reveals();
   ScrollTrigger.addEventListener('refresh', measure);
   ScrollTrigger.refresh(); measure();
   requestAnimationFrame(frame);
@@ -487,4 +487,5 @@ function start() {
   intro();
   window.__lenis = lenis;
 }
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(start, 150));
+const fontReady = document.fonts ? Promise.all([document.fonts.ready, document.fonts.load('800 100px "Pretendard Variable"', 'TOSS').catch(() => {})]) : Promise.resolve();
+fontReady.then(() => { buildText(); U.uTC.value.set(TEXT.cx, TEXT.cy); setTimeout(start, 120); });
