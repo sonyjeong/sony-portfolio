@@ -247,56 +247,37 @@ const stageEl = document.getElementById('stage'), heroEl = document.getElementBy
 const floorC = document.getElementById('floor'), fg = floorC.getContext('2d');
 const avC = document.getElementById('avatar'), ag = avC.getContext('2d');
 const walker = document.getElementById('walker'), aphone = document.getElementById('aphone'), dim = document.getElementById('dim');
-const sprite = new Image(); sprite.src = 'img/walk.webp';
-const FR = 39, COLS = 13, FW = 256, FH = 560;
+const sprite = new Image(); sprite.src = isMobile ? 'img/walk.webp' : 'img/walk-hd.webp';
+const FR = 39, COLS = 13, FW = isMobile ? 256 : 448, FH = isMobile ? 560 : 979;
+avC.width = FW; avC.height = FH;
 let walkT = 0, floorX = 0, heroP = 0, lastFrame = -1;
 function sizeFloor() { const d = Math.min(devicePixelRatio, 2); floorC.width = innerWidth * d; floorC.height = innerHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
 sizeFloor();
 const mixC = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-function drawFloor(k) {           // k: 0 = white floor, 1 = dark circuit floor
-  const W = innerWidth, H = innerHeight, hz = H * (isMobile ? .66 : .62), vx = W * .5;
+function drawFloor(k, lift, phase, fade) {   // k: darkness, lift: horizon rises, phase: stripes flow down, fade: grid fades out
+  const W = innerWidth, H = innerHeight, base = H * (isMobile ? .66 : .62);
+  const hz = base + (-H * .12 - base) * lift, vx = W * .5, bend = 26 * (1 - lift);
   fg.clearRect(0, 0, W, H);
-  const top = mixC([242, 245, 255], [11, 26, 74], k), bot = mixC([255, 255, 255], [5, 10, 24], k);
-  const g = fg.createLinearGradient(0, hz, 0, H); g.addColorStop(0, `rgb(${top})`); g.addColorStop(1, `rgb(${bot})`);
-  const edge = () => { fg.beginPath(); fg.moveTo(0, hz + 16); fg.bezierCurveTo(W * .3, hz - 10, W * .7, hz - 10, W, hz + 16); };
+  const via = (a, b, c, t) => t < .5 ? mixC(a, b, t * 2) : mixC(b, c, t * 2 - 1);   // white → Toss blue → navy, never grey
+  const top = via([242, 245, 255], [58, 104, 255], [9, 20, 58], k), bot = via([255, 255, 255], [31, 69, 255], [5, 10, 24], k);
+  const g = fg.createLinearGradient(0, Math.max(0, hz), 0, H); g.addColorStop(0, `rgb(${top})`); g.addColorStop(1, `rgb(${bot})`);
+  const edge = () => { fg.beginPath(); fg.moveTo(0, hz + bend * .6); fg.bezierCurveTo(W * .3, hz - bend * .4, W * .7, hz - bend * .4, W, hz + bend * .6); };
   fg.fillStyle = g; edge(); fg.lineTo(W, H); fg.lineTo(0, H); fg.closePath(); fg.fill();
-  fg.save(); edge(); fg.lineTo(W, H); fg.lineTo(0, H); fg.closePath(); fg.clip();
-  const lc = mixC([31, 69, 255], [90, 170, 255], k);
-  fg.strokeStyle = `rgba(${lc},${.16 + k * .34})`; fg.lineWidth = 1;
-  if (k > .05) { fg.shadowColor = 'rgba(49,130,246,.9)'; fg.shadowBlur = 8 * k; }
-  const step = 110, off = ((floorX % step) + step) % step;
-  for (let x = -W * 1.5 - off; x < W * 2.5; x += step) { fg.beginPath(); fg.moveTo(vx + (x - vx) * .06, hz - 30); fg.lineTo(x, H); fg.stroke(); }
-  for (let j = 0; j < 9; j++) { const t = Math.pow(j / 8, 1.8), y = hz + (H - hz) * t; fg.globalAlpha = .4 + t * .6; fg.beginPath(); fg.moveTo(0, y); fg.lineTo(W, y); fg.stroke(); }
-  fg.globalAlpha = 1; fg.restore();
-  fg.save(); fg.strokeStyle = k > .5 ? '#7CC4FF' : 'rgba(255,255,255,.95)'; fg.lineWidth = 2; fg.shadowColor = '#3182F6'; fg.shadowBlur = 16 * k; edge(); fg.stroke(); fg.restore();
+  if (fade < 1) {
+    fg.save(); edge(); fg.lineTo(W, H); fg.lineTo(0, H); fg.closePath(); fg.clip();
+    const lc = via([31, 69, 255], [255, 255, 255], [90, 160, 255], k), A = (.16 + Math.sin(k * Math.PI) * .3 + k * .14) * (1 - fade);
+    fg.strokeStyle = `rgba(${lc},${A})`; fg.lineWidth = 1;
+    const step = 110, off = ((floorX % step) + step) % step;
+    for (let x = -W * 1.5 - off; x < W * 2.5; x += step) { fg.beginPath(); fg.moveTo(vx + (x - vx) * .06, hz - 30); fg.lineTo(x, H); fg.stroke(); }
+    const NL = 10;
+    for (let j = 0; j < NL; j++) {                       // horizontal stripes slide toward the viewer as you scroll
+      const t = ((j + phase) % NL) / NL, y = hz + (H - hz) * Math.pow(t, 1.8);
+      fg.globalAlpha = Math.min(1, t * 3) * (.4 + t * .6); fg.beginPath(); fg.moveTo(0, y); fg.lineTo(W, y); fg.stroke();
+    }
+    fg.globalAlpha = 1; fg.restore();
+  }
+  fg.save(); fg.globalAlpha = 1 - lift; fg.strokeStyle = 'rgba(255,255,255,.95)'; fg.lineWidth = 2; edge(); fg.stroke(); fg.restore();
 }
-/* circuit traces: they leave the first scene at the bottom edge and re-enter the second at the top */
-const NS = 'http://www.w3.org/2000/svg';
-function buildCirc(svg, paths) {
-  const items = paths.map(d => {
-    const base = document.createElementNS(NS, 'path'); base.setAttribute('d', d); base.setAttribute('class', 'base');
-    const pulse = document.createElementNS(NS, 'path'); pulse.setAttribute('d', d); pulse.setAttribute('class', 'pulse');
-    pulse.style.animationDelay = (-Math.random() * 2.6) + 's';
-    svg.append(base, pulse);
-    return { base, pulse, len: 0 };
-  });
-  const nodes = paths.map(d => { const m = d.match(/M\s?(\d+)\s(\d+)/); const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', m[1]); c.setAttribute('cy', m[2]); c.setAttribute('r', 4); svg.appendChild(c); return c; });
-  const lay = () => items.forEach(it => { it.len = it.base.getTotalLength(); it.base.style.strokeDasharray = it.len; });
-  lay();
-  return { items, nodes, lay, set(t) {
-    items.forEach((it, i) => { const ti = Math.min(1, Math.max(0, t * 1.25 - i * .06)); it.base.style.strokeDashoffset = it.len * (1 - ti); it.pulse.style.opacity = ti > .98 ? 1 : 0; });
-    nodes.forEach(n => n.style.opacity = t > .02 ? 1 : 0);
-  } };
-}
-const ENDS = [300, 420, 550, 680, 800];
-const circHero = buildCirc(document.getElementById('circHero'), [
-  'M455 430 V600 H300 V1000', 'M560 640 V760 H420 V1000', 'M640 700 V820 H550 V1000', 'M760 640 V720 H680 V1000', 'M900 620 V860 H800 V1000']);
-const circIntro = buildCirc(document.getElementById('circIntro'), ENDS.map((x, i) => isMobile
-  ? `M${x} 0 V${30 + i * 16} H${420 + i * 40} V${150 + Math.abs(2 - i) * 10}`
-  : `M${x} 0 V${30 + i * 18} H${730 + i * 25} V${340 + Math.abs(2 - i) * 12}`));
-circIntro.nodes.forEach(n => n.remove());
-circHero.set(0); circIntro.set(0);
-
 // floating app cards — far ones slow and small, near ones fast and large
 const IC = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -348,11 +329,11 @@ function heroTick(dt) {
   const speed = 1 + ease(Math.min(1, p / .7)) * 3.2;
   if (r.bottom > 0) {
     walkT += dt * speed; floorX += dt * 150 * speed;
-    const kDark = ease(Math.min(1, Math.max(0, (p - .4) / .42)));
-    drawFloor(kDark);
-    circHero.set(Math.min(1, Math.max(0, (p - .5) / .38)));
+    const kDark = ease(Math.min(1, Math.max(0, (p - .4) / .45)));
+    const lift = ease(Math.min(1, Math.max(0, (p - .42) / .45)));
+    drawFloor(kDark, lift, p * 14, ease(Math.min(1, Math.max(0, (p - .86) / .14))));
     const f = Math.floor(walkT * 30) % FR;
-    if (f !== lastFrame && sprite.complete) { lastFrame = f; ag.clearRect(0, 0, FW, FH); ag.drawImage(sprite, (f % COLS) * FW, Math.floor(f / COLS) * FH, FW, FH, 0, 0, FW, FH); }
+    if (f !== lastFrame && sprite.complete) { lastFrame = f; ag.clearRect(0, 0, FW, FH); ag.imageSmoothingQuality = 'high'; ag.drawImage(sprite, (f % COLS) * FW, Math.floor(f / COLS) * FH, FW, FH, 0, 0, FW, FH); }
     const bob = Math.abs(Math.sin(walkT * 30 / FR * Math.PI * 2)) * 4;
     const out = ease(Math.min(1, Math.max(0, (p - .45) / .4)));
     walker.style.transform = `translate3d(${out * innerWidth * .55}px, ${-bob}px, 0) scale(${1 + p * .15})`;
@@ -373,7 +354,7 @@ function heroTick(dt) {
     });
     stageEl.style.setProperty('--p', p);
     document.querySelector('.billboard').style.opacity = 1 - out;
-    document.querySelector('.billboard').style.transform = `translate3d(${-p * innerWidth * .35}px,${p * 40}px,0) rotateY(${-24 + mouseS.x * 8}deg) rotateX(4deg) scale(${1 + p * .3})`;
+    document.querySelector('.billboard').style.transform = `translate3d(${-p * innerWidth * .35}px,${p * 40}px,0) rotateY(${-22 + mouseS.x * 8}deg) rotateX(4deg) translateY(${Math.sin(U.uTime.value * .9) * 8}px) scale(${1 + p * .3})`;
     document.querySelector('.h-copy').style.transform = `translate3d(0,${-p * 120}px,0)`;
     document.querySelector('.h-copy').style.opacity = 1 - ease(Math.min(1, p / .45));
     dim.style.opacity = ease(Math.min(1, Math.max(0, (p - .38) / .45)));
@@ -411,11 +392,10 @@ document.querySelectorAll('[data-r="mask"]').forEach(h => {
 });
 
 function intro() {
-  ScrollTrigger.create({ trigger: '#intro', start: 'top bottom', end: 'top 15%', scrub: true, onUpdate: st => circIntro.set(st.progress) });
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from('#avatar,.shadow', { x: -260, opacity: 0, duration: 1.8 }, .2)
     .from('.ascreen', { scale: .6, opacity: 0, duration: 1.4 }, .9)
-    .from('.bb,.pole', { y: 220, opacity: 0, duration: 1.8, stagger: .1 }, .4)
+    .from('.bb,.bb-shadow', { y: 220, opacity: 0, duration: 1.8, stagger: .1 }, .4)
     .from('.lane', { opacity: 0, duration: 1.6 }, .5)
     .from('[data-hero]', { y: 40, opacity: 0, duration: 1.4, stagger: .12 }, .5)
     .from('.bigtype', { opacity: 0, x: 120, duration: 2 }, .3)

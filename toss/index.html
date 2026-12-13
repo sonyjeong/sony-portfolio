@@ -278,14 +278,21 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
 .sky::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 120px);mask:linear-gradient(#000,transparent 70%);-webkit-mask:linear-gradient(#000,transparent 70%)}
 .bigtype{position:absolute;right:-1vw;top:8vh;font-size:clamp(90px,15vw,260px);font-weight:800;line-height:.86;letter-spacing:-.06em;text-align:right;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);pointer-events:none}
 #floor{position:absolute;inset:0;width:100%;height:100%}
-.billboard{position:absolute;right:9vw;bottom:30vh;width:clamp(220px,19vw,320px);transform:rotateY(-24deg) rotateX(4deg);transform-style:preserve-3d;z-index:1}
-.bb{position:relative;background:#0A1440;border-radius:6px;padding:18px 20px 14px;color:#fff;box-shadow:0 30px 60px -20px rgba(0,0,30,.7),inset 0 0 0 1px rgba(255,255,255,.15)}
-.bb .mono{color:#9CC8FF;font-size:10px}
-.bb b{display:block;font-size:clamp(44px,4.2vw,70px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:8px 0 6px}
-.bb em{display:block;font-style:normal;font-size:13px;line-height:1.35;color:#C9D6FF;letter-spacing:.02em}
-.bb-foot{display:flex;gap:4px;margin-top:14px;border-top:1px solid rgba(255,255,255,.3);padding-top:8px}
-.bb-foot i{flex:1;height:10px;border-left:1px solid rgba(255,255,255,.35)}
-.pole{position:absolute;left:50%;top:100%;width:8px;height:30vh;margin-left:-4px;background:linear-gradient(90deg,#C9D3EA,#fff 45%,#AEB9D6)}
+.billboard{position:absolute;right:8vw;bottom:34vh;width:clamp(230px,19vw,320px);transform-style:preserve-3d;z-index:1}
+.bb{position:relative;border-radius:28px;padding:22px 24px 20px;color:#191F28;
+  background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(236,243,255,.78));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 40px 70px -28px rgba(0,16,120,.6),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7)}
+.bb::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(140deg,#fff,rgba(120,160,255,.6) 45%,rgba(255,255,255,.2) 70%,#9CC0FF);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.bb-top{display:flex;align-items:center;gap:8px}
+.bb-top .mono{color:#6B7FB5;font-size:10px}
+.bb-dot{width:8px;height:8px;border-radius:50%;background:#1F45FF;box-shadow:0 0 0 4px rgba(31,69,255,.15)}
+.bb b{display:block;font-size:clamp(46px,4.4vw,72px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:12px 0 6px;
+  background:linear-gradient(120deg,#1F45FF,#4C8DFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bb em{display:block;font-style:normal;font-size:14px;font-weight:600;color:#4E5968;letter-spacing:-.01em}
+.bb-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid rgba(31,69,255,.12);font-size:13px;font-weight:700;color:#333D4B}
+.bb-pill{font-size:11.5px;padding:5px 10px;border-radius:999px;background:#1F45FF;color:#fff}
+.bb-shadow{position:absolute;left:10%;right:10%;top:calc(100% + 13vh);height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,30,140,.28),transparent);transform:translateZ(-1px)}
 .lane{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
 #laneBack{z-index:2}#laneFront{z-index:6}
 .fc{position:absolute;left:0;top:0;will-change:transform;transform-style:preserve-3d}
@@ -301,7 +308,7 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
 .fc .dark small{color:#9CC8FF}
 .fc .bars{display:flex;align-items:flex-end;gap:6px;height:46px;margin-top:10px}
 .fc .bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#5E8BFF,#1F45FF)}
-.walker{position:absolute;left:33vw;bottom:9vh;height:58vh;aspect-ratio:256/560;z-index:4;will-change:transform}
+.walker{position:absolute;left:36vw;bottom:9vh;height:58vh;aspect-ratio:256/560;z-index:4;will-change:transform}
 .walker canvas{position:relative;width:100%;height:100%;display:block}
 .shadow{position:absolute;left:8%;right:2%;bottom:-1.5%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(10,30,140,.35),transparent)}
 .aphone{position:absolute;left:92%;top:18%;width:clamp(150px,11.5vw,200px);aspect-ratio:9/18;border-radius:26px;padding:7px;background:linear-gradient(160deg,#E9EEFF,#B8C4E8);box-shadow:0 40px 70px -25px rgba(0,10,90,.75),0 0 0 1px rgba(255,255,255,.6);transform:rotateY(-26deg) rotateX(6deg);transform-origin:0 50%}
@@ -372,16 +379,6 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 .vtrack span::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%) -200% 0/250% 100% no-repeat;animation:chipSheen 4.5s ease-in-out infinite;pointer-events:none}
 .vtrack span:nth-child(3n+1)::after{animation-delay:1.5s}.vtrack span:nth-child(3n+2)::after{animation-delay:3s}
 @keyframes chipSheen{0%,60%{background-position:-200% 0}100%{background-position:250% 0}}
-/* circuits that carry the first scene into the second */
-.circ{position:absolute;pointer-events:none;overflow:visible}
-#circHero{inset:0;width:100%;height:100%;z-index:3}
-#circIntro{left:0;top:0;width:100%;height:72%;z-index:-1}
-.circ path{fill:none;vector-effect:non-scaling-stroke}
-.circ .base{stroke:rgba(80,150,255,.55);stroke-width:1.6;filter:drop-shadow(0 0 4px rgba(49,130,246,.9))}
-.circ .pulse{stroke:#BFE3FF;stroke-width:2.4;stroke-dasharray:14 200;filter:drop-shadow(0 0 6px #5ED3FF);animation:pulse 2.6s linear infinite}
-@keyframes pulse{to{stroke-dashoffset:-214}}
-.circ circle{fill:#9CC8FF;filter:drop-shadow(0 0 6px #3182F6)}
-
 /* ---------- HUD / mono details ---------- */
 .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
 .frame i{position:fixed;z-index:40;width:16px;height:16px;pointer-events:none;border:0 solid rgba(156,200,255,.45)}
@@ -494,15 +491,15 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
     <div class="bigtype" aria-hidden="true">USER<br>INTERVIEW</div>
     <div class="dim" id="dim"></div>
     <canvas id="floor" aria-hidden="true"></canvas>
-    <svg class="circ" id="circHero" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div class="billboard" id="billboard" aria-hidden="true">
-      <div class="bb"><span class="mono">APPLICANT · 2026</span><b>TOSS</b><em>User Interview<br>Assistant</em><div class="bb-foot"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-      <i class="pole"></i>
+      <div class="bb"><div class="bb-top"><span class="bb-dot"></span><span class="mono">APPLICANT · 2026</span></div><b>TOSS</b><em>User Interview Assistant</em>
+        <div class="bb-row"><span>정수현</span><span class="bb-pill">지원 중</span></div></div>
+      <i class="bb-shadow"></i>
     </div>
     <div class="lane" id="laneBack" aria-hidden="true"></div>
     <div class="walker" id="walker">
       <div class="shadow"></div>
-      <canvas id="avatar" width="256" height="560" role="img" aria-label="걸으며 앱을 확인하는 정수현 아바타"></canvas>
+      <canvas id="avatar" width="448" height="979" role="img" aria-label="걸으며 앱을 확인하는 정수현 아바타"></canvas>
       <div class="aphone" id="aphone" aria-hidden="true"><div class="ascreen">
         <div class="a-sb"><span>9:41</span><span>●●</span></div>
         <div class="a-h"><small>오늘 진행할 인터뷰</small><b><span id="aCount">4</span>건</b></div>
@@ -521,7 +518,6 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 
 <!-- 1 · INTRO (vortex orb) -->
 <section class="sec intro" id="intro" data-stage="1" data-label="INTRO">
-  <svg class="circ" id="circIntro" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
   <div class="hero-in">
     <div class="eyebrow" data-r="up">Toss · User Interview Assistant</div>
     <h1 id="heroH">사용자의 목소리가<br>제품에 닿기까지,<br>그 사이를 <em>정확하게</em> 잇겠습니다</h1>
