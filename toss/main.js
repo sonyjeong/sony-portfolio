@@ -5,19 +5,19 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 gsap.registerPlugin(ScrollTrigger);
 
 /* ================= Smooth scroll ================= */
-const lenis = new Lenis({ duration: 1.25, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: !reduce });
+const lenis = new Lenis({ duration: 1.0, easing: t => 1 - Math.pow(1 - t, 4), smoothWheel: !reduce });
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add(t => lenis.raf(t * 1000));
 gsap.ticker.lagSmoothing(0);
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = document.querySelector(a.getAttribute('href')); if (!t) return;
-  e.preventDefault(); lenis.scrollTo(t, { duration: 2.2 });
+  e.preventDefault(); lenis.scrollTo(t, { duration: 1.3 });
 }));
 
 /* ================= Three.js ================= */
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-const DPR = Math.min(devicePixelRatio, isMobile ? 1.5 : 1.75);
+const DPR = Math.min(devicePixelRatio, isMobile ? 1.25 : 1.5);
 renderer.setPixelRatio(DPR);
 renderer.setSize(innerWidth, innerHeight);
 const scene = new THREE.Scene();
@@ -25,7 +25,7 @@ const FOV = 50, CAMZ = 9;
 const camera = new THREE.PerspectiveCamera(FOV, innerWidth / innerHeight, 0.1, 200);
 camera.position.set(0, 0, CAMZ);
 
-const N = isMobile ? 9000 : 18000;
+const N = isMobile ? 6000 : 12000;
 const rnd = (a = 0, b = 1) => a + Math.random() * (b - a);
 const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
 const shapes = Array.from({ length: 8 }, () => new Float32Array(N * 3));
@@ -232,7 +232,7 @@ function frame() {
   if (h7 > 0) { halo.position.copy(U.uOut.value); halo.scale.setScalar(1.9); haloMat.uniforms.uA.value = h7 * .8; }
   else { halo.position.copy(U.uHero.value); halo.scale.setScalar(1); haloMat.uniforms.uA.value = h1; }
   halo.quaternion.copy(camera.quaternion);
-  renderer.render(scene, camera);
+  if (canvas.style.opacity !== '0') renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
 addEventListener('resize', () => {
@@ -247,11 +247,12 @@ const stageEl = document.getElementById('stage'), heroEl = document.getElementBy
 const floorC = document.getElementById('floor'), fg = floorC.getContext('2d');
 const avC = document.getElementById('avatar'), ag = avC.getContext('2d');
 const walker = document.getElementById('walker'), aphone = document.getElementById('aphone'), dim = document.getElementById('dim');
+const bbEl = document.querySelector('.billboard'), copyEl = document.querySelector('.h-copy'), bigEl = document.querySelector('.bigtype');
 const sprite = new Image(); sprite.src = isMobile ? 'img/walk.webp' : 'img/walk-hd.webp';
 const FR = 39, COLS = 13, FW = isMobile ? 256 : 448, FH = isMobile ? 560 : 979;
 avC.width = FW; avC.height = FH;
 let walkT = 0, floorX = 0, heroP = 0, lastFrame = -1;
-function sizeFloor() { const d = Math.min(devicePixelRatio, 2); floorC.width = innerWidth * d; floorC.height = innerHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
+function sizeFloor() { const d = Math.min(devicePixelRatio, 1.5); floorC.width = innerWidth * d; floorC.height = innerHeight * d; fg.setTransform(d, 0, 0, d, 0, 0); }
 sizeFloor();
 const mixC = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 function drawFloor(k, lift, phase, fade) {   // k: darkness, lift: horizon rises, phase: stripes flow down, fade: grid fades out
@@ -353,16 +354,16 @@ function heroTick(dt) {
       c.el.style.filter = c.depth > .7 ? `blur(${(c.depth - .7) * 4}px)` : '';
     });
     stageEl.style.setProperty('--p', p);
-    document.querySelector('.billboard').style.opacity = 1 - out;
-    document.querySelector('.billboard').style.transform = `translate3d(${-p * innerWidth * .35}px,${p * 40}px,0) rotateY(${-22 + mouseS.x * 8}deg) rotateX(4deg) translateY(${Math.sin(U.uTime.value * .9) * 8}px) scale(${1 + p * .3})`;
-    document.querySelector('.h-copy').style.transform = `translate3d(0,${-p * 120}px,0)`;
-    document.querySelector('.h-copy').style.opacity = 1 - ease(Math.min(1, p / .45));
+    bbEl.style.opacity = 1 - out;
+    bbEl.style.transform = `translate3d(${-p * innerWidth * .35}px,${p * 40}px,0) rotateY(${-22 + mouseS.x * 8}deg) rotateX(4deg) translateY(${Math.sin(U.uTime.value * .9) * 8}px) scale(${1 + p * .3})`;
+    copyEl.style.transform = `translate3d(0,${-p * 120}px,0)`;
+    copyEl.style.opacity = 1 - ease(Math.min(1, p / .45));
     dim.style.opacity = ease(Math.min(1, Math.max(0, (p - .38) / .45)));
-    document.querySelector('.bigtype').style.opacity = 1 - kDark * .85;
+    bigEl.style.opacity = 1 - kDark * .85;
     document.body.classList.toggle('on-blue', p < .62);
   }
   if (r.bottom <= 0) document.body.classList.remove('on-blue');
-  canvas.style.opacity = Math.min(1, Math.max(0, (p - .62) / .3));
+  const go = Math.min(1, Math.max(0, (p - .62) / .3)); canvas.style.opacity = go > 0 ? go.toFixed(3) : '0';
 }
 
 /* ================= DOM animations ================= */
@@ -584,7 +585,7 @@ function nextBtn() {
   const anchors = () => [document.getElementById('intro'), ...document.querySelectorAll('.blk'), document.getElementById('contact')]
     .map(el => el.getBoundingClientRect().top + scrollY).sort((a, b) => a - b);
   const nextY = () => { const y = (lenis.scroll ?? scrollY) + 24; return anchors().find(a => a > y); };
-  btn.addEventListener('click', () => { const y = nextY(); lenis.scrollTo(y === undefined ? 0 : y, { duration: 1.6 }); });
+  btn.addEventListener('click', () => { const y = nextY(); lenis.scrollTo(y === undefined ? 0 : y, { duration: 1.1 }); });
   lenis.on('scroll', () => { const end = nextY() === undefined; t.textContent = end ? 'TOP' : 'NEXT'; c.textContent = end ? '↑' : '↓'; });
 }
 
