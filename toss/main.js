@@ -502,46 +502,42 @@ const INS = [
   { t: '두 번째 · 3건 (25%)', b: '일정 충돌', p: '확정 안내에 ‘일정 변경 요청하기’ 버튼을 넣어, 겹치는 일정을 미리 조정합니다.' },
   { t: '세 번째 · 2건 (17%)', b: '접속 문제', p: '접속 링크와 함께 카메라·마이크 점검 방법을 전날 미리 안내합니다.' }];
 function ops() {
-  const board = document.getElementById('board'), pool = document.getElementById('pool'), cols = document.getElementById('cols'), ins = document.getElementById('insights');
+  // layout is fixed from the start: 5 columns at full size + insights fully visible; only the chips move
+  const board = document.getElementById('board'), cols = document.getElementById('cols'), ins = document.getElementById('insights');
   const resetB = document.getElementById('resetB'), T = document.getElementById('boardT'), S = document.getElementById('boardS'), A = document.getElementById('autoS');
-  const chips = RECS.map(([txt, c]) => { const el = document.createElement('div'); el.className = 'chip'; el.dataset.c = c; el.innerHTML = `<i style="background:${CATS[c].c};box-shadow:0 0 10px ${CATS[c].c}"></i>${txt}`; return el; });
-  const colEls = CATS.map(c => { const d = document.createElement('div'); d.className = 'col'; d.innerHTML = `<h4>${c.n}<em>0</em></h4>`; cols.appendChild(d); return d; });
+  board.classList.add('sorted', 'fixed');
+  const chips = RECS.map(([txt, c]) => { const el = document.createElement('div'); el.className = 'chip'; el.dataset.c = c; el.innerHTML = `<i></i>${txt}`; return el; });
+  const colEls = CATS.map(c => { const d = document.createElement('div'); d.className = 'col'; d.innerHTML = `<h4>${c.n}<em>–</em></h4>`; cols.appendChild(d); return d; });
+  ins.innerHTML = INS.map(i => `<div class="ins"><div class="t">${i.t}</div><b>${i.b} → 이렇게 바꿉니다</b><p>${i.p}</p></div>`).join('');
+  ins.style.display = 'grid';
   let timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const status = (t, on) => { A.textContent = t; A.classList.toggle('run', !!on); };
+  const dot = (ch, on) => { const c = CATS[+ch.dataset.c].c, i = ch.firstChild; i.style.background = on ? c : '#5B6B86'; i.style.boxShadow = on ? `0 0 10px ${c}` : 'none'; };
   function reset() {
     timers.forEach(clearTimeout); timers = [];
-    board.classList.remove('sorted'); ins.style.display = 'none'; ins.innerHTML = '';
-    pool.innerHTML = ''; chips.forEach(ch => { gsap.killTweensOf(ch); gsap.set(ch, { clearProps: 'all' }); pool.appendChild(ch); });
-    colEls.forEach(c => c.querySelector('em').textContent = '0');
-    T.textContent = '불참·일정 변경 기록 12건'; S.textContent = '가상 데이터로 만든 예시입니다'; resetB.style.display = 'none';
+    board.classList.remove('done');
+    chips.forEach((ch, k) => { gsap.killTweensOf(ch); gsap.set(ch, { clearProps: 'all' }); dot(ch, false); colEls[(k * 2 + 1) % 5].appendChild(ch); }); // unsorted: mixed across columns
+    colEls.forEach(c => c.querySelector('em').textContent = '–');
+    T.textContent = '불참·일정 변경 기록 12건'; S.textContent = '가상 데이터로 만든 예시입니다 · 사유별로 자동 분류합니다';
   }
   function sort() {
     const first = chips.map(c => c.getBoundingClientRect());
-    board.classList.add('sorted');
     chips.forEach(ch => colEls[+ch.dataset.c].appendChild(ch));
-    chips.forEach((ch, k) => { const l = ch.getBoundingClientRect(); gsap.fromTo(ch, { x: first[k].left - l.left, y: first[k].top - l.top, rotate: gsap.utils.random(-12, 12) }, { x: 0, y: 0, rotate: 0, duration: 1.2, ease: 'expo.inOut', delay: k * .04 }); });
-    colEls.forEach(c => { const em = c.querySelector('em'), n = c.querySelectorAll('.chip').length, o = { v: 0 }; gsap.to(o, { v: n, duration: 1.2, delay: .6, onUpdate: () => em.textContent = Math.round(o.v) }); });
+    chips.forEach((ch, k) => { const l = ch.getBoundingClientRect(); gsap.fromTo(ch, { x: first[k].left - l.left, y: first[k].top - l.top }, { x: 0, y: 0, duration: 1.1, ease: 'expo.inOut', delay: k * .05, onStart: () => dot(ch, true) }); });
+    colEls.forEach(c => { const em = c.querySelector('em'), n = c.querySelectorAll('.chip').length, o = { v: 0 }; gsap.to(o, { v: n, duration: 1, delay: .7, onUpdate: () => em.textContent = Math.round(o.v) }); });
     T.textContent = '사유별 분류 결과'; S.textContent = '12건 중 리마인드 미확인이 가장 많아요';
-    ScrollTrigger.refresh();
-  }
-  function insights() {
-    ins.innerHTML = INS.map(i => `<div class="ins"><div class="t">${i.t}</div><b>${i.b} → 이렇게 바꿉니다</b><p>${i.p}</p></div>`).join('');
-    ins.style.display = 'grid';
-    gsap.from(ins.children, { opacity: 0, y: 40, rotateX: -30, transformOrigin: '50% 0', duration: 1, ease: 'expo.out', stagger: .14 });
-    T.textContent = '다음 모집에 반영할 점'; S.textContent = '기록이 쌓일수록 안내가 정확해집니다';
-    ScrollTrigger.refresh();
   }
   function run() {
     reset();
     status('AUTO · 기록 수집', true);
-    gsap.from(chips, { opacity: 0, y: 30, scale: .7, duration: .8, ease: 'back.out(1.8)', stagger: { each: .07, from: 'random' } });
-    later(() => { status('AUTO · 사유별 분류', true); sort(); }, 1900);
-    later(() => { status('AUTO · 반영할 점 도출', true); insights(); }, 4000);
-    later(() => { status('AUTO · 완료'); resetB.style.display = ''; }, 5200);
+    later(() => { status('AUTO · 사유별 분류', true); sort(); }, 1200);
+    later(() => { status('AUTO · 반영할 점 도출', true); board.classList.add('done'); T.textContent = '다음 모집에 반영할 점'; S.textContent = '기록이 쌓일수록 안내가 정확해집니다'; }, 3200);
+    later(() => status('AUTO · 완료'), 4200);
   }
   reset(); status('AUTO · 대기');
   ScrollTrigger.create({ trigger: board, start: 'top 72%', once: true, onEnter: run });
+  resetB.style.display = '';
   resetB.addEventListener('click', run);
   document.querySelectorAll('.q').forEach(q => q.querySelector('button').addEventListener('click', () => {
     const open = !q.classList.contains('open'); q.classList.toggle('open', open);

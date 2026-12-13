@@ -601,6 +601,29 @@ body.on-blue .next{color:#1534C8}body.on-blue .next .c{border-color:rgba(31,69,2
 @media (prefers-reduced-motion:reduce){
   .grain,.vtrack,.cue i::after{animation:none}
 }
+
+/* DEMO 02 — fixed layout, only chips move */
+.board.fixed .pool{display:none}
+.board.fixed .col{min-height:268px}
+.board.fixed .ins{transition:box-shadow .8s,border-color .8s}
+.board.done .ins{border-color:rgba(120,180,255,.75);box-shadow:0 0 0 1px rgba(120,180,255,.25),0 0 30px -6px rgba(49,130,246,.55)}
+/* OPERATIONS — dark holographic glass instead of white */
+.ops2 .flow4 .f,.ops2 .grid2 .g{background:linear-gradient(160deg,rgba(40,80,170,.22),rgba(8,16,40,.55));color:#EAF2FF;border:1px solid rgba(120,170,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 28px -10px rgba(49,130,246,.55),0 24px 50px -24px rgba(0,0,0,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ops2 .grid2 .g:last-child{background:linear-gradient(160deg,rgba(49,130,246,.3),rgba(8,16,40,.55))}
+.ops2 .flow4 .f b,.ops2 .grid2 .g b{color:#fff}
+.ops2 .flow4 .f p,.ops2 .grid2 .g p{color:#C9D6EE}
+.ops2 .flow4 .w2{border-color:rgba(255,110,125,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 30px -8px rgba(240,68,82,.45),0 24px 50px -24px rgba(0,0,0,.8);background:linear-gradient(160deg,rgba(240,68,82,.14),rgba(8,16,40,.55))}
+.ops2 .flow4 .w2 b{color:#FF8A96}
+.ops2 .flow4 .b1{background:linear-gradient(160deg,rgba(49,130,246,.42),rgba(16,40,110,.5));border-color:rgba(130,185,255,.55)}
+.ops2 .flow4 .b2{background:linear-gradient(160deg,rgba(49,130,246,.6),rgba(20,50,170,.5));border-color:#7FB2FF;box-shadow:0 0 0 1px rgba(127,178,255,.4),0 0 40px -6px rgba(49,130,246,.8)}
+.ops2 .nic{background:rgba(120,170,255,.16);box-shadow:0 0 14px -2px rgba(76,154,255,.6)}
+.ops2 .nic svg{stroke:#9CC8FF;filter:drop-shadow(0 0 4px rgba(76,154,255,.8))}
+.ops2 .w2 .nic{background:rgba(240,68,82,.16)}.ops2 .w2 .nic svg{stroke:#FF8A96;filter:drop-shadow(0 0 4px rgba(240,68,82,.7))}
+.ops2 .mini span{background:rgba(255,255,255,.08);color:#C9D6EE;border:1px solid rgba(255,255,255,.08)}
+.ops2 .mini .nw{background:rgba(49,130,246,.25);color:#BFDBFF}
+.ops2 .mini .bk.x{background:rgba(240,68,82,.18);color:#FF9AA4;border-color:rgba(240,68,82,.35)}
+.ops2 .mini .tg,.ops2 .mini .okc{background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:900px){.board.fixed .col{min-height:0}}
 </style>
 </head>
 <body>
@@ -645,7 +668,7 @@ body.on-blue .next{color:#1534C8}body.on-blue .next .c{border-color:rgba(31,69,2
       <div class="shadow"></div>
       <canvas id="avatar" width="448" height="979" role="img" aria-label="걸으며 앱을 확인하는 정수현 아바타"></canvas>
       <div class="aphone" id="aphone" aria-hidden="true"><div class="ascreen">
-        <div class="a-sb"><span>9:41</span><span>●●</span></div>
+        <div class="a-sb"><span>10:00</span><span>●●</span></div>
         <div class="a-h"><small>오늘 진행할 인터뷰</small><b><span id="aCount">4</span>건</b></div>
         <div class="a-list" id="aList"></div>
         <div class="a-btn">참가자 안내 보내기</div>
@@ -716,7 +739,7 @@ body.on-blue .next{color:#1534C8}body.on-blue .next .c{border-color:rgba(31,69,2
     </div>
     <div class="phone-wrap"><div class="phone" id="phone"><div class="screen">
       <div class="island"></div>
-      <div class="sb"><span>9:41</span><span>●●●</span></div>
+      <div class="sb"><span>10:00</span><span>●●●</span></div>
       <div class="hd"><div class="av">UX</div><div><b>사용자 인터뷰 안내</b><small>리서치 운영 담당</small></div></div>
       <div class="chat" id="chat"></div>
     </div></div></div>
