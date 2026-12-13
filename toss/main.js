@@ -401,7 +401,7 @@ function intro() {
     .from('.bigtype', { opacity: 0, x: 120, duration: 2 }, .3)
     .from('.top', { y: -30, opacity: 0, duration: 1.2 }, .6)
     .from('.frame i', { opacity: 0, scale: 2.2, duration: 1.4, stagger: .08 }, .6)
-    .from('.hud,.readout', { opacity: 0, duration: 1.2 }, 1.2);
+    .from('.hud,.readout,.next', { opacity: 0, duration: 1.2 }, 1.2);
   gsap.from(heroChars, { yPercent: 120, rotateX: -90, opacity: 0, filter: 'blur(12px)', duration: 1.5, stagger: .026, ease: 'expo.out', scrollTrigger: { trigger: '#intro', start: 'top 62%' } });
   gsap.to('#intro .hero-in', { scrollTrigger: { trigger: '#intro', start: '55% top', end: 'bottom top', scrub: true }, yPercent: -14, opacity: 0, filter: 'blur(6px)', ease: 'none' });
 }
@@ -446,7 +446,7 @@ const MSG = [
     `<b><span class="v">[이름]</span>님, 사용자 인터뷰 참여가 확정되었어요.</b><ul><li>일시: <span class="v">[12월 18일(목) 오후 2시]</span>, 약 <span class="v">[60분]</span></li><li>방식: <span class="v">[온라인 화상]</span> · 접속 링크는 하루 전에 보내드려요</li><li>사례비: 인터뷰가 끝난 뒤 <span class="v">[지급 방식]</span>으로 드려요</li></ul>궁금한 점은 이 대화방에 남겨 주세요.<div class="acts"><span>참여 확정하기</span><span class="sub">일정 변경 요청하기</span></div>`] },
   { day: '인터뷰 하루 전', items: [
     `<b>내일 <span class="v">[오후 2시]</span> 인터뷰가 있어요.</b><br>시작 5분 전에 아래 링크로 접속해 카메라와 마이크를 확인해 주세요.`,
-    `참여가 어려워지셨다면 미리 알려 주세요. <b>다음 참가자께 기회를 드릴 수 있어요.</b><div class="acts"><span>접속 링크 열기</span><span class="sub">참여 어려움 알리기</span></div>`] },
+    `참여가 어려워지셨다면 미리 알려 주세요. <b>다음 참가자께 기회를 드릴 수 있어요.</b><div class="acts"><span>접속 링크 열기</span><span class="sub">참여 취소 요청하기</span></div>`] },
   { day: '인터뷰 종료 후', items: [
     `<b><span class="v">[이름]</span>님, 소중한 의견 감사해요.</b><br>말씀해 주신 내용은 서비스를 개선하는 데 쓰여요.`,
     `사례비 <span class="v">[금액]</span>을 <span class="v">[지급 방식]</span>으로 보내드렸어요. 확인이 어려우시면 이 대화방으로 알려 주세요.<div class="acts"><span>사례비 내역 확인하기</span></div>`] }
@@ -487,9 +487,9 @@ function guide() {
 // OPS — classification plays by itself when the board comes into view
 const CATS = [{ n: '리마인드 미확인', c: '#5ED3FF' }, { n: '일정 충돌', c: '#3182F6' }, { n: '접속 문제', c: '#9CC8FF' }, { n: '연락 두절', c: '#7C8CFF' }, { n: '개인 사정', c: '#C4D3EA' }];
 const RECS = [
-  ['A님 · 전날 안내 문자 확인 못 함', 0], ['B님 · 회사 회의와 겹침', 1], ['C님 · 화상 링크 접속 오류', 2], ['D님 · 당일 연락 닿지 않음', 3],
-  ['E님 · 날짜를 다음 주로 착각', 0], ['F님 · 출장 일정 생김', 1], ['G님 · 마이크 권한 설정 몰라 지연', 2], ['H님 · 가족 일정', 4],
-  ['I님 · 리마인드 메일이 스팸함으로', 0], ['J님 · 시간대를 오전으로 착각', 0], ['K님 · 확정 후 응답 없음', 3], ['L님 · 다른 일정과 시간 겹침', 1]];
+  ['A님 · 전날 안내 문자 미확인', 0], ['B님 · 회사 회의와 일정 중복', 1], ['C님 · 화상 링크 접속 오류', 2], ['D님 · 당일 연락 두절', 3],
+  ['E님 · 날짜를 다음 주로 오인', 0], ['F님 · 출장 일정 발생', 1], ['G님 · 마이크 권한 설정 지연', 2], ['H님 · 가족 행사 일정', 4],
+  ['I님 · 리마인드 메일 스팸함 분류', 0], ['J님 · 시간대를 오전으로 오인', 0], ['K님 · 확정 후 무응답', 3], ['L님 · 다른 일정과 시간 중복', 1]];
 const INS = [
   { t: '가장 많은 사유 · 4건 (33%)', b: '리마인드 미확인', p: '전날 안내에 더해, 당일 오전에 한 줄짜리 확인 메시지를 한 번 더 보냅니다.' },
   { t: '두 번째 · 3건 (25%)', b: '일정 충돌', p: '확정 안내에 ‘일정 변경 요청하기’ 버튼을 넣어, 겹치는 일정을 미리 조정합니다.' },
@@ -577,10 +577,21 @@ function videos() {
   document.querySelectorAll('video').forEach(v => io.observe(v));
 }
 
+
+/* ================= Next-scene button ================= */
+function nextBtn() {
+  const btn = document.getElementById('nextBtn'), t = document.getElementById('nextT'), c = document.getElementById('nextC');
+  const anchors = () => [document.getElementById('intro'), ...document.querySelectorAll('.blk'), document.getElementById('contact')]
+    .map(el => el.getBoundingClientRect().top + scrollY).sort((a, b) => a - b);
+  const nextY = () => { const y = (lenis.scroll ?? scrollY) + 24; return anchors().find(a => a > y); };
+  btn.addEventListener('click', () => { const y = nextY(); lenis.scrollTo(y === undefined ? 0 : y, { duration: 1.6 }); });
+  lenis.on('scroll', () => { const end = nextY() === undefined; t.textContent = end ? 'TOP' : 'NEXT'; c.textContent = end ? '↑' : '↓'; });
+}
+
 const vt = document.getElementById('vtrack'); vt.innerHTML += vt.innerHTML;
 
 function start() {
-  guide(); ops(); coverflow(); lightbox(); videos(); reveals();
+  guide(); ops(); coverflow(); lightbox(); videos(); reveals(); nextBtn();
   ScrollTrigger.addEventListener('refresh', measure);
   ScrollTrigger.refresh(); measure();
   requestAnimationFrame(frame);

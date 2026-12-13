@@ -135,7 +135,7 @@ h2.ttl b{font-weight:800;background:linear-gradient(100deg,#fff 0%,var(--sky) 45
 .screen .hd small{display:block;font-size:11.5px;color:#8B95A1;font-weight:500}
 .chat{flex:1;padding:18px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .day{align-self:center;font-size:11px;color:#8B95A1;background:#E9ECF1;padding:4px 10px;border-radius:10px}
-.msg{align-self:flex-start;max-width:92%;background:#fff;border-radius:6px 20px 20px 20px;padding:14px 15px;font-size:13.6px;line-height:1.62;box-shadow:0 2px 8px rgba(0,20,60,.06);transform-origin:0 0}
+.msg{align-self:flex-start;max-width:96%;background:#fff;border-radius:6px 20px 20px 20px;padding:12px 13px;font-size:12.6px;line-height:1.62;box-shadow:0 2px 8px rgba(0,20,60,.06);transform-origin:0 0}
 .msg .v{color:#1B64DA;font-weight:700;background:#E8F3FF;border-radius:5px;padding:0 4px;white-space:nowrap}
 .msg ul{margin:8px 0;padding:0}
 .msg li{list-style:none;display:flex;gap:6px}
@@ -349,10 +349,10 @@ body.on-blue .frame i{border-color:rgba(255,255,255,.6)}
 @keyframes sheen{0%,55%{background-position:-150% 0,0 0}100%{background-position:250% 0,0 0}}
 .holo.red{--rgb:240,68,82;--rgb2:255,140,150}
 .c-blue{--rgb:49,130,246;--rgb2:120,180,255}.c-cyan{--rgb:30,190,255;--rgb2:150,230,255}
-.c-violet{--rgb:124,108,255;--rgb2:190,170,255}.c-teal{--rgb:20,200,180;--rgb2:130,240,220}
+.c-violet{--rgb:124,108,255;--rgb2:190,170,255}.c-teal{--rgb:96,120,255;--rgb2:200,210,255}
 #why .holo{--rgb:49,130,246;--rgb2:94,211,255}
 #guide .holo{--rgb:118,104,255;--rgb2:140,190,255}
-#ops .holo{--rgb:20,196,178;--rgb2:94,211,255}
+#ops .holo,#research .holo{--rgb:76,140,255;--rgb2:190,215,255}
 #proof .after,#proof .bar-c{--rgb:30,170,255;--rgb2:150,230,255}
 #contact .holo{--rgb:49,130,246;--rgb2:255,255,255}
 .nic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;margin-right:10px;vertical-align:middle;flex:0 0 28px;
@@ -428,6 +428,44 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 .card3d video{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 18px var(--cyan);pointer-events:none;z-index:5}
 
+/* ---------- one scene = one screen ---------- */
+.sec.fit{padding:0 var(--pad)}
+.blk{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 70px}
+.why-grid.blk,.guide-grid.blk,.party.blk{display:grid}
+.why-grid.blk{align-content:center}
+.guide-grid.blk{align-content:center}
+.party.blk{margin-top:0;align-content:center}
+.field.blk{margin-top:0}
+h2.ttl{font-size:clamp(26px,3.1vw,44px);margin:12px 0 12px}
+.desc{font-size:clamp(14px,1.05vw,15.5px);line-height:1.7}
+.map{gap:8px;margin-top:20px}.map-row{padding:11px 14px}
+.map-row .jd,.map-row .me{font-size:13.5px}
+.stats{gap:12px}.stat{padding:18px 22px}
+.stat .v{font-size:clamp(34px,3.4vw,48px);margin:4px 0 4px}
+.stat .c{font-size:13px}
+.tabs{margin:18px 0 16px;gap:8px}.tab{padding:11px 14px}.tab b{font-size:15px}
+.why-list{gap:6px}.why-list li{font-size:13.5px}
+.legend{margin-top:14px}
+.phone{height:min(72vh,690px);width:auto;max-width:none}
+.board{margin-top:20px;padding:20px 24px}.board-top{margin-bottom:14px}
+.pool{min-height:90px}.chip{padding:8px 12px;font-size:13px}
+.col{min-height:120px;padding:12px}.insights{margin-top:14px}.ins{padding:14px 16px}.ins b{font-size:15px;margin:6px 0}
+.ops-sub{margin-top:18px}
+.q button{padding:12px 2px;font-size:14.5px}
+.script{margin-top:20px}.sc{padding:18px 22px}.sc .line{padding:7px 0;font-size:14.5px}
+.bars{margin-top:14px}.bar-c{padding:16px 20px}
+.flow3d{height:clamp(340px,40vw,460px)}
+.prof{margin-top:18px;gap:12px}.pc{padding:18px 20px}.pc h3{margin-bottom:6px;font-size:15px}
+.pc li{padding:7px 0}.pc li b{font-size:14px}.pc li span{font-size:12.5px}
+.proofs-h{margin:16px 0 14px}
+.pf{flex-basis:170px}.pf .im{height:220px}
+.sec[data-idx]::before{font-size:clamp(90px,12vw,180px)}
+/* next-scene button (like the Juno page) */
+.next{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.24em;color:#DCE7FF}
+.next .c{width:42px;height:42px;border-radius:50%;border:1px solid rgba(156,200,255,.45);display:grid;place-items:center;font-size:15px;letter-spacing:0;background:rgba(10,20,50,.35);backdrop-filter:blur(8px);transition:all .4s var(--ease);box-shadow:0 0 18px rgba(49,130,246,.35)}
+.next:hover .c{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 26px rgba(49,130,246,.9)}
+body.on-blue .next{color:#1534C8}body.on-blue .next .c{border-color:rgba(31,69,255,.4);background:rgba(255,255,255,.7)}
+
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .top nav{display:none}
@@ -443,6 +481,8 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 @media (max-width:640px){
   .brand span{display:none}
   .hud,.cue,.frame,.readout{display:none}
+  .next .t{display:none}
+  .blk{padding:76px 0 70px}
   .billboard{display:none}
   .walker{left:6vw;height:46vh;bottom:8vh}
   .aphone{left:70%;top:14%;width:132px}
@@ -481,18 +521,19 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 
 <div class="frame" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i></div>
 <div class="readout mono" id="readout">SCN 00 / 07 · 000%</div>
+<button class="next" id="nextBtn" aria-label="다음 장면으로 이동"><span class="t" id="nextT">NEXT</span><span class="c" id="nextC">↓</span></button>
 <div class="hud" id="hud"><span class="n" id="hudN">00</span><span class="bar"><i id="hudBar"></i></span><span class="l"><span id="hudL">INTRO</span></span></div>
 
 <main>
 <!-- 0 · HERO (blue walk scene) -->
-<section class="hero2" id="hero" data-stage="0" data-label="TOSS">
+<section class="hero2" id="hero" data-stage="0" data-label="INTRO">
   <div class="stage" id="stage">
     <div class="sky"></div>
     <div class="bigtype" aria-hidden="true">USER<br>INTERVIEW</div>
     <div class="dim" id="dim"></div>
     <canvas id="floor" aria-hidden="true"></canvas>
     <div class="billboard" id="billboard" aria-hidden="true">
-      <div class="bb"><div class="bb-top"><span class="bb-dot"></span><span class="mono">APPLICANT · 2026</span></div><b>TOSS</b><em>User Interview Assistant</em>
+      <div class="bb"><div class="bb-top"><span class="bb-dot"></span><span class="mono">APPLICANT · 2026</span></div><b>토스</b><em>User Interview Assistant 지원</em>
         <div class="bb-row"><span>정수현</span><span class="bb-pill">지원 중</span></div></div>
       <i class="bb-shadow"></i>
     </div>
@@ -517,9 +558,9 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 </section>
 
 <!-- 1 · INTRO (vortex orb) -->
-<section class="sec intro" id="intro" data-stage="1" data-label="INTRO">
+<section class="sec intro" id="intro" data-stage="1" data-label="VISION">
   <div class="hero-in">
-    <div class="eyebrow" data-r="up">Toss · User Interview Assistant</div>
+    <div class="eyebrow" data-r="up">토스 리서치 플랫폼 팀 · User Interview Assistant 지원</div>
     <h1 id="heroH">사용자의 목소리가<br>제품에 닿기까지,<br>그 사이를 <em>정확하게</em> 잇겠습니다</h1>
     <p class="lead" data-r="up">고객 응대와 일정 운영 2년, 신규 문의 회신 <b>7,303건</b>.<br>참가자에게는 편안한 안내를, 리서처와 PO·PD에게는 준비된 인터뷰를 드리겠습니다.</p>
     <div class="btns" data-r="up">
@@ -530,8 +571,8 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 </section>
 
 <!-- 1 · WHY -->
-<section class="sec" id="why" data-stage="2" data-idx="01" data-label="ROLE FIT">
-  <div class="why-grid">
+<section class="sec fit" id="why" data-stage="2" data-idx="01" data-label="ROLE FIT">
+  <div class="why-grid blk">
     <div>
       <div class="eyebrow" data-r="up">Role fit — 직무 이해</div>
       <h2 class="ttl" data-r="mask">공고의 네 가지 업무,<br><b>이미 비슷한 형태로</b> 해 왔습니다</h2>
@@ -552,8 +593,8 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 </section>
 
 <!-- 3 · GUIDE -->
-<section class="sec" id="guide" data-stage="3" data-idx="02" data-label="DEMO 01 · 안내 템플릿">
-  <div class="guide-grid">
+<section class="sec fit" id="guide" data-stage="3" data-idx="02" data-label="DEMO 01 · 안내 템플릿">
+  <div class="guide-grid blk">
     <div>
       <div class="eyebrow" data-r="up">Demo 01 — 참가자 안내 메시지</div>
       <h2 class="ttl" data-r="mask">참가자가 궁금한 것부터,<br><b>짧고 정확하게</b></h2>
@@ -580,8 +621,8 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 </section>
 
 <!-- 4 · OPS -->
-<section class="sec" id="ops" data-stage="4" data-idx="03" data-label="DEMO 02 · 운영 개선">
-  <div class="ops-wrap">
+<section class="sec fit" id="ops" data-stage="4" data-idx="03" data-label="DEMO 02 · 운영 개선">
+  <div class="ops-wrap blk">
     <div class="eyebrow" data-r="up">Demo 02 — 기록을 다음 모집으로</div>
     <h2 class="ttl" data-r="mask">불참을 기록하면,<br><b>다음 인터뷰가 단단해집니다</b></h2>
     <p class="desc" data-r="up">컬컴에서 미확정 사유를 분류해 응대를 개선했던 방식을 인터뷰 운영에 옮겨 보았습니다. 기록이 들어오면 사유별로 나누고, 가장 많은 사유부터 다음 안내에 반영합니다.</p>
@@ -594,6 +635,13 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
       <div class="cols" id="cols"></div>
       <div class="insights" id="insights" style="display:none"></div>
     </div>
+  </div>
+</section>
+
+<section class="sec fit" id="research" data-label="RESEARCH SUPPORT">
+  <div class="ops-wrap blk">
+    <div class="eyebrow" data-r="up">Research support — 리서치 지원 준비</div>
+    <h2 class="ttl" data-r="mask">안내 전에 확인하고,<br><b>도구는 빠르게 익히겠습니다</b></h2>
     <div class="ops-sub">
       <div class="faq glass holo" data-r="up">
         <h3 class="hh"><i class="nic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.3v.2"/></svg></i>안내 전에 확인할 질문</h3>
@@ -629,8 +677,9 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 </section>
 
 <!-- 5 · PROOF -->
-<section class="sec" id="proof" data-stage="5" data-idx="04" data-label="EXPERIENCE">
+<section class="sec fit" id="proof" data-stage="5" data-idx="04" data-label="EXPERIENCE">
   <div class="proof-wrap">
+   <div class="blk">
     <div class="eyebrow" data-r="up">Experience — 숫자로 남긴 응대</div>
     <h2 class="ttl" data-r="mask">통화의 <b>첫 10초</b>를 바꾸자<br>예약이 늘었습니다</h2>
     <p class="desc" data-r="up">첫 연락을 광고 전화로 오인해 끊는 분이 많았습니다. 신뢰·속도·효율을 기준으로 회신 순서를 다시 짰습니다.</p>
@@ -657,7 +706,8 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
         <div class="br hi"><span>2년 차</span><div class="tr"><i data-w="1"></i></div><b>7%</b></div></div>
     </div>
 
-    <div class="party">
+   </div>
+    <div class="party blk">
       <div class="flow3d" id="flow3d">
         <div class="card3d"><video src="../assets/christmas.mp4" poster="../assets/christmas.jpg" muted loop playsinline autoplay preload="metadata" aria-label="직접 만든 크리스마스 파티 애니메이션 포스터"></video></div>
         <div class="card3d"><img src="../assets/casino-poster.jpg" alt="직접 만든 카지노 파티 포스터" loading="lazy"></div>
@@ -669,7 +719,7 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
         <ul class="why-list" data-r="up">
           <li><span><b>역할 분담</b> — 저는 포스터·예산안·근무표, 동료는 스태프 모집·물품 구매. 홍보와 입장 데스크는 함께 맡았습니다.</span></li>
           <li><span><b>실시간 공유</b> — 예산은 Google Sheets에 품목·비용·구매 여부를 기록해 함께 확인했습니다.</span></li>
-          <li><span><b>AI 활용</b> — 체크인·식음·게임별 교대표를 생성형 AI로 시간대별로 짠 뒤, 동선과 스태프 가능 시간에 맞게 다듬었습니다.</span></li>
+          <li><span><b>AI 활용</b> — 체크인·식음료·게임별 교대표를 생성형 AI로 시간대별로 짠 뒤, 동선과 스태프 가능 시간에 맞게 다듬었습니다.</span></li>
         </ul>
         <div class="mini-stats" data-r="up">
           <div><b>4회</b><span>공동 기획·운영</span></div>
@@ -678,7 +728,7 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
         </div>
       </div>
     </div>
-    <div class="field">
+    <div class="field blk">
       <div class="field-h"><div class="eyebrow" data-r="up">Field footage — 행사 현장</div><span class="mono" data-r="up">REC ● LIVE · CULCOM SINCHON</span></div>
       <div class="field-g">
         <figure class="fv wide" data-r="scan"><video src="../assets/party-live.mp4" poster="../assets/party-live.jpg" muted loop playsinline autoplay preload="metadata"></video><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><figcaption><span class="mono">CAM 01</span>직접 기획·운영한 네트워킹 행사 현장</figcaption></figure>
@@ -689,8 +739,9 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
 </section>
 
 <!-- 6 · PROFILE -->
-<section class="sec" id="profile" data-stage="6" data-idx="05" data-label="PROFILE">
+<section class="sec fit" id="profile" data-stage="6" data-idx="05" data-label="PROFILE">
   <div class="proof-wrap">
+   <div class="blk">
     <div class="eyebrow" data-r="up">Profile — 이력 요약</div>
     <h2 class="ttl" data-r="mask">학력 · 경험 · 자격<br><b>한눈에 보기</b></h2>
     <div class="prof">
@@ -711,6 +762,9 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
         <li><b>SQLD (SQL 개발자)</b><span>한국데이터산업진흥원 · 2026.06</span></li>
         <li><b>외국어교육관리사 1급</b><span>컬처컴플렉스 평생교육원 · 2026.03 (민간자격)</span></li></ul></div>
     </div>
+   </div>
+   <div class="blk">
+    <div class="eyebrow" data-r="up">Proof — 증빙 자료</div>
     <div class="proofs-h" data-r="up"><b>증빙 자료</b><span>클릭해서 크게 보기 →</span></div>
     <div class="proofs" id="proofs" data-r="up">
       <figure class="pf" data-zoom="../assets/certs/diploma.jpg"><div class="im"><img src="../assets/certs/diploma.jpg" alt="동국대학교 학위증" loading="lazy"></div><figcaption>동국대학교 학위증</figcaption></figure>
@@ -723,6 +777,7 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
       <figure class="pf" data-zoom="../assets/certs/uvic.jpg"><div class="im"><img src="../assets/certs/uvic.jpg" alt="UVic 어학 과정 수료증" loading="lazy"></div><figcaption>UVic 어학 과정 수료증</figcaption></figure>
       <figure class="pf" data-zoom="../assets/pyeongchang-badge.jpg"><div class="im"><img src="../assets/pyeongchang-badge.jpg" alt="평창올림픽 봉사" loading="lazy"></div><figcaption>평창올림픽 봉사</figcaption></figure>
     </div>
+   </div>
   </div>
 </section>
 
@@ -736,7 +791,7 @@ h2.ttl b{filter:drop-shadow(0 0 18px rgba(49,130,246,.55))}
     <a class="glass holo" href="tel:01051922077"><span>PHONE</span><b>010-5192-2077</b></a>
   </div>
   <div class="voices"><div class="vtrack" id="vtrack">
-    <span>햇살같이 환한 미소로 반겨주는 사람</span><span>믿을 수 있는 조교</span><span>일을 찾아서 하는 적극적인 사람</span><span>섬세하고 다정하면서 일 잘함</span><span>공과 사가 확실하고 항상 밝고 친화적인 사람</span>
+    <span>햇살같이 환한 미소로 반겨주는 사람</span><span>믿을 수 있는 조교</span><span>일을 찾아서 하는 적극적인 사람</span><span>섬세하고 다정하면서 일 잘하는 조교</span><span>공과 사가 확실하고 항상 밝고 친화적인 사람</span>
   </div></div>
 </section>
 </main>
