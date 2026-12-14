@@ -396,6 +396,7 @@ function reveals() {
   gsap.from('[data-r="flip"]', { rotateY: -70, rotateX: 15, z: -200, opacity: 0, transformOrigin: '0% 50%', duration: 1.5, ease: 'expo.out', stagger: .14, scrollTrigger: { trigger: '.stats', start: 'top 82%' } });
   document.querySelectorAll('[data-count]').forEach(el => {
     const to = +el.dataset.count, obj = { v: 0 };
+    if (el.getBoundingClientRect().top > innerHeight) el.textContent = '0';   // real value stays in the HTML for readers, crawlers and print
     ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(obj, { v: to, duration: 2, ease: 'power3.out', onUpdate: () => { el.textContent = el.dataset.fmt ? Math.round(obj.v).toLocaleString('ko-KR') : Math.round(obj.v); } }) });
   });
   gsap.utils.toArray('[data-r="scan"]').forEach((el, k) => {
