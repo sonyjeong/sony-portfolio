@@ -319,9 +319,55 @@ h2.ttl b{font-weight:800;background:linear-gradient(100deg,var(--lemon) 0%,var(-
 .fv figcaption .mono{color:var(--lime);margin-right:8px}
 
 
+
+/* AI output tiles */
+.vh{display:flex;align-items:center;font-size:14px;font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tile{position:relative;padding:12px 12px 10px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);overflow:hidden;min-height:176px;display:flex;flex-direction:column}
+.th{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:10px}
+.ti{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(214,230,75,.16);box-shadow:inset 0 0 0 1px rgba(214,230,75,.5)}
+.ti svg{width:15px;height:15px;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lg{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px;font-size:11px;font-weight:700;color:var(--mute);align-items:center}
+.lg span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;vertical-align:0;background:var(--steel)}
+.lg .c1::before{background:var(--lime)}.lg .c2::before{background:var(--blue2)}.lg .c3::before{background:var(--lemon)}
+.lg em{font-style:normal;width:100%;color:#AEB5BE;font-size:10.5px}
+/* gantt */
+.gantt{position:relative;display:grid;gap:8px}
+.gr{position:relative;height:18px;border-radius:6px;background:rgba(255,255,255,.05);padding-left:20px}
+.gr span{position:absolute;left:5px;top:50%;transform:translateY(-50%);font-family:"Figtree",sans-serif;font-size:10.5px;font-weight:800;color:var(--mute)}
+.gr i{position:absolute;top:3px;bottom:3px;left:calc(22px + var(--s) * .8);width:calc(var(--w) * .8);border-radius:4px;transform-origin:0 50%;animation:bar 4.8s var(--ease) infinite}
+.gr i.g1{background:var(--lime)}.gr i.g2{background:var(--blue2)}.gr i.g3{background:var(--lemon)}
+.gr:nth-child(2) i{animation-delay:.15s}.gr:nth-child(3) i{animation-delay:.3s}.gr:nth-child(4) i{animation-delay:.4s}
+.gr i:nth-of-type(2){animation-delay:.45s}
+@keyframes bar{0%{transform:scaleX(0);opacity:0}14%,82%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.now{position:absolute;top:-4px;bottom:-4px;left:20px;width:2px;border-radius:2px;background:#fff;box-shadow:0 0 10px #fff;animation:sweep 4.8s linear infinite}
+@keyframes sweep{0%,18%{left:20px;opacity:0}24%{opacity:1}90%{left:calc(100% - 2px);opacity:1}100%{left:calc(100% - 2px);opacity:0}}
+/* tree */
+.tile .tree{width:100%;height:auto;position:absolute;left:0;right:0;top:46px;padding:0 12px;box-sizing:border-box}
+.tree path{fill:none;stroke:rgba(214,230,75,.75);stroke-width:1.6;stroke-dasharray:90;stroke-dashoffset:90;animation:draw 4.8s var(--ease) infinite}
+.tree path:nth-child(2){animation-delay:.12s}.tree path:nth-child(3){animation-delay:.24s}.tree path:nth-child(4){animation-delay:.36s}
+@keyframes draw{0%{stroke-dashoffset:90}30%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.root{align-self:center;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;background:linear-gradient(120deg,#F2F4F7,#B9C0C8);color:#111;position:relative;z-index:1;animation:pop 4.8s var(--ease) infinite}
+.leaves{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:38px;position:relative;z-index:1}
+.leaves span{text-align:center;font-size:11px;font-weight:800;padding:5px 0;border-radius:8px;background:rgba(214,230,75,.14);border:1px solid rgba(214,230,75,.5);color:#F1F5D8;opacity:0;animation:leaf 4.8s var(--ease) infinite}
+.leaves span:nth-child(1){animation-delay:.35s}.leaves span:nth-child(2){animation-delay:.47s}.leaves span:nth-child(3){animation-delay:.59s}.leaves span:nth-child(4){animation-delay:.71s}
+@keyframes pop{0%{transform:scale(.6);opacity:0}10%,88%{transform:scale(1);opacity:1}100%{opacity:0}}
+@keyframes leaf{0%,8%{transform:translateY(10px) scale(.8);opacity:0}24%,85%{transform:none;opacity:1}100%{opacity:0}}
+/* calc */
+.calc{display:grid;gap:7px}
+.pp{display:flex;justify-content:space-between;align-items:baseline;padding:5px 9px;border-radius:9px;background:rgba(110,150,255,.14);border:1px solid rgba(110,150,255,.45)}
+.pp span{font-size:11px;font-weight:700;color:#C9D8FF}
+.pp b{font-family:"Figtree","Pretendard Variable",sans-serif;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.qty{display:grid;grid-template-columns:22px 1fr;align-items:center;gap:7px}
+.qi svg{width:18px;height:18px;fill:none;stroke:var(--silver);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qty i{display:block;height:9px;border-radius:6px;background:linear-gradient(90deg,var(--lemon),var(--lime));box-shadow:0 0 10px rgba(214,230,75,.45);transform-origin:0 50%;transform:scaleX(.45);transition:transform 1s var(--ease)}
+.qty:nth-child(3) i{background:linear-gradient(90deg,#9CC0FF,var(--blue2));box-shadow:0 0 10px rgba(110,150,255,.45)}
+.qty:nth-child(4) i{background:linear-gradient(90deg,#AEB5BE,#E6E9ED);box-shadow:none}
+.rounds{height:120px}
+
 /* ---------- poster & footage deck ---------- */
 .show-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,4vw,64px);align-items:center}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 4px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);max-width:520px;gap:10px;margin:22px 0 4px}
 .kpis div{padding:14px 14px 12px;border-radius:16px;background:rgba(16,19,22,.8);border:1px solid var(--line)}
 .kpis b{display:block;font-family:"Figtree","Pretendard Variable",sans-serif;font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.03em;color:var(--lime);white-space:nowrap}
 .kpis b small{font-size:.5em;color:var(--mute);margin-left:3px;font-weight:700}
@@ -393,7 +439,8 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
 @media (max-width:1000px){
   .top nav{display:none}
   .fit-grid,.reply-grid,.script,.bars,.ai-grid,.grid2,.show-grid{grid-template-columns:1fr}
-  .cd{width:min(56vw,260px)}.deck{height:440px}.kpis{grid-template-columns:1fr 1fr 1fr}
+  .tiles{grid-template-columns:1fr}
+  .cd{width:min(56vw,260px)}.deck{height:440px}.kpis{grid-template-columns:1fr 1fr}
   .cols{grid-template-columns:repeat(2,1fr)}
   .insights,.prof{grid-template-columns:1fr}
   .flow4{grid-template-columns:1fr 1fr}.flow4 .f::after{display:none}
@@ -611,7 +658,39 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
       </div>
     </div>
     <div class="vis panel">
-      <h4 style="display:flex;align-items:center;font-size:14px;font-weight:800"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></span>회차별 참석 인원 (2인 공동 운영)</h4>
+      <h4 class="vh"><span class="nic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>AI로 만든 운영 틀</h4>
+      <div class="tiles" id="tiles">
+        <div class="tile">
+          <div class="th"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>교대 시간표</div>
+          <div class="gantt">
+            <div class="gr"><span>A</span><i class="g1" style="--s:0;--w:45%"></i><i class="g3" style="--s:52%;--w:40%"></i></div>
+            <div class="gr"><span>B</span><i class="g2" style="--s:8%;--w:42%"></i><i class="g1" style="--s:58%;--w:36%"></i></div>
+            <div class="gr"><span>C</span><i class="g3" style="--s:0;--w:30%"></i><i class="g2" style="--s:38%;--w:54%"></i></div>
+            <div class="gr"><span>D</span><i class="g2" style="--s:0;--w:36%"></i><i class="g3" style="--s:46%;--w:48%"></i></div>
+            <b class="now"></b>
+          </div>
+          <div class="lg"><span class="c1">체크인</span><span class="c2">음료</span><span class="c3">게임</span></div>
+        </div>
+        <div class="tile">
+          <div class="th"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v9M12 11H5v5.5M12 11h7v5.5"/></svg></span>업무 세분화</div>
+          <svg class="tree" viewBox="0 0 200 104" aria-hidden="true">
+            <path d="M100 30 C100 50 28 46 28 70"/><path d="M100 30 C100 50 76 50 76 70"/><path d="M100 30 C100 50 124 50 124 70"/><path d="M100 30 C100 50 172 46 172 70"/>
+          </svg>
+          <div class="root">행사 운영</div>
+          <div class="leaves"><span>체크인</span><span>음료</span><span>게임</span><span>홍보</span></div>
+        </div>
+        <div class="tile">
+          <div class="th"><span class="ti"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>예상 물품 계산</div>
+          <div class="calc">
+            <div class="pp"><span>예상 인원</span><b><span id="ppl">80</span>명</b></div>
+            <div class="qty"><span class="qi"><svg viewBox="0 0 24 24"><path d="M6 4h12l-1.5 16h-9z"/><path d="M6.6 9h10.8"/></svg></span><i id="q1"></i></div>
+            <div class="qty"><span class="qi"><svg viewBox="0 0 24 24"><path d="M10 3h4v4l2 3v11H8V10l2-3z"/><path d="M8 14h8"/></svg></span><i id="q2"></i></div>
+            <div class="qty"><span class="qi"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></span><i id="q3"></i></div>
+          </div>
+          <div class="lg"><span>컵</span><span>주류</span><span>소모품</span><em>인원에 맞춰 자동 재계산</em></div>
+        </div>
+      </div>
+      <h4 class="vh" style="margin-top:16px"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></span>회차별 참석 인원 (2인 공동 운영)</h4>
       <div class="rounds">
         <div class="rd"><b>90</b><i style="--h:60%"></i><span>1회차</span></div>
         <div class="rd"><b>110</b><i style="--h:73%"></i><span>2회차</span></div>
@@ -629,7 +708,6 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
       <p class="desc" data-r="up">업무 범위 밖이던 지점 파티를 자원해 동료와 4회 공동 운영했습니다. 마스코트 ‘코코’와 직접 찍은 사진, 생성형 AI·캔바로 회차별 테마 포스터를 만들고, 인스타그램용으로 움직임을 넣은 애니메이션 포스터로 사전 RSVP를 모았습니다.</p>
       <div class="kpis" data-r="up">
         <div><b>2,312<small>회</small></b><span>애니메이션 포스터 조회수<br>신촌점 계정 게시물 1위</span></div>
-        <div><b>1,630<small>회</small></b><span>같은 계정 게시물 2위<br>(두 편 모두 직접 제작)</span></div>
         <div><b>90→150<small>명</small></b><span>회차별 참석 인원<br>최대 규모</span></div>
       </div>
       <div class="tie" data-r="up">→ 일정·가격·참여 방법을 한눈에 보이게 정리하던 감각을, FAQ와 안내문에도 그대로 쓰겠습니다.</div>
@@ -640,7 +718,7 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
         <figure class="cd" data-cap="Christmas · 애니메이션 포스터" data-zoom-video="../assets/christmas.mp4"><video src="../assets/christmas.mp4" poster="../assets/christmas.jpg" muted loop playsinline preload="metadata"></video><i class="tag">MOTION</i></figure>
         <figure class="cd" data-cap="Christmas · 2025.12 행사 현장" data-zoom-video="../tripcom/img/party-night.mp4"><video src="../tripcom/img/party-night.mp4" poster="../tripcom/img/party-night.jpg" muted loop playsinline preload="metadata"></video><i class="tag live">LIVE</i></figure>
         <figure class="cd" data-cap="Casino · 2026.02" data-zoom="../assets/casino-poster.jpg"><img src="../assets/casino-poster.jpg" alt="카지노 파티 포스터" loading="lazy"></figure>
-        <figure class="cd" data-cap="네트워킹 게임 현장" data-zoom-video="../assets/party-live.mp4"><video src="../assets/party-live.mp4" poster="../assets/party-live.jpg" muted loop playsinline preload="metadata"></video><i class="tag live">LIVE</i></figure>
+        <figure class="cd" data-cap="1회차 · 2025.05 행사 현장" data-zoom-video="../assets/party-live.mp4"><video src="../assets/party-live.mp4" poster="../assets/party-live.jpg" muted loop playsinline preload="metadata"></video><i class="tag live">LIVE</i></figure>
       </div>
       <div class="deck-ui"><button class="dk" id="dkPrev" aria-label="이전">←</button><span class="dk-cap" id="dkCap">Christmas · 2025.12 행사 현장</span><button class="dk" id="dkNext" aria-label="다음">→</button></div>
       <div class="dots" id="dots"></div>

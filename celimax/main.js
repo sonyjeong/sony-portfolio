@@ -519,6 +519,19 @@ function steps() {
   setInterval(() => { if (!vis) return; st.forEach((s, j) => s.classList.toggle('on', j === k)); k = (k + 1) % st.length; }, 1500);
 }
 
+
+/* ================= AI tiles — head-count drives the supply bars ================= */
+function tiles() {
+  const ppl = document.getElementById('ppl'); if (!ppl) return;
+  const bars = ['q1', 'q2', 'q3'].map(id => document.getElementById(id)), ratio = [1, .78, .62];
+  const seq = [80, 110, 150, 90]; let k = 0, vis = false; const o = { v: 80 };
+  const set = n => { bars.forEach((b, j) => b.style.transform = `scaleX(${(n / 150) * ratio[j] * .98 + .02})`); };
+  new IntersectionObserver(es => es.forEach(e => vis = e.isIntersecting), { threshold: .2 }).observe(document.getElementById('tiles'));
+  set(80);
+  setInterval(() => { if (!vis) return; k = (k + 1) % seq.length; const to = seq[k];
+    gsap.to(o, { v: to, duration: 1, ease: 'power3.out', onUpdate: () => ppl.textContent = Math.round(o.v) }); set(to); }, 2400);
+}
+
 /* ================= Lightbox ================= */
 function lightbox() {
   const lb = document.getElementById('lb'), img = lb.querySelector('img'), vid = lb.querySelector('video');
@@ -623,7 +636,7 @@ function nextBtn() {
 const vt = document.getElementById('vtrack'); vt.innerHTML += vt.innerHTML;
 
 function start() {
-  voc(); reply(); steps(); fitScenes(); lightbox(); deck(); videos(); reveals(); nextBtn(); fullpage();
+  voc(); reply(); steps(); fitScenes(); lightbox(); deck(); tiles(); videos(); reveals(); nextBtn(); fullpage();
   ScrollTrigger.addEventListener('refresh', measure);
   ScrollTrigger.refresh(); measure();
   requestAnimationFrame(frame);
