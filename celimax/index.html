@@ -318,6 +318,36 @@ h2.ttl b{font-weight:800;background:linear-gradient(100deg,var(--lemon) 0%,var(-
 .fv figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:13px;font-weight:700}
 .fv figcaption .mono{color:var(--lime);margin-right:8px}
 
+
+/* ---------- poster & footage deck ---------- */
+.show-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,4vw,64px);align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 4px}
+.kpis div{padding:14px 14px 12px;border-radius:16px;background:rgba(16,19,22,.8);border:1px solid var(--line)}
+.kpis b{display:block;font-family:"Figtree","Pretendard Variable",sans-serif;font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.03em;color:var(--lime);white-space:nowrap}
+.kpis b small{font-size:.5em;color:var(--mute);margin-left:3px;font-weight:700}
+.kpis span{display:block;font-size:12.6px;color:#C2C8CF;line-height:1.5;margin-top:4px;font-weight:600}
+.show{position:relative}
+.deck{position:relative;height:min(62vh,540px);perspective:1500px;transform-style:preserve-3d}
+.cd{position:absolute;left:50%;top:50%;width:min(21vw,300px);aspect-ratio:3/4.15;margin:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#111;
+  transform:translate(-50%,-50%);transition:transform .9s var(--ease),opacity .9s var(--ease),filter .9s var(--ease),box-shadow .9s;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16),0 40px 80px -30px rgba(0,0,0,.95);will-change:transform}
+.cd img,.cd video{width:100%;height:100%;object-fit:cover;display:block}
+.cd::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 58%) -160% 0/260% 100% no-repeat;transition:background-position 1.2s var(--ease)}
+.cd.on{box-shadow:0 0 0 2px var(--lime),0 0 50px -6px rgba(214,230,75,.65),0 50px 90px -30px rgba(0,0,0,.95);cursor:zoom-in}
+.cd.on::after{background-position:160% 0}
+.cd .tag{position:absolute;left:12px;top:12px;font-style:normal;font-family:"Figtree",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.12em;padding:5px 9px;border-radius:999px;background:rgba(10,12,14,.75);color:var(--lime);border:1px solid rgba(214,230,75,.5);backdrop-filter:blur(6px)}
+.cd .tag.live{color:#fff;border-color:rgba(255,90,90,.6)}
+.cd .tag.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF4D5E;margin-right:6px;vertical-align:1px;animation:blink 1s infinite}
+.deck-ui{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+.dk{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(16,19,22,.7);font-size:16px;font-weight:800;transition:.35s var(--ease)}
+.dk:hover{background:var(--lime);color:#111;border-color:var(--lime)}
+.dk-cap{min-width:220px;text-align:center;font-family:"Figtree","Pretendard Variable",sans-serif;font-size:14px;font-weight:800;letter-spacing:.02em}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.25);transition:.5s var(--ease)}
+.dots i.on{width:22px;background:var(--lime)}
+.lb video{max-width:min(92vw,900px);max-height:86vh;border-radius:12px;box-shadow:0 40px 120px rgba(0,0,0,.8);display:none}
+.lb.vid img{display:none}.lb.vid video{display:block}
+
 /* ---------- profile ---------- */
 .prof{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px;perspective:1600px}
 .pc{padding:18px 22px}
@@ -362,7 +392,8 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .top nav{display:none}
-  .fit-grid,.reply-grid,.script,.bars,.ai-grid,.grid2{grid-template-columns:1fr}
+  .fit-grid,.reply-grid,.script,.bars,.ai-grid,.grid2,.show-grid{grid-template-columns:1fr}
+  .cd{width:min(56vw,260px)}.deck{height:440px}.kpis{grid-template-columns:1fr 1fr 1fr}
   .cols{grid-template-columns:repeat(2,1fr)}
   .insights,.prof{grid-template-columns:1fr}
   .flow4{grid-template-columns:1fr 1fr}.flow4 .f::after{display:none}
@@ -588,7 +619,31 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
         <div class="rd"><b>80</b><i style="--h:53%"></i><span>4회차*</span></div>
       </div>
       <p class="cap">*설 연휴 직전 회차 · <b>최대 150명 규모 행사를 4회 연속 물품 부족 없이</b> 마쳤습니다.</p>
-      <figure class="fv"><video src="../assets/party-live.mp4" poster="../assets/party-live.jpg" muted loop playsinline preload="metadata"></video><figcaption><span class="mono">CAM 01</span>직접 기획·운영한 네트워킹 행사 현장</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="blk show-grid">
+    <div>
+      <div class="eyebrow" data-r="up">Experience 04 — 홍보물 · 현장</div>
+      <h2 class="ttl" data-r="mask">템플릿 대신,<br><b>회차마다 새 포스터</b></h2>
+      <p class="desc" data-r="up">업무 범위 밖이던 지점 파티를 자원해 동료와 4회 공동 운영했습니다. 마스코트 ‘코코’와 직접 찍은 사진, 생성형 AI·캔바로 회차별 테마 포스터를 만들고, 인스타그램용으로 움직임을 넣은 애니메이션 포스터로 사전 RSVP를 모았습니다.</p>
+      <div class="kpis" data-r="up">
+        <div><b>2,312<small>회</small></b><span>애니메이션 포스터 조회수<br>신촌점 계정 게시물 1위</span></div>
+        <div><b>1,630<small>회</small></b><span>같은 계정 게시물 2위<br>(두 편 모두 직접 제작)</span></div>
+        <div><b>90→150<small>명</small></b><span>회차별 참석 인원<br>최대 규모</span></div>
+      </div>
+      <div class="tie" data-r="up">→ 일정·가격·참여 방법을 한눈에 보이게 정리하던 감각을, FAQ와 안내문에도 그대로 쓰겠습니다.</div>
+    </div>
+    <div class="show" id="show">
+      <div class="deck" id="deck">
+        <figure class="cd" data-cap="Dream House · 2025.07" data-zoom="../assets/dreamhouse-poster.jpg"><img src="../assets/dreamhouse-poster.jpg" alt="드림하우스 파티 포스터" loading="lazy"></figure>
+        <figure class="cd" data-cap="Christmas · 애니메이션 포스터" data-zoom-video="../assets/christmas.mp4"><video src="../assets/christmas.mp4" poster="../assets/christmas.jpg" muted loop playsinline preload="metadata"></video><i class="tag">MOTION</i></figure>
+        <figure class="cd" data-cap="Christmas · 2025.12 행사 현장" data-zoom-video="../tripcom/img/party-night.mp4"><video src="../tripcom/img/party-night.mp4" poster="../tripcom/img/party-night.jpg" muted loop playsinline preload="metadata"></video><i class="tag live">LIVE</i></figure>
+        <figure class="cd" data-cap="Casino · 2026.02" data-zoom="../assets/casino-poster.jpg"><img src="../assets/casino-poster.jpg" alt="카지노 파티 포스터" loading="lazy"></figure>
+        <figure class="cd" data-cap="네트워킹 게임 현장" data-zoom-video="../assets/party-live.mp4"><video src="../assets/party-live.mp4" poster="../assets/party-live.jpg" muted loop playsinline preload="metadata"></video><i class="tag live">LIVE</i></figure>
+      </div>
+      <div class="deck-ui"><button class="dk" id="dkPrev" aria-label="이전">←</button><span class="dk-cap" id="dkCap">Christmas · 2025.12 행사 현장</span><button class="dk" id="dkNext" aria-label="다음">→</button></div>
+      <div class="dots" id="dots"></div>
     </div>
   </div>
 </section>
@@ -646,7 +701,7 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
 </main>
 <footer>© 2026 정수현 (Sony Jeong) · 셀리맥스 CX 인턴 지원을 위해 만든 개인 포트폴리오이며, 셀리맥스와 무관한 비공식 페이지입니다. 데모의 문의·답변은 모두 예시입니다.</footer>
 
-<div class="lb" id="lb"><img alt=""></div>
+<div class="lb" id="lb"><img alt=""><video controls playsinline loop></video></div>
 
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>

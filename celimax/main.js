@@ -521,10 +521,53 @@ function steps() {
 
 /* ================= Lightbox ================= */
 function lightbox() {
-  const lb = document.getElementById('lb'), img = lb.querySelector('img');
-  document.querySelectorAll('[data-zoom]').forEach(f => f.addEventListener('click', () => { img.src = f.dataset.zoom; img.alt = f.querySelector('img').alt; lb.classList.add('on'); lenis.stop(); }));
-  const close = () => { lb.classList.remove('on'); lenis.start(); };
-  lb.addEventListener('click', close); addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
+  const lb = document.getElementById('lb'), img = lb.querySelector('img'), vid = lb.querySelector('video');
+  const open = (src, isVid, alt = '') => {
+    lb.classList.toggle('vid', isVid);
+    if (isVid) { vid.src = src; vid.muted = false; vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); }); } else { img.src = src; img.alt = alt; }
+    lb.classList.add('on'); lenis.stop();
+  };
+  window.__openLB = open;
+  document.querySelectorAll('.pf[data-zoom]').forEach(f => f.addEventListener('click', () => open(f.dataset.zoom, false, f.querySelector('img').alt)));
+  const close = () => { lb.classList.remove('on'); vid.pause(); vid.removeAttribute('src'); vid.load(); lenis.start(); };
+  lb.addEventListener('click', e => { if (e.target !== vid) close(); }); addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
+}
+
+/* ================= Poster & footage deck ================= */
+function deck() {
+  const cards = [...document.querySelectorAll('#deck .cd')], cap = document.getElementById('dkCap'), dots = document.getElementById('dots');
+  if (!cards.length) return;
+  dots.innerHTML = cards.map(() => '<i></i>').join('');
+  const di = [...dots.children];
+  let cur = 2, vis = false, timer;
+  const n = cards.length, step = isMobile ? 40 : 58;
+  function lay() {
+    cards.forEach((c, k) => {
+      let d = k - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+      const a = Math.abs(d);
+      c.style.transform = `translate(-50%,-50%) translateX(${d * step}%) translateZ(${-a * 160}px) rotateY(${-d * 26}deg) scale(${1 - a * .1})`;
+      c.style.opacity = a > 2 ? 0 : 1 - a * .22;
+      c.style.filter = a ? `brightness(${1 - a * .28}) saturate(${1 - a * .2})` : 'none';
+      c.style.zIndex = 10 - a; c.classList.toggle('on', a === 0);
+      const v = c.querySelector('video'); if (v) { if (vis && a <= 1) v.play().catch(() => {}); else v.pause(); }
+    });
+    di.forEach((x, k) => x.classList.toggle('on', k === cur));
+    gsap.fromTo(cap, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }); cap.textContent = cards[cur].dataset.cap;
+  }
+  const go = d => { cur = (cur + d + n) % n; lay(); restart(); };
+  const restart = () => { clearInterval(timer); timer = setInterval(() => { if (vis) { cur = (cur + 1) % n; lay(); } }, 3600); };
+  cards.forEach((c, k) => c.addEventListener('click', () => {
+    if (k !== cur) { cur = k; lay(); restart(); return; }
+    if (c.dataset.zoomVideo) window.__openLB(c.dataset.zoomVideo, true); else window.__openLB(c.dataset.zoom, false, c.querySelector('img').alt);
+  }));
+  document.getElementById('dkPrev').addEventListener('click', () => go(-1));
+  document.getElementById('dkNext').addEventListener('click', () => go(1));
+  let sx = 0; const dk = document.getElementById('deck');
+  dk.addEventListener('pointerdown', e => sx = e.clientX);
+  dk.addEventListener('pointerup', e => { const dx = e.clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
+  new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; lay(); }), { threshold: .25 }).observe(dk);
+  lay(); restart();
+  gsap.from(dk, { y: 140, rotateX: 28, opacity: 0, duration: 1.5, ease: 'expo.out', scrollTrigger: { trigger: dk, start: 'top 88%' } });
 }
 
 /* ================= One scene per scroll (desktop) ================= */
@@ -568,7 +611,7 @@ function fullpage() {
 }
 function videos() {
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .15 });
-  document.querySelectorAll('video').forEach(v => io.observe(v));
+  document.querySelectorAll('video:not(.cd video):not(.lb video)').forEach(v => io.observe(v));
 }
 function nextBtn() {
   const btn = document.getElementById('nextBtn'), t = document.getElementById('nextT'), c = document.getElementById('nextC');
@@ -580,7 +623,7 @@ function nextBtn() {
 const vt = document.getElementById('vtrack'); vt.innerHTML += vt.innerHTML;
 
 function start() {
-  voc(); reply(); steps(); fitScenes(); lightbox(); videos(); reveals(); nextBtn(); fullpage();
+  voc(); reply(); steps(); fitScenes(); lightbox(); deck(); videos(); reveals(); nextBtn(); fullpage();
   ScrollTrigger.addEventListener('refresh', measure);
   ScrollTrigger.refresh(); measure();
   requestAnimationFrame(frame);
