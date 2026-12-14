@@ -159,7 +159,7 @@ const pMat = new THREE.ShaderMaterial({
     else if(i0==4){ p+=rn*bump*6.; }
     else if(i0==5){ p+=rn*bump*7.; }
     else { p=mix(p,uOut,bump*.55); }
-    vec3 dm=p-uMW; float rr=length(dm.xy); float k=smoothstep(1.9,0.,rr)*uRep;
+    vec3 dm=p-uMW; float rr=length(dm.xy); float k=smoothstep(1.25,0.,rr)*uRep*.75;
     p.xy+=normalize(dm.xy+1e-4)*k*1.05; p.z+=k*.5;
     p.xy+=uMouse*.22*(1.+aR.z);
     vec4 mv=modelViewMatrix*vec4(p,1.);
@@ -183,7 +183,7 @@ const pMat = new THREE.ShaderMaterial({
 const points = new THREE.Points(geo, pMat); points.frustumCulled = false; scene.add(points);
 
 /* ---------- cream streaks: ribbons that chase the cursor (or curl out of the nozzle) ---------- */
-const NR = isMobile ? 4 : 7, SEG = isMobile ? 70 : 110;
+const NR = isMobile ? 1 : 2, SEG = isMobile ? 70 : 96;
 const rU = { uTime: U.uTime, uA: { value: 1 } };
 const ribbonMat = new THREE.ShaderMaterial({
   uniforms: rU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
@@ -192,9 +192,9 @@ const ribbonMat = new THREE.ShaderMaterial({
   void main(){
     float u=vUv.x, v=vUv.y, e=1.-abs(v*2.-1.);
     vec3 Y=vec3(1.,.86,.30), B=vec3(.22,.45,1.), L=vec3(.82,.92,.28), M=vec3(1.,.95,.55);
-    float band=fract(v*1.+u*10.-uTime*.9);
+    float band=fract(v*1.+u*6.-uTime*.35);
     vec3 col = vT<.5 ? mix(Y,B,smoothstep(.42,.58,band)) : mix(L,M,smoothstep(.3,.7,fract(u*6.-uTime*.6)));
-    col+=pow(e,8.)*.55;
+    col+=pow(e,10.)*.35;
     float a=(smoothstep(0.,.55,e)*.85+pow(e,.6)*.18)*pow(1.-u,1.35)*smoothstep(0.,.04,u+.02)*uA;
     gl_FragColor=vec4(col*a,a);
   }`
@@ -202,12 +202,12 @@ const ribbonMat = new THREE.ShaderMaterial({
 const ribbons = [];
 for (let r = 0; r < NR; r++) {
   const g = new THREE.BufferGeometry(), pos = new Float32Array(SEG * 2 * 3), uv = new Float32Array(SEG * 2 * 2), ty = new Float32Array(SEG * 2), idx = [];
-  const type = r % 3 === 2 ? 1 : 0;
+  const type = r === 1 ? 1 : 0;
   for (let j = 0; j < SEG; j++) { const u = j / (SEG - 1); uv.set([u, 0, u, 1], j * 4); ty[j * 2] = ty[j * 2 + 1] = type; if (j < SEG - 1) { const a = j * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('aType', new THREE.BufferAttribute(ty, 1)); g.setIndex(idx);
   const m = new THREE.Mesh(g, ribbonMat); m.frustumCulled = false; scene.add(m);
   const pts = Array.from({ length: SEG }, () => new THREE.Vector3(3, -2.5, 0));
-  ribbons.push({ m, pos, pts, type, w: (type ? .06 : .11) * (.75 + Math.random() * .6), sp: 1.6 + r * .32, ph: r * 1.37, head: new THREE.Vector3(3, -2.5, 0) });
+  ribbons.push({ m, pos, pts, type, w: type ? .035 : .12, sp: type ? 2.4 : 3.4, ph: r * .6, head: new THREE.Vector3(3, -2.5, 0) });
 }
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), fwd = new THREE.Vector3();
 const nozzle = new THREE.Vector3();
@@ -222,14 +222,13 @@ function updateRibbons(dt, t, heroW) {
   camera.getWorldDirection(fwd);
   tubePoint(nozzle, 0, -2.9, 0);
   ribbons.forEach((R, r) => {
-    const ph = t * .55 + R.ph;
-    // idle: loops curling out of the nozzle (hero) or drifting across the scene (elsewhere)
-    tubePoint(tmpA, Math.sin(ph) * 2.4 + 1.6, -3.6 - Math.cos(ph * .8) * 1.6, Math.sin(ph * 1.3) * 1.4);
-    tmpB.set(Math.sin(t * .23 + R.ph) * 5, Math.cos(t * .19 + R.ph * 1.7) * 2.8, -1 + Math.sin(t * .17 + R.ph) * 2);
+    const ph = t * .35;
+    // idle: one calm loop out of the nozzle (hero) or a slow drift (elsewhere); the lime line trails the cream
+    tubePoint(tmpA, Math.sin(ph) * 2.2 + 1.4, -3.4 - Math.cos(ph) * 1.2, Math.sin(ph * 2) * .6);
+    tmpB.set(Math.sin(t * .16) * 4.5, Math.cos(t * .13) * 2.2, -1);
     tmpA.lerp(tmpB, 1 - heroW);
-    if (follow > .01) { const a = t * 2.2 + R.ph; tmpB.set(mouseW.x + Math.cos(a) * .45, mouseW.y + Math.sin(a * 1.3) * .45, mouseW.z + Math.sin(a) * .3); tmpA.lerp(tmpB, follow); }
-    const sw = t * (1.7 + R.sp * .25) + R.ph, sr = .35 + .25 * Math.sin(t * .7 + R.ph);   // keep every head orbiting so it always leaves a streak
-    tmpA.x += Math.cos(sw) * sr; tmpA.y += Math.sin(sw * 1.3) * sr; tmpA.z += Math.sin(sw) * sr * .6;
+    if (follow > .01) { tmpB.copy(mouseW); tmpA.lerp(tmpB, follow); }
+    if (R.type) tmpA.y -= .22;
     R.head.lerp(tmpA, 1 - Math.exp(-dt * R.sp));
     const P = R.pts; R.acc = (R.acc || 0) + dt;
     if (R.acc >= 1 / 75) { R.acc = 0; for (let j = SEG - 1; j > 0; j--) P[j].copy(P[j - 1]); }
@@ -237,7 +236,7 @@ function updateRibbons(dt, t, heroW) {
     for (let j = 0; j < SEG; j++) {
       const a = P[Math.max(0, j - 1)], b = P[Math.min(SEG - 1, j + 1)];
       tmpB.subVectors(a, b).cross(fwd); const l = tmpB.length() || 1; tmpB.multiplyScalar(1 / l);
-      const u = j / (SEG - 1), w = R.w * Math.pow(1 - u, .7) * Math.min(1, u * 14 + .35) * (1 + Math.sin(u * 9 - t * 3 + R.ph) * .18);
+      const u = j / (SEG - 1), w = R.w * Math.pow(1 - u, .7) * Math.min(1, u * 14 + .35) ;
       const o = j * 6, p = P[j];
       R.pos[o] = p.x + tmpB.x * w; R.pos[o + 1] = p.y + tmpB.y * w; R.pos[o + 2] = p.z + tmpB.z * w;
       R.pos[o + 3] = p.x - tmpB.x * w; R.pos[o + 4] = p.y - tmpB.y * w; R.pos[o + 5] = p.z - tmpB.z * w;
@@ -332,7 +331,7 @@ function frame() {
 
   const heroW = Math.max(0, 1 - stageS * 1.4);
   updateRibbons(dt, t, heroW);
-  rU.uA.value = .32 + heroW * .68;
+  rU.uA.value = .2 + heroW * .7;
 
   const h1 = Math.max(0, 1 - Math.abs(stageS - 1) * 1.6), h7 = Math.max(0, (stageS - 6.3) / .7);
   if (h7 > 0) { halo.position.copy(U.uOut.value); halo.scale.setScalar(1.6); haloMat.uniforms.uA.value = h7 * .9; }
