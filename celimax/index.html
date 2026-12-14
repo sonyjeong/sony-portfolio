@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정수현 · 셀리맥스 CX 인턴 지원 포트폴리오</title>
+<meta name="description" content="셀리맥스 CX 인턴 지원자 정수현의 포트폴리오 — VOC 분류 보드, 국문·영문 응대 템플릿, 고객 응대·운영 개선 경험">
+<meta name="theme-color" content="#06080A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23D6E64B'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='800' text-anchor='middle' fill='%2306080A' font-family='sans-serif'%3ESJ%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="정수현 · 셀리맥스 CX 인턴 지원 포트폴리오">
+<meta property="og:description" content="고객 응대와 운영 개선 2년, 신규 문의 회신 7,303건 — VOC 분류 보드와 국문·영문 응대 템플릿 데모">
+<meta property="og:url" content="https://sony-jeong-portfolio.vercel.app/celimax/">
+<meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/celimax/img/og.jpg">
+
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
+<style>
+@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2122}
+@font-face{font-family:"Label Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+:root{
+  --bg:#06080A; --ink:#F6F8EF; --mute:#B4BAC2; --dim:#7A828C;
+  --lime:#D6E64B; --lemon:#F5E56B; --blue:#2F6BFF; --blue2:#6E96FF; --silver:#CDD2D9; --steel:#8C949E;
+  --glass:rgba(16,19,22,.72); --line:rgba(255,255,255,.13);
+  --r:22px; --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,5vw,72px);
+  --sans:"Figtree","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --serif:"Label Serif","Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);font-weight:500;color:var(--ink);background:
+  radial-gradient(110vw 80vh at 85% -10%,rgba(214,230,75,.10) 0%,transparent 60%),
+  radial-gradient(90vw 80vh at -10% 110%,rgba(47,107,255,.14) 0%,transparent 55%),var(--bg);background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--lime);color:#111}
+
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(130% 100% at 50% 50%,transparent 55%,rgba(2,3,4,.8) 100%)}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+main{position:relative;z-index:3}
+
+/* ---------- loader ---------- */
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .9s var(--ease),visibility .9s}
+.loader.done{opacity:0;visibility:hidden}
+.loader .tube{width:16px;height:70px;border-radius:3px 3px 8px 8px;background:linear-gradient(90deg,#8C949E,#F2F4F7 45%,#9AA2AC);position:relative;overflow:hidden;margin:0 auto}
+.loader .tube::after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(var(--lime),var(--lemon));animation:fill 1.1s var(--ease) infinite}
+@keyframes fill{to{height:100%}}
+.loader p{margin-top:18px;font-size:11px;letter-spacing:.32em;color:var(--mute);text-align:center;font-weight:700}
+
+/* ---------- chrome ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:20px;padding:18px var(--pad);transition:background .5s,backdrop-filter .5s,padding .5s}
+.top.solid{background:rgba(6,8,10,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding-block:12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{font-weight:800;font-size:15px;letter-spacing:.04em;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.brand span{font-weight:600;color:var(--mute);font-size:13px;letter-spacing:0}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{font-size:13.5px;font-weight:600;color:var(--mute);padding:8px 12px;border-radius:999px;transition:color .3s,background .3s}
+.top nav a:hover,.top nav a.on{color:#111;background:var(--lime)}
+.top .cta{font-size:13.5px;font-weight:800;padding:9px 16px;border-radius:999px;background:linear-gradient(120deg,#F2F4F7,#AEB5BE);color:#111;white-space:nowrap;transition:transform .3s var(--ease),box-shadow .3s}
+.top .cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(214,230,75,.8)}
+.prog{position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lemon),var(--lime),var(--blue2))}
+.hud{position:fixed;left:var(--pad);bottom:26px;z-index:40;display:flex;align-items:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--mute);pointer-events:none}
+.hud .n{font-weight:800;color:var(--lime);font-variant-numeric:tabular-nums;width:22px}
+.hud .bar{width:42px;height:1px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.hud .bar i{position:absolute;inset:0;background:var(--lime);transform-origin:0 50%;transform:scaleX(0)}
+.hud .l{display:inline-block;overflow:hidden;height:16px;line-height:16px}
+.hud .l span{display:block}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.readout{position:fixed;right:var(--pad);bottom:26px;z-index:40;pointer-events:none;font-variant-numeric:tabular-nums}
+.frame i{position:fixed;z-index:40;width:16px;height:16px;pointer-events:none;border:0 solid rgba(214,230,75,.5)}
+.frame .f1{top:78px;left:18px;border-top-width:1px;border-left-width:1px}
+.frame .f2{top:78px;right:18px;border-top-width:1px;border-right-width:1px}
+.frame .f3{bottom:18px;left:18px;border-bottom-width:1px;border-left-width:1px}
+.frame .f4{bottom:18px;right:18px;border-bottom-width:1px;border-right-width:1px}
+.next{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.24em;color:#E8ECDF}
+.next .c{width:42px;height:42px;border-radius:50%;border:1px solid rgba(214,230,75,.5);display:grid;place-items:center;font-size:15px;letter-spacing:0;background:rgba(10,12,14,.5);backdrop-filter:blur(8px);transition:all .4s var(--ease);box-shadow:0 0 18px rgba(214,230,75,.25)}
+.next:hover .c{background:var(--lime);border-color:var(--lime);color:#111;box-shadow:0 0 26px rgba(214,230,75,.8)}
+
+/* ---------- common ---------- */
+.sec{position:relative;padding:0 var(--pad)}
+.blk{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:84px 0 86px;max-width:1260px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.2em;color:var(--lime);text-transform:uppercase;text-shadow:0 0 14px rgba(214,230,75,.45)}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:currentColor}
+h2.ttl{font-size:clamp(28px,3.3vw,46px);line-height:1.2;font-weight:800;letter-spacing:-.035em;margin:14px 0 14px}
+h2.ttl b{font-weight:800;background:linear-gradient(100deg,var(--lemon) 0%,var(--lime) 45%,#BFD3FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.desc{color:#CDD2D9;font-size:clamp(15px,1.12vw,16.5px);line-height:1.75;max-width:660px;font-weight:500}
+.desc b{color:var(--ink);font-weight:700}
+.note{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mute);padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.note::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;padding:15px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:transform .35s var(--ease),background .35s,box-shadow .35s}
+.btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
+.btn.pri{background:var(--lime);border-color:transparent;color:#111}
+.btn.pri:hover{box-shadow:0 18px 40px -12px rgba(214,230,75,.85)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.mask{display:block;overflow:hidden;padding-bottom:.06em}
+.mask>span{display:block}
+.sec[data-idx]::before{content:attr(data-idx);position:absolute;right:var(--pad);top:clamp(70px,10vh,110px);font-family:"Figtree",sans-serif;font-size:clamp(90px,12vw,180px);font-weight:800;line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(214,230,75,.16);pointer-events:none;z-index:-1}
+.lbl{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+
+/* panels — brushed silver glass with a lime/blue edge (like the tube) */
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.panel{--rgb:214,230,75;--rgb2:110,150,255;position:relative;isolation:isolate;border-radius:var(--r);
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.06) 48%,transparent 60%) -150% 0/260% 100% no-repeat,
+             linear-gradient(160deg,rgba(40,45,52,.86),rgba(12,14,17,.9) 55%,rgba(20,24,30,.88));
+  border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -30px rgba(0,0,0,.9),0 0 40px -18px rgba(var(--rgb),.35);
+  animation:sheen 8s ease-in-out infinite}
+.panel::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:1;
+  background:conic-gradient(from var(--ang),rgba(var(--rgb),0),rgba(var(--rgb),.9),rgba(255,255,255,.85),rgba(var(--rgb2),.9),rgba(var(--rgb),0) 60%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinb 7s linear infinite}
+.panel.b{--rgb:110,150,255;--rgb2:214,230,75}
+.panel.s{--rgb:205,210,217;--rgb2:214,230,75}
+@keyframes spinb{to{--ang:360deg}}
+@keyframes sheen{0%,55%{background-position:-150% 0,0 0}100%{background-position:250% 0,0 0}}
+.nic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;margin-right:10px;vertical-align:middle;flex:0 0 28px;background:rgba(214,230,75,.14);box-shadow:inset 0 0 0 1px rgba(214,230,75,.55)}
+.nic svg{width:16px;height:16px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nic.bl{background:rgba(110,150,255,.16);box-shadow:inset 0 0 0 1px rgba(110,150,255,.6)}.nic.bl svg{stroke:#BFD3FF}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;padding:0 var(--pad);overflow:hidden}
+.h-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-52%);z-index:5;max-width:min(600px,52vw)}
+.h-eye{color:var(--mute)}
+.h-eye b{color:var(--lime);font-weight:400;text-transform:none;font-size:16px;letter-spacing:.01em}
+.h-big{font-family:"Figtree",sans-serif;font-size:clamp(64px,10.5vw,170px);line-height:.84;font-weight:800;letter-spacing:-.06em;margin:20px 0 26px}
+.h-big .o{color:transparent;-webkit-text-stroke:2px var(--silver)}
+.h-big .g{background:linear-gradient(100deg,var(--lemon),var(--lime) 55%,#C9F07A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(214,230,75,.35))}
+.h-sub{font-size:clamp(17px,1.55vw,22px);line-height:1.55;font-weight:700;color:#EEF1E6;letter-spacing:-.02em}
+.h-sub .lbl{font-size:1.2em;color:var(--lime)}
+.h-meta{position:absolute;left:var(--pad);right:var(--pad);bottom:78px;display:flex;justify-content:space-between;align-items:flex-end;z-index:5;pointer-events:none}
+.hint{display:flex;align-items:center;gap:10px}
+.hint i{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.4);border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--lime);animation:wheel 1.8s var(--ease) infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
+/* applicant "product label" card */
+.label{position:absolute;z-index:6;right:var(--pad);top:clamp(100px,15vh,150px);width:clamp(240px,19vw,300px);border-radius:16px;overflow:hidden;color:#16191C;
+  background:linear-gradient(100deg,#9BA3AD 0%,#F4F6F8 22%,#D9DDE2 48%,#FFFFFF 62%,#A9B0B9 100%);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.95),inset 0 1px 0 #fff,0 0 0 1px rgba(255,255,255,.4);transform-style:preserve-3d;will-change:transform}
+.label .band{background:linear-gradient(100deg,#C7D93C,#E5F06A 40%,#D2E24E);padding:14px 18px 12px;border-bottom:1px solid rgba(0,0,0,.12)}
+.label .band b{display:block;font-family:"Figtree",sans-serif;font-size:24px;font-weight:500;letter-spacing:.01em;line-height:1}
+.label .band small{display:block;font-family:"Figtree",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.06em;margin-top:5px}
+.label .bd{padding:12px 18px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline}
+.label .bd .k{font-family:"Figtree",sans-serif;font-size:12px;font-weight:800;letter-spacing:.06em}
+.label .bd .v{font-family:var(--serif);font-style:italic;font-size:15.5px;text-align:right}
+.label .ft{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 14px;border-top:1px solid rgba(0,0,0,.1)}
+.label .ft .pill{font-family:"Figtree",sans-serif;font-size:10.5px;font-weight:800;padding:4px 8px;border:1.2px solid #16191C;border-radius:999px}
+.label .ft .wm{font-family:"Figtree",sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em}
+
+/* ---------- intro ---------- */
+.intro .blk{min-height:110svh}
+.intro h1{font-size:clamp(38px,5.6vw,84px);line-height:1.1;font-weight:800;letter-spacing:-.045em;margin:22px 0 26px;perspective:800px;max-width:880px}
+.intro h1 .w{display:inline-block;white-space:nowrap}
+.intro h1 .c{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity,filter}
+.intro h1 em{font-style:normal}
+.intro h1 em .c{background:linear-gradient(100deg,var(--lemon),var(--lime) 60%,#C9F07A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro .lead{color:#D3D8DE;font-size:clamp(16px,1.4vw,19.5px);line-height:1.7;margin-bottom:34px;font-weight:500}
+.intro .lead b{color:var(--ink);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.chips span{font-family:var(--serif);font-style:italic;font-size:17px;padding:6px 14px;border-radius:999px;border:1px solid rgba(214,230,75,.45);color:#F1F5D8;background:rgba(214,230,75,.07)}
+
+/* ---------- fit ---------- */
+.fit-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.map{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+.map-row{display:grid;grid-template-columns:168px 24px 1fr;align-items:center;gap:10px;padding:13px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(16,19,22,.78);backdrop-filter:blur(10px)}
+.map-row .jd{display:flex;align-items:center;font-weight:800;font-size:14px}
+.map-row .arr{color:var(--lime);font-size:17px;text-align:center;font-weight:800}
+.map-row .me{font-size:14px;color:#C9CFD6;line-height:1.5}
+.map-row .me b{color:#fff;font-weight:700}
+.pref{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pref span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(110,150,255,.14);border:1px solid rgba(110,150,255,.45);color:#DCE6FF}
+.pref span::before{content:"✓";color:var(--lime);font-weight:900}
+.pref em{font-style:normal;font-size:12px;color:var(--mute);align-self:center;margin-right:4px;font-weight:700;letter-spacing:.06em}
+.stats{display:grid;gap:12px;perspective:1200px}
+.stat{padding:20px 24px;overflow:hidden;transform-style:preserve-3d}
+.stat .k{display:flex;align-items:center;font-size:13.5px;color:#E1E5DA;font-weight:700}
+.stat .v{font-family:"Figtree","Pretendard Variable",sans-serif;font-size:clamp(38px,3.6vw,52px);font-weight:800;letter-spacing:-.04em;margin:6px 0 4px;font-variant-numeric:tabular-nums;line-height:1.05}
+.stat .v small{font-size:.42em;font-weight:700;color:var(--mute);margin-left:4px}
+.stat .v .arrow{color:var(--lime);font-size:.6em;margin:0 .15em;vertical-align:.12em}
+.stat .c{font-size:13.5px;color:#C2C8CF;line-height:1.6}
+.stat .c b{color:var(--lime);font-weight:800}
+
+/* ---------- demo 01 : VOC board ---------- */
+#voc h2.ttl{font-size:clamp(26px,2.9vw,40px);margin:10px 0}#voc .desc{line-height:1.65}
+.board{margin-top:16px;padding:16px 22px}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.board-top h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.board-top p{font-size:13.5px;color:var(--mute);margin-top:4px;font-weight:600}
+.auto{display:flex;align-items:center;gap:10px}
+#autoS{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--lime)}
+#autoS.run::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:1px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.rebtn{font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.rebtn:hover{background:var(--lime);color:#111}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.col{padding:11px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-height:0}
+.col h4{font-size:13.5px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;gap:6px}
+.col h4 em{font-style:normal;font-family:"Figtree",sans-serif;font-size:22px;font-weight:800;color:var(--lime)}
+.chip{display:flex;align-items:flex-start;gap:8px;padding:6px 9px;border-radius:11px;font-size:12.4px;line-height:1.38;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.chip i{width:8px;height:8px;border-radius:50%;flex:0 0 8px;margin-top:5px;background:#5B6470;transition:.4s}
+.chip .lg{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.1);color:var(--mute);margin-left:auto;flex:0 0 auto;margin-top:2px}
+.chip .lg.en{background:rgba(110,150,255,.22);color:#C9D8FF}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.ins{padding:11px 15px;border-radius:16px;background:linear-gradient(160deg,rgba(214,230,75,.16),rgba(214,230,75,.03));border:1px solid rgba(214,230,75,.38);opacity:.32;transition:opacity .8s,transform .8s var(--ease);transform:translateY(8px)}
+.board.done .ins{opacity:1;transform:none}
+.ins .t{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--lime)}
+.ins b{display:block;font-size:15px;margin:6px 0;line-height:1.45;font-weight:800}
+.ins p{font-size:13px;color:#D2D7DD;line-height:1.55}
+.voc-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+
+/* ---------- demo 02 : bilingual reply ---------- */
+.reply-grid{display:grid;grid-template-columns:1fr minmax(340px,430px);gap:clamp(30px,5vw,80px);align-items:center}
+.tabs{display:flex;flex-direction:column;gap:8px;margin:20px 0 16px;max-width:560px}
+.tab{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(16,19,22,.75);transition:all .45s var(--ease)}
+.tab .tn{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-family:"Figtree",sans-serif;font-size:13px;font-weight:800;background:rgba(255,255,255,.08);transition:all .45s var(--ease)}
+.tab b{display:block;font-size:15.5px;font-weight:800}
+.tab small{display:block;font-size:13px;color:var(--mute);margin-top:2px;font-weight:600}
+.tab:hover{background:rgba(255,255,255,.08)}
+.tab.on{background:linear-gradient(150deg,rgba(214,230,75,.22),rgba(16,19,22,.85));border-color:rgba(214,230,75,.6);transform:translateX(8px)}
+.tab.on .tn{background:var(--lime);color:#111;box-shadow:0 0 18px rgba(214,230,75,.7)}
+.lang{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);margin-bottom:14px}
+.lang button{padding:8px 16px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--mute);transition:.35s var(--ease)}
+.lang button.on{background:linear-gradient(120deg,#F2F4F7,#B9C0C8);color:#111}
+.rules{display:grid;gap:7px}
+.rules li{list-style:none;display:flex;gap:12px;font-size:14px;line-height:1.6;color:#C9CFD6;font-weight:500}
+.rules li b{color:var(--ink);font-weight:700}
+.rules li::before{content:"";flex:0 0 6px;height:6px;margin-top:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:12.5px;color:var(--mute);font-weight:600}
+.legend span{padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+.legend .v{color:#3D4A00;background:var(--lime);border-color:var(--lime)}
+.inbox-wrap{perspective:1400px}
+.inbox{height:min(70vh,640px);border-radius:28px;padding:10px;background:linear-gradient(160deg,#C9CED6,#7F8791 45%,#E6E9ED);box-shadow:0 60px 120px -40px rgba(0,0,0,.95),0 0 60px -20px rgba(214,230,75,.35);transform-style:preserve-3d}
+.ibx{height:100%;border-radius:20px;overflow:hidden;background:#F5F6F2;color:#16191C;display:flex;flex-direction:column}
+.ibx .hd{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#16191C;color:#fff}
+.ibx .hd .dot{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--lemon),var(--lime));display:grid;place-items:center;font-family:"Figtree",sans-serif;font-weight:800;color:#16191C;font-size:13px}
+.ibx .hd b{font-size:14.5px;font-weight:800}
+.ibx .hd small{display:block;font-size:11.5px;color:#AEB5BE;font-weight:600}
+.ibx .hd .st{margin-left:auto;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px;background:rgba(214,230,75,.18);color:var(--lime);letter-spacing:.06em}
+.thread{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.day{align-self:center;font-size:11px;font-weight:700;color:#7A828C;background:#E7E9E3;padding:4px 10px;border-radius:10px}
+.cm{align-self:flex-end;max-width:84%;background:#2F6BFF;color:#fff;border-radius:18px 18px 6px 18px;padding:10px 13px;font-size:13px;line-height:1.55;font-weight:600}
+.am{align-self:flex-start;max-width:94%;background:#fff;border-radius:6px 18px 18px 18px;padding:12px 13px;font-size:13px;line-height:1.65;box-shadow:0 2px 10px rgba(0,0,0,.06);font-weight:500}
+.am b{font-weight:800}
+.am .v{color:#3A4500;font-weight:800;background:#E3EE7E;border-radius:5px;padding:0 4px}
+.who{font-size:10.5px;font-weight:800;color:#7A828C;letter-spacing:.06em;margin-bottom:4px}
+.acts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.acts span{display:block;text-align:center;padding:10px;border-radius:12px;font-weight:800;font-size:13px;background:#16191C;color:#fff}
+.acts span.sub{background:#ECEEE8;color:#3B424A}
+.typing{align-self:flex-start;background:#fff;border-radius:6px 18px 18px 18px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#AEB5BE;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+
+/* ---------- experience ---------- */
+.script{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-top:22px}
+.sc{padding:20px 24px}
+.sc .t{display:flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--dim);margin-bottom:10px}
+.sc.after .t{color:var(--lime)}
+.sc .line{display:flex;gap:12px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.55;border-bottom:1px dashed rgba(255,255,255,.09);color:#D3D8DE;font-weight:600}
+.sc .line:last-child{border-bottom:0}
+.sc .line em{font-style:normal;flex:0 0 auto;font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--mute);margin-top:2px}
+.sc.after .line em{background:rgba(214,230,75,.18);color:var(--lime)}
+.sc.before .line span{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,120,120,.6)}
+.sc.before .line.res span{text-decoration:none;color:#FFB4BC}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.bar-c{padding:18px 22px}
+.bar-c h4{display:flex;align-items:center;font-size:13.5px;color:#E1E5DA;font-weight:700;margin-bottom:12px}
+.br{display:grid;grid-template-columns:58px 1fr 76px;align-items:center;gap:12px;margin:9px 0;font-size:13.5px;font-weight:700}
+.br .tr{height:12px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.br .tr i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#6E7680,#C9CED6);transform-origin:0 50%;transform:scaleX(0)}
+.br.hi .tr i{background:linear-gradient(90deg,var(--lemon),var(--lime));box-shadow:0 0 16px rgba(214,230,75,.6)}
+.br b{text-align:right;font-family:"Figtree","Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.flow4 .f{position:relative;padding:18px 18px 16px;border-radius:18px;background:#F3F5EE;color:#16191C;box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
+.flow4 .f b{display:block;margin:10px 0 6px;font-size:14.5px;font-weight:800}
+.flow4 .f p{font-size:13.6px;line-height:1.55;color:#3B424A;font-weight:500}
+.flow4 .f .nic{background:#E3EE7E;box-shadow:none}.flow4 .f .nic svg{stroke:#3A4500}
+.flow4 .f.w{box-shadow:0 24px 50px -24px rgba(0,0,0,.9),inset 0 0 0 2px #F04452}.flow4 .f.w b{color:#D92B3A}
+.flow4 .f.w .nic{background:#FFE5E8}.flow4 .f.w .nic svg{stroke:#D92B3A}
+.flow4 .f.k{background:linear-gradient(150deg,#E3EE7E,#C7D93C)}
+.flow4 .f.k2{background:linear-gradient(150deg,#16191C,#2A2F35);color:#fff;box-shadow:0 0 0 2px var(--lime),0 24px 60px -20px rgba(214,230,75,.6)}
+.flow4 .f.k2 b{color:var(--lime)}.flow4 .f.k2 p{color:#D3D8DE}.flow4 .f.k2 .nic{background:rgba(214,230,75,.2)}.flow4 .f.k2 .nic svg{stroke:var(--lime)}
+.flow4 .f:not(:last-child)::after{content:"";position:absolute;right:-14px;top:50%;width:14px;height:2px;background:linear-gradient(90deg,transparent,var(--lime))}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mini span{font-family:"Figtree",sans-serif;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px;background:#E2E5DD;color:#3B424A}
+.mini .x{background:#FFE5E8;color:#D92B3A;animation:shake 2.6s ease-in-out infinite}
+.mini .ok{background:rgba(214,230,75,.2);color:var(--lime)}
+@keyframes shake{0%,80%,100%{transform:translateX(0)}84%{transform:translateX(-3px)}88%{transform:translateX(3px)}92%{transform:translateX(-2px)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.grid2 .g{padding:16px 18px}
+.gh{display:flex;align-items:center;margin-bottom:6px}.gh b{font-size:15px;font-weight:800}
+.grid2 .g p{font-size:13.8px;line-height:1.6;color:#CDD2D9}
+.tie{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 16px;border-radius:12px;background:rgba(214,230,75,.12);border:1px solid rgba(214,230,75,.45);color:#F1F5D8;font-size:14px;font-weight:700}
+.ai-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.steps{display:grid;gap:10px;margin-top:20px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;padding:13px 16px;border-radius:16px;background:rgba(16,19,22,.8);border:1px solid var(--line)}
+.step .no{font-family:"Figtree",sans-serif;font-size:22px;font-weight:800;color:var(--lime)}
+.step b{display:block;font-size:15px;font-weight:800}
+.step p{font-size:13.6px;color:#C9CFD6;line-height:1.55;margin-top:2px}
+.step.on{border-color:rgba(214,230,75,.6);background:linear-gradient(150deg,rgba(214,230,75,.16),rgba(16,19,22,.85))}
+.vis{padding:20px 22px}
+.rounds{display:flex;align-items:flex-end;gap:12px;height:170px;margin-top:10px}
+.rd{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.rd i{width:100%;height:var(--h);border-radius:10px 10px 4px 4px;background:linear-gradient(#C9CED6,#6E7680);transform-origin:50% 100%}
+.rd.hi i{background:linear-gradient(var(--lemon),var(--lime));box-shadow:0 0 22px rgba(214,230,75,.5)}
+.rd b{font-family:"Figtree",sans-serif;font-size:16px;font-weight:800}.rd span{font-size:12px;color:var(--mute);font-weight:600}
+.vis .cap{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.55;font-weight:600}
+.vis .cap b{color:var(--ink)}
+.res{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.res div b{display:block;font-family:"Figtree","Pretendard Variable",sans-serif;font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--lime)}
+.res div span{font-size:12.5px;color:var(--mute);font-weight:600}
+.fv{position:relative;border-radius:18px;overflow:hidden;background:#000;margin-top:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.fv video{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+.fv figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:13px;font-weight:700}
+.fv figcaption .mono{color:var(--lime);margin-right:8px}
+
+/* ---------- profile ---------- */
+.prof{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px;perspective:1600px}
+.pc{padding:18px 22px}
+.pc h3{display:flex;align-items:center;font-size:15.5px;font-weight:800;margin-bottom:6px}
+.pc li{list-style:none;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+.pc li:first-child{border-top:0}
+.pc li b{display:block;font-size:14.5px;font-weight:800;line-height:1.45}
+.pc li span{display:block;font-size:13px;color:#BFC5CC;margin-top:2px;line-height:1.5;font-weight:500}
+.proofs-h{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;font-size:13px;color:var(--mute);font-weight:600}
+.proofs-h b{color:var(--ink);font-size:16px;font-weight:800}
+.proofs{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(214,230,75,.4) transparent}
+.pf{flex:0 0 160px;scroll-snap-align:start;cursor:zoom-in}
+.pf .im{height:206px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.8);transition:transform .5s var(--ease),box-shadow .5s}
+.pf img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pf:hover .im{transform:translateY(-8px) rotate(-1deg);box-shadow:0 30px 60px -20px rgba(214,230,75,.5)}
+.pf figcaption{font-size:12.5px;color:#C9CFD6;margin-top:9px;text-align:center;font-weight:600}
+.lb{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(3,4,5,.88);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;cursor:zoom-out;padding:30px}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-width:min(92vw,900px);max-height:86vh;border-radius:12px;transform:scale(.9);transition:transform .6s var(--ease);box-shadow:0 40px 120px rgba(0,0,0,.8)}
+.lb.on img{transform:scale(1)}
+
+/* ---------- contact ---------- */
+.outro{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px var(--pad) 40px}
+.outro h2{font-size:clamp(34px,5.6vw,80px);line-height:1.14;font-weight:800;letter-spacing:-.045em}
+.outro h2 .w{display:inline-block;white-space:nowrap}
+.outro h2 .c{display:inline-block;will-change:transform,opacity}
+.outro h2 em{font-style:normal;color:var(--lime)}
+.outro .desc{margin:24px auto 34px;text-align:center}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.contact a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 24px;min-width:240px;text-align:left;transition:transform .4s var(--ease)}
+.contact a:hover{transform:translateY(-4px)}
+.contact a span{font-size:12px;color:var(--mute);letter-spacing:.1em;font-weight:700}
+.contact a b{font-size:17px;font-weight:800}
+.voices{width:100vw;overflow:hidden;margin-top:54px;mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.vtrack{display:flex;gap:14px;width:max-content;animation:mq 36s linear infinite}
+.vtrack span{white-space:nowrap;padding:12px 20px;border-radius:999px;font-size:14.5px;font-weight:700;color:#16191C;background:linear-gradient(100deg,#B9C0C8,#F4F6F8 40%,#D9DDE2)}
+.vtrack span:nth-child(even){background:linear-gradient(100deg,var(--lemon),var(--lime));}
+.vtrack span::before{content:"“";font-weight:800;margin-right:4px}
+@keyframes mq{to{transform:translateX(-50%)}}
+footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;color:var(--dim);text-align:center;line-height:1.7}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .top nav{display:none}
+  .fit-grid,.reply-grid,.script,.bars,.ai-grid,.grid2{grid-template-columns:1fr}
+  .cols{grid-template-columns:repeat(2,1fr)}
+  .insights,.prof{grid-template-columns:1fr}
+  .flow4{grid-template-columns:1fr 1fr}.flow4 .f::after{display:none}
+  .map-row{grid-template-columns:1fr;gap:4px}.map-row .arr{display:none}
+  .h-copy{top:auto;bottom:22vh;transform:none;max-width:none;right:var(--pad)}
+  .label{display:none}
+  .inbox{height:600px;max-width:400px;margin:0 auto}
+  .hud,.readout,.frame{display:none}
+  .sec[data-idx]::before{display:none}
+}
+@media (max-width:560px){
+  .cols{grid-template-columns:1fr}
+  .flow4{grid-template-columns:1fr}
+  .top .cta{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div><div class="tube"></div><p>LOADING</p></div></div>
+<canvas id="gl"></canvas>
+<div class="vignette"></div><div class="grain"></div>
+<div class="prog" id="prog"></div>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero">SONY JEONG <span>정수현</span></a>
+  <nav id="nav">
+    <a href="#fit">직무 이해</a>
+    <a href="#voc">VOC 분류</a>
+    <a href="#reply">응대 템플릿</a>
+    <a href="#exp">경험</a>
+    <a href="#profile">이력</a>
+  </nav>
+  <a class="cta" href="#contact">연락처 보기</a>
+</header>
+
+<div class="frame"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i></div>
+<div class="hud"><span class="n" id="hudN">00</span><span class="bar"><i id="hudBar"></i></span><span class="l"><span id="hudL">INTRO</span></span></div>
+<div class="readout mono" id="readout">SCN 00 / 07 · 000%</div>
+<button class="next" id="nextBtn" aria-label="다음 장면"><span id="nextT">NEXT</span><span class="c" id="nextC">↓</span></button>
+
+<main>
+<!-- 00 · HERO -->
+<section class="hero" id="hero" data-stage="0" data-label="INTRO">
+  <div class="h-copy">
+    <div class="mono h-eye" data-hero>APPLICANT · 2026 · <b class="lbl">for celimax</b></div>
+    <h1 class="h-big" data-hero><span class="o">CX</span><br><span class="g">INTERN</span></h1>
+    <p class="h-sub" data-hero>고객이 남긴 목소리를, <span class="lbl">next purchase</span>로.<br>셀리맥스 CX 인턴 지원 · 정수현</p>
+  </div>
+  <div class="label" id="label" aria-hidden="true">
+    <div class="band"><b>CX SHOT</b><small>TIGHTENING CARE · FOR FIRM TRUST</small></div>
+    <div class="bd">
+      <span class="k">CALLBACK</span><span class="v">7,303 cases</span>
+      <span class="k">CONVERSION</span><span class="v">5% → 7%</span>
+      <span class="k">LANGUAGE</span><span class="v">Korean · English</span>
+      <span class="k">EVENTS</span><span class="v">4 rounds, up to 150</span>
+    </div>
+    <div class="ft"><span class="pill">2 YRS · A-SHOT</span><span class="wm">sony jeong</span></div>
+  </div>
+  <div class="h-meta"><div class="hint mono"><i></i>MOVE · SCROLL — 커서를 따라 크림이 흘러요</div></div>
+</section>
+
+<!-- 01 · VISION -->
+<section class="sec intro" id="intro" data-stage="1" data-label="VISION">
+  <div class="blk">
+    <div class="eyebrow" data-r="up">Vision — CX intern</div>
+    <h1 id="heroH">문의 한 건을 <em>정확하게</em>,<br>다음 구매까지 <em>이어지게</em></h1>
+    <div class="chips" data-r="up"><span>Callback 7,303</span><span>Conversion 5→7%</span><span>Bilingual KR · EN</span><span>VOC &amp; FAQ</span></div>
+    <p class="lead" data-r="up">고객 응대와 운영 개선 2년, 신규 문의 회신 7,303건.<br><b>국내외 고객에게는 명확한 답을, 유관 부서에는 정리된 VOC를</b> 드리겠습니다.</p>
+    <div class="btns" data-r="up">
+      <a class="btn pri" href="#voc">CX 데모 보기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn" href="#profile">이력 요약 보기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · ROLE FIT -->
+<section class="sec" id="fit" data-stage="2" data-idx="01" data-label="ROLE FIT">
+  <div class="blk fit-grid">
+    <div>
+      <div class="eyebrow" data-r="up">Role fit — 직무 이해</div>
+      <h2 class="ttl" data-r="mask">공고의 주요 업무,<br><b>이미 비슷한 형태로</b> 해 왔습니다</h2>
+      <p class="desc" data-r="up">영어회화 스터디 컬컴 신촌점에서 2년간 신규 문의에 회신하고, 회원 문의를 처리하고, 미확정 사유를 기록해 응대를 고쳐 왔습니다. 대상이 수강 문의자에서 셀리맥스 고객으로 바뀔 뿐, 흐름은 같다고 생각합니다.</p>
+      <div class="map">
+        <div class="map-row" data-r="slide"><span class="jd"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span>국내외 문의 응대</span><span class="arr">→</span><span class="me">전화·문자·대면으로 <b>20~80대·외국인</b> 응대, 신규 문의 <b>7,303건</b> 회신</span></div>
+        <div class="map-row" data-r="slide"><span class="jd"><span class="nic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg></span>VOC 정리·FAQ</span><span class="arr">→</span><span class="me">상담 미확정 사유를 <b>유형별로 분류·기록</b>, 공용 안내 문자 템플릿 점검</span></div>
+        <div class="map-row" data-r="slide"><span class="jd"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></span>CS 데이터·CX 개선</span><span class="arr">→</span><span class="me">허수가 많은 광고 채널을 공유해 개선에 반영, 예약을 <b>사전 확인 방식</b>으로 전환</span></div>
+        <div class="map-row" data-r="slide"><span class="jd"><span class="nic"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.7-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.7-4.5 5-4.5s4.2 1.5 5 4.5"/></svg></span>유관 부서 조율</span><span class="arr">→</span><span class="me">매니저와 기준을 먼저 맞추고, <b>조교 업무 체크리스트</b>를 함께 작성</span></div>
+      </div>
+      <div class="pref" data-r="up"><em>우대사항</em><span>고객 응대 아르바이트 2년</span><span>영어 커뮤니케이션 · OPIc AL</span><span>AI 활용 업무 효율화</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat panel" data-r="flip">
+        <div class="k"><span class="nic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>2년간 신규 문의 회신</div>
+        <div class="v"><span data-count="7303" data-fmt="1">0</span><small>건</small></div>
+        <div class="c">1년 차 2,241건 → 2년 차 5,062건,<br><b>2026년 상반기 조교 중 최다 회신</b></div>
+      </div>
+      <div class="stat panel b" data-r="flip">
+        <div class="k"><span class="nic bl"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></svg></span>상담 예약 전환율</div>
+        <div class="v"><span data-count="5">0</span>%<span class="arrow">→</span><span data-count="7">0</span>%</div>
+        <div class="c">통화 순서를 바꿔 <b>조교 중 최고 전환율</b>.<br>문의자가 궁금한 것을 먼저 안내한 결과입니다</div>
+      </div>
+      <div class="stat panel s" data-r="flip">
+        <div class="k"><span class="nic"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.6-.8z"/></svg></span>행사 운영 (2인 공동, 4회)</div>
+        <div class="v"><span data-count="90">0</span><span class="arrow">→</span><span data-count="150">0</span><small>명</small></div>
+        <div class="c">생성형 AI로 교대표·물품 산정을 표준화해<br><b>4회 연속 물품 부족 없이</b> 운영</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · DEMO 01 VOC -->
+<section class="sec" id="voc" data-stage="3" data-idx="02" data-label="DEMO 01 · VOC 분류">
+  <div class="blk">
+    <div class="eyebrow" data-r="up">Demo 01 — VOC 분류 보드</div>
+    <h2 class="ttl" data-r="mask">흩어진 문의를 나누면,<br><b>먼저 고칠 FAQ</b>가 보입니다</h2>
+    <p class="desc" data-r="up">컬컴에서 미확정 사유를 나눠 기록하고 응대를 고쳤던 방식을 CS에 옮겨 보았습니다. 국내외 문의를 유형별로 나누고, 가장 많은 유형부터 FAQ와 응대 문구에 반영합니다.</p>
+    <div class="board panel" id="board">
+      <div class="board-top">
+        <div><h3 id="boardT">국내외 고객 문의 12건</h3><p id="boardS">가상 데이터로 만든 예시입니다</p></div>
+        <div class="auto"><span class="mono" id="autoS">AUTO · 대기</span><button class="rebtn" id="resetB">처음부터 다시 보기</button></div>
+      </div>
+      <div class="cols" id="cols"></div>
+      <div class="insights" id="insights"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · DEMO 02 BILINGUAL REPLY -->
+<section class="sec" id="reply" data-stage="4" data-idx="03" data-label="DEMO 02 · 응대 템플릿">
+  <div class="blk reply-grid">
+    <div>
+      <div class="eyebrow" data-r="up">Demo 02 — 국문·영문 응대 템플릿</div>
+      <h2 class="ttl" data-r="mask">같은 기준으로,<br><b>한국어와 영어 모두</b> 명확하게</h2>
+      <p class="desc" data-r="up">해외 문의가 늘수록 언어별로 답이 달라지지 않는 것이 중요하다고 생각합니다. 유형마다 같은 구조의 국문·영문 템플릿을 두어, 누가 보내도 같은 기준으로 안내되게 했습니다.</p>
+      <div class="tabs">
+        <button class="tab on" data-t="0"><span class="tn">1</span><span><b>배송 지연 문의</b><small>출고 예정일과 받을 수 있는 시점부터</small></span></button>
+        <button class="tab" data-t="1"><span class="tn">2</span><span><b>교환 요청</b><small>필요한 자료를 한 번에 요청</small></span></button>
+        <button class="tab" data-t="2"><span class="tn">3</span><span><b>사용 순서 문의</b><small>공식 가이드 기준으로만 안내</small></span></button>
+      </div>
+      <ul class="rules" data-r="up">
+        <li><span><b>첫 줄에 결론</b> — 고객이 물은 내용의 답을 먼저 적습니다.</span></li>
+        <li><span><b>바뀌는 값은 변수로</b> — 누가 보내도 같은 기준으로 안내됩니다.</span></li>
+        <li><span><b>성분·피부 문의는 확인 후</b> — 임의로 답하지 않고 공식 가이드와 담당 부서를 거칩니다.</span></li>
+      </ul>
+      <div class="legend"><span class="v">[라임 글자] = 건마다 바뀌는 값</span><span>실제 셀리맥스 문구가 아닌, 제가 작성한 예시입니다</span></div>
+    </div>
+    <div class="inbox-wrap">
+      <div class="lang" id="lang"><button class="on" data-l="ko">한국어</button><button data-l="en">ENGLISH</button></div>
+      <div class="inbox" id="inbox"><div class="ibx">
+        <div class="hd"><span class="dot">CX</span><span><b>CX Inbox</b><small id="ibxS">국내 채널 · 예시 화면</small></span><span class="st">LIVE</span></div>
+        <div class="thread" id="thread"></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · EXPERIENCE -->
+<section class="sec" id="exp" data-stage="5" data-idx="04" data-label="EXPERIENCE">
+  <div class="blk">
+    <div class="eyebrow" data-r="up">Experience 01 — 숫자로 남긴 응대</div>
+    <h2 class="ttl" data-r="mask">통화의 첫 10초를 바꾸자<br><b>예약이 늘었습니다</b></h2>
+    <p class="desc" data-r="up">첫 연락을 광고 전화로 오인해 끊는 분이 많았습니다. 신뢰·속도·효율을 기준으로 회신 순서를 다시 짰습니다.</p>
+    <div class="script">
+      <div class="sc before panel s" data-r="scan">
+        <div class="t">BEFORE</div>
+        <div class="line"><em>시작</em><span>“안녕하세요, 컬컴입니다.”</span></div>
+        <div class="line res"><em>결과</em><span>광고 전화로 오인해 통화가 끊기는 사례 다수</span></div>
+      </div>
+      <div class="sc after panel" data-r="scan">
+        <div class="t">AFTER · 직접 재구성한 순서</div>
+        <div class="line"><em>01 신뢰</em><span>“○○님 되시죠?” 성함부터 확인</span></div>
+        <div class="line"><em>02 신뢰</em><span>“영어회화 스터디 컬컴 신촌점입니다” 문의 경로 안내</span></div>
+        <div class="line"><em>03 속도</em><span>“1분만 통화 가능하실까요?” 부담 낮추기</span></div>
+        <div class="line"><em>04 효율</em><span>궁금한 내용만 안내하고 가장 빠른 상담 시간 제안</span></div>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar-c panel s"><h4><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></span>연간 회신 건수</h4>
+        <div class="br"><span>1년 차</span><span class="tr"><i data-w=".443"></i></span><b>2,241건</b></div>
+        <div class="br hi"><span>2년 차</span><span class="tr"><i data-w="1"></i></span><b>5,062건</b></div></div>
+      <div class="bar-c panel s"><h4><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/></svg></span>상담 예약 전환율</h4>
+        <div class="br"><span>1년 차</span><span class="tr"><i data-w=".714"></i></span><b>5%</b></div>
+        <div class="br hi"><span>2년 차</span><span class="tr"><i data-w="1"></i></span><b>7%</b></div></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <div class="eyebrow" data-r="up">Experience 02 — 운영 개선</div>
+    <h2 class="ttl" data-r="mask">운영 방식이 바뀌어도,<br><b>예약 혼선 없이</b></h2>
+    <p class="desc" data-r="up">2025년 11월 일본어·중국어 스터디가 신설되며 언어별 상담 시간과 정원이 달라졌습니다. 매니저님과 기준을 먼저 정하고, 모든 조교가 같은 기준으로 안내했습니다.</p>
+    <div class="flow4">
+      <div class="f" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><b>01 변화</b><p>영어 단일 → 영·일·중 3개 언어, 언어별 상담 시간·정원 상이</p><div class="mini"><span>EN</span><span>JP</span><span>CN</span></div></div>
+      <div class="f w" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg></span><b>02 위험</b><p>네이버 예약이 영어 기준으로 자동 확정돼 중복·초과 예약 가능</p><div class="mini"><span>EN 19:00 확정</span><span class="x">JP 19:00 중복</span></div></div>
+      <div class="f k" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M18 3v4h-4M6 21v-4h4"/></svg></span><b>03 개선</b><p>매니저님과 협의해 사전 확인 방식으로 전환, Google Calendar로 중복·초과 점검</p></div>
+      <div class="f k2" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>04 결과</b><p>3개 언어 상담 예약을 중복·초과 없이 운영</p><div class="mini"><span class="ok">EN</span><span class="ok">JP</span><span class="ok">CN</span></div></div>
+    </div>
+    <div class="grid2">
+      <div class="g panel s" data-r="up"><div class="gh"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><b>표준 안내 문자 점검</b></div><p>언어별 상담 가능 시간을 안내하는 한글 표준 문자 템플릿을 수시로 점검해, 조교 누구나 같은 기준으로 안내했습니다.</p></div>
+      <div class="g panel s" data-r="up"><div class="gh"><span class="nic"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><b>업무 체크리스트</b></div><p>조교 업무 체크리스트를 매니저님과 의견을 나누며 함께 만들어, 담당자가 바뀐 시기에도 놓치는 항목이 없게 했습니다.</p></div>
+    </div>
+    <div class="tie" data-r="up">→ 셀리맥스에서도 정책이 바뀌면 기준부터 맞추고, FAQ와 응대 문구에 바로 반영하겠습니다.</div>
+  </div>
+
+  <div class="blk ai-grid">
+    <div>
+      <div class="eyebrow" data-r="up">Experience 03 — AI로 표준화</div>
+      <h2 class="ttl" data-r="mask">변수가 많은 업무는<br><b>조건을 구조화해 AI로</b></h2>
+      <p class="desc" data-r="up">지점 파티는 회차마다 참석 인원이 80명에서 150명까지 달라, 근무표와 물품량을 매번 새로 산정해야 했습니다. 조건만 바꾸면 다시 계산되는 틀을 만들었습니다.</p>
+      <div class="steps" id="steps">
+        <div class="step" data-r="up"><span class="no">01</span><span><b>조건 입력</b><p>스태프 인원과 담당 역할, 교대 시간을 생성형 AI에 입력해 교대표 초안 작성</p></span></div>
+        <div class="step" data-r="up"><span class="no">02</span><span><b>검토·확정</b><p>행사장 동선에 맞게 직접 검토해 확정</p></span></div>
+        <div class="step" data-r="up"><span class="no">03</span><span><b>재산정</b><p>예상 인원이 바뀌면 조건만 수정해 근무표와 주류·소모품 수량을 다시 계산</p></span></div>
+        <div class="step" data-r="up"><span class="no">04</span><span><b>재사용</b><p>완성한 산정표를 다음 회차의 기본 틀로 재사용</p></span></div>
+      </div>
+    </div>
+    <div class="vis panel">
+      <h4 style="display:flex;align-items:center;font-size:14px;font-weight:800"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/></svg></span>회차별 참석 인원 (2인 공동 운영)</h4>
+      <div class="rounds">
+        <div class="rd"><b>90</b><i style="--h:60%"></i><span>1회차</span></div>
+        <div class="rd"><b>110</b><i style="--h:73%"></i><span>2회차</span></div>
+        <div class="rd hi"><b>150</b><i style="--h:100%"></i><span>3회차</span></div>
+        <div class="rd"><b>80</b><i style="--h:53%"></i><span>4회차*</span></div>
+      </div>
+      <p class="cap">*설 연휴 직전 회차 · <b>최대 150명 규모 행사를 4회 연속 물품 부족 없이</b> 마쳤습니다.</p>
+      <figure class="fv"><video src="../assets/party-live.mp4" poster="../assets/party-live.jpg" muted loop playsinline preload="metadata"></video><figcaption><span class="mono">CAM 01</span>직접 기획·운영한 네트워킹 행사 현장</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · PROFILE -->
+<section class="sec" id="profile" data-stage="6" data-idx="05" data-label="PROFILE">
+  <div class="blk">
+    <div class="eyebrow" data-r="up">Profile — 이력 요약</div>
+    <h2 class="ttl" data-r="mask">학력 · 경험 · 자격<br><b>한눈에 보기</b></h2>
+    <div class="prof">
+      <div class="pc panel s" data-r="depth"><h3><span class="nic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c2 2 10 2 12 0v-5"/></svg></span>학력</h3><ul>
+        <li><b>동국대학교(서울) 경제학과</b><span>2024.03 편입 – 2026.08 졸업 · 학점 4.05 / 4.5</span></li>
+        <li><b>국립강릉원주대학교 국제통상학과</b><span>2021.03 – 2024.02 · 학점 4.48 / 4.5</span></li></ul></div>
+      <div class="pc panel" data-r="depth"><h3><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg></span>경력</h3><ul>
+        <li><b>컬컴 신촌점(평생교육원 영어회화 스터디) 행정조교</b><span>2024.08 – 2026.12 · 신규 문의 회신·상담 예약, 회원 응대·출결, 행사 기획·운영</span></li>
+        <li><b>EducanSpire 마케팅 인턴 (원격)</b><span>미국 교육 스타트업 · 2022.01 – 02 · 장학·인턴십 정보 정리, 영문 브로슈어 2종 제작</span></li></ul></div>
+      <div class="pc panel b" data-r="depth"><h3><span class="nic bl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>해외 경험 · 교육 · 수상</h3><ul>
+        <li><b>미국 메릴랜드주에서 보낸 어린 시절 11년</b><span>현지 초등학교 5학년 과정까지</span></li>
+        <li><b>University of Victoria 집중 영어 과정 수료</b><span>캐나다 빅토리아 · 2023.07 – 08</span></li>
+        <li><b>교내 글로벌마케팅대회 최우수상(1위)</b><span>LINC+ 사업단 · 2021.12 · 해외 진출 전략 발표</span></li>
+        <li><b>삼성금융아카데미 7기 수료</b><span>삼성생명 · 2025.01</span></li></ul></div>
+      <div class="pc panel s" data-r="depth"><h3><span class="nic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>어학 · 자격</h3><ul>
+        <li><b>OPIc AL</b><span>ACTFL · 2026.09 · 최고 등급</span></li>
+        <li><b>SQLD (SQL 개발자)</b><span>한국데이터산업진흥원 · 2026.06</span></li>
+        <li><b>외국어교육관리사 1급</b><span>컬처컴플렉스 평생교육원 · 2026.03 (민간자격)</span></li></ul></div>
+    </div>
+    <div class="proofs-h"><b>증빙 자료</b><span>클릭해서 크게 보기 →</span></div>
+    <div class="proofs">
+      <figure class="pf" data-zoom="../assets/certs/diploma.jpg"><div class="im"><img src="../assets/certs/diploma.jpg" alt="동국대학교 학위증" loading="lazy"></div><figcaption>동국대학교 학위증</figcaption></figure>
+      <figure class="pf" data-zoom="../assets/certs/opic.jpg"><div class="im"><img src="../assets/certs/opic.jpg" alt="OPIc AL 성적표" loading="lazy"></div><figcaption>OPIc AL 성적표</figcaption></figure>
+      <figure class="pf" data-zoom="../assets/certs/sqld.jpg"><div class="im"><img src="../assets/certs/sqld.jpg" alt="SQLD 자격증" loading="lazy"></div><figcaption>SQLD 자격증</figcaption></figure>
+      <figure class="pf" data-zoom="../assets/certs/lang-edu.jpg"><div class="im"><img src="../assets/certs/lang-edu.jpg" alt="외국어교육관리사 1급" loading="lazy"></div><figcaption>외국어교육관리사 1급</figcaption></figure>
+      <figure class="pf" data-zoom="../assets/certificate.jpg"><div class="im"><img src="../assets/certificate.jpg" alt="인턴십 수료증" loading="lazy"></div><figcaption>인턴십 수료증</figcaption></figure>
+      <figure class="pf" data-zoom="../assets/certs/award.jpg"><div class="im"><img src="../assets/certs/award.jpg" alt="글로벌마케팅대회 상장" loading="lazy"></div><figcaption>글로벌마케팅대회 상장</figcaption></figure>
+      <figure class="pf" data-zoom="../assets/certs/samsung.jpg"><div class="im"><img src="../assets/certs/samsung.jpg" alt="삼성금융아카데미 수료증" loading="lazy"></div><figcaption>삼성금융아카데미 수료증</figcaption></figure>
+      <figure class="pf" data-zoom="../assets/certs/uvic.jpg"><div class="im"><img src="../assets/certs/uvic.jpg" alt="UVic 어학 과정 수료증" loading="lazy"></div><figcaption>UVic 어학 과정 수료증</figcaption></figure>
+      <figure class="pf" data-zoom="../assets/pyeongchang-badge.jpg"><div class="im"><img src="../assets/pyeongchang-badge.jpg" alt="평창올림픽 봉사" loading="lazy"></div><figcaption>평창올림픽 봉사</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · CONTACT -->
+<section class="sec outro" id="contact" data-stage="7" data-label="CONTACT">
+  <div class="eyebrow" data-r="up">Thank you</div>
+  <h2 id="outroH" style="margin-top:20px">고객에게는 <em>명확하게</em>,<br>브랜드에는 <em>신뢰</em>가 남도록</h2>
+  <p class="desc" data-r="up">고객의 목소리가 셀리맥스의 다음 구매로 이어지도록, 국내외 문의 응대와 VOC 정리를 책임지겠습니다.<br>2026년 12월 17일부터 근무할 수 있습니다.</p>
+  <div class="contact" data-r="up">
+    <a class="panel" href="mailto:sonyjsunny@gmail.com"><span>EMAIL</span><b>sonyjsunny@gmail.com</b></a>
+    <a class="panel b" href="tel:01051922077"><span>PHONE</span><b>010-5192-2077</b></a>
+  </div>
+  <div class="voices"><div class="vtrack" id="vtrack">
+    <span>햇살같이 환한 미소로 반겨주는 사람</span><span>믿을 수 있는 조교</span><span>일을 찾아서 하는 적극적인 사람</span><span>섬세하고 다정하면서 일 잘하는 조교</span><span>공과 사가 확실하고 항상 밝고 친화적인 사람</span>
+  </div></div>
+</section>
+</main>
+<footer>© 2026 정수현 (Sony Jeong) · 셀리맥스 CX 인턴 지원을 위해 만든 개인 포트폴리오이며, 셀리맥스와 무관한 비공식 페이지입니다. 데모의 문의·답변은 모두 예시입니다.</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
