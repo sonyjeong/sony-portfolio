@@ -320,6 +320,51 @@ h2.ttl b{font-weight:800;background:linear-gradient(100deg,var(--lemon) 0%,var(-
 
 
 
+
+/* ops-scene micro animations (4.8s loop, one idea per card) */
+.fx{display:flex;align-items:center;gap:6px;margin-top:12px;height:30px;font-family:"Figtree","Pretendard Variable",sans-serif}
+.fx.lang span{font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:8px;background:#E2E5DD;color:#3B424A}
+.fx.lang .add{background:#E3EE7E;color:#3A4500;animation:chipIn 4.8s var(--ease) infinite}
+.fx.lang .add+.add{animation-delay:.35s}
+.fx.lang em{font-style:normal;font-size:11.5px;font-weight:800;color:#6B727C;margin-left:4px;animation:fadeIn 4.8s ease infinite;animation-delay:.6s}
+@keyframes chipIn{0%,12%{transform:scale(.4) translateY(6px);opacity:0}24%,88%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes fadeIn{0%,20%{opacity:0}34%,88%{opacity:1}100%{opacity:0}}
+.fx.clash .tm{font-size:11.5px;font-weight:800;color:#3B424A;padding:5px 8px;border-radius:8px;background:#E2E5DD}
+.fx.clash .slot{position:relative;flex:1;height:26px;border-radius:8px;background:#E9ECE4;overflow:hidden}
+.fx.clash .slot i{position:absolute;top:3px;bottom:3px;width:46%;border-radius:6px;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center}
+.fx.clash .en{left:3px;background:#C9CED6;color:#3B424A}
+.fx.clash .jp{left:3px;background:#F04452;color:#fff;animation:slideIn 4.8s var(--ease) infinite;box-shadow:0 0 0 2px #fff}
+@keyframes slideIn{0%,14%{transform:translateX(220%);opacity:1}34%{transform:translateX(18%)}38%{transform:translateX(26%)}42%{transform:translateX(18%)}46%,88%{transform:translateX(22%);opacity:1}100%{transform:translateX(22%);opacity:0}}
+.fx.clash .warn{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;background:#F04452;opacity:0;animation:warn 4.8s ease infinite}
+@keyframes warn{0%,34%{opacity:0;transform:scale(.4)}42%,86%{opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(240,68,82,.6)}60%{box-shadow:0 0 0 8px rgba(240,68,82,0)}100%{opacity:0}}
+.fx.sw .tg{position:relative;width:44px;height:24px;border-radius:999px;background:#9AA2AC;animation:tgBg 4.8s var(--ease) infinite;flex:0 0 44px}
+.fx.sw .tg i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);animation:knob 4.8s var(--ease) infinite}
+@keyframes knob{0%,25%{transform:none}38%,90%{transform:translateX(20px)}100%{transform:none}}
+@keyframes tgBg{0%,25%{background:#9AA2AC}38%,90%{background:#16191C}100%{background:#9AA2AC}}
+.fx.sw .lb2{position:relative;height:18px;flex:1;overflow:hidden}
+.fx.sw .lb2 em{position:absolute;left:0;top:0;font-style:normal;font-size:12.5px;font-weight:800;color:#2D3400;white-space:nowrap}
+.fx.sw .lb2 .a{animation:swA 4.8s var(--ease) infinite;text-decoration:line-through;color:#5B6300}
+.fx.sw .lb2 .b{animation:swB 4.8s var(--ease) infinite}
+@keyframes swA{0%,25%{transform:none;opacity:1}36%,92%{transform:translateY(-18px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes swB{0%,25%{transform:translateY(18px);opacity:0}36%,92%{transform:none;opacity:1}100%{transform:translateY(18px);opacity:0}}
+.fx.done span{position:relative;font-size:11.5px;font-weight:800;padding:5px 9px 5px 22px;border-radius:8px;background:rgba(214,230,75,.14);color:var(--lime);border:1px solid rgba(214,230,75,.35)}
+.fx.done span::before{content:"✓";position:absolute;left:7px;top:50%;margin-top:-8px;font-size:11px;font-weight:900;transform:scale(0);animation:tick 4.8s var(--ease) infinite}
+.fx.done span:nth-child(2)::before{animation-delay:.3s}.fx.done span:nth-child(3)::before{animation-delay:.6s}
+@keyframes tick{0%,18%{transform:scale(0)}28%,88%{transform:scale(1)}100%{transform:scale(0)}}
+.grid2 .g{display:grid;grid-template-columns:1fr 168px;column-gap:16px;align-items:center}
+.grid2 .g .gh,.grid2 .g p{grid-column:1}
+.gx{grid-column:2;grid-row:1/span 2}
+.gx.msg{position:relative;padding:10px 11px 30px;border-radius:14px 14px 14px 4px;background:#F3F5EE;display:grid;gap:6px}
+.gx.msg .ln{display:block;height:7px;width:var(--w);border-radius:4px;background:#C9CED6;transform-origin:0 50%;animation:type 4.8s var(--ease) infinite}
+.gx.msg .ln:nth-child(2){animation-delay:.25s}.gx.msg .ln:nth-child(3){animation-delay:.5s}
+@keyframes type{0%,8%{transform:scaleX(0);opacity:1}26%,88%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.gx.msg .upd{position:absolute;right:8px;bottom:7px;font-size:10.5px;font-weight:800;color:#3A4500;background:#E3EE7E;padding:2px 7px;border-radius:999px;opacity:0;animation:fadeIn 4.8s ease infinite;animation-delay:.9s}
+.gx.chk{display:grid;gap:6px}
+.gx.chk span{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#D3D8DE;white-space:nowrap}
+.gx.chk i{position:relative;width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(214,230,75,.6);flex:0 0 16px}
+.gx.chk i::after{content:"";position:absolute;inset:2px;border-radius:3px;background:var(--lime);transform:scale(0);animation:tick 4.8s var(--ease) infinite}
+.gx.chk span:nth-child(2) i::after{animation-delay:.45s}.gx.chk span:nth-child(3) i::after{animation-delay:.9s}
+
 /* AI output tiles */
 .vh{display:flex;align-items:center;font-size:14px;font-weight:800}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
@@ -440,6 +485,7 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
   .top nav{display:none}
   .fit-grid,.reply-grid,.script,.bars,.ai-grid,.grid2,.show-grid{grid-template-columns:1fr}
   .tiles{grid-template-columns:1fr}
+  .grid2 .g{grid-template-columns:1fr}.gx{grid-column:1;grid-row:auto;margin-top:12px}
   .cd{width:min(56vw,260px)}.deck{height:440px}.kpis{grid-template-columns:1fr 1fr}
   .cols{grid-template-columns:repeat(2,1fr)}
   .insights,.prof{grid-template-columns:1fr}
@@ -633,14 +679,14 @@ footer{position:relative;z-index:3;padding:26px var(--pad) 40px;font-size:12px;c
     <h2 class="ttl" data-r="mask">운영 방식이 바뀌어도,<br><b>예약 혼선 없이</b></h2>
     <p class="desc" data-r="up">2025년 11월 일본어·중국어 스터디가 신설되며 언어별 상담 시간과 정원이 달라졌습니다. 매니저님과 기준을 먼저 정하고, 모든 조교가 같은 기준으로 안내했습니다.</p>
     <div class="flow4">
-      <div class="f" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><b>01 변화</b><p>영어 단일 → 영·일·중 3개 언어, 언어별 상담 시간·정원 상이</p><div class="mini"><span>EN</span><span>JP</span><span>CN</span></div></div>
-      <div class="f w" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg></span><b>02 위험</b><p>네이버 예약이 영어 기준으로 자동 확정돼 중복·초과 예약 가능</p><div class="mini"><span>EN 19:00 확정</span><span class="x">JP 19:00 중복</span></div></div>
-      <div class="f k" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M18 3v4h-4M6 21v-4h4"/></svg></span><b>03 개선</b><p>매니저님과 협의해 사전 확인 방식으로 전환, Google Calendar로 중복·초과 점검</p></div>
-      <div class="f k2" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>04 결과</b><p>3개 언어 상담 예약을 중복·초과 없이 운영</p><div class="mini"><span class="ok">EN</span><span class="ok">JP</span><span class="ok">CN</span></div></div>
+      <div class="f" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><b>01 변화</b><p>영어 단일 → 영·일·중 3개 언어, 언어별 상담 시간·정원 상이</p><div class="fx lang"><span>EN</span><span class="add">JP</span><span class="add">CN</span><em>1 → 3개 언어</em></div></div>
+      <div class="f w" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg></span><b>02 위험</b><p>네이버 예약이 영어 기준으로 자동 확정돼 중복·초과 예약 가능</p><div class="fx clash"><span class="tm">19:00</span><span class="slot"><i class="en">EN</i><i class="jp">JP</i></span><span class="warn">!</span></div></div>
+      <div class="f k" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M18 3v4h-4M6 21v-4h4"/></svg></span><b>03 개선</b><p>매니저님과 협의해 사전 확인 방식으로 전환, Google Calendar로 중복·초과 점검</p><div class="fx sw"><span class="tg"><i></i></span><span class="lb2"><em class="a">자동 확정</em><em class="b">사전 확인</em></span></div></div>
+      <div class="f k2" data-r="up"><span class="nic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>04 결과</b><p>3개 언어 상담 예약을 중복·초과 없이 운영</p><div class="fx done"><span>EN</span><span>JP</span><span>CN</span></div></div>
     </div>
     <div class="grid2">
-      <div class="g panel s" data-r="up"><div class="gh"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><b>표준 안내 문자 점검</b></div><p>언어별 상담 가능 시간을 안내하는 한글 표준 문자 템플릿을 수시로 점검해, 조교 누구나 같은 기준으로 안내했습니다.</p></div>
-      <div class="g panel s" data-r="up"><div class="gh"><span class="nic"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><b>업무 체크리스트</b></div><p>조교 업무 체크리스트를 매니저님과 의견을 나누며 함께 만들어, 담당자가 바뀐 시기에도 놓치는 항목이 없게 했습니다.</p></div>
+      <div class="g panel s" data-r="up"><div class="gh"><span class="nic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></span><b>표준 안내 문자 점검</b></div><p>언어별 상담 가능 시간을 안내하는 한글 표준 문자 템플릿을 수시로 점검해, 조교 누구나 같은 기준으로 안내했습니다.</p><div class="gx msg"><i class="ln" style="--w:86%"></i><i class="ln" style="--w:64%"></i><i class="ln" style="--w:74%"></i><b class="upd">↻ 최신 기준</b></div></div>
+      <div class="g panel s" data-r="up"><div class="gh"><span class="nic"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><b>업무 체크리스트</b></div><p>조교 업무 체크리스트를 매니저님과 의견을 나누며 함께 만들어, 담당자가 바뀐 시기에도 놓치는 항목이 없게 했습니다.</p><div class="gx chk"><span><i></i>출석·리더 체크</span><span><i></i>언어별 예약 확인</span><span><i></i>안내 문자 발송</span></div></div>
     </div>
     <div class="tie" data-r="up">→ 셀리맥스에서도 정책이 바뀌면 기준부터 맞추고, FAQ와 응대 문구에 바로 반영하겠습니다.</div>
   </div>
