@@ -102,32 +102,25 @@
   };
   requestAnimationFrame(draw);
 
-  const fShade = $('#film .shade'), fHCopy = $('#film .h-copy'), fCopy = $('#film .g-copy'), fSteps = $('#film .steps');
-  const pnls = $$('#film .pnl'), dots = $$('#film .steps i');
+  const fShade = $('#film .shade'), fHCopy = $('#film .h-copy'), fCopy = $('#film .g-copy'), jd = $('#film .jdcard');
+  const jrs = $$('#film .jr');
   /* frames: 0-105 window (autoplay), 106-210 step out, 211-317 office walk → explain */
   const G1 = 105, G2 = 210;
-  const ranges = [[0.45, 0.62], [0.64, 0.8], [0.82, 0.995]];
   ScrollTrigger.create({
     trigger: '#film', start: 'top top', end: 'bottom bottom', scrub: true,
     onUpdate: s => {
       const p = s.progress;
-      const sf = p < 0.03 ? range(p, 0, 0.03) * G1 : p < 0.42 ? G1 + range(p, 0.03, 0.42) * (G2 - G1) : G2 + range(p, 0.42, 0.98) * (N - 1 - G2);
-      film.sp = sf;
-      const h = 1 - range(p, 0.035, 0.07);
-      fHCopy.style.opacity = h; fHCopy.style.transform = `translateY(${(1 - h) * -50}px)`;
-      const q = range(p, 0.08, 0.12) - range(p, 0.2, 0.25);
+      film.sp = p < 0.04 ? range(p, 0, 0.04) * G1 : p < 0.5 ? G1 + range(p, 0.04, 0.5) * (G2 - G1) : G2 + range(p, 0.5, 0.97) * (N - 1 - G2);
+      const h = 1 - range(p, 0.04, 0.09);
+      fHCopy.style.opacity = h; fHCopy.style.transform = `translateY(${(1 - h) * -40}px)`;
+      const q = range(p, 0.08, 0.13) - range(p, 0.3, 0.36);
       fCopy.style.opacity = q;
-      const panelOn = range(p, 0.43, 0.46);
-      fShade.style.opacity = Math.max(q, panelOn, h * 0.9);
-      fSteps.style.opacity = panelOn;
-      pnls.forEach((el, i) => {
-        const [a, b] = ranges[i];
-        const o = range(p, a, a + 0.025) - (i < 2 ? range(p, b - 0.02, b) : 0);
-        el.style.opacity = o;
-        el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
-        el.style.transform = `translateY(calc(${innerWidth > 860 ? '-50%' : '0px'} + ${(1 - o) * 36}px))`;
-        dots[i].classList.toggle('on', p >= a && p < b + 0.01);
-      });
+      const c = range(p, 0.46, 0.52);
+      jd.style.opacity = c; jd.style.visibility = c > 0.01 ? 'visible' : 'hidden';
+      jd.style.transform = `translateY(calc(${innerWidth > 860 ? '-50%' : '0px'} + ${(1 - c) * 30}px))`;
+      const act = p < 0.62 ? 0 : p < 0.78 ? 1 : 2;
+      jrs.forEach((r, i) => r.classList.toggle('on', c > 0.5 && i <= act));
+      fShade.style.opacity = Math.max(q, c, h * 0.9);
     }
   });
 
@@ -135,15 +128,15 @@
   const nextBtn = $('#nextBtn');
   const stops = () => {
     const f = $('#film'), top = f.offsetTop, len = f.offsetHeight - innerHeight;
-    const st = [0.06, 0.42, 0.5, 0.68, 0.9].map(p => top + len * p + 2);
-    ['#intro', '#fit', '#nums', '#demo1', '#demo2', '#exp', '#profile', '#contact'].forEach(id => st.push(Math.round($(id).getBoundingClientRect().top + scrollY)));
+    const st = [[0.5, 3.6], [0.97, 2.8]].map(([p, d]) => [top + len * p + 2, d]);
+    ['#intro', '#fit', '#nums', '#demo1', '#demo2', '#exp', '#profile', '#contact'].forEach(id => st.push([Math.round($(id).getBoundingClientRect().top + scrollY), 1.6]));
     return st;
   };
   const goNext = () => {
-    const y = scrollY, list = stops();
-    const nx = list.find(v => v > y + 40);
-    const dest = nx === undefined ? 0 : nx;
-    lenis ? lenis.scrollTo(dest, { duration: nx === undefined ? 2.2 : 1.8 }) : scrollTo({ top: dest, behavior: 'smooth' });
+    const y = scrollY, nx = stops().find(v => v[0] > y + 40);
+    const dest = nx ? nx[0] : 0, dur = nx ? nx[1] : 2.2;
+    if (lenis) lenis.scrollTo(dest, { duration: dur, easing: t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2) });
+    else scrollTo({ top: dest, behavior: 'smooth' });
   };
   nextBtn.addEventListener('click', goNext);
   const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 60;
@@ -334,6 +327,15 @@
   const msgBtns = $$('#msgSeg button');
   msgBtns.forEach(b => b.addEventListener('click', () => { msgBtns.forEach(x => x.classList.toggle('on', x === b)); showMsg(b.dataset.m); }));
   if (bubble) showMsg('cand');
+
+  /* ops calculator */
+  const opsN = $('#opsN');
+  if (opsN) {
+    const vals = [80, 110, 150], sbs = $$('.ops .sb i');
+    let k = 0;
+    const tick = () => { const n = vals[k++ % 3]; opsN.textContent = n; const r = n / 150; sbs[0].style.width = (r * 96) + '%'; sbs[1].style.width = (r * 74) + '%'; sbs[2].style.width = (r * 60) + '%'; };
+    tick(); setInterval(tick, 1800);
+  }
 
   /* ---------- lightbox ---------- */
   const lb = $('#lb'), lbImg = $('#lb img');

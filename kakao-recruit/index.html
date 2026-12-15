@@ -56,8 +56,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{width:min(1240px,92vw);margin:0 auto}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--br3)}
 .eyebrow b{background:var(--br);color:var(--y);padding:4px 10px;border-radius:99px;letter-spacing:.06em}
-.h1{font-size:clamp(44px,7.4vw,118px);font-weight:900;letter-spacing:-.045em;line-height:1.02;color:var(--br)}
-.h2{font-size:clamp(36px,5.6vw,84px);font-weight:900;letter-spacing:-.04em;line-height:1.08;color:var(--br)}
+.h1{font-size:clamp(40px,6vw,96px);font-weight:900;letter-spacing:-.045em;line-height:1.02;color:var(--br)}
+.h2{font-size:clamp(30px,4.2vw,62px);font-weight:900;letter-spacing:-.04em;line-height:1.08;color:var(--br)}
 .h3{font-size:clamp(24px,2.6vw,38px);font-weight:900;letter-spacing:-.03em;line-height:1.2;color:var(--br)}
 .mark{background:linear-gradient(transparent 58%,var(--y) 58%);padding:0 .06em}
 .lead{font-size:clamp(17px,1.5vw,21px);font-weight:600;color:var(--muted);max-width:760px;line-height:1.7}
@@ -73,7 +73,7 @@ section{position:relative}
 .ai-tag{position:absolute;left:clamp(16px,3vw,40px);bottom:18px;z-index:5;font-size:11px;font-weight:700;color:rgba(255,255,255,.75);letter-spacing:.04em;background:rgba(0,0,0,.35);padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
 
 /* film */
-#film{height:760vh}
+#film{height:440vh}
 #film .stage{background:#16100c}
 #film canvas{position:absolute;inset:0;width:100%;height:100%}
 #film .shade{background:linear-gradient(90deg,rgba(18,11,8,.78) 0%,rgba(18,11,8,.3) 40%,transparent 62%);opacity:0}
@@ -82,27 +82,25 @@ section{position:relative}
 #film .tag b{background:var(--br);color:var(--y);padding:3px 9px;border-radius:99px;font-size:.85em;letter-spacing:.08em}
 #film .tag i{width:8px;height:8px;border-radius:50%;background:var(--br);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.2}}
-#film .name{font-size:clamp(80px,15vw,230px);font-weight:900;letter-spacing:-.06em;line-height:.86;text-shadow:0 8px 40px rgba(0,0,0,.35)}
-#film .role{font-size:clamp(20px,2.3vw,32px);font-weight:900;letter-spacing:-.03em;margin-top:18px;line-height:1.25;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+#film .name{font-size:clamp(60px,10vw,160px);font-weight:900;letter-spacing:-.06em;line-height:.86;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+#film .role{font-size:clamp(17px,1.8vw,26px);font-weight:900;letter-spacing:-.03em;margin-top:18px;line-height:1.25;text-shadow:0 4px 20px rgba(0,0,0,.5)}
 #film em{font-style:normal;color:var(--y)}
+#film .jdcard{position:absolute;left:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);z-index:4;width:min(430px,34vw);padding:22px 22px 14px;border-radius:24px;color:#fff;
+  background:rgba(22,14,10,.62);border:1px solid rgba(254,229,0,.35);box-shadow:0 20px 50px rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden}
+#film .jt{font-size:clamp(18px,1.5vw,22px);font-weight:900;letter-spacing:-.03em;margin-bottom:12px}
+#film .jt em{color:var(--y)}
+#film .jr{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:11px 10px;border-radius:16px;margin-bottom:6px;opacity:.38;transition:opacity .4s,background .4s}
+#film .jr.on{opacity:1;background:rgba(254,229,0,.1)}
+#film .jr .ico{width:44px;height:44px;border-radius:13px;background:var(--y);color:var(--br);padding:7px}
+#film .jr b{display:block;font-weight:900;font-size:clamp(15px,1.15vw,17px)}
+#film .jr span{display:block;font-weight:600;font-size:13px;color:rgba(255,255,255,.8);margin-top:2px}
 #film .g-copy{position:absolute;left:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);z-index:4;color:#fff;max-width:min(620px,86vw);opacity:0}
 #film .g-copy .k{font-size:13px;font-weight:900;letter-spacing:.18em;color:var(--y);margin-bottom:14px}
-#film .g-copy p{font-size:clamp(30px,4vw,60px);font-weight:900;letter-spacing:-.04em;line-height:1.14}
+#film .g-copy p{font-size:clamp(24px,2.8vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1.14}
 #film .scroll-hint{position:absolute;right:clamp(16px,3vw,40px);bottom:24px;z-index:5;color:#fff;font-weight:800;font-size:12px;letter-spacing:.2em;display:flex;align-items:center;gap:10px}
 #film .scroll-hint span{width:2px;height:42px;background:rgba(255,255,255,.3);position:relative;overflow:hidden;border-radius:2px}
 #film .scroll-hint span:after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--y);animation:drop 1.6s infinite}
 @keyframes drop{to{top:110%}}
-#film .panels{position:absolute;left:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);z-index:4;width:min(560px,88vw);color:#fff}
-#film .pnl{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;opacity:0;visibility:hidden}
-#film .pnl .num{display:inline-flex;align-items:center;gap:12px;font-weight:900;font-size:14px;letter-spacing:.14em;color:var(--y);margin-bottom:16px}
-#film .pnl .num b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--br);font-size:15px;letter-spacing:0}
-#film .pnl h3{font-size:clamp(36px,4.6vw,74px);font-weight:900;letter-spacing:-.045em;line-height:1.05}
-#film .pnl p{font-size:clamp(16px,1.3vw,19px);font-weight:600;color:rgba(255,255,255,.88);margin-top:18px;max-width:480px}
-#film .pnl .chip{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:rgba(254,229,0,.14);border:1.5px solid rgba(254,229,0,.5);color:var(--y);font-weight:900;padding:10px 16px;border-radius:14px;font-size:clamp(15px,1.2vw,17px)}
-#film .pnl .ico{width:60px;height:60px;margin-bottom:16px}
-#film .steps{position:absolute;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:14px;opacity:0}
-#film .steps i{display:block;width:6px;height:38px;border-radius:6px;background:rgba(255,255,255,.28);transition:background .3s,height .3s}
-#film .steps i.on{background:var(--y);height:64px}
 
 /* ---------- icons ---------- */
 .ico svg{width:100%;height:100%;overflow:visible}
@@ -280,6 +278,53 @@ section{position:relative}
 .counts span{background:var(--y);color:var(--br);font-weight:900;border-radius:14px;padding:8px 14px;font-size:15px}
 .counts span small{font-weight:800;opacity:.7;margin-left:4px}
 
+/* ops animated card */
+.ops{background:#1b1410;color:#fff;border-radius:28px;padding:22px;border:1.5px solid rgba(254,229,0,.45);box-shadow:0 0 0 1px rgba(120,150,255,.12),0 20px 50px rgba(60,30,30,.25)}
+.ops .oh{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;margin-bottom:14px}
+.ops .oh.sm{margin:20px 0 6px}.ops .oh small{font-weight:700;color:rgba(255,255,255,.6);font-size:13px}
+.ops .spark{width:34px;height:34px;border-radius:10px;border:1.5px solid rgba(254,229,0,.5);display:grid;place-items:center;background:rgba(254,229,0,.08)}
+.ops .spark svg{width:18px;height:18px;fill:none;stroke:var(--y);stroke-width:1.8;stroke-linejoin:round;animation:twinkle 2.4s infinite}
+@keyframes twinkle{50%{transform:scale(.82) rotate(15deg);opacity:.7}}
+.ops .og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ops .op{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:12px;min-height:170px;display:flex;flex-direction:column}
+.ops .ot{display:flex;align-items:center;gap:7px;font-weight:900;font-size:13.5px;margin-bottom:10px}
+.ops .ot svg{width:22px;height:22px;padding:3px;border-radius:7px;border:1.3px solid rgba(254,229,0,.5);fill:none;stroke:var(--y);stroke-width:2;stroke-linecap:round}
+.tt{position:relative;display:grid;gap:6px}
+.tr{position:relative;height:18px;border-radius:6px;background:rgba(255,255,255,.06)}
+.tr b{position:absolute;left:-1px;top:0;font-size:10px;font-weight:900;color:rgba(255,255,255,.6);line-height:18px;width:14px;text-align:center}
+.tr i{position:absolute;top:3px;height:12px;border-radius:5px;margin-left:12px;transform-origin:left;animation:grow 3.2s ease-in-out infinite}
+@keyframes grow{0%{transform:scaleX(0)}25%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.c1{background:#d6e35a}.c2{background:#7d9cff}.c3{background:#f5dd70}.c4{background:#c9c9c9}
+.tt .ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 8px #fff;animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{0%{left:14px}100%{left:calc(100% - 4px)}}
+.ops .lg{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.75);margin-top:auto;padding-top:8px}
+.ops .lg i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-left:4px}
+.tree{text-align:center}
+.tree .root{display:inline-block;background:linear-gradient(#fff,#d9d9d9);color:var(--br);font-weight:900;font-size:12.5px;border-radius:99px;padding:5px 12px}
+.tree .br{width:100%;height:30px;display:block}
+.tree .br path{fill:none;stroke:#9aa54a;stroke-width:1.6;stroke-dasharray:80;stroke-dashoffset:80;animation:drawl 3s ease-in-out infinite}
+@keyframes drawl{0%{stroke-dashoffset:80}35%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:80}}
+.tree .lv{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tree .lv span{font-size:11px;font-weight:900;border:1px solid rgba(214,227,90,.6);background:rgba(214,227,90,.12);border-radius:9px;padding:5px 0;animation:popin 3s infinite}
+.tree .lv span:nth-child(2){animation-delay:.12s}.tree .lv span:nth-child(3){animation-delay:.24s}.tree .lv span:nth-child(4){animation-delay:.36s}
+@keyframes popin{0%,30%{opacity:0;transform:translateY(6px)}45%,90%{opacity:1;transform:none}100%{opacity:0}}
+.calc{display:flex;justify-content:space-between;align-items:center;background:rgba(125,156,255,.12);border:1px solid rgba(125,156,255,.4);border-radius:12px;padding:7px 10px;font-size:12px;font-weight:800;margin-bottom:8px}
+.calc b{font-size:13px}.calc em{font-style:normal;font-size:18px;font-weight:900;margin-right:1px}
+.sb{height:9px;border-radius:9px;background:rgba(255,255,255,.07);margin-bottom:6px;overflow:hidden}
+.sb i{display:block;height:100%;border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.sb .s1{background:#f5dd70;width:var(--w1,50%)}.sb .s2{background:#7d9cff;width:var(--w2,40%)}.sb .s3{background:#c9c9c9;width:var(--w3,35%)}
+.ops .op small{font-size:11px;color:rgba(255,255,255,.6);font-weight:700;margin-top:4px}
+.bars4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:150px;align-items:end}
+.bars4 div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bars4 b{font-weight:900;font-size:17px;margin-bottom:6px}
+.bars4 i{width:100%;height:0;border-radius:12px 12px 6px 6px;background:linear-gradient(#c8ccd3,#7f848c);transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.bars4 .hi i{background:linear-gradient(#f5e26a,#d6e35a);box-shadow:0 0 24px rgba(254,229,0,.45)}
+.ops.in .bars4 i{height:calc(var(--h) * .72)}
+.bars4 span{font-size:12px;font-weight:700;color:rgba(255,255,255,.7);margin-top:6px}
+.ops .fn{font-size:12.5px;color:rgba(255,255,255,.7);margin-top:12px;font-weight:600}
+.ops .fn b{color:#fff}
+@media (max-width:560px){.ops .og{grid-template-columns:1fr}}
+
 /* ---------- profile ---------- */
 #profile{background:#fff}
 .pf{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:clamp(36px,5vw,56px)}
@@ -320,7 +365,10 @@ section{position:relative}
 .avatar-wrap .floor{position:relative;margin-top:22px;width:46%;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,30,30,.42),rgba(60,30,30,.15) 60%,transparent);animation:shadowy 5s ease-in-out infinite}
 @keyframes shadowy{50%{transform:scale(.86);opacity:.75}}
 .avatar-wrap .ai-tag{position:absolute;left:auto;right:0;bottom:0;color:var(--br);background:rgba(255,255,255,.6)}
-.quotes{margin-top:40px;overflow:hidden;white-space:nowrap;border-top:2.5px solid var(--br);padding-top:16px}
+.qlab{margin-top:36px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;color:var(--br)}
+.qlab b{font-weight:900;font-size:clamp(17px,1.4vw,20px)}
+.qlab span{font-weight:600;font-size:14px;color:var(--br2)}
+.quotes{margin-top:12px;overflow:hidden;white-space:nowrap;border-top:2.5px solid var(--br);padding-top:16px}
 .quotes div{display:inline-block;animation:mq 36s linear infinite}
 .quotes span{display:inline-block;margin-right:14px;background:rgba(255,255,255,.65);color:var(--br);border-radius:99px;padding:9px 16px;font-weight:800;font-size:14.5px}
 footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-weight:600;padding:26px 0;line-height:1.7}
@@ -333,9 +381,9 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 .holo-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120c09 0%,rgba(18,12,9,.92) 18%,rgba(18,12,9,.45) 55%,rgba(18,12,9,.12) 80%,rgba(18,12,9,.25) 100%)}
 .holo-bg .scan{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(254,229,0,.03) 0 2px,transparent 2px 5px)}
 .holo>section{position:relative;z-index:1;background:transparent!important}
-#intro{padding-top:clamp(70px,8vw,110px)}
+#intro{padding-top:clamp(60px,6vw,90px);padding-bottom:clamp(50px,6vw,80px)}
 /* pull-down blind (projector screen) */
-.blind{position:relative;width:min(820px,50vw);filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+.blind{position:relative;width:min(720px,46vw);filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
 .blind .rod{position:relative;z-index:3;height:16px;margin:0 -14px;border-radius:10px;background:linear-gradient(180deg,#fff27a,#fee500 45%,#c9a800);box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .blind .rod:before,.blind .rod:after{content:"";position:absolute;top:-4px;width:14px;height:24px;border-radius:6px;background:var(--br)}
 .blind .rod:before{left:-6px}.blind .rod:after{right:-6px}
@@ -350,7 +398,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 .blind .sheet>*{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .blind .sheet>*:nth-child(2){transition-delay:.15s}.blind .sheet>*:nth-child(3){transition-delay:.3s}.blind .sheet>*:nth-child(4){transition-delay:.45s}
 .holo .h2,.holo .h3,.holo #intro .big{color:#fff}
-.holo #intro .big{font-size:clamp(34px,4.6vw,72px)}
+.holo #intro .big{font-size:clamp(28px,3.3vw,52px)}
 .holo .h2{font-size:clamp(32px,4.2vw,64px)}
 .holo .mark{background:none;color:var(--y)}
 .holo .lead,.holo #intro .sub p{color:rgba(255,255,255,.84)}
@@ -411,9 +459,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
   .media-row figure.wide{grid-column:1/-1}
   #film .shade{background:linear-gradient(0deg,rgba(22,16,12,1) 0%,rgba(22,16,12,.85) 40%,transparent 62%)}
   #film .panels,#film .g-copy{top:auto;bottom:7vh;transform:none}
-  #film .pnl{top:auto;bottom:0;transform:none}
-  #film .steps{display:none}
-  #film{height:640vh}
+      #film{height:640vh}
   .avatar-wrap{height:64vh}
   .cinfo{grid-template-columns:1fr}
 }
@@ -460,31 +506,22 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
       <div class="k">SCREEN → REAL</div>
       <p>지원자가 카카오를 처음 만나는 순간은<br><em>일정 안내 연락</em>을 받는 순간입니다.</p>
     </div>
-    <div class="panels">
-      <div class="pnl" data-i="0">
-        <div class="ico ico-cal" style="color:#FEE500"><svg viewBox="0 0 64 64"><rect class="st" x="8" y="12" width="48" height="44" rx="8"/><path class="st" d="M8 26h48M20 6v12M44 6v12"/><g class="pg"><rect x="14" y="30" width="36" height="20" rx="4" fill="rgba(254,229,0,.18)"/></g><path class="st ck" d="M22 40l7 6 13-12"/></svg></div>
-        <div class="num"><b>1</b>영입 인터뷰 일정 조율 및 관리</div>
-        <h3>기준부터 세워<br><em>일정 충돌</em>을 막습니다</h3>
-        <p>3개 언어로 늘어난 상담 일정을, 자동 확정 대신 사전 확인 방식으로 바꿔 중복·초과 없이 운영했습니다.</p>
-        <div class="chip">영·일·중 3개 언어 · 사전 확인 방식으로 전환</div>
+    <div class="jdcard">
+      <div class="jt">이 직무의 일, <em>이미 해 왔습니다</em></div>
+      <div class="jr" data-i="0">
+        <div class="ico ico-cal"><svg viewBox="0 0 64 64"><rect class="st" x="8" y="12" width="48" height="44" rx="8"/><path class="st" d="M8 26h48M20 6v12M44 6v12"/><path class="st ck" d="M22 40l7 6 13-12"/></svg></div>
+        <div><b>영입 인터뷰 일정 조율·관리</b><span>3개 언어 상담 일정을 사전 확인 방식으로 운영</span></div>
       </div>
-      <div class="pnl" data-i="1">
-        <div class="ico ico-chat" style="color:#FEE500"><svg viewBox="0 0 64 64"><path class="st" d="M8 14h34a6 6 0 016 6v14a6 6 0 01-6 6H22l-10 8v-8H8a6 6 0 01-6-6V20a6 6 0 016-6z"/><g><circle class="dot" cx="16" cy="27" r="3" fill="currentColor"/><circle class="dot" cx="25" cy="27" r="3" fill="currentColor"/><circle class="dot" cx="34" cy="27" r="3" fill="currentColor"/></g><g class="b2"><path d="M40 36h16a6 6 0 016 6v6a6 6 0 01-6 6h-2v6l-7-6h-7a6 6 0 01-6-6v-6a6 6 0 016-6z" fill="currentColor"/></g></svg></div>
-        <div class="num"><b>2</b>내·외부 커뮤니케이션</div>
-        <h3>필요한 정보만,<br><em>다음 단계로 바로</em></h3>
-        <p>누가 왜 연락했는지 먼저 밝히고, 결정에 필요한 내용만 전한 뒤 바로 일정을 제안했습니다.</p>
-        <div class="chip">신규 문의 7,303건 회신 · 전환율 5% → 7%</div>
+      <div class="jr" data-i="1">
+        <div class="ico ico-chat"><svg viewBox="0 0 64 64"><path class="st" d="M8 14h34a6 6 0 016 6v14a6 6 0 01-6 6H22l-10 8v-8H8a6 6 0 01-6-6V20a6 6 0 016-6z"/><circle class="dot" cx="16" cy="27" r="3" fill="currentColor"/><circle class="dot" cx="25" cy="27" r="3" fill="currentColor"/><circle class="dot" cx="34" cy="27" r="3" fill="currentColor"/></svg></div>
+        <div><b>내·외부 커뮤니케이션</b><span>신규 문의 7,303건 회신 · 전환율 5% → 7%</span></div>
       </div>
-      <div class="pnl" data-i="2">
-        <div class="ico ico-door" style="color:#FEE500"><svg viewBox="0 0 64 64"><rect class="st" x="6" y="6" width="30" height="54" rx="3"/><circle cx="28" cy="34" r="2.4" fill="currentColor"/><g class="person"><circle class="st" cx="46" cy="18" r="6"/><path class="st" d="M46 24v18M46 42l-6 14M46 42l6 14M46 30l-8 6"/><path class="st wave" d="M46 30l8-8"/></g></svg></div>
-        <div class="num"><b>3</b>영입 인터뷰 진행 지원</div>
-        <h3>처음 오신 분도<br><em>편안한 현장</em>으로</h3>
-        <p>세션마다 최대 80명을 안내하고, 150명 규모 행사도 역할과 교대표를 미리 정해 혼선 없이 운영했습니다.</p>
-        <div class="chip">세션당 최대 80명 · 행사 4회 공동 운영</div>
+      <div class="jr" data-i="2">
+        <div class="ico ico-door"><svg viewBox="0 0 64 64"><rect class="st" x="6" y="6" width="30" height="54" rx="3"/><circle cx="28" cy="34" r="2.4" fill="currentColor"/><g class="person"><circle class="st" cx="46" cy="18" r="6"/><path class="st" d="M46 24v18M46 42l-6 14M46 42l6 14M46 30l-8 6"/><path class="st wave" d="M46 30l8-8"/></g></svg></div>
+        <div><b>인터뷰 진행 지원</b><span>세션당 최대 80명 안내 · 150명 행사 운영</span></div>
       </div>
     </div>
-    <div class="steps"><i></i><i></i><i></i></div>
-        <div class="ai-tag">AI 생성 아바타 영상 · Dreamina</div>
+        <div class="ai-tag">AI 생성 · 아바타 Canva, 영상 Dreamina</div>
   </div>
 </section>
 
@@ -501,12 +538,6 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
     </p>
     <div class="sub">
       <p>영어회화 스터디 컬컴 신촌점에서 2년간 신규 문의자의 상담 일정을 조율하고, 처음 방문한 회원을 현장에서 맞이했습니다. 정확한 안내와 친절한 응대가 그곳에 대한 신뢰로 이어진다는 것을 직접 경험했기에, 카카오 영입 인터뷰의 일정 관리와 커뮤니케이션, 진행 지원을 주도적으로 맡고자 지원했습니다.</p>
-      <div class="kpis">
-        <div class="kpi reveal"><b data-count="7303">7,303</b><span>2년간 신규 문의 회신(건)</span></div>
-        <div class="kpi reveal"><b>5→7%</b><span>상담 예약 전환율</span></div>
-        <div class="kpi reveal"><b>3개 언어</b><span>영·일·중 상담 일정 운영</span></div>
-        <div class="kpi reveal"><b>150명</b><span>최대 행사 현장 운영</span></div>
-      </div>
     </div>
   </div><div class="bar"></div></div></div>
   <div class="marq"><div>
@@ -562,7 +593,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
         <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>꼼꼼한 업무 처리</h5><p>상담 미확정 사유를 ‘타지점 희망·개인 사정·허수’로 나눠 기록하고, 업무 체크리스트를 함께 만들었습니다.</p><div class="src">기록 · 체크리스트</div></div>
         <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>커뮤니케이션 능력</h5><p>회신 첫 문장을 재구성해 상담 예약 전환율을 5%에서 7%로, 조교 중 최고로 높였습니다.</p><div class="src">회신 스크립트 재구성</div></div>
         <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>시간 관리 · 문제 해결</h5><p>재학 중 주 4회 근무를 병행하며 학점 4.05를 유지했고, 예약 혼선은 확정 기준을 바꿔 해결했습니다.</p><div class="src">학업 병행 · 기준 변경</div></div>
-        <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>3개월 이상 근무</h5><p>2026년 12월 17일부터 바로 근무할 수 있으며, 3개월 이상 근무가 가능합니다.</p><div class="src">즉시 근무 가능</div></div>
+        <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>3개월 이상 근무</h5><p>2년간 한 지점에서 꾸준히 근무했고, 3개월 이상 근무할 수 있습니다.</p><div class="src">최장기 근무 조교</div></div>
       </div>
     </div>
   </div>
@@ -711,13 +742,45 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
         <span class="tagn">EXPERIENCE 03 · 현장 진행</span>
         <h3>150명 현장도<br>역할과 교대표로</h3>
         <p>업무 범위 밖이던 지점 네트워킹 행사를 자원해 동료 조교와 4회 공동 운영했습니다. 단체 문자로 참석 여부를 미리 확인하고, 체크인·식음·게임으로 역할을 나눠 생성형 AI로 교대표 초안을 만든 뒤 동선에 맞게 다듬었습니다.</p>
-        <div class="counts"><span>90<small>1회차</small></span><span>110<small>2회차</small></span><span>150<small>3회차</small></span><span>80<small>4회차·설 연휴 직전</small></span></div>
         <div class="then">→ 인터뷰 당일에도 시간·장소·동선을 미리 점검하겠습니다.</div>
       </div>
-      <div class="media-row">
-        <figure><img src="assets/dreamhouse-poster.jpg" alt="드림하우스 파티 포스터" loading="lazy"><figcaption>직접 만든 포스터</figcaption></figure>
-        <figure><video src="assets/christmas.mp4" poster="assets/christmas.jpg" muted loop playsinline preload="none" class="lazyv"></video><figcaption>애니메이션 포스터 · 조회수 2,312회</figcaption></figure>
-        <figure class="wide"><video src="assets/party-live.mp4" poster="assets/party-live.jpg" muted loop playsinline preload="none" class="lazyv" style="aspect-ratio:3/4"></video><figcaption>행사 현장</figcaption></figure>
+      <div class="ops reveal">
+        <div class="oh"><i class="spark"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></i>AI로 만든 운영 틀</div>
+        <div class="og">
+          <div class="op">
+            <div class="ot"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>교대 시간표</div>
+            <div class="tt">
+              <div class="tr"><b>A</b><i class="c1" style="left:4%;width:38%"></i><i class="c3" style="left:48%;width:36%"></i></div>
+              <div class="tr"><b>B</b><i class="c2" style="left:14%;width:36%"></i><i class="c1" style="left:56%;width:34%"></i></div>
+              <div class="tr"><b>C</b><i class="c3" style="left:4%;width:26%"></i><i class="c2" style="left:36%;width:46%"></i></div>
+              <div class="tr"><b>D</b><i class="c2" style="left:4%;width:30%"></i><i class="c3" style="left:42%;width:42%"></i></div>
+              <span class="ph"></span>
+            </div>
+            <div class="lg"><i class="c1"></i>체크인 <i class="c2"></i>음료 <i class="c3"></i>게임</div>
+          </div>
+          <div class="op">
+            <div class="ot"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="12" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M5 16.5v-2h14v2M12 11.5v5"/></svg>업무 세분화</div>
+            <div class="tree"><span class="root">행사 운영</span>
+              <svg class="br" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M100 0C100 22 25 14 25 40M100 0C100 22 75 18 75 40M100 0C100 22 125 18 125 40M100 0C100 22 175 14 175 40"/></svg>
+              <div class="lv"><span>체크인</span><span>음료</span><span>게임</span><span>홍보</span></div>
+            </div>
+          </div>
+          <div class="op">
+            <div class="ot"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/></svg>예상 물품 계산</div>
+            <div class="calc"><span>예상 인원</span><b><em id="opsN">80</em>명</b></div>
+            <div class="sb"><i class="s1"></i></div><div class="sb"><i class="s2"></i></div><div class="sb"><i class="s3"></i></div>
+            <div class="lg"><i class="c1"></i>컵 <i class="c2"></i>주류 <i class="c4"></i>소모품</div>
+            <small>인원에 맞춰 자동 재계산</small>
+          </div>
+        </div>
+        <div class="oh sm"><i class="spark"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i>회차별 참석 인원 <small>(2인 공동 운영)</small></div>
+        <div class="bars4">
+          <div><b>90</b><i style="--h:60%"></i><span>1회차</span></div>
+          <div><b>110</b><i style="--h:73%"></i><span>2회차</span></div>
+          <div class="hi"><b>150</b><i style="--h:100%"></i><span>3회차</span></div>
+          <div><b>80</b><i style="--h:53%"></i><span>4회차*</span></div>
+        </div>
+        <p class="fn">*설 연휴 직전 회차 · 최대 150명 규모 행사를 <b>4회 연속 현장 혼선 없이</b> 마쳤습니다.</p>
       </div>
     </div>
   </div>
@@ -771,7 +834,6 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
     <div>
       <span class="eyebrow"><b>Thank you</b> 마무리</span>
       <h2 class="h1" style="margin-top:20px">카카오 영입여정의<br><em>첫 만남</em>을<br>함께하겠습니다</h2>
-      <div class="avail"><i></i>2026년 12월 17일부터 근무할 수 있습니다</div>
       <div class="cinfo">
         <a href="mailto:sonyjsunny@gmail.com"><small>EMAIL</small><b>sonyjsunny@gmail.com</b></a>
         <a href="tel:01051922077"><small>PHONE</small><b>010-5192-2077</b></a>
@@ -783,9 +845,9 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
         <i class="rim"></i>
       </div>
       <div class="floor"></div>
-      <div class="ai-tag">AI 생성 아바타 · Dreamina</div>
     </div>
   </div>
+  <div class="wrap qlab"><b>동료·회원들이 말하는 정수현</b><span>인스타그램 스토리로 “저는 어떤 사람이었나요?”라고 물었을 때, 함께 일한 동료와 회원들이 남겨 준 답변입니다.</span></div>
   <div class="wrap quotes"><div>
     <span>“햇살같이 환한 미소로 반겨주는 사람”</span><span>“믿을 수 있는 조교”</span><span>“일을 찾아서 하는 적극적인 사람”</span><span>“섬세하고 다정하면서 일 잘하는 조교”</span><span>“공과 사가 확실하고 항상 밝고 친화적인 사람”</span>
     <span>“햇살같이 환한 미소로 반겨주는 사람”</span><span>“믿을 수 있는 조교”</span><span>“일을 찾아서 하는 적극적인 사람”</span><span>“섬세하고 다정하면서 일 잘하는 조교”</span><span>“공과 사가 확실하고 항상 밝고 친화적인 사람”</span>
@@ -793,7 +855,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 </section>
 </main>
 
-<footer><div class="wrap">© 2026 정수현 (Sony Jeong) · 카카오 인재영입 운영 지원 어시스턴트 지원을 위해 만든 개인 포트폴리오이며, 카카오와 무관한 비공식 페이지입니다. 데모의 지원자·일정·메시지는 모두 예시이며, 아바타와 영상은 AI(Dreamina)로 생성했습니다.</div></footer>
+<footer><div class="wrap">© 2026 정수현 (Sony Jeong) · 카카오 인재영입 운영 지원 어시스턴트 지원을 위해 만든 개인 포트폴리오이며, 카카오와 무관한 비공식 페이지입니다. 데모의 지원자·일정·메시지는 모두 예시이며, 아바타 이미지는 Canva, 영상은 Dreamina로 생성한 AI 결과물입니다.</div></footer>
 
 <button id="nextBtn" aria-label="다음 장면으로 이동"><span class="t">다음 장면</span><span class="a">↓</span></button>
 <div id="lb"><button aria-label="닫기">×</button><img alt=""></div>
