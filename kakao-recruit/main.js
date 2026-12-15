@@ -56,7 +56,7 @@
 
   /* ---------- progress + nav ---------- */
   const prog = $('.prog'), nav = $('#nav');
-  const darkIds = ['film'];
+  const darkIds = ['film','demo1','demo2'];
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { prog.style.width = (s.progress * 100) + '%'; } });
   $$('main > section').forEach(sec => {
     ScrollTrigger.create({
