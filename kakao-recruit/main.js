@@ -338,11 +338,25 @@
     tick(); setInterval(tick, 1800);
   }
 
-  /* ---------- lightbox ---------- */
-  const lb = $('#lb'), lbImg = $('#lb img');
+  /* ---------- lightbox (certs + brochure) ---------- */
+  const lb = $('#lb'), lbImg = $('#lb img'), cnt = $('#lb .cnt');
+  const pages = Array.from({ length: 23 }, (_, i) => `assets/brochure/p-${String(i + 1).padStart(2, '0')}.jpg`);
+  let pi = -1;
+  const showPage = i => { pi = (i + pages.length) % pages.length; lbImg.src = pages[pi]; cnt.textContent = `${pi + 1} / ${pages.length}`; };
+  const close = () => { lb.classList.remove('on', 'book-on'); pi = -1; };
   $$('.certs button').forEach(b => b.addEventListener('click', () => { lbImg.src = b.dataset.src; lb.classList.add('on'); }));
-  lb.addEventListener('click', () => lb.classList.remove('on'));
-  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+  const book = $('#book');
+  if (book) book.addEventListener('click', () => { lb.classList.add('on', 'book-on'); showPage(0); });
+  $('#lb .prev').addEventListener('click', e => { e.stopPropagation(); showPage(pi - 1); });
+  $('#lb .next').addEventListener('click', e => { e.stopPropagation(); showPage(pi + 1); });
+  lbImg.addEventListener('click', e => { if (pi >= 0) { e.stopPropagation(); showPage(pi + 1); } });
+  lb.addEventListener('click', close);
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    if (pi >= 0 && e.key === 'ArrowRight') showPage(pi + 1);
+    if (pi >= 0 && e.key === 'ArrowLeft') showPage(pi - 1);
+  });
 
   /* ---------- CONTACT oval avatar ---------- */
   const av = $('#vAv'), oval = $('#oval'), avWrap = $('#avWrap');

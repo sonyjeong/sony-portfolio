@@ -335,6 +335,34 @@ section{position:relative}
 .ops .fn b{color:#fff}
 @media (max-width:560px){.ops .og{grid-template-columns:1fr}}
 
+.fieldv{position:relative;margin-top:18px;border-radius:20px;overflow:hidden;background:#111;max-width:380px;aspect-ratio:888/960}
+.fieldv video{width:100%;height:100%;object-fit:cover}
+.fieldv figcaption{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px}
+.fieldv figcaption i{width:7px;height:7px;border-radius:50%;background:#ff4d4d;animation:blink 1.2s infinite}
+.ex-card.adapt{grid-template-columns:1.35fr .65fr}
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.flow4>div{position:relative;background:var(--cream);border:1.5px solid var(--line);border-radius:18px;padding:12px;min-height:130px}
+.flow4>div:not(:last-child):after{content:"→";position:absolute;right:-9px;top:44%;z-index:1;font-weight:900;color:var(--br3);font-size:14px}
+.flow4 .fi{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--y);margin-bottom:8px}
+.flow4 .fi svg{width:18px;height:18px;fill:none;stroke:var(--br);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.flow4>div:hover .fi svg{animation:twinkle .8s}
+.flow4 b{display:block;font-weight:900;font-size:14.5px;color:var(--br)}
+.flow4 p{font-size:13px!important;margin-top:4px!important;line-height:1.5}
+.flow4 .ok{background:var(--br)}.flow4 .ok b{color:var(--y)}.flow4 .ok p{color:rgba(255,255,255,.85)!important}
+.book{position:relative;width:min(240px,100%);aspect-ratio:.77;margin:0 auto 70px;cursor:zoom-in;display:block}
+.book .pg{position:absolute;inset:0;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -20px rgba(60,30,30,.6);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.book .pg img{width:100%;height:100%;object-fit:cover}
+.book .g1{transform:rotate(-10deg) translate(-26%,4%)}.book .g2{transform:rotate(-4deg) translate(-12%,2%)}.book .g3{transform:rotate(3deg)}
+.book:hover .g1{transform:rotate(-14deg) translate(-38%,6%)}.book:hover .g2{transform:rotate(-6deg) translate(-18%,3%)}.book:hover .g3{transform:rotate(4deg) translateY(-6px)}
+.book-cap{position:absolute;left:-20px;right:-20px;top:calc(100% + 18px);text-align:center;font-size:13px;color:var(--muted);line-height:1.6;font-weight:700}
+.book-cap b{color:var(--br)}
+#lb .lbn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:24px;display:none}
+#lb.book-on .lbn{display:block}
+#lb .prev{left:3vw}#lb .next{right:3vw}
+#lb .cnt{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-weight:800;font-size:14px;display:none}
+#lb.book-on .cnt{display:block}
+@media (max-width:860px){.ex-card.adapt{grid-template-columns:1fr}.flow4{grid-template-columns:1fr 1fr}.flow4>div:after{display:none}}
+
 /* ---------- profile ---------- */
 #profile{background:#fff}
 .pf{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:clamp(36px,5vw,56px)}
@@ -353,7 +381,7 @@ section{position:relative}
 #lb{position:fixed;inset:0;z-index:90;background:rgba(20,10,8,.86);display:none;place-items:center;padding:4vw}
 #lb.on{display:grid}
 #lb img{max-height:86vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-#lb button{position:absolute;top:18px;right:22px;color:#fff;font-size:34px;font-weight:300}
+#lb .x{position:absolute;top:18px;right:22px;color:#fff;font-size:34px;font-weight:300}
 
 /* ---------- contact ---------- */
 #contact{background:var(--y);overflow:hidden;min-height:100vh}
@@ -664,6 +692,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
         <h3>150명 현장도<br>역할과 교대표로</h3>
         <p>업무 범위 밖이던 지점 네트워킹 행사를 자원해 동료 조교와 4회 공동 운영했습니다. 단체 문자로 참석 여부를 미리 확인하고, 체크인·식음·게임으로 역할을 나눠 생성형 AI로 교대표 초안을 만든 뒤 동선에 맞게 다듬었습니다.</p>
         <div class="then">→ 인터뷰 당일에도 시간·장소·동선을 미리 점검하겠습니다.</div>
+        <figure class="fieldv"><video class="lazyv" src="assets/christmas-live.mp4" poster="assets/christmas-live.jpg" muted loop playsinline preload="none"></video><figcaption><i></i>LIVE · 크리스마스 파티 현장 (2025.12)</figcaption></figure>
       </div>
       <div class="ops reveal">
         <div class="oh"><i class="spark"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></i>AI로 만든 운영 틀</div>
@@ -703,6 +732,27 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
         </div>
         <p class="fn">*설 연휴 직전 회차 · 최대 150명 규모 행사를 <b>4회 연속 현장 혼선 없이</b> 마쳤습니다.</p>
       </div>
+    </div>
+
+    <div class="ex-card reveal adapt">
+      <div>
+        <span class="tagn">EXPERIENCE 04 · 빠른 적응</span>
+        <h3>낯선 툴도 빠르게 익혀<br>결과물로 완성합니다</h3>
+        <p>미국 고등·대학생 교육 프로그램 스타트업 EducanSpire에서 원격 마케팅 인턴(2022.01–02)으로 일하며, 현지 업무에서 쓰는 툴을 단기간에 익혀 영문 자료를 완성했습니다.</p>
+        <div class="flow4">
+          <div class="reveal"><i class="fi"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg></i><b>01 원자료</b><p>항목이 흩어진 구글 시트</p></div>
+          <div class="reveal"><i class="fi"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></i><b>02 시작</b><p>디자인 툴로 초안 제작</p></div>
+          <div class="reveal"><i class="fi"><svg viewBox="0 0 24 24"><path d="M5 19c1-3 3-5 6-6M14 4c3 0 6 3 6 6-2 4-6 7-9 8l-5-5c1-3 4-7 8-9z"/><circle cx="15" cy="9" r="1.6"/></svg></i><b>03 전환</b><p>현지 업무에서 쓰는 Visme를 단기간에 습득</p></div>
+          <div class="reveal ok"><i class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></svg></i><b>04 결과</b><p>구성·폰트·색상을 통일한 영문 브로슈어 2종 (23p·17p)</p></div>
+        </div>
+        <div class="then">→ 카카오의 영입 절차와 사내 도구도 같은 방식으로 빠르게 익히겠습니다.</div>
+      </div>
+      <button class="book" id="book" type="button" aria-label="Visme로 만든 영문 브로슈어 넘겨보기">
+        <span class="pg g1"><img src="assets/brochure/p-05.jpg" alt="" loading="lazy"></span>
+        <span class="pg g2"><img src="assets/brochure/p-08.jpg" alt="" loading="lazy"></span>
+        <span class="pg g3"><img src="assets/brochure/p-01.jpg" alt="Visme로 제작한 영문 브로슈어 표지" loading="lazy"></span>
+        <span class="book-cap">Visme 영문 브로슈어 · 23p<br><b>클릭해서 넘겨보기 →</b></span>
+      </button>
     </div>
   </div>
 </section>
@@ -779,7 +829,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 <footer><div class="wrap">© 2026 정수현 (Sony Jeong) · 카카오 인재영입 운영 지원 어시스턴트 지원을 위해 만든 개인 포트폴리오이며, 카카오와 무관한 비공식 페이지입니다. 데모의 지원자·일정·메시지는 모두 예시이며, 아바타 이미지는 Canva, 영상은 Dreamina로 생성한 AI 결과물입니다.</div></footer>
 
 <button id="nextBtn" aria-label="다음 장면으로 이동"><span class="t">다음 장면</span><span class="a">↓</span></button>
-<div id="lb"><button aria-label="닫기">×</button><img alt=""></div>
+<div id="lb"><button class="x" aria-label="닫기">×</button><button class="lbn prev" aria-label="이전 페이지">‹</button><img alt=""><button class="lbn next" aria-label="다음 페이지">›</button><span class="cnt"></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
