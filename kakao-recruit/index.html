@@ -176,6 +176,8 @@ section{position:relative}
 .nc .val{font-size:clamp(58px,8vw,128px);font-weight:900;letter-spacing:-.055em;line-height:.95;margin-top:16px;color:var(--y)}
 .nc.y .val{color:var(--br)}
 .nc .val.sm{font-size:clamp(48px,5.4vw,92px)}
+.nc .ppl{font-size:clamp(22px,2.2vw,32px);font-weight:900;color:#fff;margin-top:10px;letter-spacing:-.02em}
+.nc .ppl span{color:var(--y);margin:0 4px}
 .nc .val small{font-size:.4em;letter-spacing:-.02em;margin-left:4px}
 .nc .desc{font-weight:600;margin-top:14px;font-size:clamp(14px,1.15vw,16px);opacity:.9;line-height:1.6}
 .bars{margin-top:18px;display:grid;gap:8px}
@@ -322,48 +324,61 @@ section{position:relative}
 footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-weight:600;padding:26px 0;line-height:1.7}
 
 
-/* ---------- holographic zone (avatar background) ---------- */
+/* ---------- avatar background zone (intro + role fit) ---------- */
 .holo{position:relative;background:#120c09;color:#fff}
 .holo-bg{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;z-index:0}
-.holo-bg img{width:100%;height:100%;object-fit:cover;object-position:68% 30%}
-.holo-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,10,7,.9) 0%,rgba(16,10,7,.74) 42%,rgba(16,10,7,.38) 72%,rgba(16,10,7,.3) 100%)}
-.holo-bg .scan{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(254,229,0,.035) 0 2px,transparent 2px 5px);mix-blend-mode:screen;animation:scan 8s linear infinite}
-@keyframes scan{to{background-position:0 200px}}
+.holo-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;transform:translateX(16%) scale(1.04)}
+.holo-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120c09 0%,rgba(18,12,9,.92) 18%,rgba(18,12,9,.45) 55%,rgba(18,12,9,.12) 80%,rgba(18,12,9,.25) 100%)}
+.holo-bg .scan{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(254,229,0,.03) 0 2px,transparent 2px 5px)}
 .holo>section{position:relative;z-index:1;background:transparent!important}
-.holo .h1,.holo .h2,.holo .h3,.holo #intro .big{color:#fff}
+#intro{padding-top:clamp(70px,8vw,110px)}
+/* pull-down blind (projector screen) */
+.blind{position:relative;width:min(980px,64vw);filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+.blind .rod{position:relative;z-index:3;height:16px;margin:0 -14px;border-radius:10px;background:linear-gradient(180deg,#fff27a,#fee500 45%,#c9a800);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.blind .rod:before,.blind .rod:after{content:"";position:absolute;top:-4px;width:14px;height:24px;border-radius:6px;background:var(--br)}
+.blind .rod:before{left:-6px}.blind .rod:after{right:-6px}
+.blind .sheet{position:relative;z-index:2;margin:0 2px;padding:clamp(28px,3.4vw,52px);background:
+  repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px),
+  linear-gradient(180deg,#2b1c14,#24170f);border-left:1px solid rgba(254,229,0,.18);border-right:1px solid rgba(254,229,0,.18);
+  clip-path:inset(0 0 100% 0)}
+.blind .bar{position:absolute;z-index:3;left:-6px;right:-6px;top:16px;height:12px;border-radius:8px;background:linear-gradient(180deg,#5a3a2a,#3c1e1e);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.blind .bar:after{content:"";position:absolute;left:50%;top:10px;width:3px;height:26px;margin-left:-1.5px;background:#5a3a2a}
+.blind .bar:before{content:"";position:absolute;left:50%;top:34px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--y);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.blind.down .sheet>*{opacity:1;transform:none}
+.blind .sheet>*{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.blind .sheet>*:nth-child(2){transition-delay:.15s}.blind .sheet>*:nth-child(3){transition-delay:.3s}.blind .sheet>*:nth-child(4){transition-delay:.45s}
+.holo .h2,.holo .h3,.holo #intro .big{color:#fff}
+.holo #intro .big{font-size:clamp(34px,4.6vw,72px)}
+.holo .h2{font-size:clamp(32px,4.2vw,64px)}
 .holo .mark{background:none;color:var(--y)}
-.holo .lead,.holo #intro .sub p{color:rgba(255,255,255,.82)}
+.holo .lead,.holo #intro .sub p{color:rgba(255,255,255,.84)}
 .holo .eyebrow{color:var(--beige)}
 .holo .eyebrow b{background:var(--y);color:var(--br)}
 .holo #intro .big em{background:var(--y);color:var(--br)}
-.holo #intro .marq{border-color:rgba(254,229,0,.45)}
+.holo #intro .sub{grid-template-columns:1fr;gap:24px;margin-top:28px}
+.holo #intro .kpis{grid-template-columns:repeat(4,1fr)}
+.holo #intro .kpi{background:rgba(254,229,0,.1);border:1px solid rgba(254,229,0,.35)}
+.holo #intro .kpi b{font-size:clamp(22px,2.2vw,34px)}
+.holo #intro .marq{border-color:rgba(254,229,0,.45);position:relative;z-index:1}
 .holo #intro .marq div{color:var(--y)}
-.holo #nums h2 em{color:var(--y)}
-.holo .note{color:rgba(255,255,255,.6)}
-.holo .jd .row,.holo .q,.holo .nc:not(.y),.holo .rule,.holo .ex-card,.holo .flow div:not(.hl),.holo .pf .col,.holo #intro .kpi,.holo .script .bf{
-  position:relative;overflow:hidden;background:rgba(36,22,15,.58);border:1px solid rgba(254,229,0,.28);color:#fff;
-  box-shadow:0 12px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08)}
-.holo .jd .row:after,.holo .q:after,.holo .nc:not(.y):after,.holo .ex-card:after,.holo .pf .col:after,.holo #intro .kpi:after{
-  content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.07) 45%,rgba(254,229,0,.1) 50%,rgba(120,220,255,.06) 55%,transparent 65%);background-size:260% 100%;animation:sheen 6s linear infinite}
-@keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
-.holo .jd .row:hover{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 18px 48px rgba(0,0,0,.35)}
-.holo .jd .row h4,.holo .ex-card h3,.holo .flow div h6,.holo .rule b,.holo .pf .it b{color:#fff}
-.holo .jd .row h4 small,.holo .flow div b{color:var(--y)}
-.holo .jd .row p,.holo .rule,.holo .pf .it span,.holo .flow div p{color:rgba(255,255,255,.82)}
-.holo .jd .row .arr{color:var(--y)}
-.holo .ex-card p{color:rgba(255,255,255,.78)}
-.holo .ex-card .then{color:var(--y)}
-.holo .script .bf{color:rgba(255,255,255,.8)}
-.holo .script .af{background:rgba(254,229,0,.1);border:1px solid rgba(254,229,0,.35)}
-.holo .flow div.hl{background:var(--y)} .holo .flow div.hl b{color:var(--br3)} .holo .flow div.hl h6,.holo .flow div.hl p{color:var(--br)}
-.holo .pf h6{color:var(--y)}
-.holo .pf .it{border-color:rgba(255,255,255,.12)}
-.holo .certs button{border-color:rgba(254,229,0,.3)}
-.holo .panel{box-shadow:0 0 0 1px rgba(254,229,0,.5),0 0 40px rgba(254,229,0,.18),0 24px 60px rgba(0,0,0,.4);border-color:var(--br)}
-.holo #intro .kpi{border-radius:22px}
-.holo #intro .kpi span{color:rgba(255,255,255,.85)}
-@media (min-width:861px){.holo .jd .row,.holo .q,.holo .nc:not(.y),.holo .rule,.holo .ex-card,.holo .pf .col,.holo #intro .kpi{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
-@media (max-width:860px){.holo-bg img{object-position:72% 30%}.holo-bg:after{background:rgba(16,10,7,.78)}.holo .jd .row,.holo .q,.holo .nc:not(.y),.holo .rule,.holo .ex-card,.holo .pf .col{background:rgba(36,22,15,.82)}}
+.holo #fit .head{margin-bottom:28px}
+.holo .jd .row{grid-template-columns:56px 1fr 26px 1.3fr;background:rgba(255,255,255,.05);border:1px solid rgba(254,229,0,.22);padding:16px 20px}
+.holo .jd .row .ico{width:50px;height:50px}
+.holo .jd .row h4{color:#fff;font-size:clamp(17px,1.5vw,21px)}
+.holo .jd .row h4 small,.holo .jd .row .arr{color:var(--y)}
+.holo .jd .row p{color:rgba(255,255,255,.84);font-size:14.5px}
+.holo .jd .row:hover{border-color:var(--y);box-shadow:none}
+.holo .quals{margin-top:44px}
+.holo .quals .qgrid{grid-template-columns:repeat(3,1fr)}
+.holo .q{background:rgba(255,255,255,.05);border:1px solid rgba(254,229,0,.22);min-height:0}
+@media (max-width:860px){
+  .blind{width:100%}
+  .holo-bg img{transform:none;object-position:72% 30%}
+  .holo-bg:after{background:rgba(18,12,9,.72)}
+  .holo #intro .kpis{grid-template-columns:1fr 1fr}
+  .holo .quals .qgrid{grid-template-columns:1fr}
+  .holo .jd .row{grid-template-columns:50px 1fr}
+}
 
 /* next button */
 #nextBtn{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;background:rgba(254,229,0,.95);color:var(--br);font-weight:900;font-size:15px;padding:12px 20px 12px 22px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 3px rgba(60,30,30,.15);transition:transform .3s,opacity .3s,background .3s}
@@ -476,7 +491,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
   <div class="holo-bg" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="media/bg-m.jpg"><img src="media/bg.jpg" alt="" loading="lazy"></picture><i class="scan"></i></div>
 <!-- 03 INTRO -->
 <section id="intro">
-  <div class="wrap">
+  <div class="wrap"><div class="blind"><div class="rod"></div><div class="sheet">
     <span class="eyebrow"><b>Why me</b> 지원 동기</span>
     <p class="big" style="margin-top:28px">
       첫 연락부터 일정 관리까지 맡아 온 경험으로,<br>
@@ -491,7 +506,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
         <div class="kpi reveal"><b>150명</b><span>최대 행사 현장 운영</span></div>
       </div>
     </div>
-  </div>
+  </div><div class="bar"></div></div></div>
   <div class="marq"><div>
     <span>영입 인터뷰 일정 조율 및 관리</span>★<span>내·외부 커뮤니케이션</span>★<span>인터뷰 진행 지원</span>★<span>꼼꼼함 · 시간 관리 · 문제 해결</span>★
     <span>영입 인터뷰 일정 조율 및 관리</span>★<span>내·외부 커뮤니케이션</span>★<span>인터뷰 진행 지원</span>★<span>꼼꼼함 · 시간 관리 · 문제 해결</span>★
@@ -500,7 +515,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 
 <!-- 05 ROLE FIT -->
 <section id="fit" class="sec">
-  <div class="wrap">
+  <div class="wrap"><div class="blind"><div class="rod"></div><div class="sheet">
     <div class="head">
       <div>
         <span class="eyebrow"><b>Role fit</b> 직무 이해</span>
@@ -546,8 +561,10 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
         <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>3개월 이상 근무</h5><p>2026년 12월 17일부터 바로 근무할 수 있으며, 3개월 이상 근무가 가능합니다.</p><div class="src">즉시 근무 가능</div></div>
       </div>
     </div>
-  </div>
+  </div><div class="bar"></div></div></div>
 </section>
+
+</div>
 
 <!-- 06 NUMBERS -->
 <section id="nums" class="sec">
@@ -571,7 +588,8 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
       </div>
       <div class="nc reveal">
         <div class="lab">행사 참석 인원 (2인 공동 운영)</div>
-        <div class="val sm">90→150<small>명</small></div>
+        <div class="val sm">+66.7<small>%</small></div>
+        <div class="ppl">90명 <span>→</span> 150명</div>
         <div class="desc">역할 분담과 교대표로 4회 운영, 최대 150명 규모도 현장 혼선 없이 마쳤습니다.</div>
       </div>
     </div>
@@ -623,7 +641,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 </section>
 
 <!-- 08 DEMO 2 -->
-<section id="demo2" class="sec demo">
+<section id="demo2" class="sec demo" style="background:var(--cream)">
   <div class="wrap">
     <div class="dhead">
       <div>
@@ -718,14 +736,14 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
       </div>
       <div class="col reveal">
         <h6><i>🌏</i>해외 경험 · 교육 · 수상</h6>
-        <div class="it"><b>미국 메릴랜드주에서 보낸 어린 시절 11년</b><span>현지 초등학교 5학년 과정까지</span></div>
-        <div class="it"><b>University of Victoria 집중 영어 과정 수료</b><span>캐나다 빅토리아 · 2023.07 – 08</span></div>
-        <div class="it"><b>교내 글로벌마케팅대회 최우수상(1위)</b><span>LINC+ 사업단 · 2021.12</span></div>
-        <div class="it"><b>삼성금융아카데미 7기 수료</b><span>2025.01</span></div>
+        <div class="it"><b>미국에서 보낸 어린 시절 11년</b><span>현지 초등학교 5학년 과정까지</span></div>
+        <div class="it"><b>University of Victoria 집중 영어 과정 수료</b><span>UVic English Language Centre · 캐나다 빅토리아 · 2023.07 – 08</span></div>
+        <div class="it"><b>교내 글로벌마케팅대회 최우수상(1위)</b><span>강릉원주대학교 LINC+ 사업단 · 2021.12</span></div>
+        <div class="it"><b>삼성금융아카데미 7기 수료</b><span>삼성생명 · 2025.01</span></div>
         <h6 style="margin-top:22px"><i>📝</i>어학 · 자격</h6>
-        <div class="it"><b>OPIc AL</b><span>2026.09 · 최고 등급</span></div>
-        <div class="it"><b>SQLD (SQL 개발자)</b><span>2026.06</span></div>
-        <div class="it"><b>외국어교육관리사 1급</b><span>2026.03 · 민간자격</span></div>
+        <div class="it"><b>OPIc AL</b><span>ACTFL · 2026.09 · 최고 등급</span></div>
+        <div class="it"><b>SQLD (SQL 개발자)</b><span>한국데이터산업진흥원 · 2026.06</span></div>
+        <div class="it"><b>외국어교육관리사 1급</b><span>컬처컴플렉스 평생교육원 · 2026.03 · 민간자격</span></div>
       </div>
     </div>
     <h3 class="h3" style="margin-top:56px">증빙 자료 <span style="font-size:15px;color:var(--muted);font-weight:800;margin-left:8px">클릭해서 크게 보기 →</span></h3>
@@ -743,7 +761,6 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
   </div>
 </section>
 
-</div>
 
 <!-- 11 CONTACT -->
 <section id="contact">

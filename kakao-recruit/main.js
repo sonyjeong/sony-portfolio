@@ -56,7 +56,7 @@
 
   /* ---------- progress + nav ---------- */
   const prog = $('.prog'), nav = $('#nav');
-  const darkIds = ['film', 'intro', 'fit', 'nums', 'demo1', 'demo2', 'exp', 'profile'];
+  const darkIds = ['film', 'intro', 'fit', 'nums'];
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { prog.style.width = (s.progress * 100) + '%'; } });
   $$('main > section').forEach(sec => {
     ScrollTrigger.create({
@@ -154,6 +154,25 @@
     nextBtn.querySelector('.a').textContent = end ? '↑' : '↓';
   } });
 
+  /* ---------- pull-down blinds ---------- */
+  $$('.blind').forEach(bl => {
+    const sheet = $('.sheet', bl), bar = $('.bar', bl);
+    const st = { u: 0 };
+    const set = () => {
+      sheet.style.clipPath = `inset(0 0 ${(1 - st.u) * 100}% 0)`;
+      bar.style.transform = `translateY(${st.u * sheet.offsetHeight}px)`;
+    };
+    set();
+    ScrollTrigger.create({
+      trigger: bl, start: 'top 82%', once: true,
+      onEnter: () => {
+        gsap.to(st, { u: 1, duration: reduce ? 0 : 1.5, ease: 'power2.inOut', onUpdate: set, onComplete: () => { bl.classList.add('down'); set(); } });
+        setTimeout(() => bl.classList.add('down'), reduce ? 0 : 700);
+      }
+    });
+    addEventListener('resize', set);
+  });
+
   /* ---------- reveals ---------- */
   $$('.reveal').forEach(el => {
     gsap.to(el, {
@@ -163,12 +182,6 @@
   });
   $$('.q').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => el.classList.add('in') }));
   $$('.nc').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => el.classList.add('in') }));
-
-  /* intro words */
-  const big = $('#intro .big');
-  if (big) {
-    gsap.from(big, { y: 60, opacity: 0, duration: 1.1, ease: 'power4.out', scrollTrigger: { trigger: big, start: 'top 85%', once: true } });
-  }
 
   /* count-up */
   $$('[data-count]').forEach(el => {
