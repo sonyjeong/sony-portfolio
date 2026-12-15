@@ -85,15 +85,18 @@ section{position:relative}
 #film .name{font-size:clamp(60px,10vw,160px);font-weight:900;letter-spacing:-.06em;line-height:.86;text-shadow:0 8px 40px rgba(0,0,0,.35)}
 #film .role{font-size:clamp(17px,1.8vw,26px);font-weight:900;letter-spacing:-.03em;margin-top:18px;line-height:1.25;text-shadow:0 4px 20px rgba(0,0,0,.5)}
 #film em{font-style:normal;color:var(--y)}
-#film .jdcard{position:absolute;left:clamp(16px,2.4vw,44px);top:clamp(76px,9vh,110px);z-index:4;width:min(500px,32vw);max-height:44vh;padding:16px 16px 8px;border-radius:24px;color:#fff;
+#film .jdcard{position:absolute;left:clamp(16px,2.4vw,44px);top:clamp(70px,8.5vh,100px);z-index:4;width:min(500px,32vw);padding:14px 14px 12px;border-radius:24px;color:#fff;
   background:rgba(22,14,10,.62);border:1px solid rgba(254,229,0,.35);box-shadow:0 20px 50px rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden}
-#film .jt{font-size:clamp(18px,1.5vw,22px);font-weight:900;letter-spacing:-.03em;margin-bottom:12px}
+#film .jt{font-size:clamp(17px,1.35vw,20px);font-weight:900;letter-spacing:-.03em;margin-bottom:8px}
+#film .qs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding-top:9px;border-top:1px solid rgba(254,229,0,.22);opacity:0;transition:opacity .5s}
+#film .jdcard.all .qs{opacity:1}
+#film .qs span{font-size:11.5px;font-weight:800;color:var(--y);background:rgba(254,229,0,.1);border:1px solid rgba(254,229,0,.35);border-radius:99px;padding:3px 9px}
 #film .jt em{color:var(--y)}
-#film .jr{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:8px 10px;border-radius:16px;margin-bottom:6px;opacity:.38;transition:opacity .4s,background .4s}
+#film .jr{display:grid;grid-template-columns:36px 1fr;gap:11px;align-items:center;padding:6px 9px;border-radius:16px;margin-bottom:6px;opacity:.38;transition:opacity .4s,background .4s}
 #film .jr.on{opacity:1;background:rgba(254,229,0,.1)}
-#film .jr .ico{width:40px;height:40px;border-radius:13px;background:var(--y);color:var(--br);padding:7px}
+#film .jr .ico{width:36px;height:36px;border-radius:13px;background:var(--y);color:var(--br);padding:7px}
 #film .jr b{display:block;font-weight:900;font-size:clamp(15px,1.15vw,17px)}
-#film .jr span{display:block;font-weight:600;font-size:13px;color:rgba(255,255,255,.8);margin-top:2px}
+#film .jr span{display:block;font-weight:600;font-size:12.5px;color:rgba(255,255,255,.8);margin-top:2px}
 #film .g-copy{position:absolute;left:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);z-index:4;color:#fff;max-width:min(620px,86vw);opacity:0}
 #film .g-copy .k{font-size:13px;font-weight:900;letter-spacing:.18em;color:var(--y);margin-bottom:14px}
 #film .g-copy p{font-size:clamp(24px,2.8vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1.14}
@@ -252,6 +255,13 @@ section{position:relative}
 .pt p strong{display:block;font-weight:900;color:var(--br);font-size:17px}
 
 /* ---------- experience ---------- */
+.sumrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.sumrow .sm{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--br);color:#fff;border-radius:20px;padding:14px 16px}
+.sumrow .ico{width:44px;height:44px;border-radius:13px;background:var(--y);color:var(--br);padding:8px;display:block}
+.sumrow small{display:block;font-size:12px;font-weight:800;color:var(--beige)}
+.sumrow b{display:block;font-size:clamp(22px,2vw,28px);font-weight:900;color:var(--y);letter-spacing:-.03em;line-height:1.15}
+.sumrow span{display:block;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.8)}
+@media (max-width:860px){.sumrow{grid-template-columns:1fr}}
 #exp{background:var(--cream)}
 .ex-card{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(28px,4vw,56px);border-radius:40px;background:#fff;border:2px solid var(--line);margin-top:24px}
 .ex-card .tagn{display:inline-block;font-weight:900;font-size:13px;letter-spacing:.14em;color:var(--br);background:var(--y);padding:6px 12px;border-radius:99px;margin-bottom:16px}
@@ -482,7 +492,6 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 <header class="nav" id="nav">
   <a href="#top" class="logo"><i></i>SONY JEONG · 정수현</a>
   <ul>
-    <li><a href="#fit">직무 이해</a></li>
     <li><a href="#demo1">일정 조율 데모</a></li>
     <li><a href="#demo2">안내 메시지</a></li>
     <li><a href="#exp">경험</a></li>
@@ -520,93 +529,22 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
         <div class="ico ico-door"><svg viewBox="0 0 64 64"><rect class="st" x="6" y="6" width="30" height="54" rx="3"/><circle cx="28" cy="34" r="2.4" fill="currentColor"/><g class="person"><circle class="st" cx="46" cy="18" r="6"/><path class="st" d="M46 24v18M46 42l-6 14M46 42l6 14M46 30l-8 6"/><path class="st wave" d="M46 30l8-8"/></g></svg></div>
         <div><b>인터뷰 진행 지원</b><span>세션당 최대 80명 안내 · 150명 행사 운영</span></div>
       </div>
+      <div class="jr" data-i="3">
+        <div class="ico ico-clip"><svg viewBox="0 0 64 64"><rect class="st" x="12" y="8" width="40" height="50" rx="6"/><rect class="st" x="22" y="4" width="20" height="9" rx="3"/><path class="st c1" d="M20 26l4 4 8-8"/><path class="st c2" d="M20 40l4 4 8-8"/><path class="st" d="M38 27h8M38 41h8"/></svg></div>
+        <div><b>기타 영입 업무 보조</b><span>출결·회원 관리, 리더 정보 Google Sheets 관리</span></div>
+      </div>
+      <div class="qs">
+        <span title="지점 최장기 근무 조교, ‘믿을 수 있는 조교’">✓ 좋은 태도</span>
+        <span title="미확정 사유 분류 기록, 업무 체크리스트">✓ 꼼꼼함</span>
+        <span title="회신 스크립트 재구성, 전환율 5%→7%">✓ 커뮤니케이션</span>
+        <span title="재학 중 주 4회 근무 병행, 예약 기준 변경">✓ 시간 관리·문제 해결</span>
+        <span title="2년간 한 지점 근무">✓ 3개월 이상 근무</span>
+      </div>
     </div>
         <div class="ai-tag">AI 생성 · 아바타 Canva, 영상 Dreamina</div>
   </div>
 </section>
 
-
-<!-- 05 ROLE FIT -->
-<section id="fit" class="sec">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <span class="eyebrow"><b>Role fit</b> 직무 이해</span>
-        <h2 class="h2" style="margin-top:18px">공고의 업무와<br><span class="mark">맞닿아 있는 경험</span></h2>
-      </div>
-      <p class="lead">대상이 스터디 문의자에서 카카오 지원자와 면접관으로 바뀔 뿐, 연락하고 · 조율하고 · 맞이하는 흐름은 같다고 생각합니다.</p>
-    </div>
-    <div class="jd">
-      <div class="row reveal">
-        <div class="ico ico-cal"><svg viewBox="0 0 64 64"><rect class="st" x="8" y="12" width="48" height="44" rx="8"/><path class="st" d="M8 26h48M20 6v12M44 6v12"/><path class="st ck" d="M22 40l7 6 13-12"/></svg></div>
-        <h4><small>JD 01</small>영입 인터뷰 일정 조율 및 관리</h4>
-        <div class="arr">→</div>
-        <p>네이버 예약·Google Calendar로 레벨테스트·상담 일정을 조율하고, 3개 언어 확대 시 <b>사전 확인 방식</b>으로 바꿔 중복·초과 예약을 점검했습니다.</p>
-      </div>
-      <div class="row reveal">
-        <div class="ico ico-chat"><svg viewBox="0 0 64 64"><path class="st" d="M8 14h34a6 6 0 016 6v14a6 6 0 01-6 6H22l-10 8v-8H8a6 6 0 01-6-6V20a6 6 0 016-6z"/><circle class="dot" cx="16" cy="27" r="3" fill="currentColor"/><circle class="dot" cx="25" cy="27" r="3" fill="currentColor"/><circle class="dot" cx="34" cy="27" r="3" fill="currentColor"/></svg></div>
-        <h4><small>JD 02</small>영입 인터뷰 관련 내/외부 커뮤니케이션</h4>
-        <div class="arr">→</div>
-        <p>외부: 신규 문의 <b>7,303건</b> 회신, 전화·문자·대면 응대. 내부: 매니저와 예약 기준·광고 이슈를 공유하고, 새로 합류한 리더에게 첫 수업 진행 방식을 시연했습니다.</p>
-      </div>
-      <div class="row reveal">
-        <div class="ico ico-door"><svg viewBox="0 0 64 64"><rect class="st" x="6" y="6" width="30" height="54" rx="3"/><circle cx="28" cy="34" r="2.4" fill="currentColor"/><g class="person"><circle class="st" cx="46" cy="18" r="6"/><path class="st" d="M46 24v18M46 42l-6 14M46 42l6 14M46 30l-8 6"/><path class="st wave" d="M46 30l8-8"/></g></svg></div>
-        <h4><small>JD 03</small>영입 인터뷰 진행 지원</h4>
-        <div class="arr">→</div>
-        <p>세션당 최대 80명 현장 안내, 첫날·복귀 회원 자리 안내, 리더 부재 시 세션 직접 진행. 행사에서는 <b>체크인 데스크와 교대표</b>를 운영했습니다.</p>
-      </div>
-      <div class="row reveal">
-        <div class="ico ico-clip"><svg viewBox="0 0 64 64"><rect class="st" x="12" y="8" width="40" height="50" rx="6"/><rect class="st" x="22" y="4" width="20" height="9" rx="3"/><path class="st c1" d="M20 26l4 4 8-8"/><path class="st c2" d="M20 40l4 4 8-8"/><path class="st" d="M38 27h8M38 41h8"/></svg></div>
-        <h4><small>JD 04</small>기타 영입 관련 업무 보조</h4>
-        <div class="arr">→</div>
-        <p>매 세션 출석 처리와 리더 출근 확인(지점 인트라넷), 지점 변경·멤버십 정지 처리, 리더 연락처·팀 배치·레벨 정보를 <b>Google Sheets</b>로 관리했습니다.</p>
-      </div>
-    </div>
-
-    <div class="quals">
-      <span class="eyebrow"><b>Qualifications</b> 지원자격 확인</span>
-      <h3 class="h3" style="margin-top:14px">지원자격 5가지, 근거와 함께</h3>
-      <div class="qgrid">
-        <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>좋은 태도</h5><p>지점 최장기 근무 조교로, 동료와 회원들에게 ‘믿을 수 있는 조교’라는 이야기를 들었습니다.</p><div class="src">컬컴 신촌점 · 2년</div></div>
-        <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>꼼꼼한 업무 처리</h5><p>상담 미확정 사유를 ‘타지점 희망·개인 사정·허수’로 나눠 기록하고, 업무 체크리스트를 함께 만들었습니다.</p><div class="src">기록 · 체크리스트</div></div>
-        <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>커뮤니케이션 능력</h5><p>회신 첫 문장을 재구성해 상담 예약 전환율을 5%에서 7%로, 조교 중 최고로 높였습니다.</p><div class="src">회신 스크립트 재구성</div></div>
-        <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>시간 관리 · 문제 해결</h5><p>재학 중 주 4회 근무를 병행하며 학점 4.05를 유지했고, 예약 혼선은 확정 기준을 바꿔 해결했습니다.</p><div class="src">학업 병행 · 기준 변경</div></div>
-        <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>3개월 이상 근무</h5><p>2년간 한 지점에서 꾸준히 근무했고, 3개월 이상 근무할 수 있습니다.</p><div class="src">최장기 근무 조교</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- 06 NUMBERS -->
-<section id="nums" class="sec">
-  <div class="wrap">
-    <span class="eyebrow" style="color:var(--beige)"><b style="background:var(--y);color:var(--br)">Numbers</b> 숫자로 보는 2년</span>
-    <h2 class="h2" style="margin-top:18px">연락이 쌓일수록,<br><em>신뢰도 함께</em> 쌓였습니다</h2>
-    <div class="grid">
-      <div class="nc y reveal">
-        <div class="lab">2년간 신규 문의 회신</div>
-        <div class="val"><span data-count="7303">7,303</span><small>건</small></div>
-        <div class="bars">
-          <div class="bar"><span>1년 차</span><div class="t"><i style="--w:44%"></i></div><span>2,241건</span></div>
-          <div class="bar"><span>2년 차</span><div class="t"><i style="--w:100%"></i></div><span>5,062건</span></div>
-        </div>
-        <div class="desc">2026년 상반기 신촌점 조교 중 최다 회신</div>
-      </div>
-      <div class="nc reveal">
-        <div class="lab">상담 예약 전환율</div>
-        <div class="val">5→7<small>%</small></div>
-        <div class="desc">통화 순서를 바꿔 조교 중 최고 전환율을 기록했습니다.</div>
-      </div>
-      <div class="nc reveal">
-        <div class="lab">행사 참석 인원 (2인 공동 운영)</div>
-        <div class="val sm">+66.7<small>%</small></div>
-        <div class="ppl">90명 <span>→</span> 150명</div>
-        <div class="desc">역할 분담과 교대표로 4회 운영, 최대 150명 규모도 현장 혼선 없이 마쳤습니다.</div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- 07 DEMO 1 -->
 <section id="demo1" class="sec demo">
@@ -683,6 +621,11 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
   <div class="wrap">
     <span class="eyebrow"><b>Experience</b> 대표 경험</span>
     <h2 class="h2" style="margin-top:18px">말이 아니라,<br><span class="mark">바꾼 방식</span>으로 보여드립니다</h2>
+    <div class="sumrow reveal">
+      <div class="sm"><i class="ico ico-chat"><svg viewBox="0 0 64 64"><path class="st" d="M8 14h34a6 6 0 016 6v14a6 6 0 01-6 6H22l-10 8v-8H8a6 6 0 01-6-6V20a6 6 0 016-6z"/><circle class="dot" cx="16" cy="27" r="3" fill="currentColor"/><circle class="dot" cx="25" cy="27" r="3" fill="currentColor"/><circle class="dot" cx="34" cy="27" r="3" fill="currentColor"/></svg></i><div><small>2년간 신규 문의 회신</small><b>7,303건</b><span>1년 차 2,241건 → 2년 차 5,062건</span></div></div>
+      <div class="sm"><i class="ico ico-cal"><svg viewBox="0 0 64 64"><rect class="st" x="8" y="12" width="48" height="44" rx="8"/><path class="st" d="M8 26h48M20 6v12M44 6v12"/><path class="st ck" d="M22 40l7 6 13-12"/></svg></i><div><small>상담 예약 전환율</small><b>5% → 7%</b><span>2026년 상반기 조교 중 최다 회신·최고 전환율</span></div></div>
+      <div class="sm"><i class="ico ico-door"><svg viewBox="0 0 64 64"><rect class="st" x="6" y="6" width="30" height="54" rx="3"/><circle cx="28" cy="34" r="2.4" fill="currentColor"/><g class="person"><circle class="st" cx="46" cy="18" r="6"/><path class="st" d="M46 24v18M46 42l-6 14M46 42l6 14M46 30l-8 6"/><path class="st wave" d="M46 30l8-8"/></g></svg></i><div><small>행사 참석 인원 (2인 공동 운영)</small><b>+66.7%</b><span>90명 → 150명, 4회 운영</span></div></div>
+    </div>
 
     <div class="ex-card reveal">
       <div>

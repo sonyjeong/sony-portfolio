@@ -56,7 +56,7 @@
 
   /* ---------- progress + nav ---------- */
   const prog = $('.prog'), nav = $('#nav');
-  const darkIds = ['film', 'nums'];
+  const darkIds = ['film'];
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { prog.style.width = (s.progress * 100) + '%'; } });
   $$('main > section').forEach(sec => {
     ScrollTrigger.create({
@@ -118,8 +118,9 @@
       const c = range(p, 0.46, 0.52);
       jd.style.opacity = c; jd.style.visibility = c > 0.01 ? 'visible' : 'hidden';
       jd.style.transform = `translateY(${(1 - c) * 24}px)`;
-      const act = p < 0.62 ? 0 : p < 0.78 ? 1 : 2;
+      const act = p < 0.6 ? 0 : p < 0.72 ? 1 : p < 0.84 ? 2 : 3;
       jrs.forEach((r, i) => r.classList.toggle('on', c > 0.5 && i <= act));
+      jd.classList.toggle('all', p > 0.9);
       fShade.style.opacity = Math.max(q, c, h * 0.9);
     }
   });
@@ -128,8 +129,8 @@
   const nextBtn = $('#nextBtn');
   const stops = () => {
     const f = $('#film'), top = f.offsetTop, len = f.offsetHeight - innerHeight;
-    const st = [[0.5, 3.6], [0.97, 2.8]].map(([p, d]) => [top + len * p + 2, d]);
-    ['#fit', '#nums', '#demo1', '#demo2', '#exp', '#profile', '#contact'].forEach(id => st.push([Math.round($(id).getBoundingClientRect().top + scrollY), 1.6]));
+    const st = [[0.99, 6.5]].map(([p, d]) => [top + len * p + 2, d]);
+    ['#demo1', '#demo2', '#exp', '#profile', '#contact'].forEach(id => st.push([Math.round($(id).getBoundingClientRect().top + scrollY), 1.6]));
     return st;
   };
   const goNext = () => {
