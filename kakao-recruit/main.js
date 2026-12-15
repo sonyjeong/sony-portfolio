@@ -56,7 +56,7 @@
 
   /* ---------- progress + nav ---------- */
   const prog = $('.prog'), nav = $('#nav');
-  const darkIds = ['film', 'intro', 'fit', 'nums'];
+  const darkIds = ['film', 'intro', 'nums'];
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { prog.style.width = (s.progress * 100) + '%'; } });
   $$('main > section').forEach(sec => {
     ScrollTrigger.create({
@@ -341,56 +341,18 @@
   lb.addEventListener('click', () => lb.classList.remove('on'));
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 
-  /* ---------- CONTACT avatar (stacked-alpha video → WebGL) ---------- */
-  const av = $('#vAv'), cv = $('#avCanvas'), hi = $('#hi');
-  let gl = null, tex = null, drawFn = null;
-  try {
-    gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true });
-  } catch (e) { gl = null; }
-  if (gl) {
-    const vs = 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2((p.x+1.)/2.,1.-(p.y+1.)/2.);gl_Position=vec4(p,0.,1.);}';
-    const fs = 'precision mediump float;varying vec2 uv;uniform sampler2D t;void main(){vec3 c=texture2D(t,vec2(uv.x,uv.y*.5)).rgb;float a=texture2D(t,vec2(uv.x,.5+uv.y*.5)).r;a=smoothstep(.2,.8,a);gl_FragColor=vec4(c*a,a);}';
-    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
-    gl.linkProgram(pr); gl.useProgram(pr);
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(pr, 'p');
-    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.viewport(0, 0, cv.width, cv.height);
-    drawFn = () => {
-      if (av.readyState < 2) return;
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, av);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    };
-  } else {
-    const img = new Image(); img.src = 'media/avatar-last.png'; img.className = 'fallback'; img.alt = '인사하는 정수현 아바타';
-    cv.replaceWith(img);
-  }
-  let avLoop = false;
-  const loop = () => { if (drawFn) drawFn(); if (avLoop) requestAnimationFrame(loop); };
-  av.addEventListener('loadeddata', () => { if (drawFn) drawFn(); });
-  av.addEventListener('seeked', () => { if (drawFn) drawFn(); });
-  av.addEventListener('timeupdate', () => { if (av.currentTime > 1.9) hi.classList.add('show'); });
-  av.addEventListener('ended', () => { avLoop = false; if (drawFn) drawFn(); });
-  if (drawFn) {
-    new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) {
-        hi.classList.remove('show');
-        av.currentTime = 0;
-        const p = av.play();
-        avLoop = true; loop();
-        if (p) p.catch(() => { avLoop = false; hi.classList.add('show'); });
-      } else { av.pause(); avLoop = false; }
-    }), { threshold: 0.45 }).observe($('#avWrap'));
+  /* ---------- CONTACT oval avatar ---------- */
+  const av = $('#vAv'), oval = $('#oval'), avWrap = $('#avWrap');
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { av.currentTime = 0; av.play().catch(() => {}); } else av.pause();
+  }), { threshold: 0.45 }).observe(avWrap);
+  if (!reduce && matchMedia('(pointer:fine)').matches) {
+    avWrap.addEventListener('pointermove', e => {
+      const r = avWrap.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      oval.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 12}deg)`;
+    });
+    avWrap.addEventListener('pointerleave', () => { oval.style.transform = ''; });
   }
 
   addEventListener('load', () => ScrollTrigger.refresh());

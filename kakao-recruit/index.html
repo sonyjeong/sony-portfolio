@@ -311,13 +311,15 @@ section{position:relative}
 .cinfo a:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--br)}
 .cinfo small{font-weight:900;font-size:12px;letter-spacing:.14em;color:var(--br3)}
 .cinfo b{display:block;font-weight:900;font-size:clamp(16px,1.4vw,19px);color:var(--br);word-break:break-all}
-.avatar-wrap{position:relative;height:min(86vh,760px);display:flex;align-items:flex-end;justify-content:center}
-.avatar-wrap:before{content:"";position:absolute;left:50%;bottom:4%;width:70%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 68%)}
-.avatar-wrap canvas,.avatar-wrap img.fallback{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain}
-.avatar-wrap .floor{position:absolute;bottom:2.5%;left:50%;transform:translateX(-50%);width:38%;height:18px;border-radius:50%;background:radial-gradient(rgba(60,30,30,.28),transparent 70%)}
-.avatar-wrap .ai-tag{left:auto;right:0;bottom:0;color:var(--br);background:rgba(255,255,255,.6)}
-.bubble-hi{position:absolute;top:10%;left:2%;background:#fff;border:2.5px solid var(--br);border-radius:22px 22px 22px 6px;padding:12px 16px;font-weight:900;color:var(--br);font-size:clamp(14px,1.2vw,17px);box-shadow:5px 5px 0 var(--br);opacity:0;transform:translateY(10px) scale(.9);transition:all .5s cubic-bezier(.2,1.4,.4,1)}
-.bubble-hi.show{opacity:1;transform:none}
+.avatar-wrap{position:relative;height:min(82vh,760px);display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1100px}
+.oval{position:relative;height:88%;aspect-ratio:560/768;border-radius:50%;overflow:hidden;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 0 0 6px #fff,0 0 0 9px var(--br),0 40px 70px -20px rgba(60,30,30,.55),inset 0 0 0 1px rgba(255,255,255,.4);animation:floaty 5s ease-in-out infinite;background:#888}
+.oval video{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.oval .rim{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 30% 18%,rgba(255,255,255,.35),transparent 42%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(40,20,10,.35) 100%)}
+@keyframes floaty{50%{translate:0 -10px}}
+.avatar-wrap .floor{position:relative;margin-top:22px;width:46%;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,30,30,.42),rgba(60,30,30,.15) 60%,transparent);animation:shadowy 5s ease-in-out infinite}
+@keyframes shadowy{50%{transform:scale(.86);opacity:.75}}
+.avatar-wrap .ai-tag{position:absolute;left:auto;right:0;bottom:0;color:var(--br);background:rgba(255,255,255,.6)}
 .quotes{margin-top:40px;overflow:hidden;white-space:nowrap;border-top:2.5px solid var(--br);padding-top:16px}
 .quotes div{display:inline-block;animation:mq 36s linear infinite}
 .quotes span{display:inline-block;margin-right:14px;background:rgba(255,255,255,.65);color:var(--br);border-radius:99px;padding:9px 16px;font-weight:800;font-size:14.5px}
@@ -327,13 +329,13 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 /* ---------- avatar background zone (intro + role fit) ---------- */
 .holo{position:relative;background:#120c09;color:#fff}
 .holo-bg{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;z-index:0}
-.holo-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;transform:translateX(16%) scale(1.04)}
+.holo-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;transform:translateX(22%) scale(1.04)}
 .holo-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120c09 0%,rgba(18,12,9,.92) 18%,rgba(18,12,9,.45) 55%,rgba(18,12,9,.12) 80%,rgba(18,12,9,.25) 100%)}
 .holo-bg .scan{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(254,229,0,.03) 0 2px,transparent 2px 5px)}
 .holo>section{position:relative;z-index:1;background:transparent!important}
 #intro{padding-top:clamp(70px,8vw,110px)}
 /* pull-down blind (projector screen) */
-.blind{position:relative;width:min(980px,64vw);filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+.blind{position:relative;width:min(820px,50vw);filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
 .blind .rod{position:relative;z-index:3;height:16px;margin:0 -14px;border-radius:10px;background:linear-gradient(180deg,#fff27a,#fee500 45%,#c9a800);box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .blind .rod:before,.blind .rod:after{content:"";position:absolute;top:-4px;width:14px;height:24px;border-radius:6px;background:var(--br)}
 .blind .rod:before{left:-6px}.blind .rod:after{right:-6px}
@@ -412,7 +414,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
   #film .pnl{top:auto;bottom:0;transform:none}
   #film .steps{display:none}
   #film{height:640vh}
-  .avatar-wrap{height:62vh}
+  .avatar-wrap{height:64vh}
   .cinfo{grid-template-columns:1fr}
 }
 @media (max-width:560px){
@@ -513,9 +515,11 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
   </div></div>
 </section>
 
+</div>
+
 <!-- 05 ROLE FIT -->
 <section id="fit" class="sec">
-  <div class="wrap"><div class="blind"><div class="rod"></div><div class="sheet">
+  <div class="wrap">
     <div class="head">
       <div>
         <span class="eyebrow"><b>Role fit</b> 직무 이해</span>
@@ -561,10 +565,9 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
         <div class="q reveal"><div class="cb"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div><h5>3개월 이상 근무</h5><p>2026년 12월 17일부터 바로 근무할 수 있으며, 3개월 이상 근무가 가능합니다.</p><div class="src">즉시 근무 가능</div></div>
       </div>
     </div>
-  </div><div class="bar"></div></div></div>
+  </div>
 </section>
 
-</div>
 
 <!-- 06 NUMBERS -->
 <section id="nums" class="sec">
@@ -775,9 +778,11 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
       </div>
     </div>
     <div class="avatar-wrap" id="avWrap">
+      <div class="oval" id="oval">
+        <video id="vAv" src="media/contact.mp4" poster="media/contact.jpg" muted playsinline preload="auto"></video>
+        <i class="rim"></i>
+      </div>
       <div class="floor"></div>
-      <canvas id="avCanvas" width="576" height="768" aria-label="인사하는 정수현 아바타"></canvas>
-      <div class="bubble-hi" id="hi">안녕하세요, 정수현입니다!</div>
       <div class="ai-tag">AI 생성 아바타 · Dreamina</div>
     </div>
   </div>
@@ -793,7 +798,6 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 <button id="nextBtn" aria-label="다음 장면으로 이동"><span class="t">다음 장면</span><span class="a">↓</span></button>
 <div id="lb"><button aria-label="닫기">×</button><img alt=""></div>
 
-<video id="vAv" src="media/avatar.mp4" muted playsinline preload="auto" style="display:none"></video>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
