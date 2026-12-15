@@ -204,109 +204,113 @@
     }), { threshold: 0.3 }).observe(v);
   });
 
-  /* ---------- DEMO 1 : scheduler ---------- */
-  const times = ['18:00', '18:30', '19:00', '19:30', '20:00', '20:30'];
-  const off = { '1': ['18:30', '20:00'], '2': ['18:00', '19:00'] };
-  const reqs = [
-    { id: 'A', t: '18:00', iv: '1' },
-    { id: 'B', t: '18:30', iv: '2' },
-    { id: 'C', t: '19:30', iv: '1' },
-    { id: 'D', t: '19:30', iv: '1', alt: '20:30', why: '상담 조교 일정 중복' },
-    { id: 'E', t: '19:00', iv: '2', alt: '19:30', why: '매니저 상담 불가 시간' }
-  ];
-  const gcal = $('#gcal');
-  const slotEl = {};
-  if (gcal) {
-    gcal.insertAdjacentHTML('beforeend', '<div></div><div class="hd">상담 조교</div><div class="hd">매니저</div>');
-    times.forEach(t => {
+  /* ---------- DEMO 1 : counseling scheduler (real CULCOM rules) ---------- */
+  const LN = { en: '영어', jp: '일본어', fx: '외국인' }, CAP = { en: 3, jp: 3, fx: 1 };
+  const CHN = { insta: '인스타그램', kakao: '카카오톡', naver: '네이버플레이스', walk: '워크인', phone: '전화' };
+  const DAYS = {
+    mon: { label: '12월 21일(월) 상담 예약', times: ['11:00', '15:00', '16:00', '17:30', '19:00', '20:00'],
+      slots: { en: ['11:00', '15:00', '16:00', '19:00', '20:00'], jp: ['19:00', '20:00'], fx: ['17:30'] },
+      reqs: [
+        { id: 'A', ch: 'naver', l: 'en', t: '19:00' }, { id: 'B', ch: 'insta', l: 'en', t: '19:00' },
+        { id: 'C', ch: 'kakao', l: 'jp', t: '15:00', alt: '19:00', why: '일본어는 19·20시만 상담' },
+        { id: 'D', ch: 'phone', l: 'en', t: '19:00' },
+        { id: 'E', ch: 'naver', l: 'en', t: '19:00', alt: '20:00', why: '19:00 영어 정원 3명 초과' },
+        { id: 'F', ch: 'walk', l: 'fx', t: '17:30' },
+        { id: 'G', ch: 'insta', l: 'fx', t: '17:30', alt: '화 17:30', why: '외국인은 한 타임 1명' }
+      ] },
+    sat: { label: '12월 26일(토) 상담 예약', times: ['13:00', '14:00'],
+      slots: { en: ['13:00', '14:00'], jp: [], fx: ['14:00'] },
+      reqs: [
+        { id: 'A', ch: 'phone', l: 'en', t: '14:00' },
+        { id: 'B', ch: 'walk', l: 'fx', t: '14:00', alt: '월 17:30', why: '토 14시에 다른 상담자 있음' },
+        { id: 'C', ch: 'naver', l: 'en', t: '13:00' },
+        { id: 'D', ch: 'kakao', l: 'jp', t: '13:00', alt: '월 19:00', why: '토요일은 일본어 상담 없음' },
+        { id: 'E', ch: 'insta', l: 'en', t: '13:00' }
+      ] }
+  };
+  const gcal = $('#gcal'), rqList = $('#rqList'), dayLbl = $('#dayLbl');
+  const sConf = $('#sConf'), sDone = $('#sDone'), sLog = $('#sLog'), logEl = $('#log');
+  let day = 'mon', mode = 'auto', runId = 0, cells = {}, count = {};
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  function build() {
+    const D = DAYS[day];
+    dayLbl.textContent = D.label;
+    gcal.innerHTML = '<div></div>' + ['en', 'jp', 'fx'].map(l => `<div class="hd">${LN[l]}<small>정원 ${CAP[l]}명</small></div>`).join('');
+    cells = {}; count = {};
+    D.times.forEach(t => {
       gcal.insertAdjacentHTML('beforeend', `<div class="tm">${t}</div>`);
-      ['1', '2'].forEach(iv => {
+      ['en', 'jp', 'fx'].forEach(l => {
         const d = document.createElement('div');
-        d.className = 'slot' + (off[iv].includes(t) ? ' off' : '');
-        d.textContent = off[iv].includes(t) ? '부재' : '';
-        gcal.appendChild(d);
-        slotEl[iv + '-' + t] = d;
+        const open = D.slots[l].includes(t);
+        d.className = 'slot cap' + (open ? '' : ' off');
+        d.innerHTML = open ? `<span class="cp">0/${CAP[l]}</span>` : '<span class="na">상담 없음</span>';
+        gcal.appendChild(d); cells[l + '-' + t] = d; count[l + '-' + t] = 0;
       });
     });
+    rqList.innerHTML = D.reqs.map(r => `<div class="rq" data-r="${r.id}"><div>문의자 ${r.id}<small><em class="lg-${r.l}">${LN[r.l]}</em> · 희망 ${r.t} · <span class="chn">${CHN[r.ch]}</span></small></div><span class="st">대기</span></div>`).join('');
+    sConf.textContent = '0'; sConf.className = 'r'; sDone.textContent = '0/' + D.reqs.length; sLog.textContent = '0';
+    logEl.innerHTML = '<div class="empty show">버튼을 눌러 확정 방식을 비교해 보세요.</div>';
   }
-  const sConf = $('#sConf'), sDone = $('#sDone'), sLog = $('#sLog'), logEl = $('#log');
-  let runId = 0;
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  function resetBoard() {
-    Object.values(slotEl).forEach(s => s.querySelectorAll('.blk').forEach(b => b.remove()));
-    $$('.rq').forEach(r => { r.className = 'rq'; r.querySelector('.st').textContent = '대기'; });
-    sConf.textContent = '0'; sDone.textContent = '0/5'; sLog.textContent = '0';
-    sConf.className = 'r'; logEl.innerHTML = '';
-  }
-  function place(iv, t, label, cls = '') {
-    const s = slotEl[iv + '-' + t];
-    const b = document.createElement('div');
-    b.className = 'blk ' + cls;
-    b.textContent = label;
-    s.appendChild(b);
-    requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('show')));
+  function chip(key, label, cls) {
+    const c = cells[key]; if (!c) return;
+    const e = document.createElement('span'); e.className = 'chip ' + (cls || ''); e.textContent = label;
+    c.appendChild(e); count[key]++;
+    const l = key.split('-')[0], cp = c.querySelector('.cp');
+    if (cp) { cp.textContent = count[key] + '/' + CAP[l]; c.classList.toggle('full', count[key] >= CAP[l]); if (count[key] > CAP[l]) c.classList.add('over'); }
+    requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('show')));
   }
   function addLog(txt) {
-    const d = document.createElement('div');
-    d.textContent = txt;
-    logEl.appendChild(d);
+    const em = logEl.querySelector('.empty'); if (em) em.remove();
+    const d = document.createElement('div'); d.textContent = txt; logEl.appendChild(d);
     requestAnimationFrame(() => d.classList.add('show'));
   }
-  async function run(mode) {
-    const my = ++runId;
-    resetBoard();
-    let conf = 0, done = 0, logs = 0;
-    const used = {};
-    for (const r of reqs) {
-      await wait(420);
-      if (my !== runId) return;
+  function problem(r) {
+    const D = DAYS[day], key = r.l + '-' + r.t;
+    if (!D.slots[r.l].includes(r.t)) return true;
+    if (count[key] >= CAP[r.l]) return true;
+    if (day === 'sat' && r.l === 'fx' && r.t === '14:00' && (count['en-14:00'] || 0) > 0) return true;
+    return false;
+  }
+  async function run() {
+    const my = ++runId; build();
+    const D = DAYS[day]; let conf = 0, done = 0, logs = 0; const bads = [];
+    for (const r of D.reqs) {
+      await wait(380); if (my !== runId) return;
       const row = $(`.rq[data-r="${r.id}"]`), st = row.querySelector('.st');
-      const key = r.iv + '-' + r.t;
-      const isOff = off[r.iv].includes(r.t), isDup = !!used[key];
+      const bad = problem(r);
       if (mode === 'auto') {
-        if (isDup) { const prev = slotEl[key].querySelector('.blk'); if (prev) prev.classList.add('left'); }
-        place(r.iv, r.t, '문의자 ' + r.id, (isOff || isDup) ? (isDup ? 'two' : 'err') : '');
-        used[key] = true; done++;
-        if (isOff || isDup) { conf++; row.classList.add('bad'); st.textContent = '충돌'; }
+        chip(r.l + '-' + r.t, r.id, bad ? 'err' : '');
+        done++;
+        if (bad) { conf++; row.classList.add('bad'); st.textContent = '충돌'; bads.push(`${r.id}: ${r.why}`); }
         else { row.classList.add('ok'); st.textContent = '확정'; }
       } else {
-        if (isOff || isDup) {
+        if (bad) {
           row.classList.add('moved'); st.textContent = '확인 중';
-          await wait(520);
-          if (my !== runId) return;
-          place(r.iv, r.alt, '문의자 ' + r.id);
-          used[r.iv + '-' + r.alt] = true;
+          await wait(480); if (my !== runId) return;
+          if (D.times.includes(r.alt)) chip(r.l + '-' + r.alt, r.id, 'mv');
           st.textContent = `${r.alt} 제안·확정`;
-          logs++; addLog(`문의자 ${r.id} ${r.t} → ${r.alt} (${r.why}) · 변경 안내 발송`);
-        } else {
-          place(r.iv, r.t, '문의자 ' + r.id); used[key] = true;
-          row.classList.add('ok'); st.textContent = '확정';
-        }
+          logs++; addLog(`문의자 ${r.id} ${r.t} → ${r.alt} (${r.why}) · 인트라넷 반영 · 안내 문자 재발송 · 캘린더 수정`);
+        } else { chip(r.l + '-' + r.t, r.id); row.classList.add('ok'); st.textContent = '확정'; }
         done++;
       }
-      sConf.textContent = conf; sDone.textContent = done + '/5'; sLog.textContent = logs;
+      sConf.textContent = conf; sDone.textContent = done + '/' + D.reqs.length; sLog.textContent = logs;
     }
-    if (mode === 'auto') {
-      addLog('자동 확정 완료 — 확인 전까지 충돌을 알 수 없습니다');
-      addLog('문의자 D: 19:30 상담 조교 중복 · 문의자 E: 19:00 매니저 상담 불가');
-    } else {
-      sConf.className = 'g';
-      addLog('충돌 0건으로 5명 모두 확정, 변경 사항은 기록으로 공유');
-    }
+    if (mode === 'auto') { addLog('자동 확정 완료: 확인 전까지 충돌을 알 수 없습니다'); bads.forEach(t => addLog(t)); }
+    else { sConf.className = 'g'; addLog(`충돌 0건으로 ${D.reqs.length}명 모두 확정 · 구글 캘린더 저장 · 상담 전 리마인더 문자 예약`); }
   }
-  const segBtns = $$('#demo1 .seg button');
-  segBtns.forEach(b => b.addEventListener('click', () => {
-    segBtns.forEach(x => x.classList.toggle('on', x === b));
-    run(b.dataset.mode);
-  }));
-  ScrollTrigger.create({ trigger: '#demo1 .panel', start: 'top 70%', once: true, onEnter: () => run('auto') });
+  if (gcal) {
+    build();
+    $$('#daySeg button').forEach(b => b.addEventListener('click', () => { $$('#daySeg button').forEach(x => x.classList.toggle('on', x === b)); day = b.dataset.day; run(); }));
+    $$('#modeSeg button').forEach(b => b.addEventListener('click', () => { $$('#modeSeg button').forEach(x => x.classList.toggle('on', x === b)); mode = b.dataset.mode; run(); }));
+    ScrollTrigger.create({ trigger: '#demo1 .panel', start: 'top 70%', once: true, onEnter: () => run() });
+  }
 
   /* ---------- DEMO 2 : messages ---------- */
   const v = s => `<span class="v">${s}</span>`;
   const MSG = {
     cand: {
       who: '조교 → 문의자',
-      body: `${v('문의자 A')}님, 안녕하세요.\n영어회화 스터디 ${v('컬컴 신촌점')}입니다.\n\n레벨테스트·상담 일정을 안내드립니다.\n· 일시: ${v('12월 22일(월) 18:00')}\n· 장소: ${v('신촌점 데스크')}\n· 소요 시간: ${v('약 30분')}\n· 준비 사항: ${v('없음')}\n\n일정 변경이 필요하시면 ${v('12월 21일(일)')}까지 회신 부탁드립니다.\n감사합니다.`,
+      body: `${v('문의자 A')}님, 안녕하세요.\n영어회화 스터디 ${v('컬컴 신촌점')}입니다.\n\n레벨테스트·상담 일정을 안내드립니다.\n· 일시: ${v('12월 21일(월) 19:00')}\n· 장소: ${v('신촌점 데스크')}\n· 소요 시간: ${v('약 30분')}\n· 준비 사항: ${v('없음')}\n\n일정 변경이 필요하시면 ${v('12월 20일(일)')}까지 회신 부탁드립니다.\n감사합니다.`,
       pts: [
         ['1', '결론 먼저', '일시·장소·소요 시간을 첫 블록에 모아, 문의자가 가장 궁금한 내용을 바로 확인하게 합니다.'],
         ['2', '바뀌는 값은 변수로', '이름·일시·장소만 바꾸면 어느 조교가 보내도 같은 기준으로 안내됩니다.'],
@@ -315,7 +319,7 @@
     },
     intv: {
       who: '조교 → 상담 조교·매니저',
-      body: `${v('매니저')}님, 오늘 상담 일정 공유드립니다.\n\n· ${v('18:00')} ${v('문의자 A')} · ${v('레벨테스트·상담')} · ${v('상담 조교')}\n· ${v('20:30')} ${v('문의자 D')} · ${v('상담')} · ${v('상담 조교')}\n\n변경 사항: ${v('문의자 D 19:30 → 20:30 (상담 조교 일정 중복)')}\n문의 내용: ${v('상담 시트 링크')}\n\n확인이 필요하시면 말씀 부탁드립니다.`,
+      body: `${v('매니저')}님, 오늘 상담 일정 공유드립니다.\n\n· ${v('19:00')} ${v('문의자 A')} · ${v('영어')} · ${v('상담 조교')}\n· ${v('20:00')} ${v('문의자 E')} · ${v('영어')} · ${v('상담 조교')}\n\n변경 사항: ${v('문의자 E 19:00 → 20:00 (정원 3명 초과)')}\n문의 내용: ${v('상담 시트 링크')}\n\n확인이 필요하시면 말씀 부탁드립니다.`,
       pts: [
         ['1', '요점 위주', '시간순 한 줄 요약으로, 바쁜 상담 담당도 일정과 문의자를 한눈에 확인합니다.'],
         ['2', '변경 사항은 따로', '조정된 일정과 사유를 별도 줄로 표시해 놓치지 않게 합니다.'],
