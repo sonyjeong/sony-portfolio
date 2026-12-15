@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정수현 · 카카오 인재영입 운영 지원 어시스턴트 지원 포트폴리오</title>
-<meta name="claude:search" content="A scroll-driven job application portfolio in Kakao yellow and brown, where a 3D avatar steps out of an on-screen application and walks through an office. Visitors scroll through role-fit cards, an interview scheduling demo, message templates, experience stories, credentials and contact details. Also known as a personal portfolio website or interactive resume.">
+<meta name="claude:search" content="A scroll-driven job application portfolio in Kakao yellow and brown, where a 3D avatar steps out of a video-call window and walks through an office. Visitors scroll through role-fit cards, an interview scheduling demo, message templates, experience stories, credentials and contact details. Also known as a personal portfolio website or interactive resume.">
 <meta name="description" content="신규 문의 회신 7,303건, 3개 언어 상담 일정 운영. 카카오 인재영입 운영 지원 어시스턴트에 지원하는 정수현의 포트폴리오입니다.">
 <meta property="og:title" content="정수현 · 카카오 인재영입 운영 지원 어시스턴트 지원">
 <meta property="og:description" content="첫 연락부터 일정 관리까지 맡아 온 경험으로, 카카오 영입여정의 첫 만남을 함께하고자 합니다.">
-<meta property="og:image" content="media/glass.jpg">
+<meta property="og:image" content="media/film.jpg">
 <meta name="theme-color" content="#FEE500">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
@@ -62,7 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mark{background:linear-gradient(transparent 58%,var(--y) 58%);padding:0 .06em}
 .lead{font-size:clamp(17px,1.5vw,21px);font-weight:600;color:var(--muted);max-width:760px;line-height:1.7}
 section{position:relative}
-.sec{padding:clamp(90px,13vw,170px) 0}
+.sec{padding:clamp(72px,9vw,120px) 0}
 .reveal{opacity:0;transform:translateY(40px)}
 
 /* ---------- scenes (pinned video) ---------- */
@@ -72,47 +72,36 @@ section{position:relative}
 .shade{position:absolute;inset:0;pointer-events:none}
 .ai-tag{position:absolute;left:clamp(16px,3vw,40px);bottom:18px;z-index:5;font-size:11px;font-weight:700;color:rgba(255,255,255,.75);letter-spacing:.04em;background:rgba(0,0,0,.35);padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
 
-/* opening (glass) */
-#glass{height:380vh}
-#glass .stage{background:#0d0907}
-#glass .vwrap{position:absolute;inset:0;transform-origin:50.6% 53%;will-change:transform,filter}
-#glass video.gray{filter:grayscale(1) contrast(1.05)}
-#glass video.color{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 var(--m,0%),transparent calc(var(--m,0%) + 14%));mask-image:radial-gradient(circle at 50% 50%,#000 var(--m,0%),transparent calc(var(--m,0%) + 14%))}
-#glass .shade{background:linear-gradient(90deg,rgba(13,9,7,.82) 0%,rgba(13,9,7,.35) 42%,transparent 66%),linear-gradient(0deg,rgba(13,9,7,.6),transparent 40%)}
-#glass .h-copy{position:absolute;left:clamp(16px,4vw,64px);bottom:clamp(56px,9vh,110px);z-index:4;color:#fff;max-width:min(760px,90vw)}
-#glass .tag{display:inline-flex;gap:8px;align-items:center;background:var(--y);color:var(--br);font-weight:900;font-size:clamp(13px,1.1vw,15px);padding:8px 14px;border-radius:99px;margin-bottom:18px}
-#glass .tag i{width:8px;height:8px;border-radius:50%;background:var(--br);animation:blink 1.2s infinite}
+/* film */
+#film{height:760vh}
+#film .stage{background:#16100c}
+#film canvas{position:absolute;inset:0;width:100%;height:100%}
+#film .shade{background:linear-gradient(90deg,rgba(18,11,8,.78) 0%,rgba(18,11,8,.3) 40%,transparent 62%);opacity:0}
+#film .h-copy{position:absolute;left:clamp(16px,4vw,64px);bottom:clamp(56px,9vh,110px);z-index:4;color:#fff;max-width:min(760px,90vw)}
+#film .tag{display:inline-flex;gap:8px;align-items:center;background:var(--y);color:var(--br);font-weight:900;font-size:clamp(13px,1.1vw,15px);padding:8px 14px;border-radius:99px;margin-bottom:18px}
+#film .tag i{width:8px;height:8px;border-radius:50%;background:var(--br);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.2}}
-#glass .name{font-size:clamp(84px,17vw,260px);font-weight:900;letter-spacing:-.06em;line-height:.86}
-#glass .role{font-size:clamp(20px,2.4vw,34px);font-weight:900;letter-spacing:-.03em;margin-top:18px;line-height:1.25}
-#glass .role em,#glass .g-copy p em{font-style:normal;color:var(--y)}
-#glass .g-copy{position:absolute;left:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);z-index:4;color:#fff;max-width:min(620px,86vw);opacity:0}
-#glass .g-copy .k{font-size:13px;font-weight:900;letter-spacing:.18em;color:var(--y);margin-bottom:14px}
-#glass .g-copy p{font-size:clamp(30px,4.2vw,62px);font-weight:900;letter-spacing:-.04em;line-height:1.14}
-#glass .scroll-hint{position:absolute;right:clamp(16px,3vw,40px);bottom:24px;z-index:5;color:#fff;font-weight:800;font-size:12px;letter-spacing:.2em;display:flex;align-items:center;gap:10px}
-#glass .scroll-hint span{width:2px;height:42px;background:rgba(255,255,255,.3);position:relative;overflow:hidden;border-radius:2px}
-#glass .scroll-hint span:after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--y);animation:drop 1.6s infinite}
+#film .name{font-size:clamp(80px,15vw,230px);font-weight:900;letter-spacing:-.06em;line-height:.86;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+#film .role{font-size:clamp(20px,2.3vw,32px);font-weight:900;letter-spacing:-.03em;margin-top:18px;line-height:1.25;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+#film em{font-style:normal;color:var(--y)}
+#film .g-copy{position:absolute;left:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);z-index:4;color:#fff;max-width:min(620px,86vw);opacity:0}
+#film .g-copy .k{font-size:13px;font-weight:900;letter-spacing:.18em;color:var(--y);margin-bottom:14px}
+#film .g-copy p{font-size:clamp(30px,4vw,60px);font-weight:900;letter-spacing:-.04em;line-height:1.14}
+#film .scroll-hint{position:absolute;right:clamp(16px,3vw,40px);bottom:24px;z-index:5;color:#fff;font-weight:800;font-size:12px;letter-spacing:.2em;display:flex;align-items:center;gap:10px}
+#film .scroll-hint span{width:2px;height:42px;background:rgba(255,255,255,.3);position:relative;overflow:hidden;border-radius:2px}
+#film .scroll-hint span:after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--y);animation:drop 1.6s infinite}
 @keyframes drop{to{top:110%}}
-.ripples{position:absolute;left:50.6%;top:53%;z-index:3;pointer-events:none}
-.ripples i{position:absolute;left:0;top:0;width:40vmin;height:40vmin;margin:-20vmin 0 0 -20vmin;border-radius:50%;border:3px solid rgba(255,246,200,.85);box-shadow:0 0 40px rgba(254,229,0,.5),inset 0 0 30px rgba(255,255,255,.4);opacity:0;transform:scale(.2)}
-.light{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at 50.6% 53%,#fff 0%,#fffbe6 35%,rgba(255,240,170,.9) 60%,rgba(255,229,120,.8) 100%);opacity:0}
-.light.in{opacity:1;background:radial-gradient(circle at 50% 55%,#fff 0%,#fffbe6 40%,rgba(255,240,170,.92) 100%)}
-
-/* walk */
-#walk{height:420vh}
-#walk .shade{background:linear-gradient(90deg,rgba(30,16,10,.86) 0%,rgba(30,16,10,.55) 36%,transparent 62%)}
-#walk .panels{position:absolute;left:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);z-index:4;width:min(600px,88vw);color:#fff}
-#walk .pnl{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;opacity:0;visibility:hidden}
-#walk .pnl .num{display:inline-flex;align-items:center;gap:12px;font-weight:900;font-size:14px;letter-spacing:.14em;color:var(--y);margin-bottom:18px}
-#walk .pnl .num b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--br);font-size:15px;letter-spacing:0}
-#walk .pnl h3{font-size:clamp(38px,5.2vw,82px);font-weight:900;letter-spacing:-.045em;line-height:1.04}
-#walk .pnl h3 em{font-style:normal;color:var(--y)}
-#walk .pnl p{font-size:clamp(16px,1.35vw,20px);font-weight:600;color:rgba(255,255,255,.86);margin-top:20px;max-width:500px}
-#walk .pnl .chip{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:rgba(254,229,0,.14);border:1.5px solid rgba(254,229,0,.5);color:var(--y);font-weight:900;padding:10px 16px;border-radius:14px;font-size:clamp(15px,1.3vw,18px)}
-#walk .pnl .ico{width:64px;height:64px;margin-bottom:18px}
-#walk .steps{position:absolute;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:14px}
-#walk .steps i{display:block;width:6px;height:38px;border-radius:6px;background:rgba(255,255,255,.28);transition:background .3s,height .3s}
-#walk .steps i.on{background:var(--y);height:64px}
+#film .panels{position:absolute;left:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);z-index:4;width:min(560px,88vw);color:#fff}
+#film .pnl{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;opacity:0;visibility:hidden}
+#film .pnl .num{display:inline-flex;align-items:center;gap:12px;font-weight:900;font-size:14px;letter-spacing:.14em;color:var(--y);margin-bottom:16px}
+#film .pnl .num b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--br);font-size:15px;letter-spacing:0}
+#film .pnl h3{font-size:clamp(36px,4.6vw,74px);font-weight:900;letter-spacing:-.045em;line-height:1.05}
+#film .pnl p{font-size:clamp(16px,1.3vw,19px);font-weight:600;color:rgba(255,255,255,.88);margin-top:18px;max-width:480px}
+#film .pnl .chip{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:rgba(254,229,0,.14);border:1.5px solid rgba(254,229,0,.5);color:var(--y);font-weight:900;padding:10px 16px;border-radius:14px;font-size:clamp(15px,1.2vw,17px)}
+#film .pnl .ico{width:60px;height:60px;margin-bottom:16px}
+#film .steps{position:absolute;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:14px;opacity:0}
+#film .steps i{display:block;width:6px;height:38px;border-radius:6px;background:rgba(255,255,255,.28);transition:background .3s,height .3s}
+#film .steps i.on{background:var(--y);height:64px}
 
 /* ---------- icons ---------- */
 .ico svg{width:100%;height:100%;overflow:visible}
@@ -139,7 +128,7 @@ section{position:relative}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
 
 /* ---------- intro statement ---------- */
-#intro{background:var(--y);padding:clamp(100px,14vw,190px) 0 clamp(80px,10vw,140px);overflow:hidden}
+#intro{background:var(--y);padding:clamp(80px,9vw,130px) 0 clamp(60px,7vw,100px);overflow:hidden}
 #intro .big{font-size:clamp(40px,6.6vw,108px);font-weight:900;letter-spacing:-.05em;line-height:1.08;color:var(--br)}
 #intro .big .w{display:inline-block}
 #intro .big em{font-style:normal;background:var(--br);color:var(--y);padding:0 .14em;border-radius:.12em}
@@ -350,10 +339,11 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
   .rules{grid-template-columns:1fr}
   .media-row{grid-template-columns:1fr 1fr}
   .media-row figure.wide{grid-column:1/-1}
-  #walk .shade,#glass .shade{background:linear-gradient(0deg,rgba(26,14,10,.9) 0%,rgba(26,14,10,.5) 45%,transparent 75%)}
-  #walk .panels,#glass .g-copy{top:auto;bottom:8vh;transform:none}
-  #walk .pnl{top:auto;bottom:0;transform:none}
-  #walk .steps{display:none}
+  #film .shade{background:linear-gradient(0deg,rgba(22,16,12,1) 0%,rgba(22,16,12,.85) 40%,transparent 62%)}
+  #film .panels,#film .g-copy{top:auto;bottom:7vh;transform:none}
+  #film .pnl{top:auto;bottom:0;transform:none}
+  #film .steps{display:none}
+  #film{height:640vh}
   .avatar-wrap{height:62vh}
   .cinfo{grid-template-columns:1fr}
 }
@@ -386,14 +376,10 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 </header>
 
 <main id="top">
-<!-- 01 OPENING : video-interview window → step out -->
-<section class="scene" id="glass">
+<!-- 01 FILM : one continuous scroll film (window → step out → office) -->
+<section class="scene" id="film">
   <div class="stage">
-    <div class="vwrap" id="gWrap">
-      <video id="vGlassG" class="gray" src="media/glass.mp4" poster="media/glass.jpg" muted playsinline preload="auto"></video>
-      <video id="vGlassC" class="color" src="media/glass.mp4" muted playsinline preload="auto"></video>
-    </div>
-    <div class="ripples"><i></i><i></i><i></i></div>
+    <canvas id="filmCv" aria-label="화상 화면 속 아바타가 화면 밖으로 나와 사무실을 걸어오는 장면"></canvas>
     <div class="shade"></div>
     <div class="h-copy">
       <div class="tag"><i></i>카카오 인재영입 운영 지원 어시스턴트 지원</div>
@@ -404,17 +390,6 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
       <div class="k">SCREEN → REAL</div>
       <p>지원자가 카카오를 처음 만나는 순간은<br><em>일정 안내 연락</em>을 받는 순간입니다.</p>
     </div>
-    <div class="scroll-hint">SCROLL <span></span></div>
-    <div class="ai-tag">AI 생성 아바타 영상 · Dreamina</div>
-    <div class="light"></div>
-  </div>
-</section>
-
-<!-- 04 WALK : three JD tasks -->
-<section class="scene" id="walk">
-  <div class="stage">
-    <video id="vWalk" src="media/walk.mp4" poster="media/walk.jpg" muted playsinline preload="auto"></video>
-    <div class="shade"></div>
     <div class="panels">
       <div class="pnl" data-i="0">
         <div class="ico ico-cal" style="color:#FEE500"><svg viewBox="0 0 64 64"><rect class="st" x="8" y="12" width="48" height="44" rx="8"/><path class="st" d="M8 26h48M20 6v12M44 6v12"/><g class="pg"><rect x="14" y="30" width="36" height="20" rx="4" fill="rgba(254,229,0,.18)"/></g><path class="st ck" d="M22 40l7 6 13-12"/></svg></div>
@@ -439,10 +414,11 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
       </div>
     </div>
     <div class="steps"><i></i><i></i><i></i></div>
-    <div class="light in"></div>
+    <div class="scroll-hint">SCROLL <span></span></div>
     <div class="ai-tag">AI 생성 아바타 영상 · Dreamina</div>
   </div>
 </section>
+
 
 <!-- 03 INTRO -->
 <section id="intro">

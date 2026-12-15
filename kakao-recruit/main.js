@@ -6,23 +6,36 @@
   const range = (p, a, b) => clamp((p - a) / (b - a));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- loader ---------- */
-  const vids = ['vGlassG', 'vGlassC', 'vWalk'].map(id => document.getElementById(id));
+  /* ---------- film frames (progressive load) ---------- */
+  const N = 261;
+  const small = Math.min(innerWidth, innerHeight) < 700 || (navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || ''));
+  const dir = small ? 'media/seq-m/' : 'media/seq/';
+  const frames = new Array(N);
   const bar = $('#loader .lb i');
-  let ready = 0;
-  const finish = () => { if (bar) bar.style.width = '100%'; setTimeout(() => $('#loader').classList.add('done'), 250); };
-  vids.forEach(v => {
-    const done = () => { ready++; bar.style.width = (ready / vids.length * 100) + '%'; if (ready === vids.length) finish(); };
-    if (v.readyState >= 2) done(); else v.addEventListener('loadeddata', done, { once: true });
-  });
-  setTimeout(finish, 4500);
-
-  /* iOS: unlock videos for seeking on first touch */
-  const unlock = () => {
-    vids.concat([document.getElementById('vAv')]).forEach(v => { const p = v.play(); if (p) p.then(() => v.pause()).catch(() => {}); });
-    window.removeEventListener('touchstart', unlock);
+  let loadedFirst = 0, firstPassN = 0;
+  const order = [];
+  [16, 8, 4, 2, 1].forEach(st => { for (let i = 0; i < N; i += st) if (!order.includes(i)) order.push(i); });
+  if (!order.includes(N - 1)) order.splice(1, 0, N - 1);
+  for (let i = 0; i < N; i += 16) firstPassN++;
+  let hidden = false;
+  const finish = () => { if (hidden) return; hidden = true; bar.style.width = '100%'; setTimeout(() => $('#loader').classList.add('done'), 200); };
+  setTimeout(finish, 6000);
+  let qi = 0, inflight = 0;
+  const pump = () => {
+    while (inflight < 6 && qi < order.length) {
+      const i = order[qi++]; inflight++;
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => {
+        const ok = im.decode ? im.decode().catch(() => {}) : Promise.resolve();
+        ok.then(() => { frames[i] = im; inflight--; if (i % 16 === 0 || i === N - 1) { loadedFirst++; bar.style.width = Math.min(100, loadedFirst / (firstPassN + 1) * 100) + '%'; if (loadedFirst >= firstPassN) finish(); } if (i === 0) film.dirty = true; pump(); });
+      };
+      im.onerror = () => { inflight--; pump(); };
+      im.src = dir + String(i).padStart(4, '0') + '.webp';
+    }
   };
-  window.addEventListener('touchstart', unlock, { passive: true });
+  const film = { cur: 0, target: 0, drawn: -1, dirty: true };
+  pump();
 
   /* ---------- smooth scroll ---------- */
   gsap.registerPlugin(ScrollTrigger);
@@ -42,7 +55,7 @@
 
   /* ---------- progress + nav ---------- */
   const prog = $('.prog'), nav = $('#nav');
-  const darkIds = ['glass', 'walk', 'nums'];
+  const darkIds = ['film', 'nums'];
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { prog.style.width = (s.progress * 100) + '%'; } });
   $$('main > section').forEach(sec => {
     ScrollTrigger.create({
@@ -56,71 +69,61 @@
     ScrollTrigger.create({ trigger: t, start: 'top center', end: 'bottom center', onToggle: s => a.classList.toggle('on', s.isActive) });
   });
 
-  /* ---------- scrubbed video helper ---------- */
-  function scrubber(v) {
-    const o = { v, target: 0 };
-    const tick = () => {
-      if (v.readyState >= 1 && v.duration) {
-        const t = clamp(o.target, 0, v.duration - 0.04);
-        if (!v.seeking && Math.abs(v.currentTime - t) > 0.012) {
-          v.currentTime = v.currentTime + (t - v.currentTime) * 0.5;
-        }
-      }
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    return o;
-  }
-
-  /* ---------- OPENING : window → step out ---------- */
-  const sGG = scrubber($('#vGlassG')), sGC = scrubber($('#vGlassC'));
-  const vGG = $('#vGlassG'), vGC = $('#vGlassC');
-  const gWrap = $('#gWrap'), gHCopy = $('#glass .h-copy'), gCopy = $('#glass .g-copy'), gHint = $('#glass .scroll-hint');
-  const gLight = $('#glass .light'), rings = $$('#glass .ripples i');
-  ScrollTrigger.create({
-    trigger: '#glass', start: 'top top', end: 'bottom bottom', scrub: true,
-    onUpdate: s => {
-      const p = s.progress;
-      if (vGG.duration) { const t = range(p, 0.04, 0.6) * vGG.duration; sGG.target = t; sGC.target = t; }
-      gHCopy.style.opacity = 1 - range(p, 0.08, 0.2);
-      gHCopy.style.transform = `translateY(${-range(p, 0.08, 0.2) * 50}px)`;
-      gHint.style.opacity = 1 - range(p, 0.01, 0.06);
-      gCopy.style.opacity = range(p, 0.24, 0.32) - range(p, 0.48, 0.56);
-      vGC.style.setProperty('--m', (range(p, 0.44, 0.62) * 140) + '%');
-      /* push through the screen */
-      const z = range(p, 0.6, 0.9);
-      const ez = z * z * (3 - 2 * z);
-      gWrap.style.transform = `scale(${1 + ez * 2.4})`;
-      gWrap.style.filter = `blur(${range(p, 0.74, 0.9) * 6}px) brightness(${1 + range(p, 0.7, 0.9) * 0.6})`;
-      rings.forEach((r, i) => {
-        const q = range(p, 0.58 + i * 0.05, 0.76 + i * 0.05);
-        r.style.opacity = q > 0 && q < 1 ? (1 - q) : 0;
-        r.style.transform = `scale(${0.2 + q * 3.2})`;
-      });
-      gLight.style.opacity = range(p, 0.8, 0.97);
+  /* ---------- FILM canvas ---------- */
+  const fcv = $('#filmCv'), ctx = fcv.getContext('2d', { alpha: false });
+  const sizeCv = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    fcv.width = Math.round(fcv.clientWidth * dpr); fcv.height = Math.round(fcv.clientHeight * dpr);
+    film.dirty = true;
+  };
+  sizeCv(); addEventListener('resize', sizeCv);
+  const nearest = i => {
+    if (frames[i]) return frames[i];
+    for (let d = 1; d < N; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; }
+    return null;
+  };
+  const draw = () => {
+    film.cur += (film.target - film.cur) * 0.22;
+    const idx = Math.max(0, Math.min(N - 1, Math.round(film.cur)));
+    const im = nearest(idx);
+    if (im && (idx !== film.drawn || film.dirty || im !== film.lastIm)) {
+      const W = fcv.width, H = fcv.height, iw = im.naturalWidth, ih = im.naturalHeight;
+      const cover = Math.max(W / iw, H / ih), contain = Math.min(W / iw, H / ih);
+      const sc = Math.min(cover, contain * (W < H ? 1.7 : 1.12));
+      const dw = iw * sc, dh = ih * sc;
+      ctx.fillStyle = '#16100c'; ctx.fillRect(0, 0, W, H);
+      const top = W / H < 1.2 ? H * 0.12 : (H - dh) / 2;
+      ctx.drawImage(im, (W - dw) / 2, top, dw, dh);
+      film.drawn = idx; film.lastIm = im; film.dirty = false;
     }
-  });
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
 
-  /* ---------- WALK ---------- */
-  const sWalk = scrubber($('#vWalk'));
-  const vWalk = $('#vWalk');
-  const wLight = $('#walk .light');
-  const pnls = $$('#walk .pnl'), dots = $$('#walk .steps i');
-  const ranges = [[0.1, 0.36], [0.4, 0.66], [0.7, 0.97]];
+  const fShade = $('#film .shade'), fHCopy = $('#film .h-copy'), fCopy = $('#film .g-copy'), fHint = $('#film .scroll-hint'), fSteps = $('#film .steps');
+  const pnls = $$('#film .pnl'), dots = $$('#film .steps i');
+  const GB = 205; /* frames 0-204: window + step-out, 205-260: office walk */
+  const ranges = [[0.52, 0.66], [0.68, 0.82], [0.84, 0.99]];
   ScrollTrigger.create({
-    trigger: '#walk', start: 'top top', end: 'bottom bottom', scrub: true,
+    trigger: '#film', start: 'top top', end: 'bottom bottom', scrub: true,
     onUpdate: s => {
       const p = s.progress;
-      if (vWalk.duration) sWalk.target = range(p, 0.02, 0.96) * vWalk.duration;
-      wLight.style.opacity = 1 - range(p, 0, 0.08);
-      vWalk.style.transform = `scale(${1.25 - range(p, 0, 0.12) * 0.25})`;
+      film.target = p < 0.5 ? range(p, 0.02, 0.5) * (GB - 1) : GB - 1 + range(p, 0.5, 0.99) * (N - GB);
+      fHint.style.opacity = 1 - range(p, 0.005, 0.03);
+      const h = 1 - range(p, 0.04, 0.1);
+      fHCopy.style.opacity = h; fHCopy.style.transform = `translateY(${(1 - h) * -50}px)`;
+      const q = range(p, 0.12, 0.17) - range(p, 0.26, 0.31);
+      fCopy.style.opacity = q;
+      const panelOn = range(p, 0.5, 0.53);
+      fShade.style.opacity = Math.max(q, panelOn, h * 0.9);
+      fSteps.style.opacity = panelOn;
       pnls.forEach((el, i) => {
         const [a, b] = ranges[i];
-        const o = range(p, a, a + 0.06) - (i < 2 ? range(p, b - 0.04, b) : 0);
+        const o = range(p, a, a + 0.03) - (i < 2 ? range(p, b - 0.02, b) : 0);
         el.style.opacity = o;
         el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
-        el.style.transform = `translateY(calc(${window.innerWidth > 860 ? '-50%' : '0px'} + ${(1 - o) * 40}px))`;
-        dots[i].classList.toggle('on', p >= a && p < b + 0.03);
+        el.style.transform = `translateY(calc(${innerWidth > 860 ? '-50%' : '0px'} + ${(1 - o) * 36}px))`;
+        dots[i].classList.toggle('on', p >= a && p < b + 0.01);
       });
     }
   });
