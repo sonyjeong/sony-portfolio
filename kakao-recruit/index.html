@@ -79,6 +79,7 @@ section{position:relative}
 #film .shade{background:linear-gradient(90deg,rgba(18,11,8,.78) 0%,rgba(18,11,8,.3) 40%,transparent 62%);opacity:0}
 #film .h-copy{position:absolute;left:clamp(16px,4vw,64px);bottom:clamp(56px,9vh,110px);z-index:4;color:#fff;max-width:min(760px,90vw)}
 #film .tag{display:inline-flex;gap:8px;align-items:center;background:var(--y);color:var(--br);font-weight:900;font-size:clamp(13px,1.1vw,15px);padding:8px 14px;border-radius:99px;margin-bottom:18px}
+#film .tag b{background:var(--br);color:var(--y);padding:3px 9px;border-radius:99px;font-size:.85em;letter-spacing:.08em}
 #film .tag i{width:8px;height:8px;border-radius:50%;background:var(--br);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.2}}
 #film .name{font-size:clamp(80px,15vw,230px);font-weight:900;letter-spacing:-.06em;line-height:.86;text-shadow:0 8px 40px rgba(0,0,0,.35)}
@@ -320,6 +321,58 @@ section{position:relative}
 .quotes span{display:inline-block;margin-right:14px;background:rgba(255,255,255,.65);color:var(--br);border-radius:99px;padding:9px 16px;font-weight:800;font-size:14.5px}
 footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-weight:600;padding:26px 0;line-height:1.7}
 
+
+/* ---------- holographic zone (avatar background) ---------- */
+.holo{position:relative;background:#120c09;color:#fff}
+.holo-bg{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;z-index:0}
+.holo-bg img{width:100%;height:100%;object-fit:cover;object-position:68% 30%}
+.holo-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,10,7,.9) 0%,rgba(16,10,7,.74) 42%,rgba(16,10,7,.38) 72%,rgba(16,10,7,.3) 100%)}
+.holo-bg .scan{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(254,229,0,.035) 0 2px,transparent 2px 5px);mix-blend-mode:screen;animation:scan 8s linear infinite}
+@keyframes scan{to{background-position:0 200px}}
+.holo>section{position:relative;z-index:1;background:transparent!important}
+.holo .h1,.holo .h2,.holo .h3,.holo #intro .big{color:#fff}
+.holo .mark{background:none;color:var(--y)}
+.holo .lead,.holo #intro .sub p{color:rgba(255,255,255,.82)}
+.holo .eyebrow{color:var(--beige)}
+.holo .eyebrow b{background:var(--y);color:var(--br)}
+.holo #intro .big em{background:var(--y);color:var(--br)}
+.holo #intro .marq{border-color:rgba(254,229,0,.45)}
+.holo #intro .marq div{color:var(--y)}
+.holo #nums h2 em{color:var(--y)}
+.holo .note{color:rgba(255,255,255,.6)}
+.holo .jd .row,.holo .q,.holo .nc:not(.y),.holo .rule,.holo .ex-card,.holo .flow div:not(.hl),.holo .pf .col,.holo #intro .kpi,.holo .script .bf{
+  position:relative;overflow:hidden;background:rgba(36,22,15,.58);border:1px solid rgba(254,229,0,.28);color:#fff;
+  box-shadow:0 12px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08)}
+.holo .jd .row:after,.holo .q:after,.holo .nc:not(.y):after,.holo .ex-card:after,.holo .pf .col:after,.holo #intro .kpi:after{
+  content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.07) 45%,rgba(254,229,0,.1) 50%,rgba(120,220,255,.06) 55%,transparent 65%);background-size:260% 100%;animation:sheen 6s linear infinite}
+@keyframes sheen{from{background-position:130% 0}to{background-position:-130% 0}}
+.holo .jd .row:hover{border-color:var(--y);box-shadow:0 0 0 1px var(--y),0 18px 48px rgba(0,0,0,.35)}
+.holo .jd .row h4,.holo .ex-card h3,.holo .flow div h6,.holo .rule b,.holo .pf .it b{color:#fff}
+.holo .jd .row h4 small,.holo .flow div b{color:var(--y)}
+.holo .jd .row p,.holo .rule,.holo .pf .it span,.holo .flow div p{color:rgba(255,255,255,.82)}
+.holo .jd .row .arr{color:var(--y)}
+.holo .ex-card p{color:rgba(255,255,255,.78)}
+.holo .ex-card .then{color:var(--y)}
+.holo .script .bf{color:rgba(255,255,255,.8)}
+.holo .script .af{background:rgba(254,229,0,.1);border:1px solid rgba(254,229,0,.35)}
+.holo .flow div.hl{background:var(--y)} .holo .flow div.hl b{color:var(--br3)} .holo .flow div.hl h6,.holo .flow div.hl p{color:var(--br)}
+.holo .pf h6{color:var(--y)}
+.holo .pf .it{border-color:rgba(255,255,255,.12)}
+.holo .certs button{border-color:rgba(254,229,0,.3)}
+.holo .panel{box-shadow:0 0 0 1px rgba(254,229,0,.5),0 0 40px rgba(254,229,0,.18),0 24px 60px rgba(0,0,0,.4);border-color:var(--br)}
+.holo #intro .kpi{border-radius:22px}
+.holo #intro .kpi span{color:rgba(255,255,255,.85)}
+@media (min-width:861px){.holo .jd .row,.holo .q,.holo .nc:not(.y),.holo .rule,.holo .ex-card,.holo .pf .col,.holo #intro .kpi{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+@media (max-width:860px){.holo-bg img{object-position:72% 30%}.holo-bg:after{background:rgba(16,10,7,.78)}.holo .jd .row,.holo .q,.holo .nc:not(.y),.holo .rule,.holo .ex-card,.holo .pf .col{background:rgba(36,22,15,.82)}}
+
+/* next button */
+#nextBtn{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:55;display:flex;align-items:center;gap:10px;background:rgba(254,229,0,.95);color:var(--br);font-weight:900;font-size:15px;padding:12px 20px 12px 22px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 3px rgba(60,30,30,.15);transition:transform .3s,opacity .3s,background .3s}
+#nextBtn:hover{transform:translateX(-50%) translateY(-3px)}
+#nextBtn .a{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--br);color:var(--y);font-size:14px;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+#nextBtn.top .a{animation:none}
+#nextBtn:focus-visible{outline:3px solid var(--br);outline-offset:3px}
+
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   .quals .qgrid{grid-template-columns:repeat(3,1fr)}
@@ -382,7 +435,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
     <canvas id="filmCv" aria-label="화상 화면 속 아바타가 화면 밖으로 나와 사무실을 걸어오는 장면"></canvas>
     <div class="shade"></div>
     <div class="h-copy">
-      <div class="tag"><i></i>카카오 인재영입 운영 지원 어시스턴트 지원</div>
+      <div class="tag"><i></i><b>PORTFOLIO</b><span>Applying for · 카카오 인재영입 운영 지원 어시스턴트</span></div>
       <div class="name">정수현</div>
       <div class="role">화면 속 지원서에서,<br><em>직접 마주하는 첫 만남</em>까지.</div>
     </div>
@@ -414,12 +467,13 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
       </div>
     </div>
     <div class="steps"><i></i><i></i><i></i></div>
-    <div class="scroll-hint">SCROLL <span></span></div>
-    <div class="ai-tag">AI 생성 아바타 영상 · Dreamina</div>
+        <div class="ai-tag">AI 생성 아바타 영상 · Dreamina</div>
   </div>
 </section>
 
 
+<div class="holo">
+  <div class="holo-bg" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="media/bg-m.jpg"><img src="media/bg.jpg" alt="" loading="lazy"></picture><i class="scan"></i></div>
 <!-- 03 INTRO -->
 <section id="intro">
   <div class="wrap">
@@ -569,7 +623,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 </section>
 
 <!-- 08 DEMO 2 -->
-<section id="demo2" class="sec demo" style="background:var(--cream)">
+<section id="demo2" class="sec demo">
   <div class="wrap">
     <div class="dhead">
       <div>
@@ -689,6 +743,8 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
   </div>
 </section>
 
+</div>
+
 <!-- 11 CONTACT -->
 <section id="contact">
   <div class="wrap cwrap">
@@ -717,6 +773,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 
 <footer><div class="wrap">© 2026 정수현 (Sony Jeong) · 카카오 인재영입 운영 지원 어시스턴트 지원을 위해 만든 개인 포트폴리오이며, 카카오와 무관한 비공식 페이지입니다. 데모의 지원자·일정·메시지는 모두 예시이며, 아바타와 영상은 AI(Dreamina)로 생성했습니다.</div></footer>
 
+<button id="nextBtn" aria-label="다음 장면으로 이동"><span class="t">다음 장면</span><span class="a">↓</span></button>
 <div id="lb"><button aria-label="닫기">×</button><img alt=""></div>
 
 <video id="vAv" src="media/avatar.mp4" muted playsinline preload="auto" style="display:none"></video>

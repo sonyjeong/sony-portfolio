@@ -7,7 +7,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- film frames (progressive load) ---------- */
-  const N = 261;
+  const N = 318;
   const small = Math.min(innerWidth, innerHeight) < 700 || (navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || ''));
   const dir = small ? 'media/seq-m/' : 'media/seq/';
   const frames = new Array(N);
@@ -18,7 +18,8 @@
   if (!order.includes(N - 1)) order.splice(1, 0, N - 1);
   for (let i = 0; i < N; i += 16) firstPassN++;
   let hidden = false;
-  const finish = () => { if (hidden) return; hidden = true; bar.style.width = '100%'; setTimeout(() => $('#loader').classList.add('done'), 200); };
+  const finish = () => { if (hidden) return; hidden = true; bar.style.width = '100%'; setTimeout(() => { $('#loader').classList.add('done'); autoplay(); }, 200); };
+  const autoplay = () => { if (scrollY > innerHeight * 0.3 || typeof gsap === 'undefined') return; gsap.to(film, { auto: 105, duration: reduce ? 0 : 4.4, ease: 'none', delay: 0.5 }); };
   setTimeout(finish, 6000);
   let qi = 0, inflight = 0;
   const pump = () => {
@@ -34,7 +35,7 @@
       im.src = dir + String(i).padStart(4, '0') + '.webp';
     }
   };
-  const film = { cur: 0, target: 0, drawn: -1, dirty: true };
+  const film = { cur: 0, target: 0, auto: 0, drawn: -1, dirty: true };
   pump();
 
   /* ---------- smooth scroll ---------- */
@@ -55,7 +56,7 @@
 
   /* ---------- progress + nav ---------- */
   const prog = $('.prog'), nav = $('#nav');
-  const darkIds = ['film', 'nums'];
+  const darkIds = ['film', 'intro', 'fit', 'nums', 'demo1', 'demo2', 'exp', 'profile'];
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { prog.style.width = (s.progress * 100) + '%'; } });
   $$('main > section').forEach(sec => {
     ScrollTrigger.create({
@@ -83,6 +84,7 @@
     return null;
   };
   const draw = () => {
+    film.target = Math.max(film.auto, film.sp || 0);
     film.cur += (film.target - film.cur) * 0.22;
     const idx = Math.max(0, Math.min(N - 1, Math.round(film.cur)));
     const im = nearest(idx);
@@ -100,26 +102,27 @@
   };
   requestAnimationFrame(draw);
 
-  const fShade = $('#film .shade'), fHCopy = $('#film .h-copy'), fCopy = $('#film .g-copy'), fHint = $('#film .scroll-hint'), fSteps = $('#film .steps');
+  const fShade = $('#film .shade'), fHCopy = $('#film .h-copy'), fCopy = $('#film .g-copy'), fSteps = $('#film .steps');
   const pnls = $$('#film .pnl'), dots = $$('#film .steps i');
-  const GB = 205; /* frames 0-204: window + step-out, 205-260: office walk */
-  const ranges = [[0.52, 0.66], [0.68, 0.82], [0.84, 0.99]];
+  /* frames: 0-105 window (autoplay), 106-210 step out, 211-317 office walk → explain */
+  const G1 = 105, G2 = 210;
+  const ranges = [[0.45, 0.62], [0.64, 0.8], [0.82, 0.995]];
   ScrollTrigger.create({
     trigger: '#film', start: 'top top', end: 'bottom bottom', scrub: true,
     onUpdate: s => {
       const p = s.progress;
-      film.target = p < 0.5 ? range(p, 0.02, 0.5) * (GB - 1) : GB - 1 + range(p, 0.5, 0.99) * (N - GB);
-      fHint.style.opacity = 1 - range(p, 0.005, 0.03);
-      const h = 1 - range(p, 0.04, 0.1);
+      const sf = p < 0.03 ? range(p, 0, 0.03) * G1 : p < 0.42 ? G1 + range(p, 0.03, 0.42) * (G2 - G1) : G2 + range(p, 0.42, 0.98) * (N - 1 - G2);
+      film.sp = sf;
+      const h = 1 - range(p, 0.035, 0.07);
       fHCopy.style.opacity = h; fHCopy.style.transform = `translateY(${(1 - h) * -50}px)`;
-      const q = range(p, 0.12, 0.17) - range(p, 0.26, 0.31);
+      const q = range(p, 0.08, 0.12) - range(p, 0.2, 0.25);
       fCopy.style.opacity = q;
-      const panelOn = range(p, 0.5, 0.53);
+      const panelOn = range(p, 0.43, 0.46);
       fShade.style.opacity = Math.max(q, panelOn, h * 0.9);
       fSteps.style.opacity = panelOn;
       pnls.forEach((el, i) => {
         const [a, b] = ranges[i];
-        const o = range(p, a, a + 0.03) - (i < 2 ? range(p, b - 0.02, b) : 0);
+        const o = range(p, a, a + 0.025) - (i < 2 ? range(p, b - 0.02, b) : 0);
         el.style.opacity = o;
         el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
         el.style.transform = `translateY(calc(${innerWidth > 860 ? '-50%' : '0px'} + ${(1 - o) * 36}px))`;
@@ -127,6 +130,29 @@
       });
     }
   });
+
+  /* ---------- next-scene button ---------- */
+  const nextBtn = $('#nextBtn');
+  const stops = () => {
+    const f = $('#film'), top = f.offsetTop, len = f.offsetHeight - innerHeight;
+    const st = [0.06, 0.42, 0.5, 0.68, 0.9].map(p => top + len * p + 2);
+    ['#intro', '#fit', '#nums', '#demo1', '#demo2', '#exp', '#profile', '#contact'].forEach(id => st.push(Math.round($(id).getBoundingClientRect().top + scrollY)));
+    return st;
+  };
+  const goNext = () => {
+    const y = scrollY, list = stops();
+    const nx = list.find(v => v > y + 40);
+    const dest = nx === undefined ? 0 : nx;
+    lenis ? lenis.scrollTo(dest, { duration: nx === undefined ? 2.2 : 1.8 }) : scrollTo({ top: dest, behavior: 'smooth' });
+  };
+  nextBtn.addEventListener('click', goNext);
+  const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 60;
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: () => {
+    const end = atEnd();
+    nextBtn.classList.toggle('top', end);
+    nextBtn.querySelector('.t').textContent = end ? '처음으로' : '다음 장면';
+    nextBtn.querySelector('.a').textContent = end ? '↑' : '↓';
+  } });
 
   /* ---------- reveals ---------- */
   $$('.reveal').forEach(el => {
