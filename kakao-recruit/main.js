@@ -7,7 +7,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- loader ---------- */
-  const vids = ['vHero', 'vGlassG', 'vGlassC', 'vWalk'].map(id => document.getElementById(id));
+  const vids = ['vGlassG', 'vGlassC', 'vWalk'].map(id => document.getElementById(id));
   const bar = $('#loader .lb i');
   let ready = 0;
   const finish = () => { if (bar) bar.style.width = '100%'; setTimeout(() => $('#loader').classList.add('done'), 250); };
@@ -42,7 +42,7 @@
 
   /* ---------- progress + nav ---------- */
   const prog = $('.prog'), nav = $('#nav');
-  const darkIds = ['hero', 'glass', 'walk', 'nums'];
+  const darkIds = ['glass', 'walk', 'nums'];
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => { prog.style.width = (s.progress * 100) + '%'; } });
   $$('main > section').forEach(sec => {
     ScrollTrigger.create({
@@ -72,59 +72,48 @@
     return o;
   }
 
-  /* ---------- HERO ---------- */
-  const sHero = scrubber($('#vHero'));
-  const heroStage = $('#hero .stage'), hCopy = $('#hero .h-copy'), hQuote = $('#hero .h-quote'), hFlash = $('#hero .flash'), hDim = $('#hero .dim'), hHint = $('#hero .scroll-hint');
-  const vHero = $('#vHero');
-  ScrollTrigger.create({
-    trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true,
-    onUpdate: s => {
-      const p = s.progress;
-      if (vHero.duration) sHero.target = range(p, 0, 0.82) * vHero.duration;
-      hCopy.style.opacity = 1 - range(p, 0.18, 0.36);
-      hCopy.style.transform = `translateY(${-range(p, 0.18, 0.36) * 60}px)`;
-      hHint.style.opacity = 1 - range(p, 0.02, 0.1);
-      const q = range(p, 0.42, 0.56) - range(p, 0.8, 0.9);
-      hQuote.style.opacity = q;
-      hDim.style.opacity = q;
-      hQuote.style.transform = `scale(${0.94 + q * 0.06})`;
-      vHero.style.transform = `scale(${1 + range(p, 0.78, 1) * 0.45})`;
-      hFlash.style.opacity = range(p, 0.9, 1);
-    }
-  });
-
-  /* ---------- GLASS ---------- */
+  /* ---------- OPENING : window → step out ---------- */
   const sGG = scrubber($('#vGlassG')), sGC = scrubber($('#vGlassC'));
   const vGG = $('#vGlassG'), vGC = $('#vGlassC');
-  const gCopy = $('#glass .g-copy'), burst = $('#glass .burst');
-  const gFlash = document.createElement('div');
-  gFlash.className = 'flash';
-  gFlash.style.cssText = 'position:absolute;inset:0;background:#fff;z-index:6;pointer-events:none;opacity:1';
-  $('#glass .stage').appendChild(gFlash);
+  const gWrap = $('#gWrap'), gHCopy = $('#glass .h-copy'), gCopy = $('#glass .g-copy'), gHint = $('#glass .scroll-hint');
+  const gLight = $('#glass .light'), rings = $$('#glass .ripples i');
   ScrollTrigger.create({
     trigger: '#glass', start: 'top top', end: 'bottom bottom', scrub: true,
     onUpdate: s => {
       const p = s.progress;
-      if (vGG.duration) { const t = range(p, 0.04, 0.78) * vGG.duration; sGG.target = t; sGC.target = t; }
-      gFlash.style.opacity = 1 - range(p, 0, 0.08);
-      gCopy.style.opacity = range(p, 0.06, 0.16) - range(p, 0.5, 0.62);
-      vGC.style.setProperty('--m', (range(p, 0.6, 0.86) * 130) + '%');
-      const b = range(p, 0.86, 1);
-      burst.style.opacity = b;
-      burst.style.transform = `scale(${0.2 + b * 3.2})`;
+      if (vGG.duration) { const t = range(p, 0.04, 0.6) * vGG.duration; sGG.target = t; sGC.target = t; }
+      gHCopy.style.opacity = 1 - range(p, 0.08, 0.2);
+      gHCopy.style.transform = `translateY(${-range(p, 0.08, 0.2) * 50}px)`;
+      gHint.style.opacity = 1 - range(p, 0.01, 0.06);
+      gCopy.style.opacity = range(p, 0.24, 0.32) - range(p, 0.48, 0.56);
+      vGC.style.setProperty('--m', (range(p, 0.44, 0.62) * 140) + '%');
+      /* push through the screen */
+      const z = range(p, 0.6, 0.9);
+      const ez = z * z * (3 - 2 * z);
+      gWrap.style.transform = `scale(${1 + ez * 2.4})`;
+      gWrap.style.filter = `blur(${range(p, 0.74, 0.9) * 6}px) brightness(${1 + range(p, 0.7, 0.9) * 0.6})`;
+      rings.forEach((r, i) => {
+        const q = range(p, 0.58 + i * 0.05, 0.76 + i * 0.05);
+        r.style.opacity = q > 0 && q < 1 ? (1 - q) : 0;
+        r.style.transform = `scale(${0.2 + q * 3.2})`;
+      });
+      gLight.style.opacity = range(p, 0.8, 0.97);
     }
   });
 
   /* ---------- WALK ---------- */
   const sWalk = scrubber($('#vWalk'));
   const vWalk = $('#vWalk');
+  const wLight = $('#walk .light');
   const pnls = $$('#walk .pnl'), dots = $$('#walk .steps i');
-  const ranges = [[0.04, 0.32], [0.36, 0.64], [0.68, 0.97]];
+  const ranges = [[0.1, 0.36], [0.4, 0.66], [0.7, 0.97]];
   ScrollTrigger.create({
     trigger: '#walk', start: 'top top', end: 'bottom bottom', scrub: true,
     onUpdate: s => {
       const p = s.progress;
-      if (vWalk.duration) sWalk.target = range(p, 0, 0.96) * vWalk.duration;
+      if (vWalk.duration) sWalk.target = range(p, 0.02, 0.96) * vWalk.duration;
+      wLight.style.opacity = 1 - range(p, 0, 0.08);
+      vWalk.style.transform = `scale(${1.25 - range(p, 0, 0.12) * 0.25})`;
       pnls.forEach((el, i) => {
         const [a, b] = ranges[i];
         const o = range(p, a, a + 0.06) - (i < 2 ? range(p, b - 0.04, b) : 0);

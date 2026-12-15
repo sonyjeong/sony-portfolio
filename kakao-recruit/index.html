@@ -8,7 +8,7 @@
 <meta name="description" content="신규 문의 회신 7,303건, 3개 언어 상담 일정 운영. 카카오 인재영입 운영 지원 어시스턴트에 지원하는 정수현의 포트폴리오입니다.">
 <meta property="og:title" content="정수현 · 카카오 인재영입 운영 지원 어시스턴트 지원">
 <meta property="og:description" content="첫 연락부터 일정 관리까지 맡아 온 경험으로, 카카오 영입여정의 첫 만남을 함께하고자 합니다.">
-<meta property="og:image" content="media/hero.jpg">
+<meta property="og:image" content="media/glass.jpg">
 <meta name="theme-color" content="#FEE500">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
@@ -72,36 +72,31 @@ section{position:relative}
 .shade{position:absolute;inset:0;pointer-events:none}
 .ai-tag{position:absolute;left:clamp(16px,3vw,40px);bottom:18px;z-index:5;font-size:11px;font-weight:700;color:rgba(255,255,255,.75);letter-spacing:.04em;background:rgba(0,0,0,.35);padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
 
-/* hero */
-#hero .shade{background:linear-gradient(90deg,rgba(26,14,10,.72) 0%,rgba(26,14,10,.25) 45%,transparent 70%),linear-gradient(0deg,rgba(26,14,10,.55),transparent 40%)}
-#hero .h-copy{position:absolute;left:clamp(16px,4vw,64px);bottom:clamp(56px,9vh,110px);z-index:4;color:#fff;max-width:min(760px,90vw)}
-#hero .tag{display:inline-flex;gap:8px;align-items:center;background:var(--y);color:var(--br);font-weight:900;font-size:clamp(13px,1.1vw,15px);padding:8px 14px;border-radius:99px;margin-bottom:18px}
-#hero .tag i{width:8px;height:8px;border-radius:50%;background:var(--br);animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.2}}
-#hero .name{font-size:clamp(84px,17vw,260px);font-weight:900;letter-spacing:-.06em;line-height:.86}
-#hero .role{font-size:clamp(20px,2.4vw,34px);font-weight:900;letter-spacing:-.03em;margin-top:18px;line-height:1.25}
-#hero .role em{font-style:normal;color:var(--y)}
-#hero .scroll-hint{position:absolute;right:clamp(16px,3vw,40px);bottom:24px;z-index:5;color:#fff;font-weight:800;font-size:12px;letter-spacing:.2em;display:flex;align-items:center;gap:10px}
-#hero .scroll-hint span{width:2px;height:42px;background:rgba(255,255,255,.3);position:relative;overflow:hidden;border-radius:2px}
-#hero .scroll-hint span:after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--y);animation:drop 1.6s infinite}
-@keyframes drop{to{top:110%}}
-#hero .h-quote{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;padding:0 6vw;opacity:0;pointer-events:none}
-#hero .h-quote p{font-size:clamp(30px,5vw,76px);font-weight:900;letter-spacing:-.04em;line-height:1.15;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.45)}
-#hero .h-quote p em{font-style:normal;color:var(--y)}
-#hero .dim{position:absolute;inset:0;background:rgba(20,10,6,.62);opacity:0;z-index:3;pointer-events:none}
-#hero .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:6;pointer-events:none}
-
-/* glass */
-#glass{height:300vh}
+/* opening (glass) */
+#glass{height:380vh}
 #glass .stage{background:#0d0907}
+#glass .vwrap{position:absolute;inset:0;transform-origin:50.6% 53%;will-change:transform,filter}
 #glass video.gray{filter:grayscale(1) contrast(1.05)}
-#glass video.color{-webkit-mask-image:radial-gradient(circle at 50% 58%,#000 var(--m,0%),transparent calc(var(--m,0%) + 12%));mask-image:radial-gradient(circle at 50% 58%,#000 var(--m,0%),transparent calc(var(--m,0%) + 12%))}
-#glass .g-copy{position:absolute;left:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);z-index:4;color:#fff;max-width:min(560px,86vw)}
+#glass video.color{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 var(--m,0%),transparent calc(var(--m,0%) + 14%));mask-image:radial-gradient(circle at 50% 50%,#000 var(--m,0%),transparent calc(var(--m,0%) + 14%))}
+#glass .shade{background:linear-gradient(90deg,rgba(13,9,7,.82) 0%,rgba(13,9,7,.35) 42%,transparent 66%),linear-gradient(0deg,rgba(13,9,7,.6),transparent 40%)}
+#glass .h-copy{position:absolute;left:clamp(16px,4vw,64px);bottom:clamp(56px,9vh,110px);z-index:4;color:#fff;max-width:min(760px,90vw)}
+#glass .tag{display:inline-flex;gap:8px;align-items:center;background:var(--y);color:var(--br);font-weight:900;font-size:clamp(13px,1.1vw,15px);padding:8px 14px;border-radius:99px;margin-bottom:18px}
+#glass .tag i{width:8px;height:8px;border-radius:50%;background:var(--br);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+#glass .name{font-size:clamp(84px,17vw,260px);font-weight:900;letter-spacing:-.06em;line-height:.86}
+#glass .role{font-size:clamp(20px,2.4vw,34px);font-weight:900;letter-spacing:-.03em;margin-top:18px;line-height:1.25}
+#glass .role em,#glass .g-copy p em{font-style:normal;color:var(--y)}
+#glass .g-copy{position:absolute;left:clamp(16px,4vw,64px);top:50%;transform:translateY(-50%);z-index:4;color:#fff;max-width:min(620px,86vw);opacity:0}
 #glass .g-copy .k{font-size:13px;font-weight:900;letter-spacing:.18em;color:var(--y);margin-bottom:14px}
-#glass .g-copy p{font-size:clamp(30px,4.2vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1.12}
-#glass .g-copy p em{font-style:normal;color:var(--y)}
-#glass .shade{background:linear-gradient(90deg,rgba(13,9,7,.8),rgba(13,9,7,.2) 50%,transparent 70%)}
-#glass .burst{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at 50% 58%,var(--y) 0%,rgba(254,229,0,.85) 30%,rgba(255,251,234,0) 70%);opacity:0;transform:scale(.2)}
+#glass .g-copy p{font-size:clamp(30px,4.2vw,62px);font-weight:900;letter-spacing:-.04em;line-height:1.14}
+#glass .scroll-hint{position:absolute;right:clamp(16px,3vw,40px);bottom:24px;z-index:5;color:#fff;font-weight:800;font-size:12px;letter-spacing:.2em;display:flex;align-items:center;gap:10px}
+#glass .scroll-hint span{width:2px;height:42px;background:rgba(255,255,255,.3);position:relative;overflow:hidden;border-radius:2px}
+#glass .scroll-hint span:after{content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--y);animation:drop 1.6s infinite}
+@keyframes drop{to{top:110%}}
+.ripples{position:absolute;left:50.6%;top:53%;z-index:3;pointer-events:none}
+.ripples i{position:absolute;left:0;top:0;width:40vmin;height:40vmin;margin:-20vmin 0 0 -20vmin;border-radius:50%;border:3px solid rgba(255,246,200,.85);box-shadow:0 0 40px rgba(254,229,0,.5),inset 0 0 30px rgba(255,255,255,.4);opacity:0;transform:scale(.2)}
+.light{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at 50.6% 53%,#fff 0%,#fffbe6 35%,rgba(255,240,170,.9) 60%,rgba(255,229,120,.8) 100%);opacity:0}
+.light.in{opacity:1;background:radial-gradient(circle at 50% 55%,#fff 0%,#fffbe6 40%,rgba(255,240,170,.92) 100%)}
 
 /* walk */
 #walk{height:420vh}
@@ -355,7 +350,7 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
   .rules{grid-template-columns:1fr}
   .media-row{grid-template-columns:1fr 1fr}
   .media-row figure.wide{grid-column:1/-1}
-  #walk .shade,#glass .shade,#hero .shade{background:linear-gradient(0deg,rgba(26,14,10,.9) 0%,rgba(26,14,10,.5) 45%,transparent 75%)}
+  #walk .shade,#glass .shade{background:linear-gradient(0deg,rgba(26,14,10,.9) 0%,rgba(26,14,10,.5) 45%,transparent 75%)}
   #walk .panels,#glass .g-copy{top:auto;bottom:8vh;transform:none}
   #walk .pnl{top:auto;bottom:0;transform:none}
   #walk .steps{display:none}
@@ -391,61 +386,28 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
 </header>
 
 <main id="top">
-<!-- 01 HERO : application on screen -->
-<section class="scene" id="hero">
+<!-- 01 OPENING : video-interview window → step out -->
+<section class="scene" id="glass">
   <div class="stage">
-    <video id="vHero" src="media/hero.mp4" poster="media/hero.jpg" muted playsinline preload="auto"></video>
+    <div class="vwrap" id="gWrap">
+      <video id="vGlassG" class="gray" src="media/glass.mp4" poster="media/glass.jpg" muted playsinline preload="auto"></video>
+      <video id="vGlassC" class="color" src="media/glass.mp4" muted playsinline preload="auto"></video>
+    </div>
+    <div class="ripples"><i></i><i></i><i></i></div>
     <div class="shade"></div>
     <div class="h-copy">
       <div class="tag"><i></i>카카오 인재영입 운영 지원 어시스턴트 지원</div>
       <div class="name">정수현</div>
-      <div class="role">지원서 속 지원자가<br><em>실제로 만나게 될 사람</em>을 소개합니다.</div>
+      <div class="role">화면 속 지원서에서,<br><em>직접 마주하는 첫 만남</em>까지.</div>
     </div>
-    <div class="dim"></div>
-    <div class="h-quote"><p>지원자가 카카오를 처음 만나는 순간은<br><em>일정 안내 연락</em>을 받는 순간입니다.</p></div>
-    <div class="scroll-hint">SCROLL <span></span></div>
-    <div class="ai-tag">AI 생성 아바타 영상 · Dreamina</div>
-    <div class="flash"></div>
-  </div>
-</section>
-
-<!-- 02 GLASS : on-screen to real -->
-<section class="scene" id="glass">
-  <div class="stage">
-    <video id="vGlassG" class="gray" src="media/glass.mp4" poster="media/glass.jpg" muted playsinline preload="auto"></video>
-    <video id="vGlassC" class="color" src="media/glass.mp4" muted playsinline preload="auto"></video>
-    <div class="shade"></div>
     <div class="g-copy">
       <div class="k">SCREEN → REAL</div>
-      <p>화면 속 지원서에서,<br><em>직접 마주하는 첫 만남</em>까지.</p>
+      <p>지원자가 카카오를 처음 만나는 순간은<br><em>일정 안내 연락</em>을 받는 순간입니다.</p>
     </div>
+    <div class="scroll-hint">SCROLL <span></span></div>
     <div class="ai-tag">AI 생성 아바타 영상 · Dreamina</div>
-    <div class="burst"></div>
+    <div class="light"></div>
   </div>
-</section>
-
-<!-- 03 INTRO -->
-<section id="intro">
-  <div class="wrap">
-    <span class="eyebrow"><b>Why me</b> 지원 동기</span>
-    <p class="big" style="margin-top:28px">
-      첫 연락부터 일정 관리까지 맡아 온 경험으로,<br>
-      <em>카카오 영입여정의 첫 만남</em>을 함께하고자 합니다.
-    </p>
-    <div class="sub">
-      <p>영어회화 스터디 컬컴 신촌점에서 2년간 신규 문의자의 상담 일정을 조율하고, 처음 방문한 회원을 현장에서 맞이했습니다. 정확한 안내와 친절한 응대가 그곳에 대한 신뢰로 이어진다는 것을 직접 경험했기에, 카카오 영입 인터뷰의 일정 관리와 커뮤니케이션, 진행 지원을 주도적으로 맡고자 지원했습니다.</p>
-      <div class="kpis">
-        <div class="kpi reveal"><b data-count="7303">7,303</b><span>2년간 신규 문의 회신(건)</span></div>
-        <div class="kpi reveal"><b>5→7%</b><span>상담 예약 전환율</span></div>
-        <div class="kpi reveal"><b>3개 언어</b><span>영·일·중 상담 일정 운영</span></div>
-        <div class="kpi reveal"><b>150명</b><span>최대 행사 현장 운영</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="marq"><div>
-    <span>영입 인터뷰 일정 조율 및 관리</span>★<span>내·외부 커뮤니케이션</span>★<span>인터뷰 진행 지원</span>★<span>꼼꼼함 · 시간 관리 · 문제 해결</span>★
-    <span>영입 인터뷰 일정 조율 및 관리</span>★<span>내·외부 커뮤니케이션</span>★<span>인터뷰 진행 지원</span>★<span>꼼꼼함 · 시간 관리 · 문제 해결</span>★
-  </div></div>
 </section>
 
 <!-- 04 WALK : three JD tasks -->
@@ -477,8 +439,33 @@ footer{background:var(--br);color:rgba(255,255,255,.7);font-size:12.5px;font-wei
       </div>
     </div>
     <div class="steps"><i></i><i></i><i></i></div>
+    <div class="light in"></div>
     <div class="ai-tag">AI 생성 아바타 영상 · Dreamina</div>
   </div>
+</section>
+
+<!-- 03 INTRO -->
+<section id="intro">
+  <div class="wrap">
+    <span class="eyebrow"><b>Why me</b> 지원 동기</span>
+    <p class="big" style="margin-top:28px">
+      첫 연락부터 일정 관리까지 맡아 온 경험으로,<br>
+      <em>카카오 영입여정의 첫 만남</em>을 함께하고자 합니다.
+    </p>
+    <div class="sub">
+      <p>영어회화 스터디 컬컴 신촌점에서 2년간 신규 문의자의 상담 일정을 조율하고, 처음 방문한 회원을 현장에서 맞이했습니다. 정확한 안내와 친절한 응대가 그곳에 대한 신뢰로 이어진다는 것을 직접 경험했기에, 카카오 영입 인터뷰의 일정 관리와 커뮤니케이션, 진행 지원을 주도적으로 맡고자 지원했습니다.</p>
+      <div class="kpis">
+        <div class="kpi reveal"><b data-count="7303">7,303</b><span>2년간 신규 문의 회신(건)</span></div>
+        <div class="kpi reveal"><b>5→7%</b><span>상담 예약 전환율</span></div>
+        <div class="kpi reveal"><b>3개 언어</b><span>영·일·중 상담 일정 운영</span></div>
+        <div class="kpi reveal"><b>150명</b><span>최대 행사 현장 운영</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="marq"><div>
+    <span>영입 인터뷰 일정 조율 및 관리</span>★<span>내·외부 커뮤니케이션</span>★<span>인터뷰 진행 지원</span>★<span>꼼꼼함 · 시간 관리 · 문제 해결</span>★
+    <span>영입 인터뷰 일정 조율 및 관리</span>★<span>내·외부 커뮤니케이션</span>★<span>인터뷰 진행 지원</span>★<span>꼼꼼함 · 시간 관리 · 문제 해결</span>★
+  </div></div>
 </section>
 
 <!-- 05 ROLE FIT -->
