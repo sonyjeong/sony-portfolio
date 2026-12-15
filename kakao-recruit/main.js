@@ -61,9 +61,16 @@
   $$('main > section').forEach(sec => {
     ScrollTrigger.create({
       trigger: sec, start: 'top 60', end: 'bottom 60',
-      onToggle: s => { if (s.isActive) nav.classList.toggle('light', !darkIds.includes(sec.id)); }
+      onToggle: s => { if (s.isActive) { nav.classList.toggle('light', !darkIds.includes(sec.id)); document.body.classList.toggle('on-y', ['profile','contact'].includes(sec.id)); } }
     });
+
   });
+  const ySecs = ['#profile','#contact'].map(q => $(q)).filter(Boolean);
+  const btnTone = () => {
+    const y = innerHeight - 50;
+    document.body.classList.toggle('btn-y', ySecs.some(el => { const r = el.getBoundingClientRect(); return r.top < y && r.bottom > y; }));
+  };
+  addEventListener('scroll', btnTone, { passive: true }); btnTone();
   const links = $$('.nav ul a');
   links.forEach(a => {
     const t = $(a.getAttribute('href'));
