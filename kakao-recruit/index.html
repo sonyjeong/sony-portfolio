@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정수현 · 카카오 인재영입 운영 지원 어시스턴트 지원 포트폴리오</title>
 <meta name="claude:search" content="A scroll-driven job application portfolio in Kakao yellow and brown, where a 3D avatar steps out of a video-call window and walks through an office. Visitors scroll through role-fit cards, an interview scheduling demo, message templates, experience stories, credentials and contact details. Also known as a personal portfolio website or interactive resume.">
-<meta name="description" content="신규 문의 회신 7,303건, 3개 언어 상담 일정 운영. 카카오 인재영입 운영 지원 어시스턴트에 지원하는 정수현의 포트폴리오입니다.">
+<meta name="description" content="5개 채널 신규 문의 회신 7,303건, 언어별 상담 일정 운영. 카카오 인재영입 운영 지원 어시스턴트에 지원하는 정수현의 포트폴리오입니다.">
 <meta property="og:title" content="정수현 · 카카오 인재영입 운영 지원 어시스턴트 지원">
 <meta property="og:description" content="첫 연락부터 일정 관리까지 맡아 온 경험으로, 카카오 영입여정의 첫 만남을 함께하고자 합니다.">
 <meta property="og:image" content="media/film.jpg">
@@ -537,6 +537,78 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* demo1 v2 */
+.bar .segs{display:flex;gap:8px;flex-wrap:wrap}
+.grid-cal.g3{grid-template-columns:58px repeat(3,minmax(0,1fr));gap:6px}
+.grid-cal .hd small{display:block;font-size:10.5px;font-weight:800;color:var(--br3);margin-top:1px}
+.slot.cap{height:auto;min-height:50px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:flex-start;padding:17px 6px 6px;color:inherit}
+.slot.cap.off{justify-content:center;padding:6px}
+.slot .na{font-size:11px;font-weight:800;color:#b5a99d}
+.slot .cp{position:absolute;right:7px;top:3px;font-size:10.5px;font-weight:900;color:var(--br3)}
+.slot.full .cp{color:var(--green)}.slot.over{border-color:var(--red);border-style:solid}.slot.over .cp{color:var(--red)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;border-radius:8px;background:var(--br);color:var(--y);font-weight:900;font-size:12px;transform:scale(.5);opacity:0;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+.chip.show{transform:scale(1);opacity:1}
+.chip.err{background:var(--red);color:#fff;box-shadow:0 0 0 3px rgba(229,72,77,.22)}
+.chip.mv{background:var(--y);color:var(--br);box-shadow:0 0 0 2px var(--br) inset}
+.rq em{font-style:normal;font-weight:900;padding:1px 6px;border-radius:6px;font-size:11px}
+.rq em.lg-en{background:#E8EEFF;color:#3550B5}.rq em.lg-jp{background:#FFE8EE;color:#B8325A}.rq em.lg-fx{background:#E6F6EC;color:#1F7A47}
+.stbl{margin-top:22px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);border-radius:24px;padding:18px 20px}
+.stt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--y);font-weight:900;font-size:15px;margin-bottom:12px}
+.stt svg{width:20px;height:20px;fill:none;stroke:var(--y);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:beat 2.6s infinite}
+.stt small{color:#C9B8A6;font-weight:700;font-size:12.5px}
+.stbl .tw{overflow-x:auto}
+.stbl table{width:100%;min-width:620px;border-collapse:separate;border-spacing:4px;font-size:12.5px;color:#fff}
+.stbl th{font-weight:900;color:var(--y);padding:6px;text-align:center}
+.stbl tbody th{text-align:left;white-space:nowrap}.stbl tbody th small{display:block;font-size:10.5px;color:#C9B8A6;font-weight:700}
+.stbl td{background:rgba(254,229,0,.12);border-radius:10px;padding:8px 6px;text-align:center;font-weight:800;line-height:1.45}
+.stbl td.no{background:rgba(255,255,255,.04);color:rgba(255,255,255,.3)}
+.stbl td.ex{background:rgba(229,72,77,.18)}.stbl td.ex i{display:block;font-style:normal;font-size:10.5px;color:#FFB3B5;font-weight:800}
+.stn{margin-top:10px;font-size:13px;color:#C9B8A6;font-weight:700}
+.demo .lead .hy{color:var(--y);background:linear-gradient(transparent 80%,rgba(254,229,0,.4) 80%) no-repeat 0 0/0% 100%}
+.demo .lead .hy.on{background-size:100% 100%}
+@media (max-width:760px){.grid-cal.g3{grid-template-columns:44px repeat(3,minmax(0,1fr))}.chip{min-width:22px;height:22px;font-size:11px}}
+
+
+.pflow{margin-top:22px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);border-radius:24px;padding:18px 20px}
+.pf5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pf5>div{position:relative;background:rgba(254,229,0,.08);border:1.5px solid rgba(254,229,0,.22);border-radius:18px;padding:14px 12px;color:#fff}
+.pf5>div:not(:last-child):after{content:"→";position:absolute;right:-9px;top:40%;color:var(--y);font-weight:900;font-size:14px;z-index:1}
+.pf5 .hl{background:var(--y);border-color:var(--y)}.pf5 .hl b,.pf5 .hl p{color:var(--br)!important}
+.pf5 .pi{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--y);margin-bottom:8px}
+.pf5 .hl .pi{background:var(--br)}
+.pf5 .pi svg{width:18px;height:18px;fill:none;stroke:var(--br);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:drawl 4.5s ease-in-out infinite}
+.pf5 .hl .pi svg{stroke:var(--y)}
+.pf5>div:nth-child(2) .pi svg{animation-delay:.4s}.pf5>div:nth-child(3) .pi svg{animation-delay:.8s}.pf5>div:nth-child(4) .pi svg{animation-delay:1.2s}.pf5>div:nth-child(5) .pi svg{animation-delay:1.6s}
+.pf5 b{display:block;font-weight:900;font-size:14px;color:var(--y)}
+.pf5 p{font-size:12.5px;font-weight:700;color:#E6D6C4;margin-top:4px;line-height:1.5}
+.rq .chn{font-weight:800;color:var(--br3)}
+@media (max-width:860px){.pf5{grid-template-columns:1fr 1fr}.pf5>div:after{display:none}}
+
+/* highlight marker (animates in when visible) */
+.hy{background:linear-gradient(transparent 58%,var(--y) 58%) no-repeat 0 0/0% 100%;color:var(--br);font-weight:800;transition:background-size 1.1s cubic-bezier(.2,.8,.2,1) .25s;padding:0 .04em}
+.hy.on{background-size:100% 100%}
+
+/* herald card */
+.flow4 .fi.anim svg path,.flow4 .fi.anim svg rect,.flow4 .fi.anim svg circle,.flow4 .fi.anim svg polyline{stroke-dasharray:80;stroke-dashoffset:80;animation:drawl 4s ease-in-out infinite}
+.flow4>div:nth-child(2) .fi.anim svg *{animation-delay:.5s}.flow4>div:nth-child(3) .fi.anim svg *{animation-delay:1s}.flow4>div:nth-child(4) .fi.anim svg *{animation-delay:1.5s}
+.zine{display:flex;flex-direction:column;align-items:center;gap:16px}
+.zine .cover{position:relative;display:block;width:min(230px,100%);aspect-ratio:.707;border-radius:8px;overflow:hidden;box-shadow:0 26px 50px -20px rgba(60,30,30,.65);transform:rotate(3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.zine .cover:hover{transform:rotate(0) translateY(-6px) scale(1.03)}
+.zine .cover img{width:100%;height:100%;object-fit:cover}
+.zine .cover .badge{position:absolute;left:10px;top:10px;background:var(--br);color:var(--y);font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px;letter-spacing:.04em}
+.zine .open{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:var(--br);font-weight:900;font-size:14px;padding:9px 16px;border-radius:99px;transition:transform .25s}
+.zine .open:hover{transform:translateX(4px)}
+.zine .open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.zlinks{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:250px}
+.zlinks a{display:block;border-radius:14px;overflow:hidden;background:#fff;border:1.5px solid var(--line);transition:transform .3s,box-shadow .3s}
+.zlinks a:hover{transform:translateY(-4px);box-shadow:0 14px 26px -16px rgba(60,30,30,.5)}
+.zlinks .th{aspect-ratio:16/10;overflow:hidden;background:#160d3a}
+.zlinks .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.zlinks span{display:block;padding:8px 10px;font-size:12px;font-weight:900;color:var(--br);line-height:1.35}
+.zlinks span small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+
+.mark{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -573,11 +645,11 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
       <div class="jt">이 직무와 맞닿은 <em>제 경험</em></div>
       <div class="jr" data-i="0">
         <div class="ico ico-cal"><svg viewBox="0 0 64 64"><rect class="st" x="8" y="12" width="48" height="44" rx="8"/><path class="st" d="M8 26h48M20 6v12M44 6v12"/><path class="st ck" d="M22 40l7 6 13-12"/></svg></div>
-        <div><b>영입 인터뷰 일정 조율·관리</b><span>3개 언어 상담 일정을 사전 확인 방식으로 운영</span></div>
+        <div><b>영입 인터뷰 일정 조율·관리</b><span>언어별 상담 일정 사전 확인 운영 · 방문 면접자 안내</span></div>
       </div>
       <div class="jr" data-i="1">
         <div class="ico ico-chat"><svg viewBox="0 0 64 64"><path class="st" d="M8 14h34a6 6 0 016 6v14a6 6 0 01-6 6H22l-10 8v-8H8a6 6 0 01-6-6V20a6 6 0 016-6z"/><circle class="dot" cx="16" cy="27" r="3" fill="currentColor"/><circle class="dot" cx="25" cy="27" r="3" fill="currentColor"/><circle class="dot" cx="34" cy="27" r="3" fill="currentColor"/></svg></div>
-        <div><b>내·외부 커뮤니케이션</b><span>신규 문의 7,303건 회신 · 전환율 5% → 7%</span></div>
+        <div><b>내·외부 커뮤니케이션</b><span>5개 채널 문의 7,303건 회신 · 전환율 5% → 7%</span></div>
       </div>
       <div class="jr" data-i="2">
         <div class="ico ico-door"><svg viewBox="0 0 64 64"><rect class="st" x="6" y="6" width="30" height="54" rx="3"/><circle cx="28" cy="34" r="2.4" fill="currentColor"/><g class="person"><circle class="st" cx="46" cy="18" r="6"/><path class="st" d="M46 24v18M46 42l-6 14M46 42l6 14M46 30l-8 6"/><path class="st wave" d="M46 30l8-8"/></g></svg></div>
@@ -605,42 +677,63 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
   <div class="wrap">
     <div class="dhead">
       <div>
-        <span class="eyebrow"><b>Demo 01</b> 인터뷰 일정 조율 보드</span>
+        <span class="eyebrow"><b>Demo 01</b> 실제 기준 재현 · 상담 일정 조율 보드</span>
         <h2 class="h2" style="margin-top:18px">자동 확정 대신 <span class="mark">사전 확인</span>,<br>충돌은 먼저 막습니다</h2>
       </div>
-      <p class="lead">컬컴에서 예약을 사전 확인 방식으로 바꿨던 경험을 영입 인터뷰 일정에 옮겨 보았습니다. 같은 요청이라도 확정 방식에 따라 결과가 어떻게 달라지는지 비교해 보세요.</p>
+      <p class="lead">컬컴 신촌점은 <b class="hy">요일과 언어마다 상담 시간과 정원이 달라</b>, 자동 확정으로는 충돌을 막을 수 없었습니다. 실제 기준으로 월요일과 토요일 예약을 비교해 보세요. 카카오 영입 인터뷰 일정도 같은 방식으로 관리하겠습니다.</p>
     </div>
     <div class="panel reveal">
-      <div class="bar"><b><i></i>1차 인터뷰 일정 · 12월 22일(월)</b>
-        <div class="seg" role="tablist"><button data-mode="auto" class="on">자동 확정</button><button data-mode="check">사전 확인</button></div>
+      <div class="bar"><b><i></i><span id="dayLbl">12월 21일(월) 상담 예약</span></b>
+        <div class="segs">
+          <div class="seg" id="daySeg"><button data-day="mon" class="on">월요일</button><button data-day="sat">토요일</button></div>
+          <div class="seg" id="modeSeg"><button data-mode="auto" class="on">자동 확정</button><button data-mode="check">사전 확인</button></div>
+        </div>
       </div>
       <div class="sch">
         <div class="req">
-          <h6>지원자 희망 일정</h6>
-          <div class="rq" data-r="A"><div>지원자 A<small>희망 10:00 · 면접관 1</small></div><span class="st">대기</span></div>
-          <div class="rq" data-r="B"><div>지원자 B<small>희망 11:00 · 면접관 2</small></div><span class="st">대기</span></div>
-          <div class="rq" data-r="C"><div>지원자 C<small>희망 14:00 · 면접관 1</small></div><span class="st">대기</span></div>
-          <div class="rq" data-r="D"><div>지원자 D<small>희망 14:00 · 면접관 1</small></div><span class="st">대기</span></div>
-          <div class="rq" data-r="E"><div>지원자 E<small>희망 13:00 · 면접관 2</small></div><span class="st">대기</span></div>
+          <h6>문의자 예약 요청</h6>
+          <div id="rqList"></div>
         </div>
         <div class="cal">
-          <h6>면접관 가능 시간</h6>
-          <div class="grid-cal" id="gcal"></div>
+          <h6>언어별 상담 시간 · 정원</h6>
+          <div class="grid-cal g3" id="gcal"></div>
           <div class="foot">
             <div class="stat"><b id="sConf" class="r">0</b><span>일정 충돌</span></div>
-            <div class="stat"><b id="sDone">0/5</b><span>확정 완료</span></div>
+            <div class="stat"><b id="sDone">0/7</b><span>확정 완료</span></div>
             <div class="stat"><b id="sLog">0</b><span>변경 기록</span></div>
           </div>
           <div class="log" id="log"><div class="empty show">버튼을 눌러 확정 방식을 비교해 보세요.</div></div>
         </div>
       </div>
     </div>
-    <div class="rules">
-      <div class="rule reveal"><b>① 확정 전 확인</b>면접관 일정·회의실을 먼저 확인한 뒤 확정합니다.</div>
-      <div class="rule reveal"><b>② 변경은 한곳에 기록</b>바뀐 일정과 사유를 남겨, 담당자가 바뀌어도 흔들리지 않게 합니다.</div>
-      <div class="rule reveal"><b>③ 안내는 바로</b>확정·변경 즉시 지원자와 면접관께 안내를 보냅니다.</div>
+    <div class="pflow reveal">
+      <div class="stt"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>제가 맡았던 상담 예약 운영 흐름</div>
+      <div class="pf5">
+        <div><i class="pi"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></i><b>01 문의 접수</b><p>인스타그램 · 카카오톡 · 네이버플레이스 · 워크인 · 전화</p></div>
+        <div><i class="pi"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></i><b>02 회신 · 조율</b><p>요일·언어·정원을 확인해 가능한 상담 시간 제안</p></div>
+        <div><i class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></i><b>03 확정 · 저장</b><p>확정 안내 문자 발송, 구글 캘린더 연동 저장</p></div>
+        <div><i class="pi"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/></svg></i><b>04 리마인더</b><p>상담 전 리마인더 안내 문자 발송</p></div>
+        <div class="hl"><i class="pi"><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M5 15a8 8 0 0013.5 3M19 9A8 8 0 005.5 6"/></svg></i><b>05 변경 시</b><p>지점 인트라넷 신규 문의자 정보 반영, 안내 문자 재발송, 캘린더 수정</p></div>
+      </div>
     </div>
-    <p class="note">* 가상의 지원자·면접관·일정으로 만든 예시입니다. 실제 카카오의 영입 절차와 무관합니다.</p>
+    <div class="stbl reveal">
+      <div class="stt"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>실제 상담 예약 기준 <small>요일·언어마다 시간과 정원이 다릅니다</small></div>
+      <div class="tw"><table>
+        <thead><tr><th></th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th>일</th></tr></thead>
+        <tbody>
+          <tr><th>영어<small>3명</small></th><td>11 · 15 · 16<br>19 · 20시</td><td>11 · 15 · 16<br>19 · 20시</td><td class="no">-</td><td>11 · 15 · 16<br>19 · 20시</td><td class="no">-</td><td>13 · 14시</td><td>12 · 14 · 15시</td></tr>
+          <tr><th>일본어<small>3명</small></th><td>19 · 20시</td><td>19 · 20시</td><td>19 · 20시</td><td>19 · 20시</td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr>
+          <tr><th>외국인<small>1명</small></th><td>17:30</td><td>17:30</td><td>17:30</td><td>17:30</td><td class="no">-</td><td class="ex">14시<i>다른 상담자 있으면 불가</i></td><td class="no">-</td></tr>
+        </tbody>
+      </table></div>
+      <p class="stn">영어·일본어는 노쇼 가능성을 고려해 한 타임 3명까지, 외국인은 1명만 받습니다.</p>
+    </div>
+    <div class="rules">
+      <div class="rule reveal"><b>① 확정 전 확인</b>요일·언어별 상담 시간과 정원을 먼저 확인한 뒤 확정합니다.</div>
+      <div class="rule reveal"><b>② 예외는 기준으로</b>토요일 14시처럼 예외가 있는 시간은 기준을 정해 두고 같은 방식으로 처리합니다.</div>
+      <div class="rule reveal"><b>③ 안내는 바로</b>확정·변경 즉시 문의자와 상담 담당에게 안내를 보내고 기록합니다.</div>
+    </div>
+    <p class="note">* 컬컴 신촌점의 상담 예약 방식을 바탕으로, 가상의 문의자·일정으로 만든 예시입니다.</p>
   </div>
 </section>
 
@@ -649,24 +742,24 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
   <div class="wrap">
     <div class="dhead">
       <div>
-        <span class="eyebrow"><b>Demo 02</b> 인터뷰 안내 메시지</span>
-        <h2 class="h2" style="margin-top:18px">지원자에게는 <span class="mark">먼저</span>,<br>면접관께는 <span class="mark">요점만</span></h2>
+        <span class="eyebrow"><b>Demo 02</b> 실제 기준 재현 · 상담 안내 메시지</span>
+        <h2 class="h2" style="margin-top:18px">문의자에게는 <span class="mark">먼저</span>,<br>상담 담당에게는 <span class="mark">요점만</span></h2>
       </div>
       <p class="lead">컬컴에서 공용 안내 템플릿을 점검하던 방식 그대로, 받는 사람에 따라 필요한 정보의 순서를 다르게 구성했습니다.</p>
     </div>
     <div class="panel reveal">
       <div class="bar"><b><i></i>안내 메시지 템플릿</b>
-        <div class="seg" id="msgSeg"><button data-m="cand" class="on">지원자 안내</button><button data-m="intv">면접관 공유</button></div>
+        <div class="seg" id="msgSeg"><button data-m="cand" class="on">문의자 안내</button><button data-m="intv">상담 담당 공유</button></div>
       </div>
       <div class="msg">
         <div class="pv">
-          <div class="who"><i>HR</i><span id="msgWho">인재영입 담당자 → 지원자</span></div>
+          <div class="who"><i>조교</i><span id="msgWho">조교 → 문의자</span></div>
           <div class="bubble" id="bubble"></div>
         </div>
         <div class="ex" id="msgEx"></div>
       </div>
     </div>
-    <p class="note">* [노란 글자]는 건마다 바뀌는 값입니다. 실제 카카오 안내 문구가 아닌, 제가 작성한 예시입니다.</p>
+    <p class="note">* [노란 글자]는 건마다 바뀌는 값입니다. 컬컴에서 쓰던 안내 방식을 바탕으로 제가 다시 작성한 예시입니다.</p>
   </div>
 </section>
 
@@ -700,12 +793,12 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
     <div class="ex-card reveal">
       <div>
         <span class="tagn">EXPERIENCE 02 · 일정 조율</span>
-        <h3>예약 기준부터 바꿔,<br>3개 언어 일정도 혼선 없이</h3>
-        <p>2025년 11월 일본어·중국어 스터디가 신설되며 언어별 상담 시간과 인원이 달라졌습니다. 예약을 그때그때 고치기보다 확정 기준을 먼저 바꾸고, 바뀐 기준을 공용 안내 템플릿과 업무 체크리스트에 반영했습니다.</p>
+        <h3>예약 기준부터 바꿔,<br>언어별 일정도 혼선 없이</h3>
+        <p>2025년 11월 신규 언어 스터디가 개설되며 언어별 상담 시간과 인원이 달라졌습니다. 예약을 그때그때 고치기보다 확정 기준을 먼저 바꾸고, 바뀐 기준을 공용 안내 템플릿과 업무 체크리스트에 반영했습니다.</p>
         <div class="then">→ 인터뷰 일정의 변경과 예외도 한곳에 기록하고 공유하겠습니다.</div>
       </div>
       <div class="flow">
-        <div class="reveal"><b>01 변화</b><h6>영어 → 영·일·중</h6><p>언어별 상담 시간·인원이 달라짐</p></div>
+        <div class="reveal"><b>01 변화</b><h6>영어 → 다국어</h6><p>언어별 상담 시간·인원이 달라짐</p></div>
         <div class="reveal"><b>02 위험</b><h6>자동 확정</h6><p>상담이 어려운 시간에도 예약이 들어올 수 있음</p></div>
         <div class="reveal"><b>03 개선</b><h6>사전 확인</h6><p>매니저와 협의해 전환, Google Calendar로 중복·초과 점검</p></div>
         <div class="hl reveal"><b>04 결과</b><h6>혼선 없이 운영</h6><p>매니저 교체 시기에도 같은 기준으로 처리</p></div>
@@ -762,7 +855,29 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
 
     <div class="ex-card reveal adapt">
       <div>
-        <span class="tagn">EXPERIENCE 04 · 빠른 적응</span>
+        <span class="tagn">EXPERIENCE 04 · 모집과 운영</span>
+        <h3>모집부터 발간까지,<br>사람과 일정을 함께 관리했습니다</h3>
+        <p>강릉원주대 언론원 영자신문사(The GWNU Herald)에서 기자로 활동한 뒤 2022년 9월 국장을 맡았습니다. 전임 국장의 공백으로 발간되지 못한 상반기 매거진까지 맡아 <span class="hy">한 학기에 매거진 2호를 발간</span>했고, 기자 명단과 승급 기준을 정리해 <span class="hy">다음 학기 수습기자 모집</span>까지 준비했습니다.</p>
+        <div class="flow4">
+          <div class="reveal"><i class="fi anim"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6"/><path d="M18 8v6M15 11h6"/></svg></i><b>01 모집</b><p>수습기자 모집 계획·홍보물, 지원 안내 웹사이트</p></div>
+          <div class="reveal"><i class="fi anim"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></i><b>02 관리</b><p>기자 명단 관리, 승급 기준 문서화</p></div>
+          <div class="reveal"><i class="fi anim"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></i><b>03 일정</b><p>기사 기획부터 인쇄·배부까지 단계별 마감</p></div>
+          <div class="reveal ok"><i class="fi anim"><svg viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4z"/><path d="M20 5h-5a2 2 0 00-2 2v13a2 2 0 012-2h5z"/></svg></i><b>04 결과</b><p>상·하반기 매거진 2호 발간, 후임에게 인수인계</p></div>
+        </div>
+        <div class="then">→ 영입 일정과 지원자 안내도 단계별로 빈틈없이 챙기겠습니다.</div>
+      </div>
+      <div class="zine">
+        <a class="cover" href="assets/herald-81.pdf" target="_blank" rel="noopener" aria-label="The GWNU Herald 81호 매거진 PDF 열기"><img src="assets/herald-cover.jpg" alt="The GWNU Herald 81호 표지" loading="lazy"><span class="badge">No.81 · 2022.12</span></a>
+        <a class="open" href="assets/herald-81.pdf" target="_blank" rel="noopener">국장으로 발간한 매거진 보기<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="zlinks">
+          <a href="https://sonyjsunny.wixsite.com/gwnuherald" target="_blank" rel="noopener"><div class="th"><img src="assets/herald-site.jpg" alt="수습기자 모집 안내 웹사이트" loading="lazy"></div><span>모집 안내 웹사이트<small>Wix로 별도 제작</small></span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card reveal adapt">
+      <div>
+        <span class="tagn">EXPERIENCE 05 · 빠른 적응</span>
         <h3>낯선 툴도 빠르게 익혀<br>결과물로 완성합니다</h3>
         <p>미국 고등·대학생 교육 프로그램 스타트업 EducanSpire에서 원격 마케팅 인턴(2022.01–02)으로 일하며, 현지 업무에서 쓰는 툴을 단기간에 익혀 영문 자료를 완성했습니다.</p>
         <div class="flow4">
@@ -794,19 +909,20 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
         <div class="it"><b>동국대학교(서울) 경제학과</b><span>2024.03 편입 – 2026.08 졸업 · 학점 4.05 / 4.5</span></div>
         <div class="it"><b>국립강릉원주대학교 국제통상학과</b><span>2021.03 – 2024.02 · 학점 4.48 / 4.5</span></div>
         <h6 style="margin-top:22px"><i>💼</i>경력</h6>
-        <div class="it"><b>컬컴 신촌점(평생교육원 영어회화 스터디) 행정조교</b><span>2024.08 – 2026.12 · 신규 문의 회신·상담 일정 조율, 회원 응대·출결, 행사 기획·운영</span></div>
+        <div class="it"><b>컬컴 신촌점(평생교육원 영어회화 스터디) 조교 (행정)</b><span>2024.08 – 2026.12 · 5개 채널 신규 문의 회신·상담 일정 조율, 리마인더 안내, 회원 정보·출결 관리, 행사 기획·운영</span></div>
         <div class="it"><b>EducanSpire 마케팅 인턴 (원격)</b><span>미국 교육 스타트업 · 2022.01 – 02 · 장학·인턴십 정보 정리, 영문 브로슈어 2종 제작</span></div>
       </div>
       <div class="col reveal">
-        <h6><i>🌏</i>해외 경험 · 교육 · 수상</h6>
+        <h6><i>🌏</i>해외 경험 · 활동 · 수상</h6>
         <div class="it"><b>미국에서 보낸 어린 시절 11년</b><span>현지 초등학교 5학년 과정까지</span></div>
         <div class="it"><b>University of Victoria 집중 영어 과정 수료</b><span>UVic English Language Centre · 캐나다 빅토리아 · 2023.07 – 08</span></div>
+        <div class="it"><b>강릉원주대 언론원 영자신문사 국장</b><span>The GWNU Herald · 2021.04 기자 입사 · 2022.09 국장 승급</span></div>
         <div class="it"><b>교내 글로벌마케팅대회 최우수상(1위)</b><span>강릉원주대학교 LINC+ 사업단 · 2021.12</span></div>
         <div class="it"><b>삼성금융아카데미 7기 수료</b><span>삼성생명 · 2025.01</span></div>
         <h6 style="margin-top:22px"><i>📝</i>어학 · 자격</h6>
         <div class="it"><b>OPIc AL</b><span>ACTFL · 2026.09 · 최고 등급</span></div>
         <div class="it"><b>SQLD (SQL 개발자)</b><span>한국데이터산업진흥원 · 2026.06</span></div>
-        <div class="it"><b>외국어교육관리사 1급</b><span>컬처컴플렉스 평생교육원 · 2026.03 · 민간자격</span></div>
+        <div class="it"><b>외국어교육관리사 1급</b><span>컬쳐컴플렉스 평생교육원 · 2026.03 · 민간자격</span></div>
       </div>
     </div>
     <h3 class="h3" style="margin-top:56px">증빙 자료 <span style="font-size:15px;color:var(--muted);font-weight:800;margin-left:8px">클릭해서 크게 보기 →</span></h3>
@@ -861,5 +977,9 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="main.js"></script>
+<script>
+(function(){var els=document.querySelectorAll('.hy');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.6});els.forEach(function(e){io.observe(e)})})();
+</script>
 </body>
 </html>

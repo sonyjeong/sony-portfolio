@@ -573,7 +573,8 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
 .stbl td.no{background:rgba(255,255,255,.04);color:rgba(255,255,255,.3)}
 .stbl td.ex{background:rgba(229,72,77,.18)}.stbl td.ex i{display:block;font-style:normal;font-size:10.5px;color:#FFB3B5;font-weight:800}
 .stn{margin-top:10px;font-size:13px;color:#C9B8A6;font-weight:700}
-.demo .lead .hy{color:var(--br)}
+.demo .lead .hy{color:var(--y);background:linear-gradient(transparent 80%,rgba(254,229,0,.4) 80%) no-repeat 0 0/0% 100%}
+.demo .lead .hy.on{background-size:100% 100%}
 @media (max-width:760px){.grid-cal.g3{grid-template-columns:44px repeat(3,minmax(0,1fr))}.chip{min-width:22px;height:22px;font-size:11px}}
 
 
@@ -695,10 +696,10 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
   <div class="wrap">
     <div class="dhead">
       <div>
-        <span class="eyebrow"><b>Demo 01</b> 상담 일정 조율 보드</span>
+        <span class="eyebrow"><b>Demo 01</b> 실제 기준 재현 · 상담 일정 조율 보드</span>
         <h2 class="h2" style="margin-top:18px">자동 확정 대신 <span class="mark">사전 확인</span>,<br>충돌은 먼저 막습니다</h2>
       </div>
-      <p class="lead">컬컴 신촌점은 <b class="hy on">요일과 언어마다 상담 시간과 정원이 달라</b>, 자동 확정으로는 충돌을 막을 수 없었습니다. 실제 기준으로 월요일과 토요일 예약을 비교해 보세요. SKINFOOD의 면접 일정도 같은 방식으로 관리하겠습니다.</p>
+      <p class="lead">컬컴 신촌점은 <b class="hy">요일과 언어마다 상담 시간과 정원이 달라</b>, 자동 확정으로는 충돌을 막을 수 없었습니다. 실제 기준으로 월요일과 토요일 예약을 비교해 보세요. SKINFOOD의 면접 일정도 같은 방식으로 관리하겠습니다.</p>
     </div>
     <div class="panel reveal">
       <div class="bar"><b><i></i><span id="dayLbl">12월 21일(월) 상담 예약</span></b>
@@ -760,7 +761,7 @@ body.on-y .nav .cta{background:var(--br);color:var(--y)}
   <div class="wrap">
     <div class="dhead">
       <div>
-        <span class="eyebrow"><b>Demo 02</b> 상담 안내 메시지</span>
+        <span class="eyebrow"><b>Demo 02</b> 실제 기준 재현 · 상담 안내 메시지</span>
         <h2 class="h2" style="margin-top:18px">문의자에게는 <span class="mark">먼저</span>,<br>상담 담당에게는 <span class="mark">요점만</span></h2>
       </div>
       <p class="lead">컬컴에서 공용 안내 템플릿을 점검하던 방식 그대로, 받는 사람에 따라 필요한 정보의 순서를 다르게 구성했습니다.</p>
