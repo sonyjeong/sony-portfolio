@@ -149,7 +149,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .duo .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px 72px;align-items:start}
 .duo .kick{color:#fff;margin-bottom:22px}.duo .kick::before{background:#E2335F;box-shadow:0 0 8px #E2335F}
 .duo .me{display:flex;gap:20px;align-items:flex-end}
-.duo .me img{height:170px;width:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
+.duo .me img{height:170px;width:49px;max-width:none;flex:none;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
 .duo .name{font-size:clamp(38px,4vw,56px);font-weight:900;letter-spacing:-.04em;line-height:1}
 .duo .name span{display:block;font-size:.34em;font-weight:800;letter-spacing:.06em;color:#E9C98B;margin-top:10px}
 .duo .role{display:inline-block;margin-top:14px;font-size:14px;font-weight:800;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 13px}
@@ -171,7 +171,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .figs b{display:block;font-size:clamp(26px,2.4vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1;color:#fff}
 .figs span{display:block;font-size:14.5px;font-weight:700;margin-top:8px}
 .figs small{display:block;font-size:13px;color:#E9C98B;font-weight:700;margin-top:2px}
-@media(max-width:960px){.duo .wrap{grid-template-columns:1fr;gap:44px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0}.figs div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.duo .me img{height:130px}}
+@media(max-width:960px){.duo .wrap{grid-template-columns:1fr;gap:44px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0}.figs div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.duo .me img{height:130px;width:37px}}
 </style>
 <section class="scene duo" id="hello" data-name="소개 · 지원동기"><div class="wrap">
   <div class="rv">
@@ -384,6 +384,41 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
   .gs{flex-direction:row;gap:5px}.gs em{margin:0}.gcm-cap{left:0!important;width:100%!important;bottom:auto;top:calc(100% + 8px)}}
 @media(max-width:700px){.gcm-round{flex-basis:100%;order:3}.gt{width:28px;height:28px;margin:-14px 0 0 -14px}.gt svg{inset:6px;width:16px;height:16px}.gz{font-size:11px}.gz b{font-size:9.5px;letter-spacing:.08em}.gs{font-size:18px}.gs em{font-size:10px}.z-box strong{font-size:24px}.cmp button.rp{margin-left:0}.gcm-head{padding:12px 12px 0}}
 </style>
+<style>
+/* experience: calm beige ground, burgundy HR label beside each title, decoration removed */
+.exp{background:#F3EEE7}
+.exp .xnav{background:#FBF8F4;box-shadow:none;backdrop-filter:none}
+.exp .xnav a.on{box-shadow:none;background:#5E1626}
+.xp{align-items:start;row-gap:26px;padding:84px 0 56px}
+.xp>.xh,.xp>.hrline,.xp>.big{grid-column:1/-1}
+.xh{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;padding-bottom:20px;border-bottom:1px solid rgba(60,40,30,.14)}
+.xh .where{margin-bottom:12px}
+.hrtag{flex:none;margin-top:44px;background:#5E1626;color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.01em;padding:7px 13px;border-radius:4px;white-space:nowrap}
+.hrtag i{font-style:normal;opacity:.5;margin:0 9px}
+.hrline{font-size:17px;line-height:1.65;font-weight:600;color:var(--ink);padding:2px 0 2px 16px;border-left:2px solid #5E1626}
+.hrline b{color:#5E1626;font-weight:800;margin-right:10px}
+.exp .steps{margin-top:0}
+.exp .steps li{background:#FBF8F4;backdrop-filter:none;box-shadow:none;padding:14px 16px;transform:none;transition:opacity .6s}
+.exp .steps li::before{display:none}
+.exp .steps .ic use{stroke-dashoffset:0;transition:none}
+.xp>.big.res{margin-top:22px;padding:26px 0 8px;border-top:2px solid #5E1626;border-bottom:0;gap:14px 56px}
+.exp .bars div+div i::after{box-shadow:none}
+.exp .stamp2{box-shadow:none}
+.exp .fl{box-shadow:none}
+.exp .gz.hot{box-shadow:none}.exp .gt.met{box-shadow:0 0 0 2px #fff}
+.exp .gcm-live i{animation:none}
+.exp .call,.exp .browser,.exp .mag,.exp .sched{transform:none!important;opacity:0;transition:opacity .8s ease}
+.exp .xp.on .call,.exp .xp.on .browser,.exp .xp.on .mag,.exp .xp.on .sched{opacity:1}
+.exp .xv{perspective:none}
+.exp .call{box-shadow:0 24px 50px -34px rgba(17,26,47,.6)}
+.exp .fl{transform:none;transition:opacity .6s}
+.exp .grid span{transform:none;font-size:10.5px;padding:7px 1px;word-break:break-all;line-height:1.25}
+.exp .grid{grid-template-columns:66px repeat(7,minmax(0,1fr));gap:4px}
+.exp .stamp2{transform:rotate(-8deg)}
+.exp .cf button{-webkit-box-reflect:unset}
+.exp .gcm{box-shadow:none}
+@media(max-width:700px){.xh{flex-direction:column;gap:12px}.hrtag{margin-top:0}}
+</style>
 <section class="scene exp" id="exp" data-name="직무 경험"><div class="wrap">
   <div class="rv"><div class="kick">EXPERIENCE</div>
     <h2 class="h2">공고 담당업무별로,<br><em>제가 해 온 일</em></h2>
@@ -397,11 +432,10 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
   <div class="xlist">
 
   <article class="xp" id="x0" data-name="신규 문의 응대">
+    <header class="xh"><div class="xh-t"><div class="where"><span>채용 업무 지원</span><span>컬컴 신촌점 조교 · 2년</span></div>
+      <h3><i>01</i>첫 연락의 방식을 바꾸자,<br>상담 예약이 늘었습니다</h3></div><span class="hrtag">HR 업무 적용<i>|</i>채용 지원</span></header>
+    <p class="hrline"><b>HR에서는</b>면접 대상자께 일시·장소·준비 사항을 먼저 안내하고, 미응답·불참 사유를 기록해 다음 안내에 반영하겠습니다.</p>
     <div class="xt">
-      <div class="where"><span>채용 업무 지원</span><span>컬컴 신촌점 조교 · 2년</span></div>
-      <h3><i>01</i>첫 연락의 방식을 바꾸자,<br>상담 예약이 늘었습니다</h3>
-      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>면접 대상자께 일시·장소·준비 사항을 먼저 안내하고, 미응답·불참 사유를 기록해 다음 안내에 반영하겠습니다.</span></div>
-      <div class="big"><div><b>7,303건</b><span>2년간 신규 문의 회신</span></div><div><b>5% → 7%</b><span>상담 예약 전환율</span></div><div><b>최다·최고</b><span>2026 상반기 조교 중</span></div></div>
       <ul class="steps">
         <li><svg class="ic"><use href="#i-phone"/></svg><div><small>PROBLEM</small><b>광고 전화로 오해해 끊기는 첫 통화</b><p>“안녕하세요, 컬컴입니다.”로 시작하면 몇 초 만에 끊기곤 했습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-spark"/></svg><div><small>ACTION</small><b>성함 → 문의 경로 → 1분 통화 여부</b><p>필요한 내용만 전하고 바로 상담 일정을 제안했습니다.</p></div></li>
@@ -418,14 +452,14 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
       <div class="bars"><div><span>기존 방식</span><i style="--w:50%"></i><b>5%</b></div><div><span>바꾼 방식</span><i style="--w:70%"></i><b>7%</b></div></div>
       <div class="tally"><b class="cnt" data-to="7303">0</b>건 회신 · 2년</div>
     </div></div>
+    <div class="big res"><div><b>7,303건</b><span>2년간 신규 문의 회신</span></div><div><b>5% → 7%</b><span>상담 예약 전환율</span></div><div><b>최다·최고</b><span>2026 상반기 조교 중</span></div></div>
   </article>
 
   <article class="xp" id="x1" data-name="수습기자 모집">
+    <header class="xh"><div class="xh-t"><div class="where"><span>채용 업무 지원</span><span>강릉원주대 영자신문사 국장</span></div>
+      <h3><i>02</i>함께할 기자를 원활히 맞이하도록,<br>모집 과정을 직접 준비했습니다</h3></div><span class="hrtag">HR 업무 적용<i>|</i>채용 지원</span></header>
+    <p class="hrline"><b>HR에서는</b>채용 공고·안내문과 홍보물 제작을 지원하고, 지원자가 확인할 일정과 절차를 보기 쉽게 정리하겠습니다.</p>
     <div class="xt">
-      <div class="where"><span>채용 업무 지원</span><span>강릉원주대 영자신문사 국장</span></div>
-      <h3><i>02</i>함께할 기자를 원활히 맞이하도록,<br>모집 과정을 직접 준비했습니다</h3>
-      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>채용 공고·안내문과 홍보물 제작을 지원하고, 지원자가 확인할 일정과 절차를 보기 쉽게 정리하겠습니다.</span></div>
-      <div class="big"><div><b>3종</b><span>포스터 · 영상 · 모집 사이트</span></div><div><b>기자 → 국장</b><span>2021.04 입사 · 2022.09 국장</span></div></div>
       <ul class="steps">
         <li><svg class="ic"><use href="#i-cal"/></svg><div><small>PLAN</small><b>수습기자 모집 계획 수립</b><p>보다 역량 있는 새 기자를 영입하기 위해 모집 일정과 절차를 세웠습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-brush"/></svg><div><small>PROMOTE</small><b>홍보 포스터·영상 제작</b><p>모집 소식을 알릴 포스터와 홍보 영상을 직접 만들었습니다.</p></div></li>
@@ -436,14 +470,14 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
       <button class="browser" data-lb="herald" data-src="media/herald-site.webp" data-cap="수습기자 모집 안내 웹사이트 (Wix로 직접 제작)"><span class="bar3"><i></i><i></i><i></i><em>The GWNU Herald · 수습기자 모집</em></span><img src="media/herald-site.webp" alt="수습기자 모집 안내 웹사이트" loading="lazy"></button>
       <span class="fl f1">① 모집 계획</span><span class="fl f2">② 포스터·영상</span><span class="fl f3">③ 모집 사이트</span>
     </div></div>
+    <div class="big res"><div><b>3종</b><span>포스터 · 영상 · 모집 사이트</span></div><div><b>기자 → 국장</b><span>2021.04 입사 · 2022.09 국장</span></div></div>
   </article>
 
   <article class="xp" id="x2" data-name="명단·승급 기준">
+    <header class="xh"><div class="xh-t"><div class="where"><span>인사 문서·자료</span><span>강릉원주대 영자신문사 국장</span></div>
+      <h3><i>03</i>기준을 문서로 남기면,<br>사람이 바뀌어도 업무는 이어집니다</h3></div><span class="hrtag">HR 업무 적용<i>|</i>인사 문서 관리</span></header>
+    <p class="hrline"><b>HR에서는</b>입·퇴사 서류의 제출 항목과 처리 기한을 체크리스트로 관리하고, 진행 상황을 공유 문서에 기록하겠습니다.</p>
     <div class="xt">
-      <div class="where"><span>인사 문서·자료</span><span>강릉원주대 영자신문사 국장</span></div>
-      <h3><i>03</i>기준을 문서로 남기면,<br>사람이 바뀌어도 업무는 이어집니다</h3>
-      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>입·퇴사 서류의 제출 항목과 처리 기한을 체크리스트로 관리하고, 진행 상황을 공유 문서에 기록하겠습니다.</span></div>
-      <div class="big"><div><b>2권</b><span>상·하반기 매거진 발간</span></div><div><b>인수인계</b><span>명단과 승급 기준을 후임에게</span></div></div>
       <ul class="steps">
         <li><svg class="ic"><use href="#i-doc"/></svg><div><small>LIST</small><b>기자 명단 정리</b><p>전임 국장 공백 속에서 연락처·학번·직급을 한 문서로 정리했습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-check"/></svg><div><small>STANDARD</small><b>승급 기준 문서화</b><p>기자 승급 기준을 문서로 만들어 후임에게 그대로 인수인계했습니다.</p></div></li>
@@ -456,14 +490,14 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
       <button class="mag" data-lb="herald2" data-src="media/herald-cover.webp" data-cap="국장으로 발간한 매거진 No.81 (2022.12)"><img src="media/herald-cover.webp" alt="국장으로 발간한 매거진 No.81 표지" loading="lazy"></button>
       <a class="pdf" href="https://sony-jeong-portfolio.vercel.app/kakao-recruit/assets/herald-81.pdf">매거진 No.81 전체 보기 →</a>
     </div></div>
+    <div class="big res"><div><b>2권</b><span>상·하반기 매거진 발간</span></div><div><b>인수인계</b><span>명단과 승급 기준을 후임에게</span></div></div>
   </article>
 
   <article class="xp" id="x3" data-name="예약 확정 기준">
+    <header class="xh"><div class="xh-t"><div class="where"><span>인사 문서·자료</span><span>컬컴 신촌점 조교</span></div>
+      <h3><i>04</i>기준이 바뀌었을 때,<br>혼선이 생기기 전에 확인 방식을 제안했습니다</h3></div><span class="hrtag">HR 업무 적용<i>|</i>인사 문서 관리</span></header>
+    <p class="hrline"><b>HR에서는</b>채용·입사 일정이 바뀌면 안내문과 체크리스트부터 고쳐, 담당자가 바뀌어도 같은 기준으로 안내되게 하겠습니다.</p>
     <div class="xt">
-      <div class="where"><span>인사 문서·자료</span><span>컬컴 신촌점 조교</span></div>
-      <h3><i>04</i>기준이 바뀌었을 때,<br>혼선이 생기기 전에 확인 방식을 제안했습니다</h3>
-      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>채용·입사 일정이 바뀌면 안내문과 체크리스트부터 고쳐, 담당자가 바뀌어도 같은 기준으로 안내되게 하겠습니다.</span></div>
-      <div class="big"><div><b>같은 방식</b><span>매니저 교체기에도 모든 조교가</span></div><div><b>3개 언어</b><span>시간·정원이 다른 상담 기준</span></div></div>
       <ul class="steps">
         <li><svg class="ic"><use href="#i-cal"/></svg><div><small>CHANGE</small><b>언어별 상담 시간·정원 변경</b><p>영어·일본어·외국인 상담의 가능 시간과 정원이 서로 달라졌습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-spark"/></svg><div><small>PROPOSE</small><b>사전 확인 후 확정 방식 제안</b><p>예약이 겹치는 경우에 대비해, 먼저 확인한 뒤 확정하자고 제안했습니다.</p></div></li>
@@ -476,14 +510,14 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
       <div class="stamp2">사전 확인 → 확정</div>
       <p class="note">* 토 14시 외국인 상담은 다른 상담자가 있으면 불가 · 노쇼를 고려해 한 타임 3명까지</p>
     </div></div>
+    <div class="big res"><div><b>같은 방식</b><span>매니저 교체기에도 모든 조교가</span></div><div><b>3개 언어</b><span>시간·정원이 다른 상담 기준</span></div></div>
   </article>
 
   <article class="xp" id="x4" data-name="영문 안내 자료">
+    <header class="xh"><div class="xh-t"><div class="where"><span>인사 문서·자료</span><span>EducanSpire 마케팅 인턴 (원격) · 미국 교육 스타트업</span></div>
+      <h3><i>05</i>흩어진 정보를 한 권으로 묶어,<br>처음 보는 사람도 찾기 쉽게 만들었습니다</h3></div><span class="hrtag">HR 업무 적용<i>|</i>인사 문서 관리</span></header>
+    <p class="hrline"><b>HR에서는</b>입사 안내문과 서류 목록을 국·영문으로 준비해, 외국인 직원도 첫날 필요한 정보를 바로 찾도록 하겠습니다.</p>
     <div class="xt">
-      <div class="where"><span>인사 문서·자료</span><span>EducanSpire 마케팅 인턴 (원격) · 미국 교육 스타트업</span></div>
-      <h3><i>05</i>흩어진 정보를 한 권으로 묶어,<br>처음 보는 사람도 찾기 쉽게 만들었습니다</h3>
-      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>입사 안내문과 서류 목록을 국·영문으로 준비해, 외국인 직원도 첫날 필요한 정보를 바로 찾도록 하겠습니다.</span></div>
-      <div class="big"><div><b>2종</b><span>영문 브로슈어 23p · 17p</span></div><div><b>단기간</b><span>처음 접한 Visme 습득</span></div></div>
       <ul class="steps">
         <li><svg class="ic"><use href="#i-doc"/></svg><div><small>COLLECT</small><b>흩어진 장학·인턴십 정보 정리</b><p>여러 곳에 나뉘어 있던 정보를 한 흐름으로 모았습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-spark"/></svg><div><small>LEARN</small><b>처음 접한 편집 툴 Visme 습득</b><p>단기간에 익혀 영문 브로슈어 2종을 완성했습니다.</p></div></li>
@@ -491,14 +525,14 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
       </ul>
     </div>
     <div class="xv"><div class="fan" id="fan"></div><p class="note c">카드를 누르면 23쪽 전체를 넘겨 볼 수 있습니다</p></div>
+    <div class="big res"><div><b>2종</b><span>영문 브로슈어 23p · 17p</span></div><div><b>단기간</b><span>처음 접한 Visme 습득</span></div></div>
   </article>
 
   <article class="xp wide" id="x5" data-name="네트워킹 행사 기획">
+    <header class="xh"><div class="xh-t"><div class="where"><span>직원 행사·교육</span><span>컬컴 신촌점 네트워킹 행사 4회 공동 기획·운영</span></div>
+      <h3><i>06</i>처음 만난 사람끼리 이어지도록, 네트워킹 행사를 기획했습니다</h3></div><span class="hrtag">HR 업무 적용<i>|</i>직원 행사·교육 운영</span></header>
+    <p class="hrline"><b>HR에서는</b>신규 입사자 웰컴 행사나 교육 아이스브레이킹에서, 처음 만난 동료끼리 자연스럽게 대화하도록 이 방식을 적용하겠습니다.</p>
     <div class="xt">
-      <div class="where"><span>직원 행사·교육</span><span>컬컴 신촌점 네트워킹 행사 4회 공동 기획·운영</span></div>
-      <h3><i>06</i>처음 만난 사람끼리 이어지도록, 네트워킹 행사를 기획했습니다</h3>
-      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>신규 입사자 웰컴 행사나 교육 아이스브레이킹에서, 처음 만난 동료끼리 자연스럽게 대화하도록 이 방식을 적용하겠습니다.</span></div>
-      <div class="big"><div><b>90 → 150명</b><span>참석 인원 (+66.7%)</span></div><div><b>4회</b><span>모두 흑자 운영</span></div><div><b>1·2위</b><span>지점 SNS 게시물 조회수</span></div></div>
     </div>
     <div class="cmp" role="group" aria-label="진행 방식 비교">
       <button type="button" id="gA">기존 행사</button><button type="button" id="gB">네트워킹 게임 도입</button><button type="button" class="rp" id="gR">↺ 처음부터</button></div>
@@ -529,20 +563,21 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
         <div class="cf-dots" id="cfD"></div>
       </div>
     </div>
+    <div class="big res"><div><b>90 → 150명</b><span>참석 인원 (+66.7%)</span></div><div><b>4회</b><span>모두 흑자 운영</span></div><div><b>1·2위</b><span>지점 SNS 게시물 조회수</span></div></div>
   </article>
 
   <article class="xp wide" id="x6" data-name="스태프 운영·교육">
+    <header class="xh"><div class="xh-t"><div class="where"><span>직원 행사·교육</span><span>컬컴 신촌점 조교</span></div>
+      <h3><i>07</i>새로 합류한 사람도, 행사 당일 스태프도 헤매지 않도록</h3></div><span class="hrtag">HR 업무 적용<i>|</i>직원 행사·교육 운영</span></header>
+    <p class="hrline"><b>HR에서는</b>직원 행사와 사내 교육의 참석자 명단·일정·장소를 미리 확인하고, 처음 합류한 직원이 볼 안내 자료를 준비하겠습니다.</p>
     <div class="xt">
-      <div class="where"><span>직원 행사·교육</span><span>컬컴 신촌점 조교</span></div>
-      <h3><i>07</i>새로 합류한 사람도, 행사 당일 스태프도 헤매지 않도록</h3>
-      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>직원 행사와 사내 교육의 참석자 명단·일정·장소를 미리 확인하고, 처음 합류한 직원이 볼 안내 자료를 준비하겠습니다.</span></div>
-      <div class="big"><div><b>최대 150명</b><span>행사도 혼선 없이 운영</span></div><div><b>인수인계</b><span>회신 기준이 조교 자료로</span></div></div>
       <ul class="steps row">
         <li><svg class="ic"><use href="#i-cal"/></svg><div><small>STAFF</small><b>행사 지원 스태프 표</b><p>교대 시간·담당 구역·구역별 업무를 한 표로 정리해 공유했습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-people"/></svg><div><small>ONBOARD</small><b>새 진행자에게 첫 수업 시연</b><p>처음 합류한 스터디 진행자에게 첫 수업 진행 방식을 직접 보여 드렸습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-doc"/></svg><div><small>HANDOVER</small><b>회신 기준을 인수인계 자료로</b><p>제가 정리한 회신 기준이 조교 인수인계 자료로 쓰였습니다.</p></div></li>
       </ul>
     </div>
+    <div class="big res"><div><b>최대 150명</b><span>행사도 혼선 없이 운영</span></div><div><b>인수인계</b><span>회신 기준이 조교 자료로</span></div></div>
   </article>
   </div></div>
 </div></section>
@@ -594,7 +629,8 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 
 <style>
 .jr .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.jr .top .av img{max-height:230px}
+.av{position:relative;display:flex;justify-content:center}
+.jr .top .av img{height:230px;width:101px;max-width:none;flex:none;object-fit:contain;align-self:flex-end;filter:drop-shadow(0 18px 18px rgba(60,30,30,.2))}
 .jsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px}
 .jsteps button{position:relative;text-align:left;background:rgba(255,253,249,.6);border:1px solid var(--line);border-radius:18px;padding:16px 16px 20px;overflow:hidden;transition:.35s}
 .jsteps button .ic{width:38px;height:38px}
@@ -634,7 +670,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .end .chap{font:800 clamp(28px,4.4vw,52px)/1.05 var(--serif);letter-spacing:.06em}
 .end .ov p{font-size:clamp(20px,2.4vw,28px);font-weight:800;margin-top:12px}
 .end .ct{display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:end;padding:44px 22px 34px}
-.end .ct img{max-height:260px;width:auto}
+.end .ct img{height:260px;width:68px;max-width:none;object-fit:contain;flex:none}
 .end .ct h2{font-size:clamp(24px,3vw,36px);line-height:1.35;font-weight:900}
 .end .ct h2 em{font-style:normal;color:#fff;background:linear-gradient(transparent 62%,rgba(160,22,60,.9) 62% 92%,transparent 92%)}
 .ways{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -642,7 +678,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .ways .ic{stroke:#fff;width:34px;height:34px}
 .ways small{display:block;font:800 13px var(--serif);letter-spacing:.12em;opacity:.7}
 .end footer{border-top:1px solid rgba(255,255,255,.14);padding:20px 22px 90px;font-size:13px;opacity:.65;line-height:1.7}
-@media(max-width:700px){.end .ct{grid-template-columns:1fr}.end .ct img{max-height:180px}}
+@media(max-width:700px){.end .ct{grid-template-columns:1fr}.end .ct img{height:180px;width:47px}}
 </style>
 <section class="scene end" id="contact" data-name="연락처">
   <div class="film">
