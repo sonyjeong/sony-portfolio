@@ -84,7 +84,6 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
     <div class="tag ln">GRAND HYATT SEOUL × SONY · HUMAN RESOURCES TRAINEE</div>
     <h1><span class="ln">좋은 공간을 만드는 것은,</span><br><span class="ln"><em>결국 사람</em>입니다.</span></h1>
     <p class="say2"><span class="ln">필요한 정보를 먼저 건네고, 사람과 사람을 잇고,</span><br><span class="ln">함께 일하는 사람에게 더 나은 기준을 남겨 왔습니다.</span></p>
-    <p class="who ln">인사부 인턴 지원자 <b>정수현</b> 포트폴리오</p>
   </div></div>
   <button id="skip" type="button">건너뛰기</button>
 </div>
@@ -93,6 +92,9 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:20px;padding:14px 22px;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
 .nav.solid{background:rgba(244,236,224,.9);color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(12px)}
 .nav b{font-weight:800;font-size:17px;white-space:nowrap}.nav b span{font:800 20px var(--serif);margin-right:6px}
+.nav .brand{display:flex;align-items:center}.nav .brand .sep{width:6px;height:6px;border-radius:50%;background:#E2335F;box-shadow:0 0 8px #E2335F;margin:0 10px}
+.nav .brand small{font-size:14px;font-weight:700;opacity:.85}
+@media(max-width:420px){.nav .brand span{display:none}.nav .brand small{font-size:12.5px}}
 .nav nav{margin-left:auto;display:flex;gap:2px}
 .nav nav a{text-decoration:none;font-size:15px;font-weight:700;padding:8px 12px;border-radius:99px}
 .nav nav a.on,.nav nav a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
@@ -110,7 +112,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 @media(max-width:700px){.dots{display:none}#next{right:12px;bottom:12px}}
 @media(min-width:701px){.scene{padding-bottom:130px}}
 </style>
-<header class="nav" id="nav"><b><span>Sony Jeong</span>정수현</b>
+<header class="nav" id="nav"><b class="brand"><span>Sony Jeong</span>정수현<i class="sep"></i><small>인사부 인턴 포트폴리오</small></b>
   <nav id="topnav"><a href="#why">지원동기</a><a href="#exp">경험</a><a href="#profile">이력</a><a href="#journey">직원 여정</a><a href="#contact">연락처</a></nav>
 </header>
 <div class="dots" id="dots" aria-label="장면 이동"></div>
@@ -120,11 +122,11 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .cover{padding:0;background:#160c0e;color:#fff;overflow:hidden}
 .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,6,8,.4),rgba(15,6,8,0) 26%,rgba(15,6,8,0) 48%,rgba(25,6,12,.9))}
-:is(.cover,#intro) .in{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:70px}
+:is(.cover,#intro) .in{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:44px}
 :is(.cover,#intro) .tag{font:800 clamp(15px,1.4vw,18px)/1.3 var(--serif);letter-spacing:.14em}
-:is(.cover,#intro) h1{font-size:clamp(29px,5.6vw,72px);line-height:1.12;font-weight:900;letter-spacing:-.035em;margin:16px 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+:is(.cover,#intro) h1{font-size:clamp(28px,4.3vw,56px);line-height:1.14;font-weight:900;letter-spacing:-.035em;margin:16px 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
 .cover h1 em{font-style:normal;color:#fff;background:linear-gradient(transparent 62%,rgba(160,22,60,.9) 62% 92%,transparent 92%);text-shadow:0 0 22px rgba(200,30,70,.55)}
-:is(.cover,#intro) .say2{font-size:clamp(18px,1.9vw,24px);line-height:1.55;font-weight:700}
+:is(.cover,#intro) .say2{font-size:clamp(16px,1.5vw,20px);line-height:1.55;font-weight:700}
 :is(.cover,#intro) .who{font-size:clamp(15px,1.4vw,17px);font-weight:600;margin-top:14px;opacity:.85}:is(.cover,#intro) .who b{font-weight:800}
 .cover .say2{text-shadow:0 2px 16px rgba(0,0,0,.5)}
 @media(max-width:560px){:is(.cover,#intro) .say2{font-size:17px}:is(.cover,#intro) .tag{font-size:12.5px}}
@@ -137,68 +139,63 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
     <div class="tag ln">GRAND HYATT SEOUL × SONY · HUMAN RESOURCES TRAINEE</div>
     <h1><span class="ln">좋은 공간을 만드는 것은,</span><br><span class="ln"><em>결국 사람</em>입니다.</span></h1>
     <p class="say2"><span class="ln">필요한 정보를 먼저 건네고, 사람과 사람을 잇고,</span><br><span class="ln">함께 일하는 사람에게 더 나은 기준을 남겨 왔습니다.</span></p>
-    <p class="who ln">인사부 인턴 지원자 <b>정수현</b> 포트폴리오</p>
   </div></div>
 </section>
 
 <style>
-/* intro + why HR, half and half */
-.duo{padding:0;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
-.duo .half{padding:120px clamp(22px,4vw,64px) 110px;display:flex;flex-direction:column;justify-content:center;position:relative}
-.duo .r{color:#F8EDE6;background:#5B1827 url(media/hanji.jpg);background-size:900px;background-blend-mode:multiply;overflow:hidden}
-.duo .r::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 15%,rgba(226,51,95,.22),transparent 70%),radial-gradient(50% 40% at 10% 95%,rgba(30,44,74,.45),transparent 70%);pointer-events:none}
-.duo .r>*{position:relative}
-.duo .top{display:flex;align-items:center;gap:18px}
-.duo .top img{height:150px;width:auto;filter:drop-shadow(0 14px 16px rgba(60,30,30,.25));animation:float 5s ease-in-out infinite}
-.intro .name{font-size:clamp(40px,4.6vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1}
-.intro .name span{display:block;font:800 .36em var(--sans);color:var(--wine);letter-spacing:.02em;margin-top:8px}
-.intro .role{display:inline-block;margin-top:12px;font-weight:800;font-size:15px;color:#fff;background:var(--wine);border-radius:99px;padding:6px 14px}
-.intro .say{font-size:clamp(19px,1.8vw,23px);line-height:1.6;font-weight:800;margin:26px 0 26px}
-.intro .say em{font-style:normal;color:var(--navy);background:linear-gradient(transparent 68%,rgba(30,44,74,.16) 0)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stat{padding:16px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
-.stat .ic{width:36px;height:36px;grid-row:span 3}
-.stat b{display:block;font:900 clamp(24px,2.2vw,32px)/1 var(--sans);letter-spacing:-.03em;color:var(--wine);white-space:nowrap}
-.stat span{display:block;font-weight:800;font-size:15.5px;margin-top:6px}
-.stat small{display:block;font-size:13.5px;color:var(--mute);font-weight:600}
-.duo .r .kick{color:#fff}.duo .r .kick::before{background:#fff}
-.duo blockquote{margin:0;font:800 clamp(30px,3.4vw,48px)/1.12 var(--sans);letter-spacing:-.02em}
-.duo cite{display:block;font:600 15px var(--sans);font-style:normal;opacity:.85;margin-top:14px}
-.pts{display:grid;gap:12px;margin-top:30px}
-.pt{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;padding:16px 20px}
-.pt .ic{stroke:#fff;width:36px;height:36px;grid-row:span 2}
-.pt b{font-size:18px;font-weight:800;color:#fff}
-.pt p{font-size:15.5px;opacity:.9;line-height:1.55}
-@media(max-width:960px){.duo{grid-template-columns:1fr}.duo .half{padding:90px 22px 70px}}
-@media(max-width:480px){.stats{grid-template-columns:1fr}}
-/* neon light-streak box: a beam of light runs along the border */
-.neon{position:relative;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);overflow:hidden;isolation:isolate}
-.neon::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 70%,#FF5C85 82%,#fff 86%,#7FA2FF 90%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;pointer-events:none}
-.neon:nth-child(2)::before{animation-delay:-1.6s}.neon:nth-child(3)::before{animation-delay:-3.2s}
-.neon::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 120% at 0% 0%,rgba(255,92,133,.14),transparent 60%)}
+/* about + why HR: one burgundy scene, two calm columns, figures in a slim strip below */
+.duo{color:#F6EEE8;background:#4E1422 url(media/hanji.jpg);background-size:900px;background-blend-mode:multiply;overflow:hidden}
+.duo::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 45% at 90% 10%,rgba(226,51,95,.25),transparent 70%),radial-gradient(45% 40% at 0% 100%,rgba(30,44,74,.55),transparent 70%)}
+.duo .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px 72px;align-items:start}
+.duo .kick{color:#fff;margin-bottom:22px}.duo .kick::before{background:#E2335F;box-shadow:0 0 8px #E2335F}
+.duo .me{display:flex;gap:20px;align-items:flex-end}
+.duo .me img{height:170px;width:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));animation:float 5s ease-in-out infinite}
+.duo .name{font-size:clamp(38px,4vw,56px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.duo .name span{display:block;font-size:.34em;font-weight:800;letter-spacing:.06em;color:#E9C98B;margin-top:10px}
+.duo .role{display:inline-block;margin-top:14px;font-size:14px;font-weight:800;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 13px}
+.duo .say{margin-top:28px;font-size:clamp(17px,1.5vw,20px);line-height:1.75;font-weight:600;color:rgba(246,238,232,.92)}
+.duo .say em{font-style:normal;font-weight:800;color:#fff;background:linear-gradient(transparent 70%,rgba(201,164,92,.55) 0)}
+.duo blockquote{margin:0;font-size:clamp(27px,2.7vw,38px);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.duo cite{display:block;font-size:14px;font-style:normal;opacity:.7;margin-top:12px;font-weight:600}
+.pts{list-style:none;margin:26px 0 0;padding:0;counter-reset:p}
+.pts li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:2px 14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)}
+.pts li::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:30%;background:linear-gradient(90deg,transparent,#FF8FA8,#9DB4FF,transparent);box-shadow:0 0 10px rgba(226,51,95,.8);animation:run 5s ease-in-out infinite}
+.pts li:nth-child(2)::after{animation-delay:-1.7s}.pts li:nth-child(3)::after{animation-delay:-3.4s}
+@keyframes run{0%{left:-30%}100%{left:100%}}
+.pts .ic{grid-row:span 2;width:34px;height:34px;stroke:#E9C98B}
+.pts b{font-size:17px;font-weight:800;color:#fff}
+.pts p{font-size:15px;color:rgba(246,238,232,.78);line-height:1.55}
+.figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);position:relative;overflow:hidden}
+.figs::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 72%,#FF5C85 84%,#fff 87%,#7FA2FF 91%,transparent 97%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite;pointer-events:none}
+.figs div{padding:20px 22px}.figs div+div{border-left:1px solid rgba(255,255,255,.12)}
+.figs b{display:block;font-size:clamp(26px,2.4vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1;color:#fff}
+.figs span{display:block;font-size:14.5px;font-weight:700;margin-top:8px}
+.figs small{display:block;font-size:13px;color:#E9C98B;font-weight:700;margin-top:2px}
+@media(max-width:960px){.duo .wrap{grid-template-columns:1fr;gap:44px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0}.figs div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.duo .me img{height:130px}}
 </style>
-<section class="scene duo intro" id="hello" data-name="소개 · 지원동기">
-  <div class="half l rv">
-    <div class="top"><img src="media/pose-wave.webp" alt="손을 흔들며 인사하는 정수현 아바타" width="238" height="834">
-      <div><div class="name">정수현<span>Sony Jeong</span></div><div class="role">Human Resources 인사부 Trainee 지원</div></div></div>
+<section class="scene duo" id="hello" data-name="소개 · 지원동기"><div class="wrap">
+  <div class="rv">
+    <div class="kick">ABOUT</div>
+    <div class="me"><img src="media/pose-wave.webp" alt="손을 흔들며 인사하는 정수현 아바타" width="238" height="834">
+      <div><div class="name">정수현<span>SONY JEONG</span></div><div class="role">Human Resources 인사부 Trainee 지원</div></div></div>
     <p class="say">낯선 곳에 처음 오신 분께 <em>필요한 정보를 먼저</em> 건네고,<br>사람이 오가는 과정이 <em>매끄럽게 이어지도록</em> 세심히 살펴 왔습니다.</p>
-    <div class="stats">
-      <div class="stat holo"><svg class="ic"><use href="#i-phone"/></svg><b data-count="7303">7,303</b><span>신규 문의 회신</span><small>→ 지원자 안내</small></div>
-      <div class="stat holo"><svg class="ic"><use href="#i-up"/></svg><b>5→7%</b><span>예약 전환율</span><small>→ 첫 연락 개선</small></div>
-      <div class="stat holo"><svg class="ic"><use href="#i-people"/></svg><b>90→150</b><span>행사 참석 인원</span><small>→ 직원 행사</small></div>
-      <div class="stat holo"><svg class="ic"><use href="#i-globe"/></svg><b>11 yrs</b><span>미국에서 보낸 시간</span><small>→ 영문 안내</small></div>
-    </div>
   </div>
-  <div class="half r rv" id="why">
+  <div class="rv" id="why">
     <div class="kick">WHY HR</div>
     <blockquote>“We care for people so they can be their best.”<cite>하얏트가 목적(Purpose)으로 밝힌 문장입니다.</cite></blockquote>
-    <div class="pts">
-      <div class="pt neon"><svg class="ic"><use href="#i-heart"/></svg><b>직원이 먼저 존중받을 때</b><p>고객에게도 같은 수준의 환대가 전해진다고 생각합니다.</p></div>
-      <div class="pt neon"><svg class="ic"><use href="#i-people"/></svg><b>처음 오신 분을 맞이한 2년</b><p>걱정을 먼저 헤아리는 안내가 가장 큰 배려임을 배웠습니다.</p></div>
-      <div class="pt neon"><svg class="ic"><use href="#i-door"/></svg><b>그래서 호텔 인사부</b><p>새 직원의 첫날 부담을 정확한 안내로 덜어 드리고 싶습니다.</p></div>
-    </div>
+    <ul class="pts">
+      <li><svg class="ic"><use href="#i-heart"/></svg><b>직원이 먼저 존중받을 때</b><p>고객에게도 같은 수준의 환대가 전해진다고 생각합니다.</p></li>
+      <li><svg class="ic"><use href="#i-people"/></svg><b>처음 오신 분을 맞이한 2년</b><p>걱정을 먼저 헤아리는 안내가 가장 큰 배려임을 배웠습니다.</p></li>
+      <li><svg class="ic"><use href="#i-door"/></svg><b>그래서 호텔 인사부</b><p>새 직원의 첫날 부담을 정확한 안내로 덜어 드리고 싶습니다.</p></li>
+    </ul>
   </div>
-</section>
+  <div class="figs rv">
+    <div><b data-count="7303">7,303</b><span>신규 문의 회신</span><small>→ 지원자 안내</small></div>
+    <div><b>5% → 7%</b><span>상담 예약 전환율</span><small>→ 첫 연락 개선</small></div>
+    <div><b>90 → 150</b><span>행사 참석 인원</span><small>→ 직원 행사</small></div>
+    <div><b>11 yrs</b><span>미국에서 보낸 시간</span><small>→ 영문 안내</small></div>
+  </div>
+</div></section>
 
 
 
@@ -233,9 +230,10 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .steps small{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--navy)}
 .steps b{display:block;font-size:18px;font-weight:800;line-height:1.4}
 .steps p{font-size:15.5px;color:var(--mute);line-height:1.55;font-weight:500;margin-top:2px}
-.apply{position:relative;overflow:hidden;isolation:isolate;margin-top:18px;display:flex;gap:14px;align-items:center;background:var(--navy);color:#fff;border-radius:16px;padding:15px 18px;font-weight:700;font-size:17px;line-height:1.5}
+.apply{position:relative;overflow:hidden;isolation:isolate;margin-top:14px;display:flex;gap:14px;align-items:center;background:var(--navy);color:#fff;border-radius:16px;padding:15px 18px;font-weight:700;font-size:17px;line-height:1.5}
 .apply::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;z-index:-1;background:linear-gradient(90deg,transparent,rgba(127,162,255,.35),rgba(255,92,133,.35),transparent);transform:skewX(-20deg);animation:beam 4.5s ease-in-out infinite}
 @keyframes beam{0%,40%{left:-30%}100%{left:130%}}
+.apply .to{font-style:normal;font-size:24px;line-height:1;color:#FF8FA8;text-shadow:0 0 10px rgba(226,51,95,.8);flex:none;margin-top:-4px}
 .apply em{flex:none;font:800 13px var(--sans);letter-spacing:.12em;font-style:normal;background:var(--neon);border-radius:99px;padding:5px 12px;box-shadow:0 0 14px rgba(226,51,95,.6)}
 .note.c{text-align:center;margin-top:12px}
 .xv{position:relative;perspective:1400px}
@@ -284,7 +282,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
 .xp.on .mag{transform:rotateY(-14deg) rotateX(4deg);opacity:1}
 .pdf{position:absolute;right:6%;bottom:6px;font-weight:800;color:var(--navy);font-size:15px}
 /* 04 schedule */
-.sched{background:#FFFDF8;border-radius:22px;padding:22px;box-shadow:0 30px 60px -36px rgba(30,44,74,.7),0 0 0 1px var(--line);position:relative;transform:rotateX(14deg);transform-origin:50% 100%;transition:transform 1s}
+.sched{background:#FFFDF8;border-radius:22px;padding:22px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(30,44,74,.7),0 0 0 1px var(--line);position:relative;transform:rotateX(14deg);transform-origin:50% 100%;transition:transform 1s}
 .xp.on .sched{transform:none}
 .sh{font-size:17px;font-weight:900;color:var(--navy);margin-bottom:12px}.sh small{font-size:12.5px;color:var(--mute);margin-left:6px;font-weight:700}
 .grid{display:grid;grid-template-columns:86px repeat(7,minmax(0,1fr));gap:5px}
@@ -402,13 +400,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
     <div class="xt">
       <div class="where"><span>채용 업무 지원</span><span>컬컴 신촌점 조교 · 2년</span></div>
       <h3><i>01</i>첫 연락의 방식을 바꾸자,<br>상담 예약이 늘었습니다</h3>
+      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>면접 대상자께 일시·장소·준비 사항을 먼저 안내하고, 미응답·불참 사유를 기록해 다음 안내에 반영하겠습니다.</span></div>
       <div class="big"><div><b>7,303건</b><span>2년간 신규 문의 회신</span></div><div><b>5% → 7%</b><span>상담 예약 전환율</span></div><div><b>최다·최고</b><span>2026 상반기 조교 중</span></div></div>
       <ul class="steps">
         <li><svg class="ic"><use href="#i-phone"/></svg><div><small>PROBLEM</small><b>광고 전화로 오해해 끊기는 첫 통화</b><p>“안녕하세요, 컬컴입니다.”로 시작하면 몇 초 만에 끊기곤 했습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-spark"/></svg><div><small>ACTION</small><b>성함 → 문의 경로 → 1분 통화 여부</b><p>필요한 내용만 전하고 바로 상담 일정을 제안했습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-doc"/></svg><div><small>RECORD</small><b>미확정 사유를 나누어 기록</b><p>타지점 희망·개인 사정·허수로 나누고, 허수가 많은 광고는 매니저님께 공유했습니다.</p></div></li>
       </ul>
-      <div class="apply"><em>HR</em>면접 대상자께 일시·장소·준비 사항을 먼저 안내하고, 미응답·불참 사유를 기록해 다음 안내에 반영하겠습니다.</div>
     </div>
     <div class="xv"><div class="call">
       <div class="call-h"><span class="dot"></span>신규 문의 회신 · 재구성 예시</div>
@@ -426,13 +424,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
     <div class="xt">
       <div class="where"><span>채용 업무 지원</span><span>강릉원주대 영자신문사 국장</span></div>
       <h3><i>02</i>함께할 기자를 원활히 맞이하도록,<br>모집 과정을 직접 준비했습니다</h3>
+      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>채용 공고·안내문과 홍보물 제작을 지원하고, 지원자가 확인할 일정과 절차를 보기 쉽게 정리하겠습니다.</span></div>
       <div class="big"><div><b>3종</b><span>포스터 · 영상 · 모집 사이트</span></div><div><b>기자 → 국장</b><span>2021.04 입사 · 2022.09 국장</span></div></div>
       <ul class="steps">
         <li><svg class="ic"><use href="#i-cal"/></svg><div><small>PLAN</small><b>수습기자 모집 계획 수립</b><p>보다 역량 있는 새 기자를 영입하기 위해 모집 일정과 절차를 세웠습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-brush"/></svg><div><small>PROMOTE</small><b>홍보 포스터·영상 제작</b><p>모집 소식을 알릴 포스터와 홍보 영상을 직접 만들었습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-globe"/></svg><div><small>GUIDE</small><b>모집 안내 웹사이트 제작</b><p>지원자가 모집 내용을 한곳에서 확인하도록 Wix로 사이트를 만들었습니다.</p></div></li>
       </ul>
-      <div class="apply"><em>HR</em>채용 공고·안내문과 홍보물 제작을 지원하고, 지원자가 확인할 일정과 절차를 보기 쉽게 정리하겠습니다.</div>
     </div>
     <div class="xv"><div class="site">
       <button class="browser" data-lb="herald" data-src="media/herald-site.webp" data-cap="수습기자 모집 안내 웹사이트 (Wix로 직접 제작)"><span class="bar3"><i></i><i></i><i></i><em>The GWNU Herald · 수습기자 모집</em></span><img src="media/herald-site.webp" alt="수습기자 모집 안내 웹사이트" loading="lazy"></button>
@@ -444,13 +442,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
     <div class="xt">
       <div class="where"><span>인사 문서·자료</span><span>강릉원주대 영자신문사 국장</span></div>
       <h3><i>03</i>기준을 문서로 남기면,<br>사람이 바뀌어도 업무는 이어집니다</h3>
+      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>입·퇴사 서류의 제출 항목과 처리 기한을 체크리스트로 관리하고, 진행 상황을 공유 문서에 기록하겠습니다.</span></div>
       <div class="big"><div><b>2권</b><span>상·하반기 매거진 발간</span></div><div><b>인수인계</b><span>명단과 승급 기준을 후임에게</span></div></div>
       <ul class="steps">
         <li><svg class="ic"><use href="#i-doc"/></svg><div><small>LIST</small><b>기자 명단 정리</b><p>전임 국장 공백 속에서 연락처·학번·직급을 한 문서로 정리했습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-check"/></svg><div><small>STANDARD</small><b>승급 기준 문서화</b><p>기자 승급 기준을 문서로 만들어 후임에게 그대로 인수인계했습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-cal"/></svg><div><small>SCHEDULE</small><b>발간 일정을 지키는 단계별 마감</b><p>기획부터 배부까지 마감을 다시 세워 상·하반기 매거진을 발간했습니다.</p></div></li>
       </ul>
-      <div class="apply"><em>HR</em>입·퇴사 서류의 제출 항목과 처리 기한을 체크리스트로 관리하고, 진행 상황을 공유 문서에 기록하겠습니다.</div>
     </div>
     <div class="xv"><div class="desk">
       <div class="paper p1"><b>기자 명단</b><span class="cols"><i>이름</i><i>학번</i><i>직급</i><i>연락처</i></span><span class="ln"></span><span class="ln"></span><span class="ln"></span><span class="ln"></span><span class="ln s"></span></div>
@@ -464,13 +462,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
     <div class="xt">
       <div class="where"><span>인사 문서·자료</span><span>컬컴 신촌점 조교</span></div>
       <h3><i>04</i>기준이 바뀌었을 때,<br>혼선이 생기기 전에 확인 방식을 제안했습니다</h3>
+      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>채용·입사 일정이 바뀌면 안내문과 체크리스트부터 고쳐, 담당자가 바뀌어도 같은 기준으로 안내되게 하겠습니다.</span></div>
       <div class="big"><div><b>같은 방식</b><span>매니저 교체기에도 모든 조교가</span></div><div><b>3개 언어</b><span>시간·정원이 다른 상담 기준</span></div></div>
       <ul class="steps">
         <li><svg class="ic"><use href="#i-cal"/></svg><div><small>CHANGE</small><b>언어별 상담 시간·정원 변경</b><p>영어·일본어·외국인 상담의 가능 시간과 정원이 서로 달라졌습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-spark"/></svg><div><small>PROPOSE</small><b>사전 확인 후 확정 방식 제안</b><p>예약이 겹치는 경우에 대비해, 먼저 확인한 뒤 확정하자고 제안했습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-check"/></svg><div><small>SHARE</small><b>템플릿·체크리스트에 반영</b><p>매니저 교체기에도 모든 조교가 같은 방식으로 안내했습니다.</p></div></li>
       </ul>
-      <div class="apply"><em>HR</em>채용·입사 일정이 바뀌면 안내문과 체크리스트부터 고쳐, 담당자가 바뀌어도 같은 기준으로 안내되게 하겠습니다.</div>
     </div>
     <div class="xv"><div class="sched">
       <div class="sh">상담 예약 기준 <small>실제 운영 표</small></div>
@@ -484,13 +482,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
     <div class="xt">
       <div class="where"><span>인사 문서·자료</span><span>EducanSpire 마케팅 인턴 (원격) · 미국 교육 스타트업</span></div>
       <h3><i>05</i>흩어진 정보를 한 권으로 묶어,<br>처음 보는 사람도 찾기 쉽게 만들었습니다</h3>
+      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>입사 안내문과 서류 목록을 국·영문으로 준비해, 외국인 직원도 첫날 필요한 정보를 바로 찾도록 하겠습니다.</span></div>
       <div class="big"><div><b>2종</b><span>영문 브로슈어 23p · 17p</span></div><div><b>단기간</b><span>처음 접한 Visme 습득</span></div></div>
       <ul class="steps">
         <li><svg class="ic"><use href="#i-doc"/></svg><div><small>COLLECT</small><b>흩어진 장학·인턴십 정보 정리</b><p>여러 곳에 나뉘어 있던 정보를 한 흐름으로 모았습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-spark"/></svg><div><small>LEARN</small><b>처음 접한 편집 툴 Visme 습득</b><p>단기간에 익혀 영문 브로슈어 2종을 완성했습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-check"/></svg><div><small>UNIFY</small><b>구성·폰트·색상 통일</b><p>어느 쪽을 펼쳐도 같은 방식으로 읽히도록 맞췄습니다.</p></div></li>
       </ul>
-      <div class="apply"><em>HR</em>입사 안내문과 서류 목록을 국·영문으로 준비해, 외국인 직원도 첫날 필요한 정보를 바로 찾도록 하겠습니다.</div>
     </div>
     <div class="xv"><div class="fan" id="fan"></div><p class="note c">카드를 누르면 23쪽 전체를 넘겨 볼 수 있습니다</p></div>
   </article>
@@ -499,6 +497,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
     <div class="xt">
       <div class="where"><span>직원 행사·교육</span><span>컬컴 신촌점 네트워킹 행사 4회 공동 기획·운영</span></div>
       <h3><i>06</i>처음 만난 사람끼리 이어지도록, 네트워킹 행사를 기획했습니다</h3>
+      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>신규 입사자 웰컴 행사나 교육 아이스브레이킹에서, 처음 만난 동료끼리 자연스럽게 대화하도록 이 방식을 적용하겠습니다.</span></div>
       <div class="big"><div><b>90 → 150명</b><span>참석 인원 (+66.7%)</span></div><div><b>4회</b><span>모두 흑자 운영</span></div><div><b>1·2위</b><span>지점 SNS 게시물 조회수</span></div></div>
     </div>
     <div class="cmp" role="group" aria-label="진행 방식 비교">
@@ -522,7 +521,6 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
       <li><b>04</b><h4>경품 응모권</h4><p>게임을 통과하면 응모권 지급</p></li>
     </ol>
     <p class="gloop" id="gLoop"><i>↻</i><span><b>선착순 마감 → 재참여형</b>같은 그림 카드를 여러 장 준비해, 새 파트너와 다시 참여하도록 바꿨습니다.</span></p>
-    <div class="apply"><em>HR</em>신규 입사자 웰컴 행사나 교육 아이스브레이킹에서, 처음 만난 동료끼리 자연스럽게 대화하도록 이 방식을 적용하겠습니다.</div>
     <div class="cf-wrap" id="cfw">
       <div class="cf-stick">
         <div class="cf-head"><span>PROMO &amp; LIVE</span><b id="cfT">직접 만든 포스터 · 현장 영상</b><small>스크롤하면 넘어갑니다 · 누르면 크게</small></div>
@@ -537,13 +535,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
     <div class="xt">
       <div class="where"><span>직원 행사·교육</span><span>컬컴 신촌점 조교</span></div>
       <h3><i>07</i>새로 합류한 사람도, 행사 당일 스태프도 헤매지 않도록</h3>
+      <div class="apply"><i class="to" aria-hidden="true">↳</i><em>HR에서는</em><span>직원 행사와 사내 교육의 참석자 명단·일정·장소를 미리 확인하고, 처음 합류한 직원이 볼 안내 자료를 준비하겠습니다.</span></div>
       <div class="big"><div><b>최대 150명</b><span>행사도 혼선 없이 운영</span></div><div><b>인수인계</b><span>회신 기준이 조교 자료로</span></div></div>
       <ul class="steps row">
         <li><svg class="ic"><use href="#i-cal"/></svg><div><small>STAFF</small><b>행사 지원 스태프 표</b><p>교대 시간·담당 구역·구역별 업무를 한 표로 정리해 공유했습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-people"/></svg><div><small>ONBOARD</small><b>새 진행자에게 첫 수업 시연</b><p>처음 합류한 스터디 진행자에게 첫 수업 진행 방식을 직접 보여 드렸습니다.</p></div></li>
         <li><svg class="ic"><use href="#i-doc"/></svg><div><small>HANDOVER</small><b>회신 기준을 인수인계 자료로</b><p>제가 정리한 회신 기준이 조교 인수인계 자료로 쓰였습니다.</p></div></li>
       </ul>
-      <div class="apply"><em>HR</em>직원 행사와 사내 교육의 참석자 명단·일정·장소를 미리 확인하고, 처음 합류한 직원이 볼 안내 자료를 준비하겠습니다.</div>
     </div>
   </article>
   </div></div>
@@ -725,7 +723,7 @@ async function runIntro(){
       const g=c.createRadialGradient(x,y,r*.55,x,y,r);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
     if(t>2650){c.fillStyle='#000';c.fillRect(0,0,mw,mh)}}
   function layer(m,img){tc.globalCompositeOperation='source-over';tc.clearRect(0,0,CW,CH);tc.drawImage(m,0,0,CW,CH);tc.globalCompositeOperation='source-in';tc.drawImage(img,ix,iy,iw,ih);ctx.drawImage(tmp,0,0)}
-  const lines=$$('#intro .ln'),LT=[60,280,560,860,1150,1450];
+  const lines=$$('#intro .ln'),LT=[60,320,650,980,1300];
   const T0=performance.now();let stamped=false;
   requestAnimationFrame(()=>intro.classList.add('fly'));
   const frame=now=>{if(introDone)return;const t=now-T0;
