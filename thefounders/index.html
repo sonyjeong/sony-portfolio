@@ -40,7 +40,7 @@
   </div>
 </div></section>
 
-<section class="gate" data-a="0" data-b="255"><div class="pin"><canvas aria-hidden="true"></canvas><p>합류하기 전부터,<br>사람을 먼저 살핍니다</p></div></section>
+<section class="gate g-flip" data-k="flip" data-a="0" data-b="255"><div class="pin"><canvas aria-hidden="true"></canvas><p>합류하기 전부터,<br>사람을 먼저 살핍니다</p></div></section>
 
 <section class="s2" id="work">
   <div class="w head"><h2 class="big" data-z>온보딩, 조직문화, 문서화.<br>세 가지를 직접 해 봤습니다.</h2></div>
@@ -75,7 +75,7 @@
   </div></div>
 </section>
 
-<section class="gate" data-a="0" data-b="255"><div class="pin"><canvas aria-hidden="true"></canvas><p>이제 새로운 동료의<br>첫날을 준비하겠습니다</p></div></section>
+<section class="gate g-wave" data-k="wave" data-a="0" data-b="255"><div class="pin"><canvas aria-hidden="true"></canvas><p>이제 새로운 동료의<br>첫날을 준비하겠습니다</p></div></section>
 
 <section class="s4" id="record"><div class="w">
   <h2 class="big" data-z>이력</h2>
@@ -87,13 +87,14 @@
   </dl>
   <div class="certs"><h2 data-z>학력 · 어학 · 자격 증빙</h2><p>누르면 크게 볼 수 있습니다</p><div class="shelf" id="shelf"></div></div>
   </div>
-  <div class="say" id="say"><h2 class="w">함께한 동료와 회원들이 남겨 준 말</h2><p class="w">인스타그램 스토리 질문에 받은 답변입니다</p>
-    <div class="cross"><div class="rib r1"><ul id="l1"></ul></div><div class="rib r2"><ul id="l2"></ul></div></div></div>
+  <div class="say" id="say"><h2 class="w">함께한 동료와 회원들이 해주신 말씀</h2><p class="w">인스타그램 스토리 질문에 보내 주신 답변입니다</p>
+    <div class="lanes"><ul id="l1"></ul><ul id="l2"></ul><ul id="l3"></ul></div></div>
   <div class="end"><svg id="facade" aria-hidden="true"></svg>
-    <div class="ct"><h2>동료의 성장에 힘이 되고,<br>실력으로 신뢰받겠습니다.</h2><a href="mailto:sonyjsunny@gmail.com">sonyjsunny@gmail.com</a></div></div>
+    <div class="ct"><h2>구성원의 목소리를 경청하며,<br>더 나은 교육을 함께 만드는<br class="m"> 동료가 되겠습니다.</h2><a href="mailto:sonyjsunny@gmail.com">sonyjsunny@gmail.com</a></div></div>
   <footer>© 2026 정수현 (Sony Jeong). 더파운더즈 지원을 위해 만든 개인 포트폴리오이며, 회사와 무관한 비공식 페이지입니다. 첫 화면은 삼성동 일대의 스카이라인을 점으로 재구성한 그림입니다.</footer>
 </section>
 </main>
+<button type="button" id="next" aria-label="다음 장면으로"><span id="nn">다음 장면</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></button>
 
 <dialog id="dlg" aria-label="자료 크게 보기"><div class="dm" id="dm"></div><div class="dt"><h3 id="dh"></h3><p id="dp"></p><div class="pg" id="pg"><button type="button" id="pv">이전 쪽</button><span id="pn"></span><button type="button" id="nx">다음 쪽</button></div><a id="da" target="_blank" rel="noopener">매거진 전체 보기 (PDF)</a></div><button type="button" id="dx" aria-label="닫기">×</button></dialog>
 <script src="main.js"></script>

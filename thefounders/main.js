@@ -59,11 +59,26 @@ function drawCity(now){
 }
 
 /* ---------- doorway transitions: a corridor whose far door is the next section ---------- */
-const gates=$$('.gate').map(g=>({g,c:g.querySelector('canvas'),t:g.querySelector('p'),a:+g.dataset.a,b:+g.dataset.b,on:watch(g)}));
+const gates=$$('.gate').map(g=>({g,c:g.querySelector('canvas'),t:g.querySelector('p'),k:g.dataset.k,a:+g.dataset.a,b:+g.dataset.b,on:watch(g)}));
 gates.forEach(o=>o.t.style.color=o.a?'#fff':'#000');
-function drawGate(o){const c=o.c,d=Math.min(devicePixelRatio||1,1.5),w=Math.round(W*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+/* kinetic facade: a wall of panels turning over from black to white, starting at the centre */
+function drawFlip(o,x,w,h,p,now){const n=Math.max(7,Math.round(W/92)),s=w/n,m=Math.ceil(h/s)+1,oy=(h-m*s)/2,R=Math.hypot(n/2,m/2);
+ x.fillStyle='#000';x.fillRect(0,0,w,h);
+ for(let j=0;j<m;j++)for(let i=0;i<n;i++){const dx=i+.5-n/2,dy=j+.5-m/2,r=Math.hypot(dx,dy)/R,hs=Math.sin(i*12.9+j*78.2)*43758.5,rn=hs-Math.floor(hs);
+  const q=eio(cl((p*1.62-r*.82-rn*.14)/.36)),idle=(1-q)*.5*Math.max(0,Math.sin(now/900-r*7))**6,a=q*Math.PI+idle,cs=Math.cos(a),sn=Math.sin(a),f=cs<0,hw=s/2*Math.abs(cs),k=.17*sn,X=(i+.5)*s,Y=oy+(j+.5)*s,H2=s/2;
+  const v=Math.round(f?255-120*sn:10+165*sn);x.fillStyle=`rgb(${v},${v},${v})`;const g=q>.999?-.6:q<.001&&idle<.01?.6:0;
+  x.beginPath();x.moveTo(X-hw+g,Y-H2*(1+k)+g);x.lineTo(X+hw-g,Y-H2*(1-k)+g);x.lineTo(X+hw-g,Y+H2*(1-k)-g);x.lineTo(X-hw+g,Y+H2*(1+k)-g);x.fill()}
+ return cl((p-.42)/.16)}
+/* halftone field: dots breathing in waves until they join into solid white */
+function drawWave(o,x,w,h,p,now){const g=Math.max(w/(W<700?26:64),8),n=Math.ceil(w/g)+2,m=Math.ceil(h/(g*.866))+2,t=now/1000,cx=w/2,cy=h/2,R=Math.hypot(cx,cy);
+ x.fillStyle='#000';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.beginPath();const lens=Math.sin(cl(p/.8)*Math.PI);
+ for(let j=0;j<m;j++)for(let i=0;i<n;i++){let X=(i-.5+(j%2)*.5)*g,Y=(j-.5)*g*.866;const dx=X-cx,dy=Y-cy,r=Math.hypot(dx,dy)/R;
+  const wv=.5+.5*Math.sin(r*13-t*2.3-p*9),w2=.5+.5*Math.sin((X/w*5+Y/h*3)+t*1.1),rise=cl((p*1.75-(1-r)*.75)/.8),amp=(.05+.3*wv*wv+.12*w2)*cl(p*7),sz=g*(amp*(1-rise)+.66*eio(rise));
+  const b=lens*.16*(1-r)*Math.sin(r*9-t*1.6);X+=dx*b;Y+=dy*b;if(sz<.3)continue;x.moveTo(X+sz,Y);x.arc(X,Y,sz,0,6.2832)}
+ x.fill();if(p>.985){x.fillRect(0,0,w,h)}return cl((p-.74)/.12)}
+function drawGate(o,now){const c=o.c,d=Math.min(devicePixelRatio||1,1.5),w=Math.round(W*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
  const x=c.getContext('2d'),p=RM?.45:prog(o.g),n=11,st=.95,end=1+n*st,cam=eio(p)*(end-.96),roll=RM?0:Math.sin(p*Math.PI)*.16*(o.a?-1:1),{a,b}=o;
- x.setTransform(1,0,0,1,0,0);x.fillStyle=`rgb(${a},${a},${a})`;x.fillRect(0,0,w,h);x.translate(w/2,h/2);x.rotate(roll);
+ x.setTransform(1,0,0,1,0,0);if(o.k&&!RM){const v=(o.k==='flip'?drawFlip:drawWave)(o,x,w,h,p,now);o.t.style.color='#000';o.t.style.opacity=v*(1-cl((p-.95)/.05));o.t.style.transform=`translateY(${(1-v)*26}px)`;return}x.fillStyle=`rgb(${a},${a},${a})`;x.fillRect(0,0,w,h);x.translate(w/2,h/2);x.rotate(roll);
  const R=z=>{const s=1/Math.max(.06,z-cam);return[w*.5*s,h*.5*s]};
  for(let k=n-1;k>=-1;k--){const z0=1+k*st,z1=z0+st;if(z1-cam<.07)continue;const[a0,b0]=R(k<0?-9:z0),[a1,b1]=R(z1),f=Math.max(0,(k+1)/n)**1.15,stp=k%2?.8:1;
   const q=(pts,m)=>{const v=Math.round(mix(a,b,cl(f*m*stp)));x.fillStyle=x.strokeStyle=`rgb(${v},${v},${v})`;x.beginPath();pts.forEach((t,i)=>i?x.lineTo(...t):x.moveTo(...t));x.closePath();x.fill();x.stroke()};
@@ -161,21 +176,30 @@ const IC={note:['M10 5h20v30H10z','M15 13h10M15 19h10M15 25h6'],board:['M5 7h30v
  cap:['M3 15l17-8 17 8-17 8z','M10 19v10c6 5 14 5 20 0V19','M37 15v11'],bag:['M4 13h32v21H4z','M14 13V7h12v6','M4 22h32'],cup:['M12 6h16v10a8 8 0 0 1-16 0z','M12 9H5c0 7 3 9 7 9M28 9h7c0 7-3 9-7 9','M20 24v7M13 35h14v-4H13z'],globe:['M20 5a15 15 0 1 1-.01 0z','M5 20h30','M20 5c9 9 9 21 0 30-9-9-9-21 0-30']};
 $$('[data-ic]').forEach(e=>{e.innerHTML=`<svg class="ic" viewBox="0 0 40 40" aria-hidden="true">${IC[e.dataset.ic].map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</svg><span>${e.innerHTML}</span>`});
 
-/* two ribbons crossing, running in opposite directions without end */
+/* three rows of comment bubbles, sliding without end */
 const SAY=['햇살같이 환한 미소로 반겨주는, 늘 빛나는 사람','일을 찾아서 하는 적극적인 사람','정말 섬세하고 다정하면서 일잘러','You were always brightening the mood and fun to chat with','몸을 두, 세 개로 쪼갤 각오로 주어진 일을 다하려는 인상적인 조교','믿을 수 있는 조교님!','언제나 맑은 웃음과! 사람들을 편하게 해주려고 노력하는 모습이 좋았어요','늘 밝은 웃음으로 컬컴을 환하게 밝혀주는 햇살 같은 사람',
  '항상 밝고, 컬컴의 활기찬 분위기를 유지하는 데 핵심적인 역할을 했습니다','경청 및 공감을 잘 해줌! 또, 일 머리가 좋아서 누구보다 빠르게','Always super friendly, kind, welcoming. Someone I knew would be helpful!!','부담없이 곁을 내어주는 방법을 아는 사람','모르는 걸 물어봐도 친절하게 대답해주시는 좋은 분','주말 아침마다 기분좋게 인사해주는, 괜히 말 한 번이라도 더 걸고 싶었던 조교','늘 해피바이러스 뿜뿜한 러블리 조교','밝고 긍정적이고 에너지가 넘치는'];
-[['#l1',SAY.slice(0,8)],['#l2',SAY.slice(8)]].forEach(([q,l])=>{const li=h=>l.map(t=>`<li${h?' aria-hidden="true"':''}><svg class="q" viewBox="0 0 24 20" aria-hidden="true"><path d="M0 20V11C0 4 4 0 10 0v4C7 4 5 6 5 9h5v11zM14 20V11c0-7 4-11 10-11v4c-3 0-5 2-5 5h5v11z"/></svg>${t}</li>`).join('');$(q).innerHTML=li(0)+li(1)});
+[['#l1',0],['#l2',5],['#l3',11]].forEach(([q,k],n)=>{const l=SAY.slice(k,[5,11,16][n]),li=h=>l.map(t=>`<li${h?' aria-hidden="true"':''}>${t}</li>`).join('');$(q).innerHTML=li(0)+li(1)+li(1)+li(1)});
 
 /* closing facade */
 function facade(){const f=$('#facade'),w=f.clientWidth,h=f.clientHeight,n=Math.max(6,Math.round(w/110)),s=w/n,r=s*.62;f.setAttribute('viewBox',`0 0 ${w} ${h}`);let o='';for(let y=0;y*r<h;y++)for(let x=0;x<n;x++)o+=`<rect x="${(x*s+7).toFixed(1)}" y="${(y*r+7).toFixed(1)}" width="${(s-14).toFixed(1)}" height="${(r-14).toFixed(1)}"/>`;f.innerHTML=o}
 
 const nav=$('.nav'),flow=[['.s1','d'],['.s2 .head','l'],['.deck','l'],['.s4','l']].map(([s,c])=>[$(s),c]);let nt='';
 function navTone(){let c='';for(const[e,k]of flow){const r=e.getBoundingClientRect();if(r.top<30&&r.bottom>30)c=k}if(c!==nt){nt=c;nav.classList.toggle('d',c==='d');nav.classList.toggle('l',c==='l')}}
+/* next scene button: stops on every scene, scrolling slowly enough to see the transitions */
+const top=(e,f=0)=>{let y=f*(e.offsetHeight-H);for(let n=e;n;n=n.offsetParent)y+=n.offsetTop;return Math.round(y)};
+const stops=()=>[['소개',top($('#why'))],['주요 성과',top($('.kpis'))-Math.max(70,(H-$('.kpis').offsetHeight)/2)],...(flat?cards.map((c,i)=>[`경험 ${i+1}`,top(c)-70]):[0.02,.42,.9].map((f,i)=>[`경험 ${i+1}`,top($('.deck'),f)])),['행사 자료',top(room,.02)],['행사 현장',top(room,3/7)],['발간 자료',top(room,.93)],['이력',top($('#record'))+H*.04],['증빙 자료',top($('.certs'))],['해주신 말씀',top($('#say'))],['마무리',document.documentElement.scrollHeight-H]];
+const nb=$('#next');let run=0,nl='';
+function nextStop(){return stops().find(s=>s[1]>scrollY+12)}
+setInterval(()=>{if(run)return;const s=nextStop(),l=s?s[0]:'처음으로';if(l!==nl){nl=l;$('#nn').textContent=l;nb.classList.toggle('up',!s);nb.setAttribute('aria-label',s?`다음 장면: ${l}`:l)}},180);
+function glide(y){cancelAnimationFrame(run);const a=scrollY,d=y-a,ms=RM?1:cl(Math.abs(d)*.62,850,3000),t0=performance.now();document.documentElement.style.scrollBehavior='auto';(function f(t){const k=cl((t-t0)/ms);scrollTo(0,a+d*(k<.5?2*k*k:1-(-2*k+2)**2/2));if(k<1)run=requestAnimationFrame(f);else stop()})(t0)}
+function stop(){cancelAnimationFrame(run);run=0;document.documentElement.style.scrollBehavior=''}
+nb.onclick=()=>{const s=nextStop();if(s)glide(s[1]);else glide(0)};['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,ev=>{if(run&&ev.target!==nb)stop()},{passive:true}));
 let lw=0,lh=0;
 function size(){W=innerWidth;H=innerHeight;if(W===lw&&Math.abs(H-lh)<120&&W<700)return;lw=W;lh=H;mode();sizeCity();measure();facade()}
 size();addEventListener('resize',size);addEventListener('load',measure);
 function loop(now){
- if(heroOn())drawCity(now);gates.forEach(o=>{if(o.on())drawGate(o)});zs.forEach(flyIn);
+ if(heroOn())drawCity(now);gates.forEach(o=>{if(o.on())drawGate(o,now)});zs.forEach(flyIn);
  navTone();if(deckOn()||qs===0)drawDeck();if(simOn())drawSim(now);if(roomOn())drawRoom();if(globeOn()&&!RM||!mer.innerHTML)globe(now);
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
