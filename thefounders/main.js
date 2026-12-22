@@ -156,10 +156,20 @@ const turn=n=>{if(!it?.pages)return;page=(page-1+n+it.pages)%it.pages+1;show()};
 $('#pv').onclick=()=>turn(-1);$('#nx').onclick=()=>turn(1);$('#dx').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>$('#dm').innerHTML='';
 dlg.onkeydown=e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)};
 
+/* animated line icons */
+const IC={note:['M10 5h20v30H10z','M15 13h10M15 19h10M15 25h6'],board:['M5 7h30v19H5z','M20 26v5M13 35l7-6 7 6','M11 20l6-6 5 4 7-7'],chat:['M5 7h22v14H14l-6 5v-5H5z','M18 26h8l6 5v-5h3V13h-4'],ticket:['M4 12h32v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z','M25 13v14'],loop:['M33 18A13.5 13.5 0 0 0 9 12M9 5v7h7','M7 22a13.5 13.5 0 0 0 24 6M31 35v-7h-7'],clock:['M20 5a15 15 0 1 1-.01 0z','M20 11v9l6 4'],doc:['M9 4h15l7 7v25H9z','M24 4v7h7','M14 21l4 4 8-8'],book:['M20 10C15 6 9 6 4 7v24c5-1 11-1 16 3 5-4 11-4 16-3V7c-5-1-11-1-16 3z','M20 10v24'],pen:['M6 34l3-10L27 6l7 7-18 18z','M23 10l7 7'],
+ cap:['M3 15l17-8 17 8-17 8z','M10 19v10c6 5 14 5 20 0V19','M37 15v11'],bag:['M4 13h32v21H4z','M14 13V7h12v6','M4 22h32'],cup:['M12 6h16v10a8 8 0 0 1-16 0z','M12 9H5c0 7 3 9 7 9M28 9h7c0 7-3 9-7 9','M20 24v7M13 35h14v-4H13z'],globe:['M20 5a15 15 0 1 1-.01 0z','M5 20h30','M20 5c9 9 9 21 0 30-9-9-9-21 0-30']};
+$$('[data-ic]').forEach(e=>{e.innerHTML=`<svg class="ic" viewBox="0 0 40 40" aria-hidden="true">${IC[e.dataset.ic].map(d=>`<path pathLength="1" d="${d}"/>`).join('')}</svg><span>${e.innerHTML}</span>`});
+
+/* two ribbons crossing, running in opposite directions without end */
+const SAY=['햇살같이 환한 미소로 반겨주는, 늘 빛나는 사람','일을 찾아서 하는 적극적인 사람','정말 섬세하고 다정하면서 일잘러','You were always brightening the mood and fun to chat with','몸을 두, 세 개로 쪼갤 각오로 주어진 일을 다하려는 인상적인 조교','믿을 수 있는 조교님!','언제나 맑은 웃음과! 사람들을 편하게 해주려고 노력하는 모습이 좋았어요','늘 밝은 웃음으로 컬컴을 환하게 밝혀주는 햇살 같은 사람',
+ '항상 밝고, 컬컴의 활기찬 분위기를 유지하는 데 핵심적인 역할을 했습니다','경청 및 공감을 잘 해줌! 또, 일 머리가 좋아서 누구보다 빠르게','Always super friendly, kind, welcoming. Someone I knew would be helpful!!','부담없이 곁을 내어주는 방법을 아는 사람','모르는 걸 물어봐도 친절하게 대답해주시는 좋은 분','주말 아침마다 기분좋게 인사해주는, 괜히 말 한 번이라도 더 걸고 싶었던 조교','늘 해피바이러스 뿜뿜한 러블리 조교','밝고 긍정적이고 에너지가 넘치는'];
+[['#l1',SAY.slice(0,8)],['#l2',SAY.slice(8)]].forEach(([q,l])=>{const li=h=>l.map(t=>`<li${h?' aria-hidden="true"':''}><svg class="q" viewBox="0 0 24 20" aria-hidden="true"><path d="M0 20V11C0 4 4 0 10 0v4C7 4 5 6 5 9h5v11zM14 20V11c0-7 4-11 10-11v4c-3 0-5 2-5 5h5v11z"/></svg>${t}</li>`).join('');$(q).innerHTML=li(0)+li(1)});
+
 /* closing facade */
 function facade(){const f=$('#facade'),w=f.clientWidth,h=f.clientHeight,n=Math.max(6,Math.round(w/110)),s=w/n,r=s*.62;f.setAttribute('viewBox',`0 0 ${w} ${h}`);let o='';for(let y=0;y*r<h;y++)for(let x=0;x<n;x++)o+=`<rect x="${(x*s+7).toFixed(1)}" y="${(y*r+7).toFixed(1)}" width="${(s-14).toFixed(1)}" height="${(r-14).toFixed(1)}"/>`;f.innerHTML=o}
 
-const nav=$('.nav'),flow=[['.s1','d'],['.s2 .head','l'],['.deck','l'],['.certs','d'],['.s4','l']].map(([s,c])=>[$(s),c]);let nt='';
+const nav=$('.nav'),flow=[['.s1','d'],['.s2 .head','l'],['.deck','l'],['.s4','l']].map(([s,c])=>[$(s),c]);let nt='';
 function navTone(){let c='';for(const[e,k]of flow){const r=e.getBoundingClientRect();if(r.top<30&&r.bottom>30)c=k}if(c!==nt){nt=c;nav.classList.toggle('d',c==='d');nav.classList.toggle('l',c==='l')}}
 let lw=0,lh=0;
 function size(){W=innerWidth;H=innerHeight;if(W===lw&&Math.abs(H-lh)<120&&W<700)return;lw=W;lh=H;mode();sizeCity();measure();facade()}
