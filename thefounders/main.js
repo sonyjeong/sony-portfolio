@@ -132,8 +132,16 @@ simReset();$$('.tg button').forEach(b=>b.onclick=()=>{sm=+b.dataset.m;$$('.tg bu
 
 /* ---------- figure cards ---------- */
 {const v=$('#v3');let h='';for(let i=0;i<150;i++){const x=10+(i%15)*12.8,y=12+Math.floor(i/15)*13.6;h+=`<circle cx="${x}" cy="${y}" r="4" fill="${i<90?'#666':'#fff'}"/>`}v.innerHTML=h;
- let g='<g fill="none" stroke="#fff" stroke-width="1.1"><circle cx="100" cy="75" r="66"/>';for(const y of[-40,-20,0,20,40]){const r=Math.sqrt(66*66-y*y);g+=`<ellipse cx="100" cy="${75+y}" rx="${r}" ry="${r*.12}" opacity=".45"/>`}g+='<g id="mer"></g></g>';$('#v4').innerHTML=g;
- const c=$('#v1'),d=2,w=c.width=300*d,hh=c.height=225*d,x=c.getContext('2d');x.fillStyle='#fff';const cols=101;for(let i=0;i<7303;i++){const X=i%cols,Y=Math.floor(i/cols);x.globalAlpha=.35+.65*((Math.sin(X*.13)+Math.cos(Y*.17+X*.05)+2)/4);x.fillRect(X*w/cols,Y*hh/73,3.4,3.4)}}
+ let g='<g fill="none" stroke="#fff" stroke-width="1.1"><circle cx="100" cy="75" r="66"/>';for(const y of[-40,-20,0,20,40]){const r=Math.sqrt(66*66-y*y);g+=`<ellipse cx="100" cy="${75+y}" rx="${r}" ry="${r*.12}" opacity=".45"/>`}g+='<g id="mer"></g></g>';$('#v4').innerHTML=g;}
+/* 7,303 dots, one per enquiry: 2,241 grey (year 1) then 5,062 white (year 2); hovering sends a wave of light across */
+const v1=$('#v1'),v1On=watch(v1),dots=[];let wv=-1,wp=0,hov=false;
+{v1.width=640;v1.height=470;const rows=73,gx=640/104,gy=470/rows;for(let i=0;i<7303;i++){const b=i>=2241,k=b?i-2241:i,c=Math.floor(k/rows)+(b?33.5:0);dots.push(c*gx+gx/2,(k%rows)*gy+gy/2,b?1:0)}}
+function drawDots(){const x=v1.getContext('2d');x.clearRect(0,0,640,470);const e=wv<0?9:wv*1.5-.25;
+ for(let i=0;i<dots.length;i+=3){const X=dots[i],Y=dots[i+1],b=dots[i+2],u=X/640+Math.sin(Y/70)*.025,d=u-e,cr=wv<0?0:Math.exp(-d*d*95),lit=wp===0&&wv>=0&&b?cl(.2+(e-u)*7,.2,1):1,v=b?Math.round(255*Math.max(lit,cr)):Math.round(85+165*cr),s=(b?4.7:3.9)+cr*1.4;x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(X-s/2,Y-s/2,s,s)}}
+drawDots();
+function stepDots(dt){if(wv<0)return;wv+=dt/(wp?2600:1900);if(wv>=1){if(hov){wv=0;wp=1}else wv=-1}drawDots()}
+const wave=()=>{if(!RM&&wv<0){wv=0;wp=0}},k1=v1.closest('.kpi');k1.addEventListener('pointerenter',()=>{hov=true;wave()});k1.addEventListener('pointerleave',()=>hov=false);k1.addEventListener('click',wave);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(wave,700)}},{threshold:.8}).observe(v1);let lt=0;
 const v4=$('#v4'),globeOn=watch(v4),mer=$('#mer');
 function globe(t){let h='';for(let i=0;i<6;i++){const a=(i/6*Math.PI+t/3500)%Math.PI,r=Math.abs(Math.cos(a))*66;h+=`<ellipse cx="100" cy="75" rx="${r.toFixed(1)}" ry="66" opacity=".7"/>`}mer.innerHTML=h}
 const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||RM)return;ioN.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=performance.now();(function f(t){const p=cl((t-s)/1500);el.textContent=Math.round(n*eo(p)).toLocaleString('ko-KR');if(p<1)requestAnimationFrame(f)})(s)}),{threshold:.7});$$('[data-n]').forEach(e=>ioN.observe(e));
@@ -198,7 +206,7 @@ nb.onclick=()=>{const s=nextStop();if(s)glide(s[1]);else glide(0)};['wheel','tou
 let lw=0,lh=0;
 function size(){W=innerWidth;H=innerHeight;if(W===lw&&Math.abs(H-lh)<120&&W<700)return;lw=W;lh=H;mode();sizeCity();measure();facade()}
 size();addEventListener('resize',size);addEventListener('load',measure);
-function loop(now){
+function loop(now){const dt=Math.min(60,now-lt);lt=now;if(v1On())stepDots(dt);
  if(heroOn())drawCity(now);gates.forEach(o=>{if(o.on())drawGate(o,now)});zs.forEach(flyIn);
  navTone();if(deckOn()||qs===0)drawDeck();if(simOn())drawSim(now);if(roomOn())drawRoom();if(globeOn()&&!RM||!mer.innerHTML)globe(now);
  requestAnimationFrame(loop)}
