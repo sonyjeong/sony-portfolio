@@ -93,7 +93,7 @@ function dome3(x,y,z,R0,n,kind){const f=new T.Vector3(0,0,1);for(let q=0;q<n;q++
 function island(x,z,r,h=1,fl=0){shade(x,z,r*1.5);add(ins,rounded(r,h),mBut,x,0,z);add(ins,new T.CylinderGeometry(r-.13,r-.13,.02,64),mTop,x,h+.005,z);for(const k of[.36,.66]){const t=add(ins,new T.TorusGeometry(r+.001,.008,6,72),mGro,x,h*k,z);t.rotation.x=Math.PI/2}things(x,h+.015,z,r,Math.round(r*9));if(fl)for(let i=0;i<fl;i++){const px=x+(i-(fl-1)/2)*.46;add(ins,new T.CylinderGeometry(.13,.1,.2,24),mTop,px,h+.11,z);dome3(px,h+.24,z,.17,8,i%2?'cream':'red')}}
 const ring=(x,z,r,c)=>{const e=flat(1,1,std(c),x,.006,z,0,-Math.PI/2);e.geometry=new T.CircleGeometry(r,72)};
 ring(.6,-9.8,5.4,0xd6d6bf);ring(0,-34,4.7,0xd3d3bd);
-island(0,-9.5,1.75);island(5.9,-6.2,1.5);island(6.1,-13.4,1.35,1,3);island(-5.6,-14.8,1.3);
+island(0,-9.5,1.75);island(5.9,-6.2,1.5);island(6.1,-13.4,1.35,1,3);
 /* media wall between the halls, open on both sides */
 box(ins,7.4,CH,.5,mWall,0,CH/2,-22);/* three portrait displays on each side, running the time-of-day scenes */
 const bez=std(0x1d1e21,{roughness:.35});
@@ -116,7 +116,7 @@ for(const z of[-17.6,-18.9])for(const x of[-5,-1.7,1.7,5]){const e=box(ins,2.2,.
 /* mirror column + second hall */
 island(0,-34,1.55,1,0);island(-5.5,-28.6,1.25,1,3);island(5.7,-29.6,1.3);island(-5.8,-39.5,1.35);island(5.6,-40.4,1.25,1,3);long(0,-45.6,7,.95,.95);things(0,.96,-45.6,.4,5);
 for(const s of[-1,1])for(let i=0;i<4;i++){const z=-27+i*-5.6;box(ins,.12,3,2.7,mM,s*8.96,1.95,z);const p=flat(2.5,2.8,bas({map:tex(8,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#c4d9e6');g.addColorStop(.75,'#f1f4ef');g.addColorStop(1,'#e8e5c4');x.fillStyle=g;x.fillRect(0,0,w,h)})}),s*8.88,1.95,z,-s*Math.PI/2);for(const v of[-.42,.42])box(ins,.05,2.8,.05,mM,s*8.86,1.95,z+v)}
-for(const[x,z,h,r]of[[-7.6,-24.6,1.7,.5],[-7,-24.2,1.2,.36],[7.6,-24.8,1.75,.52],[7.1,-24.3,1.15,.34],[-7.7,-33.6,1.6,.46],[7.8,-35,1.7,.5],[7.3,-34.4,1.1,.34],[-7.6,-45.6,1.8,.55],[-6.9,-45.2,1.25,.38],[7.5,-45.6,1.7,.5],[-7.8,-19.6,1.6,.46],[-7.2,-19.2,1.1,.34],[-7.4,-2.4,1.7,.5],[-6.8,-2.1,1.15,.36],[7.6,-2,1.6,.46]]){pot(x,z,r/.5,r<.4?'cream':'red');shade(x,z,.5,.8)}
+for(const[x,z,h,r]of[[-8.4,-24.8,1.7,.46],[-8.5,-23.9,1.2,.34],[7.6,-24.8,1.75,.52],[7.1,-24.3,1.15,.34],[-7.7,-33.6,1.6,.46],[7.8,-35,1.7,.5],[7.3,-34.4,1.1,.34],[-7.6,-45.6,1.8,.55],[-6.9,-45.2,1.25,.38],[7.5,-45.6,1.7,.5],[-8.4,-19.6,1.6,.44],[-8.5,-18.7,1.1,.32],[-7.4,-2.4,1.7,.5],[-6.8,-2.1,1.15,.36],[7.6,-2,1.6,.46]]){pot(x,z,r/.5,r<.4?'cream':'red');shade(x,z,.5,.8)}
 /* merge everything static that shares a material: a few dozen draw calls instead of hundreds */
 for(const s of[out,ins]){s.updateMatrixWorld(true);const by=new Map(),gone=[];s.traverse(e=>{if(!e.isMesh||e.material.transparent||e.parent===dl||e.parent===dr||e===sky)return;const k=e.material.uuid+e.castShadow+e.receiveShadow;if(!by.has(k))by.set(k,[]);by.get(k).push(e)});
  for(const l of by.values()){if(l.length<2)continue;const g=mergeGeometries(l.map(e=>{let q=e.geometry.index?e.geometry.toNonIndexed():e.geometry.clone();q.applyMatrix4(e.matrixWorld);for(const n of Object.keys(q.attributes))if(!['position','normal'].includes(n)&&!(n==='uv'&&e.material.map)&&!(n==='color'&&e.material.vertexColors))q.deleteAttribute(n);return q}));if(!g)continue;const m=new T.Mesh(g,l[0].material);m.castShadow=l[0].castShadow;m.receiveShadow=l[0].receiveShadow;gone.push(...l);s.add(m)}gone.forEach(e=>e.removeFromParent())}

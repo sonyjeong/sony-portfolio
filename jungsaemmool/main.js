@@ -11,8 +11,11 @@ const avC=$('#avc'),ax=avC.getContext('2d'),guide=$('#guide'),FR={};avC.width=60
 const POSES={wave:'pose-wave',talk:'pose-talk',smile:'pose-smile',bow:'pose-bow',happy:'pose-happy'};for(let i=0;i<20;i++)POSES['w'+i]='walkv-'+i;for(let i=0;i<16;i++)POSES['b'+i]='backv-'+i;
 let pose='',flip=1,drawn='';
 const load=async k=>{const im=new Image();im.src=`img/${POSES[k]}.webp`;try{await im.decode();FR[k]=window.createImageBitmap?await createImageBitmap(im):im}catch(e){return}if(k===pose)paint()};
-(async()=>{await Promise.all(['wave','smile','talk'].map(load));for(const k of Object.keys(POSES))if(!FR[k])await load(k)})();
-function paint(){const f=FR[pose];if(!f||drawn===pose)return;drawn=pose;const w=avC.width,h=avC.height;ax.clearRect(0,0,w,h);ax.imageSmoothingQuality='high';ax.drawImage(f,0,0,w,h)}
+(async()=>{await Promise.all(['wave','smile','talk'].map(load));
+ /* every fourth step of both walks first, so a walk is never missing on a slow line */
+ const q=Object.keys(POSES).filter(k=>!FR[k]),n=k=>/^[wb]\d/.test(k)?+k.slice(1)%4?(+k.slice(1)%2?3:2):0:1;q.sort((a,b)=>n(a)-n(b));await Promise.all([0,1,2,3,4].map(async()=>{while(q.length)await load(q.shift())}))})();
+const near4=k=>{const m=/^([wb])(\d+)$/.exec(k);if(!m)return;const N=m[1]==='w'?20:16;for(let d=1;d<=N/2;d++)for(const j of[+m[2]-d,+m[2]+d]){const c=m[1]+(j+N)%N;if(FR[c])return c}};
+function paint(){const k=FR[pose]?pose:near4(pose),f=FR[k];if(!f||drawn===k)return;drawn=k;const w=avC.width,h=avC.height;ax.clearRect(0,0,w,h);ax.imageSmoothingQuality='high';ax.drawImage(f,0,0,w,h)}
 function setPose(k,f){if(f!==undefined)flip=f;if(k===pose)return;pose=k;paint()}
 let smileUntil=0,waveUntil=0,bowUntil=0;setInterval(()=>{if(!reduce)smileUntil=performance.now()+1500},6500);
 
@@ -145,6 +148,8 @@ function blindReset(){blind0=0;blindK=-1;scr.style.setProperty('--k',0);scr.clas
 
 /* ================= WORLD ================= */
 /* which way the camera travels from room i to i+1 (1 right, -1 left): panels and walk follow it */
+/* moves that travel into the depth of the shop: she is seen from behind for this share of the way, then from the side */
+const DEEP={4:1,5:.58,8:1,9:1};
 const WAY=[1,1,-1,-1,-1,1,-1,-1,-1,1,-1,1,-1,1];
 const sideX=s=>mob()?({hero:50,hub:16,L:16,R:16,P:16,C:50,none:50}[s]):({hero:83,hub:19,L:17,R:83,P:38,C:50,none:83}[s]);
 const el=rooms.map((r,i)=>({r,ct:r.querySelector('.ct'),side:r.dataset.side,say:r.dataset.say,pose:r.dataset.pose,name:r.dataset.name}));
@@ -189,7 +194,7 @@ function frame(now){
  const seg=segAt(sY),t=clamp((sY-seg.y0)/(seg.y1-seg.y0),0,1),moved=force||sY!==was||mx!==pm||my!==pn,stay=seg.type==='stay';
  if(stay){const i=seg.i;if(i===3){if(now-scLock>1500){showScene(clamp(Math.floor(t*NSC),0,NSC-1));clockFrom(t)}hands()}else if(i===FLOW)flowTick(now);else if(i===LABB)ladTick(now);else if(i===SIM)drawSim(now);else if(i===BOOK&&now-ft>2800&&!dlg.open){ft=now;flipNext()}else if(i===GAL)drawGal(t);else if(i===HUB)blind(now)}
  let pz='talk',f=1;
- if(moved){force=false;let gx,gs=1,op=1,face=1,side,lift=0,back=-1,vl=0;
+ if(moved){force=false;let gx,gs=1,op=1,face=1,side,lift=0,back=-1,turn=0,vl=0;
   if(stay){const i=seg.i,o=el[i];show(i,-1);cam3(i,i,0);o.ct.style.transform=`translate3d(${(-mx*7).toFixed(1)}px,${(-my*4).toFixed(1)}px,0) rotateY(${(mx*.7).toFixed(2)}deg)`;onStay(i);side=o.side;gx=sideX(side);if(side==='hub'||side==='none')op=0}
   else{if(curStay!==-1){curStay=-1;hush();stopVids()}const a=seg.i,A=el[a],B=el[a+1],e=ease(t),k=seg.kind,xa=sideX(A.side),xb=sideX(B.side),d=WAY[a];show(a,a+1);cam3(a,a+1,t);side=B.side;
    const door=k==='door',o1=clamp(t/(door?.34:.5),0,1),i1=clamp((t-(door?.74:.46))/(door?.26:.54),0,1),q=o1*o1*o1,z=Math.pow(1-i1,3),m=mob()?.55:1;
@@ -200,10 +205,12 @@ function frame(now){
    if(A.side==='none'||A.side==='hub')op=clamp((t-.55)/.3,0,1);if(B.side==='none'||B.side==='hub')op=Math.min(op,1-clamp(t/.35,0,1));
    gx=lerp(xa,xb,e);
    if(door){if(t<.3){gx=lerp(xa,50,ease(t/.3));gs=1-ease(t/.3)*.16;if(mob())gx=50;face=-1}else if(t<.76){const p=clamp((t-.34)/.4,0,1);gx=50;gs=.84-.5*ease(p);lift=-50*ease(p);op=1-clamp((p-.74)/.26,0,1);back=t<.34?0:Math.floor(p*48)%16}else{gx=xb;op=clamp((t-.84)/.14,0,1)}}
-   else{face=d;if(A.side==='none'||A.side==='hub')gx=lerp(xb-14*d,xb,ease(clamp((t-.45)/.55,0,1)));else if(B.side==='none'||B.side==='hub')gx=xa+ease(t)*16*d}
+   else{face=d;if(A.side==='none'||A.side==='hub')gx=lerp(xb-14*d,xb,ease(clamp((t-.45)/.55,0,1)));else if(B.side==='none'||B.side==='hub')gx=xa+ease(t)*16*d;
+    const dp=DEEP[a];if(dp){if(dp<1)gx=lerp(xa,xb,ease(clamp((e-dp)/(1-dp),0,1)));if(a===9){gx=xa;gs=1-.2*e}
+     if(e>.012&&e<(dp<1?dp:.988))back=Math.floor(e*(a===5?46:28))%16;else if(dp===1)turn=1}}
    if(dir<0)face=-face;
    const prog=a+e;if(lastProg!==null)walk+=Math.abs(prog-lastProg)*gz*(k==='door'?1.5:.95);lastProg=prog;const step=Math.max(12,gz*.036);while(walk>step){walk-=step;wf=(wf+1)%20}
-   setPose(back>=0?'b'+back:'w'+wf,back>=0?1:face)}
+   setPose(back>=0?'b'+back:turn?'w0':'w'+wf,back>=0?1:face)}
   if(stay)lastProg=null;
   const BS=x=>mob()?(x==='hero'||x==='C'?1.06:1):({hero:1.12,C:.6}[x]||1),S=gs*(stay?BS(side):seg.kind==='door'?lerp(1.12,1,clamp(t/.3,0,1)):lerp(BS(el[seg.i].side),BS(side),t));
   guide.style.transform=`translate3d(${(gx/100*VW).toFixed(1)}px,${(lift/100*gz).toFixed(1)}px,0) translateX(-50%) scale(${S.toFixed(3)})`;st(av,'transform',`scaleX(${flip})`);st(guide,'opacity',op);st(av,'pointerEvents',op>.5?'auto':'none');st(veil,'opacity',vl);
