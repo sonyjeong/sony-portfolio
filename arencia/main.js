@@ -155,9 +155,9 @@ qn.innerHTML=[['시딩 데모 기획',1,5],['경험',6,10],['이력',11,13],['',
 const qnSet=o=>{qn.classList.toggle('on',o);qnB.setAttribute('aria-expanded',o)};qnB.onclick=()=>qnSet(!qn.classList.contains('on'));qn.onclick=e=>{const b=e.target.closest('button');if(b){jumpTo(+b.dataset.r);qnSet(false)}};
 const stayY=(i,f=.5)=>{const s=segs[i*2];return Math.round(s.y0+(s.y1-s.y0)*(i===0?0:i===GAL||i===3?.04:f))};
 /* 다음 장면: 갤러리와 시간대 장면은 한 칸씩 넘어간다 */
-function stops(){const o=[];el.forEach((e,i)=>{const s=segs[i*2],n=i===GAL?ri.length:i===3?NSC:1;for(let k=0;k<n;k++)o.push([i===GAL?s.y0+(s.y1-s.y0)*(.03+.94*k/(n-1)):i===3?s.y0+(s.y1-s.y0)*(k+.3)/n:stayY(i),i===GAL&&k?IT[keys[k]].t:i===3?scenes[k].t+' 사용 가이드':e.name])});return o}
+function stops(){const o=[];el.forEach((e,i)=>{const s=segs[i*2],n=i===GAL?ri.length:i===3?NSC:1;for(let k=0;k<n;k++)o.push([i===GAL?s.y0+(s.y1-s.y0)*(.03+.94*k/(n-1)):i===3?s.y0+(s.y1-s.y0)*(k+.3)/n:stayY(i),i===GAL&&k?IT[keys[k]].t:i===3?scenes[k].t+' 사용 가이드':e.name,i===GAL&&k?s.y0+(s.y1-s.y0)*(.03+.94*(k-.5)/(n-1)):i===3?s.y0+(s.y1-s.y0)*k/n:s.y0])});return o}
 const nb=$('#next');let run=0,nl='',stopL=[];
-const nextStop=()=>stopL.find(s=>s[0]>tY+14);
+const nextStop=()=>stopL.find(s=>s[2]>tY+2);
 function nextLabel(){const s=nextStop(),l=s?s[1]:'처음으로';if(l===nl)return;nl=l;$('#nn').textContent=l;nb.classList.toggle('up',!s);nb.setAttribute('aria-label',s?'다음 장면: '+l:l)}
 function glideTo(y){cancelAnimationFrame(run);const a=scrollY,d=y-a,ms=reduce?1:clamp(Math.abs(d)*1.05,650,1900),t0=performance.now();(function f(t){const k=clamp((t-t0)/ms,0,1);scrollTo(0,a+d*ease(k));run=k<1?requestAnimationFrame(f):0})(t0)}
 const glide=i=>Math.abs(i-(curStay<0?0:curStay))<=1?glideTo(stayY(i)):jumpTo(i);
