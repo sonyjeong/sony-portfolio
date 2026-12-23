@@ -1,6 +1,7 @@
 /* Flagship-inspired atelier, built entirely in code (three.js). Two scenes share one depth buffer:
    the street side has a low sun with real shadows, the interior is lit by its luminous ceiling. */
 import * as T from 'three';
+import {poinsettia,flowerMats} from './flower.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const cv=document.getElementById('gl');
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -33,6 +34,10 @@ const pet=daisyGeo(),eye=new T.SphereGeometry(.235,20,12);eye.scale(1,1,.55);
 const mWhite=std(0xfbfaf6,{side:T.DoubleSide,roughness:.7}),mPink=std(0xefb9c4,{side:T.DoubleSide,roughness:.7}),mYel=std(0xe9b93a,{roughness:.9});
 function daisy(s,x,y,z,r,o={}){const g=new T.Group(),a=new T.Mesh(pet,o.pink?mPink:mWhite),b=new T.Mesh(eye,mYel);b.position.z=.12;a.castShadow=b.castShadow=true;a.receiveShadow=true;g.add(a,b);g.position.set(x,y,z);g.scale.setScalar(r);g.rotation.set(o.rx||0,o.ry||0,o.rz??rnd()*6);s.add(g);if(o.stem){const st=add(s,new T.CylinderGeometry(.022,.03,y,8),std(0x8a9a62),x,y/2,z-.05,1);st.name='stem'}return g}
 
+/* winter flowers for the facade and counters */
+const PF={red:poinsettia('red'),cream:poinsettia('cream'),pink:poinsettia('pink')},PM=flowerMats();
+function poin(s,x,y,z,r,kind,o={}){const g=new T.Group(),f=PF[kind];for(const[n,m]of[['petals','petal'],['leaves','leaf'],['core','core']]){const e=new T.Mesh(f[n],PM[m]);e.castShadow=e.receiveShadow=true;g.add(e)}g.position.set(x,y,z);g.scale.setScalar(r);g.rotation.set(o.rx||0,o.ry||0,o.rz??rnd()*6);s.add(g);return g}
+
 /* ================= STREET ================= */
 out.add(new T.HemisphereLight(0xeaf2fb,0xd2ccc0,2.35));
 const sun=new T.DirectionalLight(0xfff0d8,2.3);sun.position.set(-13,26,22);sun.target.position.set(0,7,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-13,right:13,top:15,bottom:-13,near:5,far:62});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=5;out.add(sun,sun.target);
@@ -57,7 +62,7 @@ for(const x of[-5.45,-2.1,2.1,5.45])box(out,.1,G,.12,mM,x,G/2,-.3);
 const mGl=new T.MeshBasicMaterial({color:0xcfdde2,transparent:true,opacity:.17,depthWrite:false});add(out,new T.PlaneGeometry(3.35,G),mGl,-3.77,G/2,-.3);add(out,new T.PlaneGeometry(3.35,G),mGl,3.77,G/2,-.3);
 const dl=add(out,new T.PlaneGeometry(2.1,3.6),mGl,-1.05,1.8,-.24),dr=add(out,new T.PlaneGeometry(2.1,3.6),mGl,1.05,1.8,-.24);for(const d of[dl,dr]){for(const s of[-1,1]){const f=new T.Mesh(new T.BoxGeometry(.05,3.6,.05),mM);f.position.x=s*1.02;d.add(f)}const h=new T.Mesh(new T.CylinderGeometry(.022,.022,1.1,10),std(0x55555a));h.position.set(d===dl?.85:-.85,-.5,.07);d.add(h)}
 box(out,4.2,.08,.12,mM,0,3.64,-.3);
-[[5.5,16.1,1.15],[2.9,14.5,.82],[5.75,13.3,.98],[4.5,14.75,.62],[3.7,12.5,.6],[5.4,11.2,.8],[-1.9,7.35,1],[-4.1,8.55,.78],[-5.5,9.2,.55],[-3.5,7.1,.5],[-5.3,6.7,1.02],[-3.6,5.55,.82],[-6,5,.6],[4.9,8.7,.5],[-1,8.2,.42]].forEach(([x,y,r],i)=>daisy(out,x,y,.42+(i%3)*.1,r,{rx:-.1+(i%4)*.06,ry:(i%5-2)*.1}));
+[[5.5,16.1,1.15],[2.9,14.5,.82],[5.75,13.3,.98],[4.5,14.75,.62],[3.7,12.5,.6],[5.4,11.2,.8],[-1.9,7.35,1],[-4.1,8.55,.78],[-5.5,9.2,.55],[-3.5,7.1,.5],[-5.3,6.7,1.02],[-3.6,5.55,.82],[-6,5,.6],[4.9,8.7,.5],[-1,8.2,.42]].forEach(([x,y,r],i)=>poin(out,x,y,.4+(i%3)*.12,r*1.14,i%5===1||i%5===4?'cream':i===7?'pink':'red',{rx:-.1+(i%4)*.06,ry:(i%5-2)*.1}));
 /* street */
 for(const s of[-1,1]){box(out,5.2,4.9,.4,mCon,s*9.05,2.45,-.7);box(out,5.3,.12,.6,std(C.ink),s*9.05,4.95,-.7)}
 add(out,new T.PlaneGeometry(120,60),std(0xffffff,{map:concrete('#cdc9c0',26,13)}),0,-.01,29.7,0,1).rotation.x=-Math.PI/2;
@@ -87,7 +92,7 @@ const rounded=(r,h,k=.16)=>{const p=[new T.Vector2(0,0),new T.Vector2(r-k,0)];fo
 const shade=(x,z,r,o=1)=>{const e=flat(r*2,r*2,bas({map:blob,transparent:true,opacity:o,depthWrite:false}),x,.012,z,0,-Math.PI/2);e.renderOrder=1;return e};
 const mSil=std(0xc9cbce,{metalness:.35,roughness:.35}),mBot=std(0xeef3f4,{roughness:.15,transparent:true,opacity:.72}),mInk=std(0x2b2c31,{roughness:.4}),mPan=std(0xdcb294);
 function things(x,y,z,r,n){for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.4,q=r*(i%2?.62:.8),X0=x+Math.cos(a)*q,Z0=z+Math.sin(a)*q;if(i%3===0){add(ins,new T.CylinderGeometry(.055,.055,.24,20),mBot,X0,y+.12,Z0);add(ins,new T.CylinderGeometry(.057,.057,.055,20),mSil,X0,y+.265,Z0);add(ins,new T.CylinderGeometry(.03,.036,.05,16),mTop,X0,y+.315,Z0)}else if(i%3===1){add(ins,new T.CylinderGeometry(.085,.085,.035,28),mInk,X0,y+.018,Z0);add(ins,new T.CylinderGeometry(.068,.068,.04,28),mPan,X0,y+.02,Z0)}else{add(ins,new T.CylinderGeometry(.075,.075,.09,24),mTop,X0,y+.045,Z0);add(ins,new T.CylinderGeometry(.078,.078,.04,24),mSil,X0,y+.11,Z0)}}}
-function island(x,z,r,h=1,fl=0){shade(x,z,r*1.5);add(ins,rounded(r,h),mBut,x,0,z);add(ins,new T.CylinderGeometry(r-.13,r-.13,.02,64),mTop,x,h+.005,z);for(const k of[.36,.66]){const t=add(ins,new T.TorusGeometry(r+.001,.008,6,72),mGro,x,h*k,z);t.rotation.x=Math.PI/2}things(x,h+.015,z,r,Math.round(r*9));if(fl)for(let i=0;i<fl;i++)daisy(ins,x+(i-(fl-1)/2)*.42,h+.62+(i%2)*.2,z,.24,{ry:.1*(i-1),pink:i%2})}
+function island(x,z,r,h=1,fl=0){shade(x,z,r*1.5);add(ins,rounded(r,h),mBut,x,0,z);add(ins,new T.CylinderGeometry(r-.13,r-.13,.02,64),mTop,x,h+.005,z);for(const k of[.36,.66]){const t=add(ins,new T.TorusGeometry(r+.001,.008,6,72),mGro,x,h*k,z);t.rotation.x=Math.PI/2}things(x,h+.015,z,r,Math.round(r*9));if(fl)for(let i=0;i<fl;i++){const px=x+(i-(fl-1)/2)*.46;add(ins,new T.CylinderGeometry(.13,.1,.2,24),mTop,px,h+.11,z);for(let q=0;q<4;q++)poin(ins,px+Math.cos(q*1.6)*.1*(q?1:0),h+.36+(q?Math.sin(q*1.6)*.07:.05),z+.05+Math.sin(q*2)*.08,q?.15:.21,i%2?'cream':'red',{rx:-.5+q*.1,ry:(x<0?.5:-.5)*(q%2)})}}
 const ring=(x,z,r,c)=>{const e=flat(1,1,std(c),x,.006,z,0,-Math.PI/2);e.geometry=new T.CircleGeometry(r,72)};
 ring(.6,-9.8,5.4,0xd6d6bf);ring(0,-34,4.7,0xd3d3bd);
 island(0,-9.5,1.75);island(5.9,-6.2,1.5);island(6.1,-13.4,1.35,1,3);island(-5.6,-14.8,1.3);
@@ -109,7 +114,7 @@ for(const s of[-1,1])for(let i=0;i<4;i++){const z=-27+i*-5.6;box(ins,.12,3,2.7,m
 for(const[x,z,h,r]of[[-7.6,-24.6,1.7,.5],[-7,-24.2,1.2,.36],[7.6,-24.8,1.75,.52],[7.1,-24.3,1.15,.34],[-7.7,-33.6,1.6,.46],[7.8,-35,1.7,.5],[7.3,-34.4,1.1,.34],[-7.6,-45.6,1.8,.55],[-6.9,-45.2,1.25,.38],[7.5,-45.6,1.7,.5],[-7.8,-19.6,1.6,.46],[-7.2,-19.2,1.1,.34],[-7.4,-2.4,1.7,.5],[-6.8,-2.1,1.15,.36],[7.6,-2,1.6,.46]]){daisy(ins,x,h,z,r,{stem:1,rx:-.12,ry:x<0?.45:-.45,pink:r<.4});shade(x,z,.5,.8)}
 /* merge everything static that shares a material: a few dozen draw calls instead of hundreds */
 for(const s of[out,ins]){s.updateMatrixWorld(true);const by=new Map(),gone=[];s.traverse(e=>{if(!e.isMesh||e.material.transparent||e.parent===dl||e.parent===dr||e===sky)return;const k=e.material.uuid+e.castShadow+e.receiveShadow;if(!by.has(k))by.set(k,[]);by.get(k).push(e)});
- for(const l of by.values()){if(l.length<2)continue;const g=mergeGeometries(l.map(e=>{let q=e.geometry.index?e.geometry.toNonIndexed():e.geometry.clone();q.applyMatrix4(e.matrixWorld);for(const n of Object.keys(q.attributes))if(!['position','normal'].includes(n)&&!(n==='uv'&&e.material.map))q.deleteAttribute(n);return q}));if(!g)continue;const m=new T.Mesh(g,l[0].material);m.castShadow=l[0].castShadow;m.receiveShadow=l[0].receiveShadow;gone.push(...l);s.add(m)}gone.forEach(e=>e.removeFromParent())}
+ for(const l of by.values()){if(l.length<2)continue;const g=mergeGeometries(l.map(e=>{let q=e.geometry.index?e.geometry.toNonIndexed():e.geometry.clone();q.applyMatrix4(e.matrixWorld);for(const n of Object.keys(q.attributes))if(!['position','normal'].includes(n)&&!(n==='uv'&&e.material.map)&&!(n==='color'&&e.material.vertexColors))q.deleteAttribute(n);return q}));if(!g)continue;const m=new T.Mesh(g,l[0].material);m.castShadow=l[0].castShadow;m.receiveShadow=l[0].receiveShadow;gone.push(...l);s.add(m)}gone.forEach(e=>e.removeFromParent())}
 for(const s of[out,ins])s.traverse(e=>{if(e.isMesh||e.isGroup){e.updateMatrix();e.matrixAutoUpdate=false}});dl.matrixAutoUpdate=dr.matrixAutoUpdate=true;
 
 /* ================= CAMERA ================= one stop per scene: x, y, z, yaw°, horizon shift, fov */

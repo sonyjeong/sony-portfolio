@@ -146,3 +146,17 @@ svg.ic2{width:46px;height:46px;padding:9px;border-radius:15px;background:var(--b
  .topbar{padding:10px 3vw}.topbar .name{font-size:14px;margin-left:0}.topbar .loc,#map{display:none}#qnBtn{top:9px;right:3vw;padding:7px 13px;font-size:12.5px}#next{right:3vw;bottom:12px;padding:10px 14px 10px 17px;font-size:13.5px;gap:8px}#next svg{width:16px;height:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.lanes ul{flex-wrap:wrap;width:auto}}
+
+/* title emblem: a cushion compact ringed with poinsettias */
+.emb{position:relative;width:min(51vh,31vw);aspect-ratio:1;margin-left:1.2vw}
+.puff{position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 28%,#fff,#fbf8ec 52%,#ece7cf);box-shadow:0 0 0 .55vh #f7f7f5,0 0 0 1.15vh #b9bcc0,0 0 0 1.35vh #e9eaeb,0 26px 50px rgba(50,52,44,.34),inset 0 -14px 40px rgba(150,140,90,.22)}
+.dew{position:absolute;left:-25%;width:150%;height:150%;top:74%;border-radius:44%;background:linear-gradient(180deg,rgba(226,222,160,.95),rgba(206,200,120,.9));animation:spin 13s linear infinite;opacity:.75}.dew.b{top:71%;border-radius:41%;opacity:.4;animation-duration:19s}
+.wr{position:absolute;inset:-7%;width:114%;height:114%;max-width:none;filter:drop-shadow(0 10px 10px rgba(40,34,26,.28))}
+.emb .ttl{position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding-bottom:3%}
+.emb .ttl span{font-size:min(3.75vh,2.28vw);font-weight:500;line-height:1.12}.emb .ttl em{font-size:min(2.9vh,1.8vw);line-height:1.2}.emb .ttl small{font-size:min(2vh,1.22vw);margin-top:1vh}
+.hero.fin .emb .ttl span{font-size:min(6.6vh,4vw)}
+@media (min-width:821px){.hero{top:49%}}.hero .hcopy{margin-top:1.6vh;padding:1.7vh 1.6vw 1.8vh}
+.insp{position:absolute;left:4vw;bottom:1.9vh;width:36vw;font-size:13.5px;line-height:1.5;font-weight:600;color:#33332f}
+.giant{height:100%;width:auto;max-width:none}.portal{width:23vw}
+.cimg img{width:auto;max-width:none;filter:drop-shadow(0 5px 6px rgba(50,52,44,.22))}
+@media (max-width:820px){.emb{width:min(64vw,31vh);margin:0 auto}.emb .ttl,.hero.first .emb .ttl,.hero.fin .emb .ttl{position:absolute;background:none;padding:0 0 3%}.emb .ttl span{font-size:min(4.8vw,2.3vh)}.emb .ttl em{font-size:3.6vw}.emb .ttl small{font-size:min(2.9vw,1.4vh);margin-top:4px}.hero.fin .emb .ttl span{font-size:8.4vw}.insp{display:none}.hero .hcopy{padding:11px 14px;font-size:13px}}
