@@ -124,8 +124,8 @@ for(const s of[out,ins])s.traverse(e=>{if(e.isMesh||e.isGroup){e.updateMatrix();
 
 /* ================= CAMERA ================= one stop per scene: x, y, z, yaw°, horizon shift, fov */
 const Y=1.28;let S=[],vw=1,vh=1,dirty=true,last='';
-function stops(){const a=vw/vh,far=a>1.15?30.5:Math.max(24,17.5/a),hz=a>1.15?.6:.42;S=[[a>1.15?-2.7:0,1.5,far,0,hz,40],[0,Y,-2.6,0,0,50],[-1.7,Y,-3.9,-12,0,50],[1.5,Y,-4.7,32,0,50],[-1.4,Y,-6.4,14,0,50],[-3.9,Y,-13.2,-6,0,50],
- [4.4,Y,-24.6,12,0,50],[2.6,Y,-26.8,-4,0,50],[-1.6,Y,-28,-10,0,50],[-3.2,Y,-30.6,-16,0,50],[-3.1,Y,-33.6,-10,0,52],[-2.7,Y,-36.4,6,0,50],[-1.6,Y,-38.4,-14,0,50],[.5,Y,-40.2,-68,0,50],[a>1.15?-2.7:0,1.5,far-(a>1.15?1:0),0,hz,40]]}
+function stops(){const a=vw/vh,far=a>1.15?30.5:Math.max(24,17.5/a),hz=a>1.15?.6:.42;S=[[a>1.15?-2.7:0,1.5,far,0,hz,40],[0,Y,-2.6,0,0,50],[-.5,Y,-3.9,-14,0,50],[1.5,Y,-4.7,32,0,50],[-1.4,Y,-6.4,14,0,50],[-3.9,Y,-13.2,-6,0,50],
+ [4.4,Y,-24.6,12,0,50],[2.4,Y,-26.8,4,0,50],[-1.6,Y,-28,-10,0,50],[-3.2,Y,-30.6,-16,0,50],[-3.1,Y,-33.6,-10,0,52],[-2.7,Y,-36.4,6,0,50],[-1.6,Y,-38.4,-14,0,50],[-2.2,Y,-39.4,58,0,50],[a>1.15?-2.7:0,1.5,far-(a>1.15?1:0),0,hz,40]]}
 /* paths that must bend round the media wall */
 const VIA={5:[[-5.6,Y,-18,-4],[-5.4,Y,-24,-20]].map(p=>p)};
 function size(){vw=innerWidth;vh=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,vw<821?1.6:1.5));R.setSize(vw,vh,false);cam.aspect=vw/vh;stops();dirty=true;last=''}
