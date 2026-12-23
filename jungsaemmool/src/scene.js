@@ -21,6 +21,7 @@ const concrete=(base,rx,ry)=>tex(1024,1024,(x,w,h)=>{x.fillStyle=base;x.fillRect
   x.strokeStyle='rgba(70,66,58,.3)';x.lineWidth=2;for(const v of[.5,1]){x.beginPath();x.moveTo(0,h*v-1);x.lineTo(w,h*v-1);x.stroke();x.beginPath();x.moveTo(w*v-1,0);x.lineTo(w*v-1,h);x.stroke()}},rx,ry);
 const terrazzo=(base,rx,ry)=>tex(512,512,(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);noise(x,w,h,5200,'120,116,124','255,255,255')},rx,ry);
 const blob=tex(256,256,(x)=>{const g=x.createRadialGradient(128,128,20,128,128,128);g.addColorStop(0,'rgba(52,48,38,.62)');g.addColorStop(.55,'rgba(58,54,44,.3)');g.addColorStop(1,'rgba(60,56,46,0)');x.fillStyle=g;x.fillRect(0,0,256,256)});
+const halo=tex(256,256,x=>{const g=x.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(255,222,150,1)');g.addColorStop(.3,'rgba(255,208,120,.55)');g.addColorStop(1,'rgba(255,200,105,0)');x.fillStyle=g;x.fillRect(0,0,256,256)});
 const words=(w,h,lines)=>tex(w,h,x=>{x.textAlign='center';x.textBaseline='middle';for(const l of lines){x.font=`${l.w||400} ${l.s}px Jost, "Century Gothic", sans-serif`;try{x.letterSpacing=(l.k||0)+'px'}catch(e){}if(l.o){x.strokeStyle=l.o;x.lineWidth=l.ow||5;x.strokeText(l.t,w/2,l.y)}if(l.c){x.fillStyle=l.c;x.fillText(l.t,w/2,l.y)}}});
 const label=(s,w,h,t,x,y,z,o={})=>add(s,new T.PlaneGeometry(w,h),bas({map:t,transparent:true,depthWrite:false,...o}),x,y,z);
 
@@ -53,6 +54,11 @@ const mGl=new T.MeshBasicMaterial({color:0xcfdde2,transparent:true,opacity:.17,d
 const dl=add(out,new T.PlaneGeometry(2.1,3.6),mGl,-1.05,1.8,-.24),dr=add(out,new T.PlaneGeometry(2.1,3.6),mGl,1.05,1.8,-.24);for(const d of[dl,dr]){for(const s of[-1,1]){const f=new T.Mesh(new T.BoxGeometry(.05,3.6,.05),mM);f.position.x=s*1.02;d.add(f)}const h=new T.Mesh(new T.CylinderGeometry(.022,.022,1.1,10),std(0x55555a));h.position.set(d===dl?.85:-.85,-.5,.07);d.add(h)}
 box(out,4.2,.08,.12,mM,0,3.64,-.3);
 [[5.5,16.1,1.15],[2.9,14.5,.82],[5.75,13.3,.98],[4.5,14.75,.62],[3.7,12.5,.6],[5.4,11.2,.8],[-1.9,7.35,1],[-4.1,8.55,.78],[-5.5,9.2,.55],[-3.5,7.1,.5],[-5.3,6.7,1.02],[-3.6,5.55,.82],[-6,5,.6],[4.9,8.7,.5],[-1,8.2,.42]].forEach(([x,y,r],i)=>poin(out,x,y,.4+(i%3)*.12,r*1.14,i%5===1||i%5===4?'cream':'red',{rx:-.1+(i%4)*.06,ry:(i%5-2)*.1}));
+/* warm bulbs along the rectangular edges of the building */
+{const P=[],run=(a,b,n)=>{for(let i=0;i<=n;i++){const t=i/n;P.push([mix(a[0],b[0],t),mix(a[1],b[1],t)+(a[1]===b[1]?-.05*Math.sin(t*Math.PI*n/4)**2:0),a[2]])}};
+ const e=W/2+.03,z=.12;run([-e,.35,z],[-e,H,z],40);run([e,.35,z],[e,H,z],40);run([-e+.32,H+.06,z],[e-.32,H+.06,z],30);run([-ww/2-.12,TOP+.12,z],[ww/2+.12,TOP+.12,z],26);run([-e-.1,G-.14,.99],[e+.1,G-.14,.99],32);
+ const g=new T.SphereGeometry(.062,10,8),bm=bas({color:0xfff6d8});for(const p of P)add(out,g,bm,...p);
+ const pg=new T.BufferGeometry();pg.setAttribute('position',new T.Float32BufferAttribute(P.flatMap(p=>[p[0],p[1],p[2]+.08]),3));const pt=new T.Points(pg,new T.PointsMaterial({map:halo,size:.86,transparent:true,depthWrite:false,opacity:.9}));pt.renderOrder=3;out.add(pt)}
 /* street */
 for(const s of[-1,1]){box(out,5.2,4.9,.4,mCon,s*9.05,2.45,-.7);box(out,5.3,.12,.6,std(C.ink),s*9.05,4.95,-.7)}
 add(out,new T.PlaneGeometry(120,60),std(0xffffff,{map:concrete('#cdc9c0',26,13)}),0,-.01,29.7,0,1).rotation.x=-Math.PI/2;
@@ -88,8 +94,9 @@ const ring=(x,z,r,c)=>{const e=flat(1,1,std(c),x,.006,z,0,-Math.PI/2);e.geometry
 ring(.6,-9.8,5.4,0xd6d6bf);ring(0,-34,4.7,0xd3d3bd);
 island(0,-9.5,1.75);island(5.9,-6.2,1.5);island(6.1,-13.4,1.35,1,3);island(-5.6,-14.8,1.3);
 /* media wall between the halls, open on both sides */
-box(ins,7.4,CH,.5,mWall,0,CH/2,-22);const scr=tex(1400,520,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#cfe0ea');g.addColorStop(.55,'#e9eef0');g.addColorStop(1,'#f0e6c4');x.fillStyle=g;x.fillRect(0,0,w,h);const P=[[.1,.3,120,1],[.24,.78,86,0],[.36,.22,64,0],[.5,.62,104,1],[.64,.24,82,0],[.76,.74,124,1],[.9,.34,96,0],[.03,.86,60,1],[.98,.9,64,1]];for(const[a,b,r,red]of P){x.save();x.translate(a*w,b*h);x.rotate(a*9);const br=(n,l,wd,o,c)=>{for(let p=0;p<n;p++){x.save();x.rotate(o+p/n*Math.PI*2);const g=x.createLinearGradient(0,0,r*l,0);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(r*l*.45,-r*wd,r*l,0);x.quadraticCurveTo(r*l*.45,r*wd,0,0);x.fill();x.restore()}},k=red?['#8f1622','#d23a41']:['#e6e0c4','#ffffff'];br(5,1.12,.5,.3,['#2f4a2c','#6b8a55']);br(6,1,.46,0,k);br(6,.74,.38,.52,k);br(5,.46,.28,.2,k);x.fillStyle='#e4b730';for(let p=0;p<7;p++){x.beginPath();x.arc(p?Math.cos(p)*r*.09:0,p?Math.sin(p)*r*.09:0,r*.05,0,7);x.fill()}x.restore()}});
-flat(6.6,2.45,bas({map:scr}),0,2.35,-21.74);flat(6.6,2.45,bas({map:scr}),0,2.35,-22.26,Math.PI);
+box(ins,7.4,CH,.5,mWall,0,CH/2,-22);/* three portrait displays on each side, running the time-of-day scenes */
+const bez=std(0x1d1e21,{roughness:.35}),TL=new T.TextureLoader();
+['am','fl','pm'].forEach((n,i)=>{const t=TL.load(`img/scene-${n}.webp`,()=>{dirty=true;dispatchEvent(new Event('s3'))});t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const sm=bas({map:t});for(const f of[1,-1]){const x=(i-1)*2.12*f,z=-22+f*.29;box(ins,1.9,2.5,.07,bez,x,2.5,z);const p=flat(1.8,2.4,sm,x,2.5,z+f*.042,f>0?0:Math.PI);p.userData.keep=1;add(ins,new T.PlaneGeometry(2.7,3.3),bas({map:halo,transparent:true,opacity:.5,depthWrite:false}),x,2.5,z-f*.034).rotation.y=f>0?0:Math.PI}});
 /* a bouquet that looks right from every side: each flower faces outward from the dome */
 const mPot=std(0xf3f1e8,{roughness:.5});function pot(x,z,k,kind){add(ins,new T.CylinderGeometry(.3*k,.22*k,.62*k,36),mPot,x,.31*k,z);dome3(x,.66*k,z,.42*k,15,kind)}
 const long=(x,z,w,d,h,ry=0)=>{const g=new T.Group(),s=new T.Shape(),r=d/2;s.moveTo(-w/2+r,-r);s.lineTo(w/2-r,-r);s.absarc(w/2-r,0,r,-Math.PI/2,Math.PI/2);s.lineTo(-w/2+r,r);s.absarc(-w/2+r,0,r,Math.PI/2,Math.PI*1.5);const e=new T.Mesh(new T.ExtrudeGeometry(s,{depth:h-.16,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:5,curveSegments:28}),mBut);e.rotation.x=-Math.PI/2;e.position.y=.08;g.add(e);g.position.set(x,0,z);g.rotation.y=ry;ins.add(g);const q=shade(x,z,1,.9);q.scale.set(w*.72,d*1.35,1);q.rotation.z=ry};

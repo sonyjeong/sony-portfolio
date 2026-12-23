@@ -12,7 +12,7 @@ const POSES={wave:'pose-wave',talk:'pose-talk',smile:'pose-smile',bow:'pose-bow'
 let pose='',flip=1,drawn='';
 const load=async k=>{const im=new Image();im.src=`img/${POSES[k]}.webp`;try{await im.decode();FR[k]=window.createImageBitmap?await createImageBitmap(im):im}catch(e){return}if(k===pose)paint()};
 (async()=>{await Promise.all(['wave','smile','talk'].map(load));for(const k of Object.keys(POSES))if(!FR[k])await load(k)})();
-function paint(){const f=FR[pose];if(!f||drawn===pose)return;drawn=pose;ax.clearRect(0,0,600,1137);ax.drawImage(f,0,0,600,1137)}
+function paint(){const f=FR[pose];if(!f||drawn===pose)return;drawn=pose;const w=avC.width,h=avC.height;ax.clearRect(0,0,w,h);ax.imageSmoothingQuality='high';ax.drawImage(f,0,0,w,h)}
 function setPose(k,f){if(f!==undefined)flip=f;if(k===pose)return;pose=k;paint()}
 let smileUntil=0,waveUntil=0,bowUntil=0;setInterval(()=>{if(!reduce)smileUntil=performance.now()+1500},6500);
 
@@ -21,7 +21,7 @@ function talk(t){clearInterval(typing);bubble.classList.toggle('hide',!t);if(!t)
  if(reduce){say.textContent=t;rest.textContent='';return}let i=0;typing=setInterval(()=>{i+=2;say.textContent=t.slice(0,i);rest.textContent=t.slice(i);if(i>=t.length)clearInterval(typing)},50)}
 function hush(){clearInterval(typing);bubble.classList.add('hide')}
 /* warm lights around the title disc */
-$$('.emb').forEach((e,n)=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('class','lit');v.setAttribute('viewBox','0 0 100 100');v.setAttribute('aria-hidden','true');v.innerHTML=('<defs><radialGradient id="warm'+n+'"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".35" stop-color="#ffcb62" stop-opacity=".55"/><stop offset="1" stop-color="#ffc255" stop-opacity="0"/></radialGradient></defs>')+Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2,x=(50+Math.cos(a)*42).toFixed(2),y=(50+Math.sin(a)*42).toFixed(2);return`<g style="--i:${i*3%8}"><circle style="fill:url(#warm${n})" cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r=".9"/></g>`}).join('');e.insertBefore(v,e.querySelector('.wr'))});
+$$('.emb').forEach((e,n)=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('class','lit');v.setAttribute('viewBox','0 0 100 100');v.setAttribute('aria-hidden','true');v.innerHTML=('<defs><radialGradient id="warm'+n+'"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".35" stop-color="#ffcb62" stop-opacity=".55"/><stop offset="1" stop-color="#ffc255" stop-opacity="0"/></radialGradient></defs>')+Array.from({length:34},(_,i)=>{const a=i/34*Math.PI*2+.05,r=46+[-2.6,1.9,-.4,2.7][i%4],x=(50+Math.cos(a)*r).toFixed(2),y=(50+Math.sin(a)*r).toFixed(2);return`<g style="--i:${i*3%8}"><circle style="fill:url(#warm${n})" cx="${x}" cy="${y}" r="3.3"/><circle cx="${x}" cy="${y}" r=".62"/></g>`}).join('');e.querySelector('.wr').after(v)});
 /* ================= DATA ================= */
 const scenes=[
  {t:'08:00 AM',m:480,img:'am',i:'sun',T:'메이크업 전 수분 밀착',H:'"prep first, makeup second"',kw:'아침에는 메이크업 전에',G:['3~4번 흔들고, 눈을 감은 채 20cm 거리에서','얼굴 전체에 가볍게 뿌려 피부 결 정돈','촉촉할 때 베이스를 올려 밀착력 높이기']},
@@ -148,7 +148,7 @@ const sideX=s=>mob()?({hero:50,hub:16,L:16,R:16,P:16,C:50,none:50}[s]):({hero:83
 const el=rooms.map((r,i)=>({r,ct:r.querySelector('.ct'),side:r.dataset.side,say:r.dataset.say,pose:r.dataset.pose,name:r.dataset.name}));
 let segs=[],total=0;
 function build(){VW=innerWidth;VH=innerHeight;segs=[];let y=0;for(let i=0;i<N;i++){const len=(parseFloat(rooms[i].dataset.len)||1)*VH*.62*(i===0?.4:1);segs.push({type:'stay',i,y0:y,y1:y+len});y+=len;if(i<N-1){const k=rooms[i].dataset.move,ml=VH*(k==='door'?1.7:i===LABB-1?1.05:.85);segs.push({type:'move',i,kind:k,y0:y,y1:y+ml});y+=ml}}
- total=y;$('#spacer').style.height=(total+VH)+'px';window.__segs=segs;measure();simW=0;mw=0;blind0=0;blindK=-1;gz=VH*(mob()?.25:.6);guide.style.height=gz+'px';guide.style.width=gz*600/1137+'px';force=true}
+ total=y;$('#spacer').style.height=(total+VH)+'px';window.__segs=segs;measure();simW=0;mw=0;blind0=0;blindK=-1;gz=VH*(mob()?.25:.6);guide.style.height=gz+'px';guide.style.width=gz*600/1137+'px';avC.width=Math.min(600,Math.ceil(gz*600/1137*1.15*Math.min(devicePixelRatio||1,3)));avC.height=Math.round(avC.width*1137/600);drawn='';paint();force=true}
 let gz=0,force=true;
 const segAt=y=>{for(const s of segs)if(y<s.y1)return s;return segs[segs.length-1]};
 /* navigation */
