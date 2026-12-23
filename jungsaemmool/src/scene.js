@@ -140,6 +140,7 @@ function draw(a,b,t,mx,my,force){const key=`${a}|${b}|${t.toFixed(4)}|${mx.toFix
  const yw=p[3]*Math.PI/180;cam.position.set(p[0]+Math.cos(yw)*mx*.16,p[1]-my*.05,p[2]-Math.sin(yw)*mx*.16);cam.rotation.set(0,yw-mx*.014,a===b?0:Math.sin(e*Math.PI)*.012*(b%2?1:-1),'YXZ');cam.fov=p[5]+(vw<vh?12:0)*(p[4]>.01?0:1);cam.updateProjectionMatrix();cam.projectionMatrix.elements[9]=p[4];cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
  R.setClearColor(0xe6eef2);R.clear();const seeOut=cam.position.z>-1.2;R.render(ins,cam);if(seeOut){R.render(out,cam);R.shadowMap.autoUpdate=false}dirty=false}
 size();addEventListener('resize',size);sun.shadow.needsUpdate=true;
+const ready=()=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{dirty=true;dispatchEvent(new Event('s3ready'))});T.DefaultLoadingManager.onLoad=ready;
 window.S3={draw,info:()=>R.info.render.calls,redraw:()=>{dirty=true}};document.documentElement.classList.add('gl');dispatchEvent(new Event('s3'));
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();window.S3=null;document.documentElement.classList.remove('gl')});
 }

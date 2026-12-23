@@ -15,7 +15,7 @@ const load=async k=>{const im=new Image();im.src=`img/${POSES[k]}.webp`;try{awai
  /* every fourth step of both walks first, so a walk is never missing on a slow line */
  const q=Object.keys(POSES).filter(k=>!FR[k]),n=k=>/^[wb]\d/.test(k)?+k.slice(1)%4?(+k.slice(1)%2?3:2):0:1;q.sort((a,b)=>n(a)-n(b));await Promise.all([0,1,2,3,4].map(async()=>{while(q.length)await load(q.shift())}))})();
 const near4=k=>{const m=/^([wb])(\d+)$/.exec(k);if(!m)return;const N=m[1]==='w'?20:16;for(let d=1;d<=N/2;d++)for(const j of[+m[2]-d,+m[2]+d]){const c=m[1]+(j+N)%N;if(FR[c])return c}};
-function paint(){const k=FR[pose]?pose:near4(pose),f=FR[k];if(!f||drawn===k)return;drawn=k;const w=avC.width,h=avC.height;ax.clearRect(0,0,w,h);ax.imageSmoothingQuality='high';ax.drawImage(f,0,0,w,h)}
+function paint(){const k=FR[pose]?pose:near4(pose),f=FR[k];if(!f||drawn===k)return;drawn=k;document.documentElement.classList.remove('noav');const w=avC.width,h=avC.height;ax.clearRect(0,0,w,h);ax.imageSmoothingQuality='high';ax.drawImage(f,0,0,w,h)}
 function setPose(k,f){if(f!==undefined)flip=f;if(k===pose)return;pose=k;paint()}
 let smileUntil=0,waveUntil=0,bowUntil=0;setInterval(()=>{if(!reduce)smileUntil=performance.now()+1500},6500);
 
@@ -230,3 +230,8 @@ build();near(0);stopL=stops();nextLabel();flipShow();
 let rT;addEventListener('resize',()=>{if(innerWidth===VW&&Math.abs(innerHeight-VH)<120&&mob())return;clearTimeout(rT);rT=setTimeout(()=>{const p=tY/(total||1);build();stopL=stops();const y=p*total;scrollTo(0,y);tY=sY=y;curStay=-1},150)});
 requestAnimationFrame(frame);
 })();
+
+/* facade still: gone once the 3D shop has its textures, or as soon as the visitor walks in */
+(()=>{const f=document.getElementById('front');if(!f)return;let on=true;const off=now=>{if(!on)return;on=false;if(now)f.style.transition='none';f.classList.add('off');setTimeout(()=>f.remove(),600)};
+ const chk=()=>{if(scrollY>innerHeight*.12)off(!window.S3)};addEventListener('scroll',chk,{passive:true});chk();
+ addEventListener('s3ready',()=>{dispatchEvent(new Event('s3'));requestAnimationFrame(()=>requestAnimationFrame(()=>off()))});addEventListener('s3',()=>setTimeout(()=>off(),4000),{once:true});setTimeout(()=>document.documentElement.classList.remove('noav'),4000)})();

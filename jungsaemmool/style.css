@@ -11,6 +11,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #spacer{width:1px}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;background:#e4e1d5 url(img/hall.jpg) center/cover}
+/* still of the facade, framed exactly like the first 3D frame, until the 3D shop is ready */
+#front{position:fixed;inset:0;height:100vh;height:100lvh;background:#c9dbe6 url(img/front.webp) center/auto 100%;transition:opacity .45s;pointer-events:none}#front.off{opacity:0}
+@media (max-aspect-ratio:22.99/20){#front{background:#c9dbe6 url(img/front-m.webp) center/cover}}
+.noav #guide,.noav #dialog{visibility:hidden}
 #world{position:fixed;inset:0;overflow:hidden;perspective:1300px;perspective-origin:50% 46%}
 #rig{position:absolute;inset:0}
 .room{position:absolute;inset:0;visibility:hidden;display:none;perspective:1300px;perspective-origin:50% 46%}
