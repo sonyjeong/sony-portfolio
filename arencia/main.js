@@ -23,7 +23,7 @@ function hush(){clearInterval(typing);bubble.classList.add('hide')}
 /* ================= DATA ================= */
 const scenes=[
  {t:'08:00',img:'am',i:'sun',T:'얇게 펴 바르는 아침 보습',C:'AM SKINCARE ROUTINE',H:'"A little goes a long way in the morning"',K:'아침에는 조금이면 충분해요',kw:'아침에는 얇게',G:['적은 양을 얇게 펴 바르기','충분히 흡수된 뒤 메이크업','노메이크업 데이에는 가벼운 수분막으로']},
- {t:'14:00',img:'fl',i:'plane',T:'6시간 비행, 기내 수분 케어',C:'SKIN AFTER 6-HR FLIGHT',H:'"POV: hour 5 of a cross-country flight"',K:'비행 5시간째, 지금 내 피부',kw:'기내에는 본품 그대로',G:['50g / 1.76 oz, TSA 3.4 oz 이하','스크류 단지라 소분 없이 파우치로','스패출러나 면봉으로 위생적으로']},
+ {t:'14:00',img:'fl',i:'plane',T:'5시간 비행, 기내 수분 케어',C:'SKIN AFTER 5-HR FLIGHT',H:'"my skin after a 5-hr flight"',K:'5시간 비행 후 내 피부',kw:'기내에는 본품 그대로',G:['50g / 1.76 oz, TSA 3.4 oz 이하','스크류 단지라 소분 없이 파우치로','스패출러나 면봉으로 위생적으로']},
  {t:'23:00',img:'pm',i:'spark',T:'도톰하게 올리는 밤 집중 케어',C:'PM GLASS SKIN MASK',H:'"Slather it on like a sleeping mask"',K:'수면팩처럼 도톰하게',kw:'밤에는 도톰하게 · 메인 포맷',G:['저녁 스킨케어 마지막에 수면팩처럼','떠내는 장면을 첫 3초에 배치','다음 날 아침 피부까지 #GlassSkinOvernight']}];
 const NSC=scenes.length;
 
