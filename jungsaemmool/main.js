@@ -20,6 +20,8 @@ const bubble=$('#dialog'),say=$('#say'),rest=$('#rest');let typing=null,bw=0,bh=
 function talk(t){clearInterval(typing);bubble.classList.toggle('hide',!t);if(!t)return;say.textContent='';rest.textContent=t;bubble.style.width=!mob()&&curStay===2?'20vw':'';bw=bubble.offsetWidth;bh=bubble.offsetHeight;
  if(reduce){say.textContent=t;rest.textContent='';return}let i=0;typing=setInterval(()=>{i+=2;say.textContent=t.slice(0,i);rest.textContent=t.slice(i);if(i>=t.length)clearInterval(typing)},50)}
 function hush(){clearInterval(typing);bubble.classList.add('hide')}
+/* warm lights around the title disc */
+$$('.emb').forEach((e,n)=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('class','lit');v.setAttribute('viewBox','0 0 100 100');v.setAttribute('aria-hidden','true');v.innerHTML=('<defs><radialGradient id="warm'+n+'"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".35" stop-color="#ffcb62" stop-opacity=".55"/><stop offset="1" stop-color="#ffc255" stop-opacity="0"/></radialGradient></defs>')+Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2,x=(50+Math.cos(a)*42).toFixed(2),y=(50+Math.sin(a)*42).toFixed(2);return`<g style="--i:${i*3%8}"><circle style="fill:url(#warm${n})" cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r=".9"/></g>`}).join('');e.insertBefore(v,e.querySelector('.wr'))});
 /* ================= DATA ================= */
 const scenes=[
  {t:'08:00 AM',m:480,img:'am',i:'sun',T:'메이크업 전 수분 밀착',H:'"prep first, makeup second"',kw:'아침에는 메이크업 전에',G:['3~4번 흔들고, 눈을 감은 채 20cm 거리에서','얼굴 전체에 가볍게 뿌려 피부 결 정돈','촉촉할 때 베이스를 올려 밀착력 높이기']},
@@ -84,7 +86,7 @@ const lad=$$('#lad>div:not(.lh)');function ladTick(now){const k=Math.floor(now/1
 const CALL=[[['a','안녕하세요, 컬컴입니다.'],['b','광고 전화인가요? 괜찮습니다.'],['c','광고로 오인해 통화 종료']],[['a','안녕하세요, ○○님 되시죠?'],['b','네, 맞는데요.'],['a','영어회화 스터디 컬컴 신촌점 문의하셔서 연락드렸습니다. 1분만 통화 가능하실까요?'],['c','상담 예약으로 연결']]];
 function callShow(k){$$('.cbv .tg2 button').forEach(b=>b.classList.toggle('on',+b.dataset.c===k));$('#callb').className='bub2 c'+k;$('#callb').innerHTML=CALL[k].map((c,i)=>`<p class="${c[0]}" style="--i:${i}">${c[1]}</p>`).join('')}
 callShow(1);$$('.cbv .tg2 button').forEach(b=>b.onclick=()=>callShow(+b.dataset.c));
-const sim=$('#sim2'),sx=sim.getContext('2d'),SG=['#26272b','#cfca7e','#e3a4b4','#a9a69b','#6f93a5'];let sm=1,ag=[],met=new Set(),nextT=0,round=0,pairs=[],simW=0,simH=0;
+const sim=$('#sim2'),sx=sim.getContext('2d'),SG=['#26272b','#cfca7e','#c2343c','#a9a69b','#6f93a5'];let sm=1,ag=[],met=new Set(),nextT=0,round=0,pairs=[],simW=0,simH=0;
 function simReset(){met=new Set();round=0;nextT=0;pairs=[];$('#met').textContent=0;const an=[[.18,.26],[.52,.2],[.83,.3],[.3,.74],[.7,.76]];ag=Array.from({length:25},(_,i)=>{const g=i%5,t=Math.floor(i/5)*1.63+g;const hx=an[g][0]+Math.cos(t)*.06,hy=an[g][1]+Math.sin(t)*.13;return{g,hx,hy,x:hx,y:hy,tx:hx,ty:hy}})}
 function simRound(){if(++round>7){simReset();round=1}const o=ag.map((_,i)=>i).sort(()=>Math.random()-.5);pairs=[];while(o.length>1){const a=o.pop();let k=o.findIndex(b=>ag[b].g!==ag[a].g&&!met.has(Math.min(a,b)+'_'+Math.max(a,b)));if(k<0)k=0;pairs.push([a,o.splice(k,1)[0],0])}
  const sp=pairs.map((_,i)=>[(i%4+.5)/4,(Math.floor(i/4)+.5)/3]).sort(()=>Math.random()-.5);pairs.forEach(([a,b],i)=>{const[x,y]=sp[i];ag[a].tx=x-.032;ag[b].tx=x+.032;ag[a].ty=ag[b].ty=y});if(o.length){ag[o[0]].tx=.5;ag[o[0]].ty=.5}}

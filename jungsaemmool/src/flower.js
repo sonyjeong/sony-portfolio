@@ -8,7 +8,7 @@ function whorl(n,len,wid,z0,rise,droop,off,ca,cb,seed){const pos=[],col=[],idx=[
    pos.push(Math.cos(a)*r-Math.sin(a)*x,Math.sin(a)*r+Math.cos(a)*x,z);const vein=Math.abs(v)<.12?.0:Math.abs(Math.sin((u*9-Math.abs(v)*2.2)*Math.PI))>.93?.35:1;c.copy(A).lerp(B,Math.min(1,(.25+.75*u)*(.45+.55*vein)*(.8+.2*Math.abs(v))));col.push(c.r,c.g,c.b)}
   for(let i=0;i<U;i++)for(let j=0;j<V;j++){const k=b0+i*(V+1)+j;idx.push(k,k+V+1,k+1,k+1,k+V+1,k+V+2)}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();return g}
-const PAL={red:[0x8f1622,0xd23a41],cream:[0xe3dcab,0xfdf6e4],pink:[0xd98d95,0xf6cdca]};
+const PAL={red:[0x8f1622,0xd23a41],cream:[0xe4dfc2,0xfffdf6]};
 export function poinsettia(kind='red'){const[a,b]=PAL[kind];
  const petals=mergeGeometries([whorl(6,1.0,.235,0,.12,.16,0,a,b,1),whorl(6,.76,.2,.09,.14,.1,.52,a,b,4),whorl(5,.5,.14,.17,.16,.02,.2,a,b,7)]);
  const leaves=whorl(5,1.13,.27,-.08,.05,.16,.3,0x2f4a2c,0x5d7d48,3);
