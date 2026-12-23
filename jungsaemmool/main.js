@@ -21,7 +21,7 @@ function talk(t){clearInterval(typing);bubble.classList.toggle('hide',!t);if(!t)
  if(reduce){say.textContent=t;rest.textContent='';return}let i=0;typing=setInterval(()=>{i+=2;say.textContent=t.slice(0,i);rest.textContent=t.slice(i);if(i>=t.length)clearInterval(typing)},50)}
 function hush(){clearInterval(typing);bubble.classList.add('hide')}
 /* warm lights around the title disc */
-$$('.emb').forEach((e,n)=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('class','lit');v.setAttribute('viewBox','0 0 100 100');v.setAttribute('aria-hidden','true');v.innerHTML=('<defs><radialGradient id="warm'+n+'"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".35" stop-color="#ffcb62" stop-opacity=".55"/><stop offset="1" stop-color="#ffc255" stop-opacity="0"/></radialGradient></defs>')+Array.from({length:34},(_,i)=>{const a=i/34*Math.PI*2+.05,r=46+[-2.6,1.9,-.4,2.7][i%4],x=(50+Math.cos(a)*r).toFixed(2),y=(50+Math.sin(a)*r).toFixed(2);return`<g style="--i:${i*3%8}"><circle style="fill:url(#warm${n})" cx="${x}" cy="${y}" r="3.3"/><circle cx="${x}" cy="${y}" r=".62"/></g>`}).join('');e.querySelector('.wr').after(v)});
+$$('.emb').forEach((e,n)=>{const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('class','lit');v.setAttribute('viewBox','0 0 100 100');v.setAttribute('aria-hidden','true');v.innerHTML=('<defs><radialGradient id="warm'+n+'"><stop offset="0" stop-color="#ffe7a0"/><stop offset=".35" stop-color="#ffcb62" stop-opacity=".55"/><stop offset="1" stop-color="#ffc255" stop-opacity="0"/></radialGradient></defs>')+Array.from({length:36},(_,i)=>{const a=i/36*Math.PI*2+.05,r=44.2,x=(50+Math.cos(a)*r).toFixed(2),y=(50+Math.sin(a)*r).toFixed(2);return`<g style="--i:${i*3%8}"><circle style="fill:url(#warm${n})" cx="${x}" cy="${y}" r="3.3"/><circle cx="${x}" cy="${y}" r=".62"/></g>`}).join('');e.querySelector('.puff').after(v)});
 /* ================= DATA ================= */
 const scenes=[
  {t:'08:00 AM',m:480,img:'am',i:'sun',T:'메이크업 전 수분 밀착',H:'"prep first, makeup second"',kw:'아침에는 메이크업 전에',G:['3~4번 흔들고, 눈을 감은 채 20cm 거리에서','얼굴 전체에 가볍게 뿌려 피부 결 정돈','촉촉할 때 베이스를 올려 밀착력 높이기']},
@@ -144,7 +144,7 @@ function blind(now){if(!blind0){blind0=now;const c=cordSvg.getBoundingClientRect
 function blindReset(){blind0=0;blindK=-1;scr.style.setProperty('--k',0);scr.classList.remove('open')}
 
 /* ================= WORLD ================= */
-const sideX=s=>mob()?({hero:50,hub:16,L:16,R:16,P:16,C:50,none:50}[s]):({hero:83,hub:19,L:17,R:83,P:38,C:50,none:50}[s]);
+const sideX=s=>mob()?({hero:50,hub:16,L:16,R:16,P:16,C:50,none:50}[s]):({hero:83,hub:19,L:17,R:83,P:38,C:83,none:83}[s]);
 const el=rooms.map((r,i)=>({r,ct:r.querySelector('.ct'),side:r.dataset.side,say:r.dataset.say,pose:r.dataset.pose,name:r.dataset.name}));
 let segs=[],total=0;
 function build(){VW=innerWidth;VH=innerHeight;segs=[];let y=0;for(let i=0;i<N;i++){const len=(parseFloat(rooms[i].dataset.len)||1)*VH*.62*(i===0?.4:1);segs.push({type:'stay',i,y0:y,y1:y+len});y+=len;if(i<N-1){const k=rooms[i].dataset.move,ml=VH*(k==='door'?1.7:i===LABB-1?1.05:.85);segs.push({type:'move',i,kind:k,y0:y,y1:y+ml});y+=ml}}
@@ -189,7 +189,7 @@ function frame(now){
  let pz='talk',f=1;
  if(moved){force=false;let gx,gs=1,op=1,face=1,side,lift=0,back=-1,vl=0;
   if(stay){const i=seg.i,o=el[i];show(i,-1);cam3(i,i,0);o.ct.style.transform=`translate3d(${(-mx*7).toFixed(1)}px,${(-my*4).toFixed(1)}px,0) rotateY(${(mx*.7).toFixed(2)}deg)`;onStay(i);side=o.side;gx=sideX(side);if(side==='hub'||side==='none')op=0}
-  else{if(curStay!==-1){curStay=-1;hush();stopVids()}const a=seg.i,A=el[a],B=el[a+1],e=ease(t),k=seg.kind,xa=sideX(A.side),xb=sideX(B.side),d=a%2?-1:1;show(a,a+1);cam3(a,a+1,t);side=B.side;
+  else{if(curStay!==-1){curStay=-1;hush();stopVids()}const a=seg.i,A=el[a],B=el[a+1],e=ease(t),k=seg.kind,xa=sideX(A.side),xb=sideX(B.side),d=1;show(a,a+1);cam3(a,a+1,t);side=B.side;
    const door=k==='door',o1=clamp(t/(door?.34:.5),0,1),i1=clamp((t-(door?.74:.46))/(door?.26:.54),0,1),q=o1*o1*o1,z=Math.pow(1-i1,3),m=mob()?.55:1;
    A.r.style.zIndex=3;B.r.style.zIndex=2;
    A.ct.style.transform=door&&!mob()?`translate3d(${-q*46}vw,0,${q*260}px) rotateY(${q*34}deg)`:`translate3d(${-d*q*34*m}vw,0,${q*640*m}px) rotateY(${d*q*38*m}deg)`;A.ct.style.opacity=1-clamp((o1-.45)/.5,0,1);
@@ -198,9 +198,11 @@ function frame(now){
    if(A.side==='none'||A.side==='hub')op=clamp((t-.55)/.3,0,1);if(B.side==='none'||B.side==='hub')op=Math.min(op,1-clamp(t/.35,0,1));
    gx=lerp(xa,xb,e);
    if(door){if(t<.3){gx=lerp(xa,50,ease(t/.3));gs=1-ease(t/.3)*.16;if(mob())gx=50;face=-1}else if(t<.76){const p=clamp((t-.34)/.4,0,1);gx=50;gs=.84-.5*ease(p);lift=-50*ease(p);op=1-clamp((p-.74)/.26,0,1);back=t<.34?0:Math.floor(p*48)%16}else{gx=xb;op=clamp((t-.84)/.14,0,1)}}
-   else{const hop=Math.abs(xb-xa)>8;face=hop?Math.sign(xb-xa):d;gs=1-Math.sin(t*Math.PI)*.12;lift=-Math.sin(t*Math.PI)*4.6;if(!hop){const u=Math.sin(t*Math.PI);gx+=u*(mob()?10:7);face=t<.5?1:-1}}
+   else{ /* she always walks the same way: on the spot along one side, or off to the right and in again from the left */
+    face=1;if(A.side==='none'||A.side==='hub')gx=lerp(xb-14,xb,ease(clamp((t-.45)/.55,0,1)));else if(B.side==='none'||B.side==='hub')gx=xa+ease(t)*16;
+    else if(xb<xa-8){if(t<.5){gx=xa+ease(t*2)*7;op=1-clamp((t-.18)/.22,0,1)}else{gx=lerp(xb-9,xb,ease(t*2-1));op=clamp((t-.6)/.22,0,1)}}}
    if(dir<0)face=-face;
-   const prog=a+e;if(lastProg!==null)walk+=Math.abs(prog-lastProg)*VW*.85;lastProg=prog;const step=Math.max(12,gz*.036);while(walk>step){walk-=step;wf=(wf+1)%20}
+   const prog=a+e;if(lastProg!==null)walk+=Math.abs(prog-lastProg)*gz*(k==='door'?1.5:.95);lastProg=prog;const step=Math.max(12,gz*.036);while(walk>step){walk-=step;wf=(wf+1)%20}
    setPose(back>=0?'b'+back:'w'+wf,back>=0?1:face)}
   if(stay)lastProg=null;
   const BS=x=>mob()?(x==='hero'||x==='C'?1.06:1):({hero:1.12,C:.6}[x]||1),S=gs*(stay?BS(side):seg.kind==='door'?lerp(1.12,1,clamp(t/.3,0,1)):lerp(BS(el[seg.i].side),BS(side),t));
