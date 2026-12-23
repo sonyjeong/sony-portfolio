@@ -31,7 +31,7 @@ const NSC=scenes.length;
 /* TIME GUIDE */
 let scCur=-1,scLock=0;
 {let h='';for(let k=0;k<60;k++){const a=k*6*Math.PI/180,big=k%5===0,r1=big?80:85;h+=`<line x1="${100+Math.sin(a)*r1}" y1="${100-Math.cos(a)*r1}" x2="${100+Math.sin(a)*89}" y2="${100-Math.cos(a)*89}" stroke="${big?'#76b5a7':'rgba(118,181,167,.4)'}" stroke-width="${big?2.2:1}"/>`}$('#ticks').innerHTML=h}
-scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ico(s.i)+s.t;b.onclick=()=>{scLock=performance.now();showScene(i);clockT=tmin(s);arc((i+1)/NSC)};$('#scDots').appendChild(b);const im=document.createElement('img');im.src=`img/scene-${s.img}.webp`;im.alt=s.T;$('#scImg').appendChild(im)});
+scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=ico(s.i)+s.t;b.onclick=()=>{scLock=performance.now();showScene(i);clockT=tmin(s);arc((i+1)/NSC)};$('#scDots').appendChild(b);const im=document.createElement('img');im.src=`img/scene-${s.img}2.webp`;im.alt=s.T;$('#scImg').appendChild(im)});
 const scImgs=$$('#scImg img'),tmin=s=>{const[h,m]=s.t.split(':').map(Number);return h*60+m},arc=k=>$('#clockArc').style.strokeDashoffset=590.6*(1-clamp(k,0,1));
 let clockM=tmin(scenes[0]),clockT=clockM,clockD=-1;
 function hands(){clockM+=(clockT-clockM)*.16;if(Math.abs(clockM-clockD)<.2)return;clockD=clockM;$('#hH').setAttribute('transform',`rotate(${(clockM/60%12)*30} 100 100)`);$('#hM').setAttribute('transform',`rotate(${clockM%60*6} 100 100)`)}
@@ -41,26 +41,26 @@ showScene(0);hands();
 /* OUTREACH */
 const CR=[
  {ic:'repeat',n:'떡솝 리뷰어 · K-뷰티 루틴',p:'떡솝 세안 다음에 세럼을 바르는 나이트 루틴',to:'떡솝을 이미 소개한 크리에이터',
-  s:'You stretched our mochi cleanser. Now meet its next step.',
-  a:'I loved your Rice Mochi Cleanser video, especially [the slow stretch right before you lathered it].',
-  h:"There's a step after it that I think you'll enjoy filming. Holy Hyssop Serum 30 looks like a cream, but it's actually a jelly serum with a 30% Vita ACE Complex.",
-  f:'If a night routine feels right, cleanser first and serum second is a natural fit. If you have a better idea, go with yours.',
-  ks:'떡솝을 쭉 늘려 주셨죠. 이제 다음 단계를 소개합니다.',ka:'떡솝 영상 정말 잘 봤습니다. 특히 [거품 내기 직전에 천천히 늘리는 장면]이 좋았어요.',kh:'그다음 단계로 촬영하시기 좋은 제품이 있습니다. 홀리 히솝 세럼 30은 크림처럼 보이지만, 비타민 ACE 복합체 30%를 담은 젤리 세럼이에요.',kf:'나이트 루틴이라면 떡솝 다음에 세럼 순서가 자연스럽습니다. 더 좋은 아이디어가 있으시면 그대로 진행해 주세요.'},
+  s:'Your mochi cleanser video made our day, [Name]',
+  a:'Your Rice Mochi Cleanser video truly made our day. [The slow stretch right before you lathered it] was such a joy to watch, and your care shows in every second.',
+  h:"So when I wondered who should meet Holy Hyssop Serum 30 next, I thought of you right away. It looks like a cream, but one scoop reveals a jelly serum with a 30% Vita ACE Complex.",
+  f:"It follows the mochi cleanser beautifully at night. If you picture it differently, we'd love to see it your way.",
+  ks:'[이름]님의 떡솝 영상 덕분에 행복한 하루였습니다',ka:'[이름]님의 떡솝 영상 덕분에 저희 모두 정말 행복했습니다. 특히 [거품 내기 직전에 천천히 늘리시던 장면]은 보는 내내 즐거웠고, 매 순간 담으신 정성이 느껴졌어요.',kh:'그래서 홀리 히솝 세럼 30을 어느 분께 먼저 소개해 드릴까 생각했을 때, 바로 [이름]님이 떠올랐습니다. 크림처럼 보이지만 한 스푼 뜨면 비타민 ACE 복합체 30%를 담은 젤리 세럼이 나타나요.',kf:'밤에는 떡솝 다음 단계로 잘 어울립니다. 다르게 그려 보신 장면이 있다면, [이름]님의 방식으로 꼭 보고 싶습니다.'},
  {ic:'user',n:'피부 톤 · 트러블 흔적 리뷰어',p:'고민을 꾸준히 나눠 온 분의 솔직한 사용감',to:'피부 고민을 나눠 온 크리에이터',
-  s:"A serum that looks like a cream (we'd love your honest take)",
-  a:'Your [post-breakout routine series] stood out because you show your skin as it is and tell people what did and didn\'t work.',
-  h:"That's why I thought of you for Holy Hyssop Serum 30. It looks like a cream, but it's actually a jelly serum with a 30% Vita ACE Complex and 10% niacinamide.",
-  f:"Use it for as long as you need before you film. Your honest opinion matters more to us than a perfect review.",
-  ks:'크림처럼 보이는 세럼, 솔직한 후기가 궁금합니다',ka:'[트러블 이후 루틴 시리즈]가 인상 깊었습니다. 피부를 있는 그대로 보여 주시고, 맞았던 것과 아니었던 것을 모두 말씀해 주시더라고요.',kh:'그래서 홀리 히솝 세럼 30을 제안드립니다. 크림처럼 보이지만 비타민 ACE 복합체 30%와 나이아신아마이드 10%를 담은 젤리 세럼이에요.',kf:'촬영 전에 충분히 써 보셔도 됩니다. 완벽한 후기보다 솔직한 의견이 더 중요합니다.'},
+  s:"We'd be honored to hear your honest thoughts, [Name]",
+  a:"Thank you for sharing your skin so openly. In [your post-breakout routine series], you told people what worked and what didn't, and I'm sure it made many of them feel less alone.",
+  h:"That honesty is why I'd love for you to meet Holy Hyssop Serum 30. It looks like a cream, but it's a jelly serum with a 30% Vita ACE Complex and 10% niacinamide.",
+  f:'Please take all the time your skin needs before you film. Your honest opinion means more to us than a perfect review.',
+  ks:'[이름]님의 솔직한 이야기를 들을 수 있다면 영광이겠습니다',ka:'피부 이야기를 솔직하게 나눠 주셔서 감사합니다. [트러블 이후 루틴 시리즈]에서 잘 맞았던 것과 아니었던 것을 모두 들려주셔서, 많은 분이 혼자가 아니라고 느끼셨을 거예요.',kh:'그 진솔함 덕분에 홀리 히솝 세럼 30을 꼭 소개해 드리고 싶었습니다. 크림처럼 보이지만, 비타민 ACE 복합체 30%와 나이아신아마이드 10%를 담은 젤리 세럼이에요.',kf:'촬영 전에 피부가 필요로 하는 만큼 충분히 써 보세요. 저희에게는 완벽한 후기보다 솔직한 의견이 더 소중합니다.'},
  {ic:'sound',n:'텍스처 ASMR · 여행 필수템',p:'젤리를 떠내는 소리와 1.76 oz 기내 세럼',to:'제형과 여행 콘텐츠 크리에이터',
-  s:'This jelly serum was made for your first 3 seconds',
-  a:'The [scoop close-ups] in your texture videos are so satisfying. I watched the last one twice.',
-  h:"So here's one for you. Holy Hyssop Serum 30 looks like a cream, but it's actually a bouncy jelly serum with a 30% Vita ACE Complex. At 1.76 oz, the full-size jar is also within the TSA liquids limit.",
-  f:'Spatula scoop, sound on, carry-on packing, whatever suits your channel. The edit is all yours.',
-  ks:'영상 첫 3초를 위한 젤리 세럼입니다',ka:'제형 영상의 [떠내는 클로즈업]이 정말 만족스러웠습니다. 최근 영상은 두 번 봤어요.',kh:'그래서 이 제품을 소개드립니다. 홀리 히솝 세럼 30은 크림처럼 보이지만, 비타민 ACE 복합체 30%를 담은 탱글한 젤리 세럼이에요. 본품이 1.76 oz라 TSA 액체 기준에도 맞습니다.',kf:'스패출러로 뜨기, 소리 살리기, 기내 짐 싸기 등 채널에 맞게 자유롭게 만들어 주세요. 편집은 모두 맡기겠습니다.'}];
+  s:'A little jar of jelly made us think of you, [Name]',
+  a:'I have to tell you, [the scoop close-ups] in your texture videos are pure joy. I put my headphones on for [your latest one], and it was the calmest minute of my day.',
+  h:"So I couldn't wait to introduce you to Holy Hyssop Serum 30. It looks like a cream, then bounces like jelly, with a 30% Vita ACE Complex inside. At 1.76 oz, the full-size jar is also within the TSA liquids limit.",
+  f:'A spatula scoop, sound on, a carry-on packing day: whatever feels most like you. The creative side is entirely yours.',
+  ks:'작은 젤리 한 단지를 보고 [이름]님이 떠올랐습니다',ka:'이 말씀은 꼭 드리고 싶었어요. 제형 영상 속 [떠내는 클로즈업]은 보는 것만으로 즐겁습니다. [최근 영상]은 헤드폰을 끼고 봤는데, 하루 중 가장 편안한 1분이었어요.',kh:'그래서 홀리 히솝 세럼 30을 어서 소개해 드리고 싶었습니다. 크림처럼 보이지만 젤리처럼 탱글하고, 비타민 ACE 복합체 30%를 담았어요. 본품이 1.76 oz라 TSA 액체 기준에도 맞습니다.',kf:'스패출러로 뜨는 장면, 소리를 살린 영상, 기내 짐 싸는 날까지 가장 [이름]님다운 모습이면 됩니다. 연출은 모두 맡기겠습니다.'}];
 let mI=0,mKo=false;
-const mailParts=(c,ko)=>ko?[['','안녕하세요, [이름]님.'],['k1',c.ka],['k2',c.kh],['','제품을 보내드리고 싶습니다. 부탁드릴 점은 두 가지예요.'],['k3','• 단지에서 처음 떠내는 장면을 담아 주세요\n• 제품을 제공받았다는 점을 영상과 캡션에 명확히 표기해 주세요'],['k4',c.kf],['','관심 있으시면 배송지와 희망 일정을 회신해 주세요. 나머지는 제가 챙기겠습니다.'],['','감사합니다.\n정수현 드림']]
- :[['','Hi [Name],'],['k1',c.a],['k2',c.h],['',"We'd love to send you a jar. We'd only ask for two things:"],['k3','• Show the first scoop from the jar\n• Clearly disclose the gifted product in both the video and the caption'],['k4',c.f],['',"If you're interested, just reply with your shipping address and a timeline that works for you. I'll take care of the rest."],['','Warmly,\nSony']];
+const mailParts=(c,ko)=>ko?[['','안녕하세요, [이름]님.'],['k1',c.ka],['k2',c.kh],['','한 단지 보내드릴 수 있다면 기쁘겠습니다. 정중히 부탁드릴 점은 두 가지예요.'],['k3','• 단지에서 처음 떠내는 장면을 담아 주세요\n• 제품을 제공받았다는 점을 영상과 캡션에 명확히 표기해 주세요'],['k4',c.kf],['','마음에 드신다면 배송지와 편하신 일정을 알려 주세요. 나머지는 제가 기쁜 마음으로 챙기겠습니다.'],['','따뜻한 마음과 감사를 담아,\n정수현 드림']]
+ :[['','Dear [Name],'],['k1',c.a],['k2',c.h],['',"It would be our pleasure to send you a jar. We'd kindly ask for just two things:"],['k3','• Let your audience see the first scoop from the jar\n• Clearly disclose the gifted product in both the video and the caption'],['k4',c.f],['',"If this sounds lovely to you, simply reply with your shipping address and a timeline that feels comfortable. I'll happily take care of the rest."],['','With warmth and appreciation,\nSony']];
 $('#who3').innerHTML=CR.map((c,i)=>`<button type="button" role="tab" data-i="${i}"><span class="ic">${ico(c.ic)}</span><span><b>${c.n}</b><small>${c.p}</small></span></button>`).join('');
 function mailShow(){const c=CR[mI];$$('#who3 button').forEach((b,i)=>{b.classList.toggle('on',i===mI);b.setAttribute('aria-selected',i===mI)});
  $('#mTo').textContent=c.to;$('#mSub').textContent=mKo?c.ks:c.s;const el=$('#mBody');el.lang=mKo?'ko':'en';el.innerHTML=mailParts(c,mKo).map(([k,t],i)=>`<p style="--i:${i}">${k?`<mark class="${k}">`:''}${t.replace(/\n/g,'<br>').replace(/\[[^\]]+\]/g,m=>`<u>${m}</u>`)}${k?'</mark>':''}</p>`).join('');el.scrollTop=0;
