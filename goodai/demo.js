@@ -2,8 +2,8 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
 const pick=(sel,fn)=>$$(sel).forEach(b=>{b.setAttribute('aria-pressed',b.classList.contains('on'));b.onclick=()=>{$$(sel).forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});fn(b.dataset)}});
 
-/* first call: before and after */
-const TALK=[[['a','안녕하세요, 컬컴입니다.','조교'],['','네, 괜찮습니다. (통화 종료)','문의자'],['x','광고 전화로 오해해 끊는 분이 많았습니다']],
+/* first call: AS-IS and TO-BE */
+const TALK=[[['a','안녕하세요, 컬컴입니다.','조교'],['','네, 괜찮습니다. (통화 종료)','문의자'],['x','광고 전화로 오해하시는 경우가 많았습니다']],
  [['a','○○님 되시죠?','조교 · 성함 확인'],['a','영어회화 스터디 문의 주셔서 연락드렸습니다.','조교 · 문의 경로'],['a','1분만 통화 가능하실까요?','조교 · 짧은 요청'],['','네, 말씀하세요.','문의자'],['x','가장 빠른 상담 시간을 안내해 드렸습니다']]];
 const talk=i=>$('#talk').innerHTML=TALK[i].map(([c,t,w],n)=>`<p class="${c}" style="--i:${n}">${w?`<small${c==='a'?' style="color:#B4B9BD"':''}>${w}</small>`:''}${t}</p>`).join('');
 pick('.call .tg button',d=>talk(+d.c));talk(1);
@@ -70,4 +70,8 @@ intv:['채용 담당 → 현업·면접관',`<u>면접관 B</u>님, 오늘 면�
 확인이 필요하신 점은 말씀 부탁드립니다.`,[['요점만 시간순으로','한 줄에 한 분씩 정리해 바쁘신 중에도 바로 보실 수 있습니다.'],['변경 사항은 별도로','조정된 시간과 사유를 따로 적어 놓치지 않게 합니다.'],['서류는 한 번에','지원 서류 위치를 함께 전해 따로 찾지 않으시도록 합니다.']]]};
 function msg(k){const[w,b,p]=MSG[k];$('#msgWho').textContent=w;$('.pv').innerHTML=`<div class="bubble" id="bubble"${k==='en'?' lang="en"':''}>${b}</div>`;$('#msgEx').innerHTML=p.map(([h,t])=>`<div class="pt"><h4>${h}</h4>${Array.isArray(t)?`<p lang="en"><del>${t[0]}</del><ins>${t[1]}</ins></p>`:`<p>${t}</p>`}</div>`).join('')}
 pick('#msgSeg button',d=>msg(d.m));msg('cand');
+
+/* hiring steps: hover or press opens a card */
+const stp=$$('.stp'),openStep=e=>stp.forEach(x=>{const on=x===e;x.classList.toggle('on',on);x.querySelector('button').setAttribute('aria-expanded',on)}),wide=matchMedia('(min-width:961px) and (hover:hover)');
+stp.forEach(e=>{let t;e.querySelector('button').onclick=()=>openStep(!wide.matches&&e.classList.contains('on')?null:e);e.onpointerenter=v=>{if(v.pointerType==='mouse'&&wide.matches)t=setTimeout(openStep,90,e)};e.onpointerleave=()=>clearTimeout(t);e.onclick=()=>{if(wide.matches)openStep(e)}});
 }
