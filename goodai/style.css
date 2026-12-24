@@ -199,3 +199,6 @@ footer{padding-right:210px}
  .gcal{grid-template-columns:46px repeat(3,1fr);gap:4px}.slot{padding:6px 5px 21px;min-height:54px;gap:2px}.slot .cp{top:auto;bottom:3px;right:6px;translate:none}.slot .na{font-size:14px}.chip{width:24px;height:24px}
  .seg button{padding:0 11px;font-size:15px}.bars{gap:7px}.bars div{width:40px}.bars p{font-size:14px}
 }
+/* key words stay bold and dark at every size */
+.tx li strong,.flow strong,.ready strong,.dh p strong{font-weight:800;color:#000}.kpi p strong{display:inline;font:inherit;font-weight:800;color:#fff;letter-spacing:inherit;white-space:normal}
+.tx li{font-weight:500}.kpi p{color:#c9ccd0;font-weight:500}.flow p,.ready dd,.dh p,.pt p{font-weight:500}
