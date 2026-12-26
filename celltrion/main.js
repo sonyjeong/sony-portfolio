@@ -4,7 +4,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 let VW=innerWidth,VH=innerHeight;const mob=()=>VW<=820;
 const ico=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
-const rooms=$$('.room'),N=rooms.length,LABB=6,FLOW=5,GAL=10,HUB=11,SIM=8,BOOK=9;
+const rooms=$$('.room'),N=rooms.length,LABB=7,FLOW=6,GAL=11,HUB=12,SIM=9,BOOK=10,MO=2,ROAD=4,MAIL=5;
 
 /* ================= AVATAR: one small canvas, redrawn only when the pose changes ================= */
 const avC=$('#avc'),ax=avC.getContext('2d'),guide=$('#guide'),FR={};avC.width=600;avC.height=1137;
@@ -65,6 +65,9 @@ function fitMail(){const e=$('#mBody');e.style.fontSize='';if(mob()||!e.clientHe
 function mailShow(){const c=CR[mI];$$('#who3 button').forEach((b,i)=>{b.classList.toggle('on',i===mI);b.setAttribute('aria-selected',i===mI)});
  $('#mTo').textContent=c.to;$('#mSub').textContent=mKo?c.ks:c.s;const el=$('#mBody');el.lang=mKo?'ko':'en';el.innerHTML=mailParts(c,mKo).map(([k,t],i)=>`<p style="--i:${i}">${k?`<mark class="${k}">`:''}${t.replace(/\n/g,'<br>').replace(/\[[^\]]+\]/g,m=>`<u>${m}</u>`)}${k?'</mark>':''}</p>`).join('');el.scrollTop=0;fitMail();
  $('#mLang').textContent=mKo?'영문으로 보기':'한국어로 보기'}
+const ATT={'':['영업에 임하는 태도','결정을 주저하시는 이유를 세심히 여쭙고, 필요한 답을 준비해 드리겠습니다'],k1:['1 · 바이어 상황','제품 소개에 앞서, 바이어의 매장과 고객을 살폈다는 점을 전합니다'],k2:['2 · 제품과 원료','바이어의 고객에게 맞는 이유로 아라연꽃 PDRN의 유래를 설명합니다'],k3:['3 · 함께 드릴 자료','검토에 필요한 자료를 미리 준비해 확인하실 수고를 덜어 드립니다'],k4:['4 · 먼저 여쭙는 질문','결정을 주저하시는 이유를 세심히 여쭙고, 필요한 답을 준비해 드리겠습니다']};
+let tag='';function tagSet(k){tag=k;$('.mailc').dataset.tag=k;$$('#mlg button').forEach(b=>{b.classList.toggle('on',b.dataset.k===k);b.setAttribute('aria-pressed',b.dataset.k===k)});const a=$('#att');a.dataset.k=k;a.innerHTML=`<small>${ATT[k][0]}</small><p>${ATT[k][1]}</p>`;const m=k&&$('#mBody mark.'+k),e=$('#mBody');if(m&&e.scrollHeight>e.clientHeight+2)e.scrollTo({top:m.offsetTop-e.offsetTop-10,behavior:'smooth'})}
+$('#mlg').onclick=e=>{const b=e.target.closest('button');if(b)tagSet(tag===b.dataset.k?'':b.dataset.k)};tagSet('');
 $('#who3').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mI=+b.dataset.i;mailShow()}});
 $('#mLang').onclick=()=>{mKo=!mKo;mailShow()};
 $('#mCopy').onclick=async()=>{const c=CR[mI],t='Subject: '+(mKo?c.ks:c.s)+'\n\n'+mailParts(c,mKo).map(p=>p[1]).join('\n\n');let ok=true;
@@ -142,8 +145,8 @@ function blindReset(){blind0=0;blindK=-1;scr.style.setProperty('--k',0);scr.clas
 /* ================= WORLD ================= */
 /* which way the camera travels from room i to i+1 (1 right, -1 left): panels and walk follow it */
 /* moves that travel into the depth of the lab: she is seen from behind for this share of the way, then from the side */
-const DEEP={4:1,5:.58,8:1,9:1};
-const WAY=[1,1,-1,-1,-1,1,-1,-1,-1,1,-1,1,-1,1];
+const DEEP={5:1,6:.58,9:1,10:1};
+const WAY=[1,1,1,-1,-1,-1,1,-1,-1,-1,1,-1,1,-1,1];
 const sideX=s=>mob()?({hero:50,hub:16,L:16,R:16,P:16,C:50,none:50}[s]):({hero:83,hub:19,L:17,R:83,P:38,C:50,none:83}[s]);
 const el=rooms.map((r,i)=>({r,ct:r.querySelector('.ct'),side:r.dataset.side,say:r.dataset.say,pose:r.dataset.pose,name:r.dataset.name}));
 let segs=[],total=0;
@@ -154,11 +157,12 @@ const segAt=y=>{for(const s of segs)if(y<s.y1)return s;return segs[segs.length-1
 /* navigation */
 const map=$('#map');el.forEach((o,i)=>{if(i===0||i===LABB){const s=document.createElement('span');s.textContent=i?'LAB B':'LAB A';map.appendChild(s)}const b=document.createElement('button');b.type='button';b.title=o.name;b.setAttribute('aria-label',o.name);b.onclick=()=>glide(i);map.appendChild(b)});
 const mapB=$$('#map button'),qn=$('#qn'),qnB=$('#qnBtn');
-qn.innerHTML=[['바이어 제안 데모',1,5],['경험',6,10],['이력',11,13],['',14,14]].map(([g,a,b])=>(g?`<small>${g}</small>`:'')+el.slice(a,b+1).map((o,j)=>`<button type="button" data-r="${a+j}"><i>${pad(a+j)}</i>${o.name}</button>`).join('')).join('');
+qn.innerHTML=[['바이어 제안 데모',1,6],['경험',7,11],['이력',12,14],['',15,15]].map(([g,a,b])=>(g?`<small>${g}</small>`:'')+el.slice(a,b+1).map((o,j)=>`<button type="button" data-r="${a+j}"><i>${pad(a+j)}</i>${o.name}</button>`).join('')).join('');
 const qnSet=o=>{qn.classList.toggle('on',o);qnB.setAttribute('aria-expanded',o)};qnB.onclick=()=>qnSet(!qn.classList.contains('on'));qn.onclick=e=>{const b=e.target.closest('button');if(b){jumpTo(+b.dataset.r);qnSet(false)}};
-const stayY=(i,f=.5)=>{const s=segs[i*2];return Math.round(s.y0+(s.y1-s.y0)*(i===0?0:i===GAL||i===3?.04:f))};
+const stayY=(i,f=.5)=>{const s=segs[i*2];return Math.round(s.y0+(s.y1-s.y0)*(i===0?0:i===GAL||i===ROAD?.04:i===MO?.12:f))};
 /* 다음 장면: 갤러리와 시간대 장면은 한 칸씩 넘어간다 */
-function stops(){const o=[];el.forEach((e,i)=>{const s=segs[i*2],n=i===GAL?ri.length:i===3?NSC:1;for(let k=0;k<n;k++)o.push([i===GAL?s.y0+(s.y1-s.y0)*(.03+.94*k/(n-1)):i===3?s.y0+(s.y1-s.y0)*(k+.3)/n:stayY(i),i===GAL&&k?IT[keys[k]].t:i===3?scenes[k].t+' 채널 접근':e.name,i===GAL&&k?s.y0+(s.y1-s.y0)*(.03+.94*(k-.5)/(n-1)):i===3?s.y0+(s.y1-s.y0)*k/n:s.y0])});return o}
+const MS=[[.12,'고려 연꽃 씨앗',0],[.46,'바이오 추출',.24],[.92,'아라연꽃 PDRN',.6]];
+function stops(){const o=[];el.forEach((e,i)=>{const s=segs[i*2],L=s.y1-s.y0;if(i===MO){MS.forEach(m=>o.push([s.y0+L*m[0],m[1],s.y0+L*m[2]]));return}const n=i===GAL?ri.length:i===ROAD?NSC:1;for(let k=0;k<n;k++)o.push([i===GAL?s.y0+L*(.03+.94*k/(n-1)):i===ROAD?s.y0+L*(k+.3)/n:stayY(i),i===GAL&&k?IT[keys[k]].t:i===ROAD?scenes[k].t+' 채널 접근':e.name,i===GAL&&k?s.y0+L*(.03+.94*(k-.5)/(n-1)):i===ROAD?s.y0+L*k/n:s.y0])});return o}
 const nb=$('#next');let run=0,nl='',stopL=[];
 const nextStop=()=>stopL.find(s=>s[2]>tY+2);
 function nextLabel(){const s=nextStop(),l=s?s[1]:'처음으로';if(l===nl)return;nl=l;$('#nn').textContent=l;nb.classList.toggle('up',!s);nb.setAttribute('aria-label',s?'다음 장면: '+l:l)}
@@ -170,7 +174,7 @@ addEventListener('keydown',e=>{if(dlg.open||/INPUT|TEXTAREA/.test(e.target.tagNa
 
 let curStay=-1;
 function near(i){el.forEach((o,j)=>o.r.classList.toggle('near',Math.abs(i-j)<=1))}
-function onStay(i){if(i===curStay)return;curStay=i;near(i);if(i===4)fitMail();const o=el[i];$('#locName').textContent=o.name;mapB.forEach((b,j)=>b.classList.toggle('on',j===i));$$('#qn button').forEach(b=>b.classList.toggle('on',+b.dataset.r===i));if(i!==HUB)blindReset();if(i!==GAL)stopVids();o.r.querySelectorAll('.rv').forEach(r=>r.classList.add('on'));o.r.classList.add('seen');talk(o.say||'');smileUntil=performance.now()+1400;if(o.pose==='bow')bowUntil=performance.now()+2200}
+function onStay(i){if(i===curStay)return;curStay=i;near(i);if(i===MAIL)fitMail();const o=el[i];$('#locName').textContent=o.name;mapB.forEach((b,j)=>b.classList.toggle('on',j===i));$$('#qn button').forEach(b=>b.classList.toggle('on',+b.dataset.r===i));if(i!==HUB)blindReset();if(i!==GAL)stopVids();o.r.querySelectorAll('.rv').forEach(r=>r.classList.add('on'));o.r.classList.add('seen');talk(o.say||'');smileUntil=performance.now()+1400;if(o.pose==='bow')bowUntil=performance.now()+2200}
 let shA=-1,shB=-1;function show(a,b){if(a===shA&&b===shB)return;shA=a;shB=b;el.forEach((o,i)=>{const on=i===a||i===b;o.r.classList.toggle('show',on);if(on)o.r.classList.add('near');o.ct.style.cssText=''})}
 const rig=$('#rig'),av=$('#av'),hint=$('#hint'),veil=$('#veil');
 /* the camera moves through the lab (scene.js) while panels leave past the viewer and arrive from depth */
@@ -185,7 +189,8 @@ function frame(now){
  const was=sY;sY=reduce?tY:lerp(sY,tY,1-Math.pow(1-.24,dt/16.7));if(Math.abs(sY-tY)<.5)sY=tY;if(Math.abs(sY-was)>.2)dir=Math.sign(sY-was);
  const pm=mx,pn=my,km=1-Math.pow(.92,dt/16.7);mx+=(tmx-mx)*km;my+=(tmy-my)*km;if(Math.abs(tmx-mx)<.003)mx=tmx;if(Math.abs(tmy-my)<.003)my=tmy;
  const seg=segAt(sY),t=clamp((sY-seg.y0)/(seg.y1-seg.y0),0,1),moved=force||sY!==was||mx!==pm||my!==pn,stay=seg.type==='stay';
- if(stay){const i=seg.i;if(i===3){showScene(clamp(Math.floor(t*NSC),0,NSC-1))}else if(i===FLOW)flowTick(now);else if(i===LABB)ladTick(now);else if(i===SIM)drawSim(now);else if(i===BOOK&&now-ft>2800&&!dlg.open){ft=now;flipNext()}else if(i===GAL)drawGal(t);else if(i===HUB)blind(now)}
+ if(window.MORPH){const mv=stay?seg.i===MO:seg.i===MO||seg.i===MO-1;MORPH.on(mv);if(mv)MORPH.set(stay?t:seg.i===MO?1:0);window.S3off=stay&&seg.i===MO}
+ if(stay){const i=seg.i;if(i===ROAD){showScene(clamp(Math.floor(t*NSC),0,NSC-1))}else if(i===FLOW)flowTick(now);else if(i===LABB)ladTick(now);else if(i===SIM)drawSim(now);else if(i===BOOK&&now-ft>2800&&!dlg.open){ft=now;flipNext()}else if(i===GAL)drawGal(t);else if(i===HUB)blind(now)}
  let pz='talk',f=1;
  if(moved){force=false;let gx,gs=1,op=1,face=1,side,lift=0,back=-1,turn=0,vl=0;
   if(stay){const i=seg.i,o=el[i];show(i,-1);cam3(i,i,0);o.ct.style.transform=`translate3d(${(-mx*7).toFixed(1)}px,${(-my*4).toFixed(1)}px,0) rotateY(${(mx*.7).toFixed(2)}deg)`;onStay(i);side=o.side;gx=sideX(side);if(side==='hub'||side==='none')op=0}
@@ -197,10 +202,10 @@ function frame(now){
    if(a===N-2)vl=Math.pow(Math.sin(t*Math.PI),2.4);
    if(A.side==='none'||A.side==='hub')op=clamp((t-.55)/.3,0,1);if(B.side==='none'||B.side==='hub')op=Math.min(op,1-clamp(t/.35,0,1));
    gx=lerp(xa,xb,e);
-   if(door){if(t<.3){gx=lerp(xa,50,ease(t/.3));gs=1-ease(t/.3)*.16;if(mob())gx=50;face=-1}else if(t<.76){const p=clamp((t-.34)/.4,0,1);gx=50;gs=.84-.5*ease(p);lift=-50*ease(p);op=1-clamp((p-.74)/.26,0,1);back=t<.34?0:Math.floor(p*48)%16}else{gx=xb;op=clamp((t-.84)/.14,0,1)}}
+   if(door){if(t<.3){gx=lerp(xa,50,ease(t/.3));gs=1-ease(t/.3)*.16;if(mob())gx=50;face=-1}else if(t<.76){const p=clamp((t-.34)/.4,0,1);gx=50;gs=.84-.5*ease(p);lift=-40*ease(p);op=1-clamp((p-.74)/.26,0,1);back=t<.34?0:Math.floor(p*48)%16}else{gx=xb;op=clamp((t-.84)/.14,0,1)}}
    else{face=d;if(A.side==='none'||A.side==='hub')gx=lerp(xb-14*d,xb,ease(clamp((t-.45)/.55,0,1)));else if(B.side==='none'||B.side==='hub')gx=xa+ease(t)*16*d;
-    const dp=DEEP[a];if(dp){if(dp<1)gx=lerp(xa,xb,ease(clamp((e-dp)/(1-dp),0,1)));if(a===9){gx=xa;gs=1-.2*e}
-     if(e>.012&&e<(dp<1?dp:.988))back=Math.floor(e*(a===5?46:28))%16;else if(dp===1)turn=1}}
+    const dp=DEEP[a];if(dp){if(dp<1)gx=lerp(xa,xb,ease(clamp((e-dp)/(1-dp),0,1)));if(a===10){gx=xa;gs=1-.2*e}
+     if(e>.012&&e<(dp<1?dp:.988))back=Math.floor(e*(a===6?46:28))%16;else if(dp===1)turn=1}}
    if(dir<0)face=-face;
    const prog=a+e;if(lastProg!==null)walk+=Math.abs(prog-lastProg)*gz*(k==='door'?1.5:.95);lastProg=prog;const step=Math.max(12,gz*.036);while(walk>step){walk-=step;wf=(wf+1)%20}
    setPose(back>=0?'b'+back:turn?'w0':'w'+wf,back>=0?1:face)}
@@ -210,7 +215,7 @@ function frame(now){
   if(stay&&!mob()&&side!=='none'){const hub=side==='hub',cxp=hub?VW*.12:gx/100*VW,top=hub?VH*.17:VH*.965-gz*S*.985,L=clamp(cxp-bw/2,12,VW-bw-12);bubble.classList.add('head');bubble.style.transform=`translate3d(${L.toFixed(0)}px,${Math.max(58,top-bh-14).toFixed(0)}px,0)`;bubble.style.setProperty('--tx',clamp(cxp-L,26,bw-26)+'px')}else if(mob()){bubble.classList.remove('head');bubble.style.transform=''}
  }
  if(stay){const o=el[seg.i];if(now<waveUntil)pz='wave';else if(o.pose==='bow')pz=now<bowUntil?'bow':'happy';else if(now<smileUntil)pz='smile';else if(o.pose==='wave')pz='wave';f=pz==='talk'&&(o.side==='L'||o.side==='P')?-1:1;const pf=flip;setPose(pz,f);if(pf!==flip)st(av,'transform',`scaleX(${flip})`)}
- if(stay&&seg.i===2)mist(now)}
+ if(stay&&seg.i===3)mist(now)}
 
 /* PDRN particles rising from the lotus */
 const mc=$('#mist'),mc2=mc.getContext('2d');let mw=0,mh=0;const MP=Array.from({length:44},()=>({d:Math.random(),x:Math.random(),r:3+Math.random()*7,s:.5+Math.random()*.7}));
@@ -219,6 +224,7 @@ function mist(now){if(!mw||mc.width!==mw){const d=Math.min(devicePixelRatio||1,1
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tmx=e.clientX/VW*2-1;tmy=e.clientY/VH*2-1},{passive:true});
 const hellos=['반갑습니다! 천천히 둘러보세요.','위쪽 점이나 바로가기를 누르면 원하는 장면으로 이동합니다.','오른쪽 아래 버튼으로 다음 장면을 볼 수 있어요.'];let hi=0;
 av.onclick=()=>{waveUntil=performance.now()+1600;talk(hellos[hi++%hellos.length]);force=true};
+$('#godemo').onclick=()=>jumpTo(3);$$('.ctg button').forEach(b=>b.onclick=()=>glideTo(segs[MO*2].y0+(segs[MO*2].y1-segs[MO*2].y0)*b.dataset.m));if(window.S3)S3.end(N-1.5);addEventListener('s3',()=>S3.end(N-1.5));
 build();near(0);stopL=stops();nextLabel();flipShow();
 let rT;addEventListener('resize',()=>{if(innerWidth===VW&&Math.abs(innerHeight-VH)<120&&mob())return;clearTimeout(rT);rT=setTimeout(()=>{const p=tY/(total||1);build();stopL=stops();const y=p*total;scrollTo(0,y);tY=sY=y;curStay=-1},150)});
 requestAnimationFrame(frame);

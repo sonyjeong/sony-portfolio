@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CELLTRION SKINCURE × SONY JEONG · Global Buyer Proposal Lab</title>
 <meta name="description" content="정수현(Sony Jeong) · 셀트리온스킨큐어 해외영업 담당 인턴 지원 · 바이어 제안 데모와 포트폴리오">
-<meta name="theme-color" content="#1e2226">
+<meta name="theme-color" content="#181c20">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sony-jeong-portfolio.vercel.app/celltrion/">
 <meta property="og:title" content="CELLTRION SKINCURE × SONY JEONG · Global Buyer Proposal Lab">
@@ -64,17 +64,18 @@
 
 <div id="spacer"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="fog" aria-hidden="true"></canvas>
 <div id="world"><div id="rig">
 
-  <section class="room" data-side="hero" data-move="door" data-name="처음" data-say="안녕하세요, 정수현입니다! 스크롤하시면 문이 열립니다. 안으로 안내해 드릴게요." data-pose="wave">
+  <section class="room" data-side="hero" data-move="door" data-name="LOBBY" data-say="안녕하세요, 정수현입니다! 스크롤하시면 문이 열립니다. 안으로 안내해 드릴게요." data-pose="wave">
     <div class="ct">
       <div class="hero first">
         <div class="emb"><div class="puff"><i class="dew"></i><i class="dew b"></i></div>
           <h1 class="ttl"><span>CELLTRION</span><span>SKINCURE</span><em>×</em><span>SONY JEONG</span><small>Global Buyer Proposal Lab</small></h1></div>
         <div class="hcopy">
           <p class="q">Not just PDRN. Lotus PDRN.</p>
-          <p>셀트리온스킨큐어의 특허 원료 아라연꽃 PDRN의 가치에 상대를 먼저 헤아리는 소통을 더해, <b>신시장 바이어가 신뢰하고 선택하는 브랜드</b>로 자리하도록 성실히 뒷받침합니다.</p>
-          <p class="ap">해외영업 담당 인턴 지원자 <b>정수현</b></p>
+          <p>모기업의 바이오 기술력을 토대로 선보인 특허 원료 '아라연꽃 PDRN'의 가치에, 상대를 먼저 헤아리는 데이터 기반 소통을 더해 <b>신시장 바이어가 신뢰하고 선택하는 K-뷰티 브랜드</b>를 뒷받침합니다.</p>
+          <p class="ap">해외영업 담당 인턴 지원자 <b>정수현</b></p><button type="button" class="godemo" id="godemo">멕시코 바이어 제안 데모 바로가기<svg class="i"><use href="#i-send"/></svg></button>
         </div>
       </div>
     </div>
@@ -91,8 +92,22 @@
         <div class="gcard rv" data-at=".25"><span class="ic"><svg class="i a-send"><use href="#i-send"/></svg></span><div>바이어 <br>영문 제안 메일</div></div>
         <div class="gcard rv" data-at=".35"><span class="ic"><svg class="i a-spin"><use href="#i-repeat"/></svg></span><div>문의와 <br>진행 관리</div></div>
       </div>
-      <p class="gnote">시장 규모와 현지 수요를 비교해 캐나다를 진출국으로 제안하고 <b>교내 글로벌마케팅대회 최우수상</b>을 받은 방식을 그대로 적용했습니다.</p>
+      <p class="gnote">시장 규모와 현지 수요를 비교해 캐나다를 진출국으로 제안하고 <b>교내 글로벌 마케터 경진대회 최우수상</b>을 받은 방식을 그대로 적용했습니다.</p>
     </div></div>
+  </section>
+
+  <section class="room morph" data-side="none" data-move="right" data-name="씨앗에서 PDRN으로" data-len="3.4" data-st="0">
+    <div class="ct"><canvas id="morph" role="img" aria-label="고려 연꽃 씨앗 입자가 연꽃과 PDRN 입자로 바뀌는 애니메이션"></canvas>
+      <div class="mst"><span>고려 연꽃 씨앗</span><span>바이오 추출</span><span>아라연꽃 PDRN</span></div>
+      <div class="nd l dim"><small>일반적인 PDRN</small><b>주로 연어 유래</b></div>
+      <div class="nd l b2"><small>Origin</small><b>760년 전 고려 연꽃 씨앗</b><p>연꽃 씨앗 연구에서 시작</p></div>
+      <div class="nd"><small>Technology</small><b>특허 원료</b><p>셀트리온스킨큐어의 독자 원료</p></div>
+      <div class="nd b2"><small>Benefit</small><b>톤 케어 · 광채</b><p>한스킨 PDRN 라인의 방향</p></div>
+      <div class="cure"><div class="cw" aria-label="Care에서 Cure로"><span>C</span><span class="flp"><i>a</i><i>u</i></span><span>re</span></div>
+        <div class="cs"><p>오랜 시간 잠들어 있던 연꽃 씨앗에서</p><p>바이오 기술로 원료의 가능성을 찾아</p><p>연꽃에서 온 특허 원료로, 피부 고민에 한 걸음 더</p></div>
+        <div class="ctg" role="group" aria-label="단계 보기"><button type="button" data-m=".12">씨앗 보기</button><button type="button" data-m=".92">PDRN 보기</button></div></div>
+      <small class="mnote">원료의 유래를 표현한 개념 연출이며, 실제 추출 공정과는 다릅니다</small>
+    </div>
   </section>
 
   <section class="room" data-side="P" data-move="turnR" data-name="시장과 제품 선정" data-say="공식 통계로 시장을 고르고, 셀트리온스킨큐어만의 원료를 연결했어요.">
@@ -101,7 +116,7 @@
       <div class="portal"><canvas id="mist" aria-hidden="true"></canvas><svg class="giant" id="lotus" viewBox="0 0 300 420" role="img" aria-label="연꽃과 PDRN을 표현한 그림"></svg></div>
       <div class="scr L t1 white rv" data-at="0" style="--d:.15s">
         <div class="sh"><span class="kw">시장 · 수출</span><span class="ic big"><svg class="i "><use href="#i-chart"/></svg></span></div>
-        <b>올해 1~11월<br><mark>전년 대비 +78.1%</mark></b>
+        <b>2026년 1~11월<br><mark>전년 대비 +78.1%</mark></b>
         <p class="sl">한국의 대멕시코 화장품 수출은 <strong>7,175만 달러</strong>입니다. 같은 품목의 전체 수출 증가율 36.6%보다 두 배 이상 빠르게 늘었습니다.</p></div>
       <div class="scr L t2 rv" data-at="0" style="--d:.35s">
         <div class="sh"><span class="kw">시장 · 현지 수입</span><span class="ic big"><svg class="i "><use href="#i-globe"/></svg></span></div>
@@ -137,12 +152,12 @@
     <div class="ct"><div class="panel pr mailp">
       <p class="demo">지원자 정수현의 바이어 제안 데모</p><h2>바이어마다, <em>어떻게 제안할까요?</em></h2>
       <div class="mw">
-        <div class="who3" id="who3" role="tablist" aria-label="바이어 유형"></div>
+        <div class="wcol"><div class="who3" id="who3" role="tablist" aria-label="바이어 유형"></div><div class="att" id="att" aria-live="polite"></div></div>
         <div class="mailc">
           <div class="mhd"><div class="mrw"><span>To</span><b id="mTo"></b></div><div class="mrw"><span>Subject</span><b id="mSub"></b></div>
             <div class="mbt"><button type="button" id="mLang">한국어로 보기</button><button type="button" id="mCopy" class="pri"><svg class="i "><use href="#i-doc"/></svg><span>메일 복사</span></button></div></div>
           <div class="mbd" id="mBody" tabindex="0"></div>
-          <div class="mlg"><span class="k1">바이어 상황</span><span class="k2">제품과 원료</span><span class="k3">함께 드릴 자료</span><span class="k4">먼저 여쭙는 질문</span></div>
+          <div class="mlg" id="mlg" role="group" aria-label="메일 구조"><button type="button" class="k1" data-k="k1" aria-pressed="false"><i>1</i>바이어 상황</button><button type="button" class="k2" data-k="k2" aria-pressed="false"><i>2</i>제품과 원료</button><button type="button" class="k3" data-k="k3" aria-pressed="false"><i>3</i>함께 드릴 자료</button><button type="button" class="k4" data-k="k4" aria-pressed="false"><i>4</i>먼저 여쭙는 질문</button></div>
         </div>
       </div>
       <p class="note">지원자가 데모용으로 작성한 예시이며 실제 발송한 메일이 아닙니다. [ ] 안은 바이어마다 바꿔 씁니다.</p>
@@ -280,7 +295,7 @@
         <div class="emb"><div class="puff"><i class="dew"></i><i class="dew b"></i></div>
           <h2 class="ttl ty"><span>Thank You</span><small>Soohyun (Sony) Jeong</small></h2></div>
         <div class="hcopy">
-          <p class="fl">바이오 기술로 완성한 제품이 바이어의 확신으로 이어지도록,<br><b>첫 제안부터 마지막 회신까지 성실히 뒷받침하겠습니다.</b></p>
+          <p class="fl">바이오 기술로 완성한 제품이 바이어의 확신으로 이어지도록, <br><b>첫 제안부터 마지막 회신까지 성실히 뒷받침하겠습니다.</b></p>
           <a class="mail" href="mailto:sonyjsunny@gmail.com"><svg class="i"><use href="#i-mail"/></svg>sonyjsunny@gmail.com</a>
           <p class="foot">© 2026 정수현 (Sony Jeong). 셀트리온스킨큐어 해외영업 담당 인턴 지원을 위해 만든 비공식 개인 포트폴리오입니다. 공간과 그림은 직접 구상해 코드로 그렸으며, 브랜드의 권리는 셀트리온스킨큐어에 있습니다.</p>
         </div>
@@ -304,5 +319,6 @@
 <dialog id="dlg" aria-label="자료 크게 보기"><div id="dm"></div><div class="dt"><h3 id="dh"></h3><p id="dp"></p><div id="pgn"><button type="button" id="pv">이전 쪽</button><span id="pn"></span><button type="button" id="nx">다음 쪽</button></div><a id="da" target="_blank" rel="noopener">매거진 전체 보기 (PDF)</a></div><button type="button" id="dx" aria-label="닫기">×</button></dialog>
 <script src="main.js"></script>
 <script src="scene.js" defer></script>
+<script src="morph.js" defer></script>
 </body>
 </html>
