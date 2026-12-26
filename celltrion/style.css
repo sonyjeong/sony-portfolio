@@ -182,7 +182,7 @@ svg.ic2{width:46px;height:46px;padding:9px;border-radius:15px;background:var(--b
 
 /* ===== bio-lab upgrade ===== */
 html,body,#gl{background:#2b1a12}
-#fog{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:42;pointer-events:none;visibility:hidden;filter:blur(1.6px);mix-blend-mode:screen}
+#fog{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:42;pointer-events:none;visibility:hidden}
 .a1head h2,.sayb h2,.sayb .wh{color:#fff;text-shadow:0 2px 14px rgba(30,12,4,.65)}.a1head h2 em,.sayb h2 em{color:#fff;background:linear-gradient(transparent 66%,rgba(229,122,155,.85) 66% 94%,transparent 94%)}
 .panel,.gate,.scr,.hcopy{border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 0 #fff inset,0 0 0 5px rgba(255,255,255,.14),0 14px 30px rgba(24,10,4,.28),0 44px 90px rgba(24,10,4,.38)}
 .godemo{display:inline-flex;align-items:center;gap:9px;margin-top:1.3vh;padding:10px 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:clamp(14px,1.02vw,16.5px);transition:transform .2s,background .2s}.godemo:hover{transform:translateY(-2px);background:#8e2f52}
@@ -208,7 +208,7 @@ html,body,#gl{background:#2b1a12}
 /* hologram glass: the room must not isolate opacity, or the blur has nothing behind it */
 .room[data-side=hero] .ct{will-change:transform}
 .hero .hcopy{color:#fff;background:linear-gradient(135deg,rgba(18,24,32,.66),rgba(18,24,32,.56));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.24);box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 0 24px rgba(229,122,155,.16),0 0 26px rgba(122,193,67,.1);position:relative;overflow:hidden;font-weight:500}
-.hero .hcopy::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 30%,rgba(246,213,223,.16) 44%,rgba(170,235,140,.1) 52%,transparent 64%);background-size:260% 100%;animation:holo 9s ease-in-out infinite}@keyframes holo{0%,15%{background-position:120% 0}85%,100%{background-position:-20% 0}}
+.hero .hcopy::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 30%,rgba(246,213,223,.16) 44%,rgba(170,235,140,.1) 52%,transparent 64%);will-change:transform;animation:holo 9s ease-in-out infinite}@keyframes holo{0%,15%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}
 .hero .hcopy>*{position:relative}.hero .hcopy .q{font-size:clamp(21px,1.72vw,30px);font-weight:600;margin-bottom:0;letter-spacing:.003em}.hcopy .q2{font-family:var(--disp);font-size:clamp(15.5px,1.16vw,20px);font-weight:500;color:#ffc6d7;margin-bottom:1vh}
 .hero .hcopy b{color:#ffd9e4}.hero .hcopy .ap{color:var(--ink)}.hero .hcopy .ap b{color:var(--ink)}.hero .hcopy .foot{color:rgba(255,255,255,.84)}.hero .hcopy .mail,.hero .godemo{background:#fff;color:var(--ink)}.hero .hcopy .mail:hover,.hero .godemo:hover{background:#ffd9e4}
 .hero.fin .hcopy .fl b{color:#ffd9e4}
@@ -228,13 +228,14 @@ html,body,#gl{background:#2b1a12}
 /* title disc: heavy grotesque on white, green neon tube, lotus lamps */
 .emb::before{inset:-12%;background:radial-gradient(circle closest-side,rgba(96,255,70,.5) 74%,rgba(80,240,60,.2) 86%,transparent)}
 .puff{inset:6%;background:radial-gradient(circle at 42% 30%,#fff,#fff 48%,#f8e7ed);box-shadow:inset 0 0 26px rgba(80,220,60,.34),inset 0 -14px 40px rgba(229,122,155,.2)}.dew{top:82%}.dew.b{top:79%}
-.neon{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1}.neon>circle{fill:none}
-.neon .g1{stroke:#3dff2b;stroke-width:4.6;opacity:.34;filter:blur(1.6px)}.neon .g2{stroke:#2fe62a;stroke-width:2}.neon .g3{stroke:#eaffdf;stroke-width:.75}
-.neon .run{stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:13 87;filter:drop-shadow(0 0 1.6px #7dff5c) drop-shadow(0 0 3px #3dff2b);transform-origin:50px 50px;animation:spin 5.5s linear infinite}.neon .run.b{animation-delay:-2.75s;stroke-dasharray:6 94}
-.neon .lamp path{fill:rgba(255,95,162,.2);stroke:#ff4f98;stroke-width:.75;stroke-linejoin:round}.neon .lamp{filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 1.8px #ff4f98);animation:lamp 3.4s ease-in-out infinite}@keyframes lamp{50%{opacity:.78}}
+.neon{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;will-change:transform}.neon>circle{fill:none}
+.beam{position:absolute;inset:3.4%;border-radius:50%;z-index:1;background:conic-gradient(transparent 0 8%,rgba(255,255,255,.95) 20%,transparent 21% 58%,rgba(255,255,255,.9) 65%,transparent 66%);-webkit-mask:radial-gradient(closest-side,transparent 95.4%,#000 96% 97.8%,transparent 98.4%);mask:radial-gradient(closest-side,transparent 95.4%,#000 96% 97.8%,transparent 98.4%);will-change:transform;animation:spin 5.5s linear infinite}
+.lamps{will-change:opacity;animation:lamp 3.4s ease-in-out infinite}.lamp path{fill:rgba(255,95,162,.34);stroke:#ff4f98;stroke-width:.8;stroke-linejoin:round}@keyframes lamp{50%{opacity:.78}}
 .emb .ttl{color:#0d0f10}.emb .ttl span{font-family:"Pretendard Variable",Pretendard,Arial,sans-serif;font-weight:900;font-size:min(5vh,3.02vw);letter-spacing:-.025em;line-height:1.06}.emb .ttl em{font-weight:700;font-size:min(2.6vh,1.6vw);line-height:1.25}.emb .ttl em+span{font-size:min(4vh,2.42vw)}.emb .ttl small{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:800;font-size:min(1.95vh,1.18vw);letter-spacing:-.01em}
 .hero.fin .emb .ttl span{font-weight:900}
 .shelf small{display:block;font-size:clamp(12.5px,.9vw,14.5px);line-height:1.35;color:var(--ink2);font-weight:600}.shelf span{height:21vh}
 @media (max-width:820px){.emb .ttl span{font-size:min(7.1vw,3.4vh)}.emb .ttl em{font-size:3.6vw}.emb .ttl em+span{font-size:min(5.6vw,2.7vh)}.emb .ttl small{font-size:min(3vw,1.45vh)}.hero.fin .emb .ttl span{font-size:8.8vw}
 .cv dd p{flex-wrap:wrap;gap:0 6px!important}.cv dd small{display:inline!important;font-size:10.5px}.shelf small{font-size:10px}.shelf span{height:10.5vh}}
 @media (max-width:820px){.screen{bottom:18.5vh}.cl-in{padding:18px 12px 4px}.cl-in h2{font-size:17px;margin-bottom:2px}.cv dl>div{padding:2px 0}.cv dd p{line-height:1.27;padding:0}.cv dd small{font-size:10px}.sit{height:17.5vh}}
+/* while the camera moves the panel rests its blur */
+html:not(.flat) .hero .hcopy{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(30,30,36,.8)}

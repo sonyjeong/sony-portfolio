@@ -1,7 +1,7 @@
 /* Original scenery drawn by code: a dark ribbed facade, rose-gold glass doors, cooling mist and a bronze bio lab. No company logo is reproduced. */
 (()=>{const cv=document.getElementById('gl'),x=cv.getContext('2d'),fg=document.getElementById('fog'),fx=fg.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C=(v,a,b)=>Math.max(a,Math.min(b,v)),E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c};
-let W=0,H=0,d=1,P=0,mx=0,my=0,dirty=true,g={},fc=null,fcN=null,tile=null,TW=0,END=14.5,pan=p=>p-1;
+let W=0,H=0,d=1,P=0,mx=0,my=0,dirty=true,g={},fc=null,fb=null,fcN=null,tile=null,TW=0,END=14.5,pan=p=>p-1;
 const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
 const lg=(c,a,b,e,f,st)=>{const G=c.createLinearGradient(a,b,e,f);st.forEach(s=>G.addColorStop(s[0],s[1]));return G},rg=(c,X,Y,r,st)=>{const G=c.createRadialGradient(X,Y,0,X,Y,r);st.forEach(s=>G.addColorStop(s[0],s[1]));return G};
 const rr=(c,X,Y,w,h,r)=>{c.beginPath();c.roundRect(X,Y,w,h,r)};
@@ -88,18 +88,19 @@ function fog(t,now,z,ox){const on=t>0&&t<1;if(!on){if(fogOn){fx.clearRect(0,0,fg
   else{X=cx+p.s*dw*(.1+.95*p.u*b+.9*dr*p.u)+sw*dw*.07;Y=by-dh*(.08+(.35+.75*p.v)*L*b+.4*dr*p.v);r=dh*(.15+.46*L)*p.r;a=.42}
   fx.globalAlpha=C(a*b*(g.m?.5:1.12)*Math.pow(Math.sin(L*Math.PI),.75)*out,0,1);if(fx.globalAlpha<.012)continue;fx.save();fx.translate(X,Y);fx.rotate(p.k*6.3+p.s*(L*1.5+tm*.05));fx.drawImage(puff[p.c],-r*1.25,-r*1.25,r*2.5,r*2.5);fx.restore()}fx.globalAlpha=1}
 /* ---------- compose ---------- */
-function size(){W=innerWidth;H=cv.clientHeight||innerHeight;d=Math.min(devicePixelRatio||1,W<821?1.5:1.25);cv.width=W*d;cv.height=H*d;fg.width=W/3.2;fg.height=H/3.2;geo();fc=fcN=null;makeTile();dirty=true}
-const cache=k=>{const c=mk(W*d,H*d),q=c.getContext('2d');q.scale(d,d);facade(q,k);return c};
+function size(){W=innerWidth;H=cv.clientHeight||innerHeight;d=Math.min(devicePixelRatio||1,W<821?1.5:1.25);cv.width=W*d;cv.height=H*d;fg.width=W/3.2;fg.height=H/3.2;geo();fc=fb=fcN=null;makeTile();dirty=true;prep()}
+/* the facade is drawn once and then only scaled; a 2x copy keeps it crisp while the camera moves in */
+const cache=(k,u)=>{const c=mk(W*d*u,H*d*u),q=c.getContext('2d');q.scale(d*u,d*u);facade(q,k);return c};let warm=0;const prep=()=>{clearTimeout(warm);warm=setTimeout(()=>{fb=fb||cache(0,2);x.drawImage(fb,0,0,1,1);dirty=true},500)};
 function paint(now){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;let z=1,ox=0;
  if(P<1){const t=P,o=E(C(t/.42,0,1)),k=E(C((t-.16)/.6,0,1)),zE=Math.max(W/g.dw*1.12,H/g.dh*1.25);z=Math.pow(zE,k);ox=(W/2-g.cx)*E(C(t/.5,0,1));const ey=g.dt+g.dh*.56;
   if(k<1){const s=.56+.44*k;x.save();if(z<zE*.98){x.beginPath();const l=g.cx+ox-g.dw/2*z-2,T=ey+(g.dt-ey)*z-2;x.rect(l,T,g.dw*z+4,g.dh*z+4);x.clip()}x.translate(g.cx+ox,ey);x.scale(s,s);x.translate(-W/2,-H*.62-(ey-H*.62)*k/s);x.fillStyle='#3d2418';x.fillRect(-W,-H,W*3,H*3);lab(1);x.restore();
-   x.save();x.translate(g.cx+ox,ey);x.scale(z,z);x.translate(-g.cx,-ey);skyGlass(x,now,0);if(t===0){fc=fc||cache(0);x.drawImage(fc,0,0,W,H)}else facade(x,0);if(t<.75)x.fillStyle=rg(x,g.cx,g.dt+g.dh*.5,g.dw,[[0,`rgba(255,238,214,${.42*(1-k)})`],[1,'rgba(255,230,210,0)']]),x.fillRect(g.L,g.dt,g.dw,g.dh);doors(x,o);x.restore()}
+   x.save();x.translate(g.cx+ox,ey);x.scale(z,z);x.translate(-g.cx,-ey);skyGlass(x,now,0);x.drawImage(t===0?(fc=fc||cache(0,1)):(fb=fb||cache(0,2)),0,0,W,H);if(t<.75)x.fillStyle=rg(x,g.cx,g.dt+g.dh*.5,g.dw,[[0,`rgba(255,238,214,${.42*(1-k)})`],[1,'rgba(255,230,210,0)']]),x.fillRect(g.L,g.dt,g.dw,g.dh);doors(x,o);x.restore()}
   else lab(1);if(k>.7){x.globalAlpha=1;cells(now,1)}}
- else if(P>END){skyGlass(x,now,1);x.save();x.beginPath();x.rect(g.L-1,g.dt-1,g.dw+2,g.dh+2);x.clip();lab(1);x.fillStyle='rgba(255,226,190,.3)';x.fillRect(0,0,W,H);x.restore();fcN=fcN||cache(1);x.drawImage(fcN,0,0,W,H);doors(x,0)}
+ else if(P>END){skyGlass(x,now,1);x.save();x.beginPath();x.rect(g.L-1,g.dt-1,g.dw+2,g.dh+2);x.clip();lab(1);x.fillStyle='rgba(255,226,190,.3)';x.fillRect(0,0,W,H);x.restore();fcN=fcN||cache(1,1);x.drawImage(fcN,0,0,W,H);doors(x,0)}
  else{lab(P);cells(now,P)}
  fog(P<1?P:0,now,z,ox)}
 window.S3={draw(a,b,t,X,Y){const n=a+(b>a?t:0);if(n!==P||X!==mx||Y!==my)dirty=true;P=n;mx=X;my=Y},end(n){END=n},pan(f){pan=f;dirty=true}};
 size();let sw=W,sh=H;addEventListener('resize',()=>{if(innerWidth===sw&&Math.abs(innerHeight-sh)<120&&innerWidth<821)return;size();sw=W;sh=H});
-document.fonts&&document.fonts.load('800 20px Jost').then(()=>{fc=fcN=null;makeTile();dirty=true});
+document.fonts&&document.fonts.load('800 20px Jost').then(()=>{fc=fb=fcN=null;makeTile();dirty=true;prep()});
 let last=0;(function f(now){requestAnimationFrame(f);if(document.hidden||window.S3off||(!dirty&&(reduce||now-last<48)))return;last=now;dirty=false;paint(now)})(0);
 dispatchEvent(new Event('s3'))})();
