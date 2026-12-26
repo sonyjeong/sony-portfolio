@@ -144,13 +144,13 @@ function blindReset(){blind0=0;blindK=-1;scr.style.setProperty('--k',0);scr.clas
 
 /* ================= WORLD ================= */
 /* which way the camera travels from room i to i+1 (1 right, -1 left): panels and walk follow it */
-/* moves that travel into the depth of the lab: she is seen from behind for this share of the way, then from the side */
-const DEEP={5:1,6:.58,9:1,10:1};
-const WAY=[1,1,1,-1,-1,-1,1,-1,-1,-1,1,-1,1,-1,1];
+/* +1: she travels right, -1: left. Taken from where she really stands in the two rooms; the wall behind her pans by the same table */
+let WAY=[];const FREE=s=>s!=='none'&&s!=='hub';
 const sideX=s=>mob()?({hero:50,hub:16,L:16,R:16,P:16,C:50,none:50}[s]):({hero:83,hub:19,L:17,R:83,P:38,C:50,none:83}[s]);
 const el=rooms.map((r,i)=>({r,ct:r.querySelector('.ct'),side:r.dataset.side,say:r.dataset.say,pose:r.dataset.pose,name:r.dataset.name}));
-let segs=[],total=0;
-function build(){VW=innerWidth;VH=innerHeight;segs=[];let y=0;for(let i=0;i<N;i++){const len=(parseFloat(rooms[i].dataset.len)||1)*VH*.62*(i===0?.4:1);segs.push({type:'stay',i,y0:y,y1:y+len});y+=len;if(i<N-1){const k=rooms[i].dataset.move,ml=VH*(k==='door'?1.7:i===LABB-1?1.05:.85);segs.push({type:'move',i,kind:k,y0:y,y1:y+ml});y+=ml}}
+let segs=[],total=0,PANW=0;
+const panAt=P=>{let v=0;for(let i=1;i<N-1&&i<P;i++)v+=WAY[i]*Math.min(1,P-i);return v};
+function build(){VW=innerWidth;VH=innerHeight;WAY=el.map((o,i)=>{const n=el[i+1];return n&&i&&FREE(o.side)&&FREE(n.side)?Math.sign(sideX(n.side)-sideX(o.side))||1:1});PANW=Math.max(VW*.62,VH*.86)*.46;if(window.S3)S3.pan(panAt);lx=null;segs=[];let y=0;for(let i=0;i<N;i++){const len=(parseFloat(rooms[i].dataset.len)||1)*VH*.62*(i===0?.4:1);segs.push({type:'stay',i,y0:y,y1:y+len});y+=len;if(i<N-1){const k=rooms[i].dataset.move,ml=VH*(k==='door'?1.7:i===LABB-1?1.05:.85);segs.push({type:'move',i,kind:k,y0:y,y1:y+ml});y+=ml}}
  total=y;$('#spacer').style.height=(total+VH)+'px';window.__segs=segs;measure();simW=0;mw=0;blind0=0;blindK=-1;gz=VH*(mob()?.25:.6);guide.style.height=gz+'px';guide.style.width=gz*600/1137+'px';avC.width=Math.min(600,Math.ceil(gz*600/1137*1.15*Math.min(devicePixelRatio||1,3)));avC.height=Math.round(avC.width*1137/600);drawn='';paint();force=true}
 let gz=0,force=true;
 const segAt=y=>{for(const s of segs)if(y<s.y1)return s;return segs[segs.length-1]};
@@ -180,9 +180,11 @@ const rig=$('#rig'),av=$('#av'),hint=$('#hint'),veil=$('#veil');
 /* the camera moves through the lab (scene.js) while panels leave past the viewer and arrive from depth */
 const cam3=(a,b,t)=>{if(window.S3)S3.draw(a,b,t,mx,my)};
 addEventListener('s3',()=>{force=true});if(window.S3)force=true;
-let tY=scrollY,sY=tY,mx=0,my=0,tmx=0,tmy=0,lastT=0,walk=0,wf=0,lastProg=null,dir=1;
+let tY=scrollY,sY=tY,mx=0,my=0,tmx=0,tmy=0,lastT=0,walk=0,wf=0,dir=1;
+/* walking state: last world position, leftover movement, time of the last real step */
+let lx=null,ly=0,ls=1,accX=0,accD=0,movedAt=-1e9,face=1,exitX=0,deep=false;const IDLE=130;
 const st=(e,p,v)=>{if(e['_'+p]!==v){e['_'+p]=v;e.style[p]=v}};
-function jumpTo(i){cancelAnimationFrame(run);run=0;const y=stayY(i);scrollTo(0,y);tY=sY=y;lastProg=null}
+function jumpTo(i){cancelAnimationFrame(run);run=0;const y=stayY(i);scrollTo(0,y);tY=sY=y;lx=null;movedAt=-1e9}
 addEventListener('scroll',()=>{tY=scrollY;hint.classList.toggle('off',tY>40);nextLabel()},{passive:true});
 function frame(now){
  requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(100,lastT?now-lastT:16.7);lastT=now;
@@ -191,8 +193,9 @@ function frame(now){
  const seg=segAt(sY),t=clamp((sY-seg.y0)/(seg.y1-seg.y0),0,1),moved=force||sY!==was||mx!==pm||my!==pn,stay=seg.type==='stay';
  if(window.MORPH){const mv=stay?seg.i===MO:seg.i===MO||seg.i===MO-1;MORPH.on(mv);if(mv)MORPH.set(stay?t:seg.i===MO?1:0);window.S3off=stay&&seg.i===MO}
  if(stay){const i=seg.i;if(i===ROAD){showScene(clamp(Math.floor(t*NSC),0,NSC-1))}else if(i===FLOW)flowTick(now);else if(i===LABB)ladTick(now);else if(i===SIM)drawSim(now);else if(i===BOOK&&now-ft>2800&&!dlg.open){ft=now;flipNext()}else if(i===GAL)drawGal(t);else if(i===HUB)blind(now)}
- let pz='talk',f=1;
- if(moved){force=false;let gx,gs=1,op=1,face=1,side,lift=0,back=-1,turn=0,vl=0;
+ document.documentElement.classList.toggle('flat',stay&&el[seg.i].side==='hero');
+ let pz='talk',f=1;const ex0=exitX;{const inDoor=!stay&&seg.kind==='door';exitX+=((inDoor&&dir<0?1:0)-exitX)*(1-Math.pow(.9,dt/16.7));if(!inDoor)exitX=0}if(Math.abs(exitX-ex0)>.002)force=true;
+ if(moved){force=false;let gx,gs=1,op=1,side,lift=0,vl=0;deep=false;
   if(stay){const i=seg.i,o=el[i];show(i,-1);cam3(i,i,0);o.ct.style.transform=`translate3d(${(-mx*7).toFixed(1)}px,${(-my*4).toFixed(1)}px,0) rotateY(${(mx*.7).toFixed(2)}deg)`;onStay(i);side=o.side;gx=sideX(side);if(side==='hub'||side==='none')op=0}
   else{if(curStay!==-1){curStay=-1;hush();stopVids()}const a=seg.i,A=el[a],B=el[a+1],e=ease(t),k=seg.kind,xa=sideX(A.side),xb=sideX(B.side),d=WAY[a];show(a,a+1);cam3(a,a+1,t);side=B.side;
    const door=k==='door',o1=clamp(t/(door?.34:.5),0,1),i1=clamp((t-(door?.74:.46))/(door?.26:.54),0,1),q=o1*o1*o1,z=Math.pow(1-i1,3),m=mob()?.55:1;
@@ -202,19 +205,24 @@ function frame(now){
    if(a===N-2)vl=Math.pow(Math.sin(t*Math.PI),2.4);
    if(A.side==='none'||A.side==='hub')op=clamp((t-.55)/.3,0,1);if(B.side==='none'||B.side==='hub')op=Math.min(op,1-clamp(t/.35,0,1));
    gx=lerp(xa,xb,e);
-   if(door){if(t<.3){gx=lerp(xa,50,ease(t/.3));gs=1-ease(t/.3)*.16;if(mob())gx=50;face=-1}else if(t<.76){const p=clamp((t-.34)/.4,0,1);gx=50;gs=.84-.5*ease(p);lift=-40*ease(p);op=1-clamp((p-.74)/.26,0,1);back=t<.34?0:Math.floor(p*48)%16}else{gx=xb;op=clamp((t-.84)/.14,0,1)}}
-   else{face=d;if(A.side==='none'||A.side==='hub')gx=lerp(xb-14*d,xb,ease(clamp((t-.45)/.55,0,1)));else if(B.side==='none'||B.side==='hub')gx=xa+ease(t)*16*d;
-    const dp=DEEP[a];if(dp){if(dp<1)gx=lerp(xa,xb,ease(clamp((e-dp)/(1-dp),0,1)));if(a===10){gx=xa;gs=1-.2*e}
-     if(e>.012&&e<(dp<1?dp:.988))back=Math.floor(e*(a===6?46:28))%16;else if(dp===1)turn=1}}
-   if(dir<0)face=-face;
-   const prog=a+e;if(lastProg!==null)walk+=Math.abs(prog-lastProg)*gz*(k==='door'?1.5:.95);lastProg=prog;const step=Math.max(12,gz*.036);while(walk>step){walk-=step;wf=(wf+1)%20}
-   setPose(back>=0?'b'+back:turn?'w0':'w'+wf,back>=0?1:face)}
-  if(stay)lastProg=null;
+   if(door){const m0=mob(),bump=t>.74?0:t>.3?(.74-t)/.44:t/.3;
+     if(t<.3){gx=m0?50:lerp(xa,50,ease(t/.3));gs=1-ease(t/.3)*.16;deep=m0}else if(t<.76){const p=clamp((t-.3)/.44,0,1);gx=50;gs=.84-.5*ease(p);lift=-40*ease(p);op=1-clamp((p-.74)/.26,0,1);deep=true}else{gx=xb;op=clamp((t-.84)/.14,0,1)}
+     /* on the way out she comes forward on a diagonal, towards where she stands outside */
+     if(t<.76)gx+=bump*exitX*(m0?9:11)}
+   else if(!FREE(A.side))gx=lerp(xb-14,xb,ease(clamp((t-.45)/.55,0,1)));else if(!FREE(B.side))gx=xa+ease(t)*16}
   const BS=x=>mob()?(x==='hero'||x==='C'?1.06:1):({hero:1.12,C:.6}[x]||1),S=gs*(stay?BS(side):seg.kind==='door'?lerp(1.12,1,clamp(t/.3,0,1)):lerp(BS(el[seg.i].side),BS(side),t));
-  guide.style.transform=`translate3d(${(gx/100*VW).toFixed(1)}px,${(lift/100*gz).toFixed(1)}px,0) translateX(-50%) scale(${S.toFixed(3)})`;st(av,'transform',`scaleX(${flip})`);st(guide,'opacity',op);st(av,'pointerEvents',op>.5?'auto':'none');st(veil,'opacity',vl);
+  {const P=stay?seg.i:seg.i+t,wx=gx/100*VW+(P>=1&&P<N-1?panAt(P)*PANW:0),wy=lift/100*gz,hidden=op<.02||(!stay&&seg.kind==='door'&&t>=.76);
+   if(lx!==null&&!hidden){const dx=wx-lx,dy=wy-ly,dz=(gs-ls)*gz*.6,dist=Math.hypot(dx,dy,dz);
+    if(dist<VW*.5){accX+=dx;accD+=dist;if(accD>.5){movedAt=now;if(Math.abs(accX)>.5)face=accX>0?1:-1;walk+=accD;accX=accD=0;const step=Math.max(8,gz*.036*Math.max(.35,gs));while(walk>step){walk-=step;wf=(wf+1)%80}}}}
+   lx=wx;ly=wy;ls=gs}
+  guide.style.transform=`translate3d(${(gx/100*VW).toFixed(1)}px,${(lift/100*gz).toFixed(1)}px,0) translateX(-50%) scale(${S.toFixed(3)})`;st(guide,'opacity',op);st(av,'pointerEvents',op>.5?'auto':'none');st(veil,'opacity',vl);
   if(stay&&!mob()&&side!=='none'){const hub=side==='hub',cxp=hub?VW*.12:gx/100*VW,top=hub?VH*.17:VH*.965-gz*S*.985,L=clamp(cxp-bw/2,12,VW-bw-12);bubble.classList.add('head');bubble.style.transform=`translate3d(${L.toFixed(0)}px,${Math.max(58,top-bh-14).toFixed(0)}px,0)`;bubble.style.setProperty('--tx',clamp(cxp-L,26,bw-26)+'px')}else if(mob()){bubble.classList.remove('head');bubble.style.transform=''}
  }
- if(stay){const o=el[seg.i];if(now<waveUntil)pz='wave';else if(o.pose==='bow')pz=now<bowUntil?'bow':'happy';else if(now<smileUntil)pz='smile';else if(o.pose==='wave')pz='wave';f=pz==='talk'&&(o.side==='L'||o.side==='P')?-1:1;const pf=flip;setPose(pz,f);if(pf!==flip)st(av,'transform',`scaleX(${flip})`)}
+ /* legs move only while she really moves; otherwise she stands still, facing us or the content */
+ if(now-movedAt<IDLE){if(deep&&dir>0)setPose('b'+wf%16,1);else setPose('w'+wf%20,face)}
+ else if(!stay&&deep&&dir>0)setPose('b0',1);
+ else{const o=el[stay?seg.i:t<.5?seg.i:seg.i+1];if(now<waveUntil)pz='wave';else if(!stay)pz='smile';else if(o.pose==='bow')pz=now<bowUntil?'bow':'happy';else if(now<smileUntil)pz='smile';else if(o.pose==='wave')pz='wave';f=pz==='talk'&&(o.side==='L'||o.side==='P')?-1:1;setPose(pz,f)}
+ st(av,'transform',`scaleX(${flip})`);
  if(stay&&seg.i===3)mist(now)}
 
 /* PDRN particles rising from the lotus */
@@ -224,7 +232,7 @@ function mist(now){if(!mw||mc.width!==mw){const d=Math.min(devicePixelRatio||1,1
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tmx=e.clientX/VW*2-1;tmy=e.clientY/VH*2-1},{passive:true});
 const hellos=['반갑습니다! 천천히 둘러보세요.','위쪽 점이나 바로가기를 누르면 원하는 장면으로 이동합니다.','오른쪽 아래 버튼으로 다음 장면을 볼 수 있어요.'];let hi=0;
 av.onclick=()=>{waveUntil=performance.now()+1600;talk(hellos[hi++%hellos.length]);force=true};
-$('#godemo').onclick=()=>jumpTo(3);$$('.ctg button').forEach(b=>b.onclick=()=>glideTo(segs[MO*2].y0+(segs[MO*2].y1-segs[MO*2].y0)*b.dataset.m));if(window.S3)S3.end(N-1.5);addEventListener('s3',()=>S3.end(N-1.5));
+$('#godemo').onclick=()=>jumpTo(3);$$('.ctg button').forEach(b=>b.onclick=()=>glideTo(segs[MO*2].y0+(segs[MO*2].y1-segs[MO*2].y0)*b.dataset.m));if(window.S3){S3.end(N-1.5)}addEventListener('s3',()=>{S3.end(N-1.5);S3.pan(panAt)});
 build();near(0);stopL=stops();nextLabel();flipShow();
 let rT;addEventListener('resize',()=>{if(innerWidth===VW&&Math.abs(innerHeight-VH)<120&&mob())return;clearTimeout(rT);rT=setTimeout(()=>{const p=tY/(total||1);build();stopL=stops();const y=p*total;scrollTo(0,y);tY=sY=y;curStay=-1},150)});
 requestAnimationFrame(frame);

@@ -1,7 +1,7 @@
 /* Original scenery drawn by code: a dark ribbed facade, rose-gold glass doors, cooling mist and a bronze bio lab. No company logo is reproduced. */
 (()=>{const cv=document.getElementById('gl'),x=cv.getContext('2d'),fg=document.getElementById('fog'),fx=fg.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C=(v,a,b)=>Math.max(a,Math.min(b,v)),E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c};
-let W=0,H=0,d=1,P=0,mx=0,my=0,dirty=true,g={},fc=null,fcN=null,tile=null,TW=0,END=14.5;
+let W=0,H=0,d=1,P=0,mx=0,my=0,dirty=true,g={},fc=null,fcN=null,tile=null,TW=0,END=14.5,pan=p=>p-1;
 const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
 const lg=(c,a,b,e,f,st)=>{const G=c.createLinearGradient(a,b,e,f);st.forEach(s=>G.addColorStop(s[0],s[1]));return G},rg=(c,X,Y,r,st)=>{const G=c.createRadialGradient(X,Y,0,X,Y,r);st.forEach(s=>G.addColorStop(s[0],s[1]));return G};
 const rr=(c,X,Y,w,h,r)=>{c.beginPath();c.roundRect(X,Y,w,h,r)};
@@ -66,7 +66,7 @@ function makeTile(){const S=Math.max(W*.62,H*.86),h=H*FY;TW=Math.round(S*3);tile
  for(const q of[0,S,S*2]){c.fillStyle=lg(c,q-S*.03,0,q+S*.03,0,[[0,'rgba(0,0,0,0)'],[.5,'rgba(0,0,0,.4)'],[1,'rgba(0,0,0,0)']]);c.fillRect(q-S*.03,0,S*.06,h);c.fillStyle='#d4a59a';c.fillRect(q-2,0,4,h)}
  c.fillStyle='#2b1a12';c.fillRect(0,h-H*.018,TW,H*.018);c.fillStyle='#ffd9a8';c.fillRect(0,h-H*.02,TW,2)}
 const vig=()=>{const G=x.createLinearGradient(0,0,0,H);G.addColorStop(0,'rgba(24,12,8,.5)');G.addColorStop(.25,'rgba(24,12,8,0)');G.addColorStop(.75,'rgba(24,12,8,0)');G.addColorStop(1,'rgba(24,12,8,.35)');return G};
-function lab(p){const fy=H*FY,S=TW/3,off=(((p-1)*S*.46+S*.5-W*.3+mx*16)%TW+TW)%TW;for(let X=-off;X<W;X+=TW)x.drawImage(tile,X,0,TW+1,fy);
+function lab(p){const fy=H*FY,S=TW/3,off=((pan(p)*S*.46+S*.5-W*.3+mx*16)%TW+TW)%TW;for(let X=-off;X<W;X+=TW)x.drawImage(tile,X,0,TW+1,fy);
  x.fillStyle='#4a2f22';x.fillRect(0,fy,W,H-fy);x.save();x.beginPath();x.rect(0,fy,W,H-fy);x.clip();x.globalAlpha=.42;x.translate(0,fy*2);x.scale(1,-1);for(let X=-off;X<W;X+=TW)x.drawImage(tile,X,0,TW+1,fy);x.restore();
  x.fillStyle=lg(x,0,fy,0,H,[[0,'rgba(60,34,22,.25)'],[1,'rgba(40,22,15,.86)']]);x.fillRect(0,fy,W,H-fy);x.strokeStyle='rgba(255,220,190,.13)';x.lineWidth=1.2;for(let i=-12;i<13;i++){const q=(off*.35)%(W*.09);x.beginPath();x.moveTo(W/2+i*W*.09-q,fy);x.lineTo(W/2+(i*W*.09-q)*2.6,H);x.stroke()}
  x.fillStyle=vig();x.fillRect(0,0,W,H)}
@@ -93,7 +93,7 @@ function paint(now){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;let z=1,ox=0;
  else if(P>END){skyGlass(x,now,1);x.save();x.beginPath();x.rect(g.L-1,g.dt-1,g.dw+2,g.dh+2);x.clip();lab(1);x.fillStyle='rgba(255,226,190,.3)';x.fillRect(0,0,W,H);x.restore();fcN=fcN||cache(1);x.drawImage(fcN,0,0,W,H);doors(x,0)}
  else{lab(P);cells(now,P)}
  fog(P<1?P:0,now,z,ox)}
-window.S3={draw(a,b,t,X,Y){const n=a+(b>a?t:0);if(n!==P||X!==mx||Y!==my)dirty=true;P=n;mx=X;my=Y},end(n){END=n}};
+window.S3={draw(a,b,t,X,Y){const n=a+(b>a?t:0);if(n!==P||X!==mx||Y!==my)dirty=true;P=n;mx=X;my=Y},end(n){END=n},pan(f){pan=f;dirty=true}};
 size();let sw=W,sh=H;addEventListener('resize',()=>{if(innerWidth===sw&&Math.abs(innerHeight-sh)<120&&innerWidth<821)return;size();sw=W;sh=H});
 document.fonts&&document.fonts.load('500 20px Jost').then(()=>{fc=fcN=null;makeTile();dirty=true});
 let last=0;(function f(now){requestAnimationFrame(f);if(document.hidden||window.S3off||(!dirty&&(reduce||now-last<48)))return;last=now;dirty=false;paint(now)})(0);
