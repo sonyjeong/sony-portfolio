@@ -44,7 +44,7 @@ function facade(c,dusk){const{by,dt,dh,dw,L,cx,wy,wh,ww,win,col,sw,m}=g,top=H*.0
  win.forEach(X=>{c.strokeStyle='#080a0c';c.lineWidth=Math.max(5,ww*.05);c.strokeRect(X,wy,ww,wh);c.strokeStyle='rgba(190,205,215,.35)';c.lineWidth=1;c.strokeRect(X-ww*.035,wy-ww*.035,ww*1.07,wh+ww*.07)});
  show(c,L-col-sw,sw,1,dusk);show(c,L+dw+col,sw,0,dusk);poster(c,L-col,col);poster(c,L+dw,col);
  /* name in plain lettering */
- const sign=(X,Y,s,al)=>{c.textAlign=al;c.textBaseline='middle';c.font=`500 ${s}px Jost,sans-serif`;try{c.letterSpacing=s*.1+'px'}catch(e){}c.shadowColor=dusk?'rgba(255,236,214,.9)':'rgba(255,255,255,.45)';c.shadowBlur=s*.5;c.fillStyle='#fff';c.fillText('CELLTRION SKINCURE',X,Y);c.shadowBlur=0;try{c.letterSpacing='0px'}catch(e){}c.textBaseline='alphabetic';c.textAlign='left'};
+ const sign=(X,Y,s,al)=>{c.textAlign=al;c.textBaseline='middle';c.font=`800 ${s}px Jost,sans-serif`;try{c.letterSpacing=s*.05+'px'}catch(e){}c.shadowColor=dusk?'rgba(255,236,214,.9)':'rgba(255,255,255,.45)';c.shadowBlur=s*.5;c.fillStyle='#fff';c.fillText('CELLTRION SKINCURE',X,Y);c.shadowBlur=0;try{c.letterSpacing='0px'}catch(e){}c.textBaseline='alphabetic';c.textAlign='left'};
  if(m)sign(cx,wy-H*.035,W*.044,'center');else{sign(win[3]+ww,wy-H*.045,H*.027,'right');sign(Math.min(L+dw+col+sw,W*.982),cb+(dt-cb)*.46,H*.0165,'right')}
  /* pavement */
  c.fillStyle=lg(c,0,by,0,H,[[0,'#6b6a6c'],[.2,'#8d8b8c'],[1,'#575659']]);c.fillRect(-W,by,W*3,H);c.fillStyle='rgba(255,214,196,.28)';c.beginPath();c.moveTo(L,by);c.lineTo(L+dw,by);c.lineTo(L+dw*1.3,H*1.02);c.lineTo(L-dw*.3,H*1.02);c.fill();c.strokeStyle='rgba(30,30,34,.3)';c.lineWidth=1.2;for(let i=-14;i<15;i++){c.beginPath();c.moveTo(cx+i*W*.075,by);c.lineTo(cx+i*W*.15,H);c.stroke()}c.fillStyle='rgba(0,0,0,.45)';c.fillRect(-W,by-2,W*3,5);
@@ -74,16 +74,21 @@ const cell=mk(96,96);{const c=cell.getContext('2d'),G=c.createRadialGradient(36,
 const pr=rnd(7),pts=Array.from({length:24},()=>({x:pr(),y:pr(),r:3+pr()*12,z:.3+pr()*.9,s:.3+pr()*.7,k:pr()*6.3}));
 function cells(now,p){const t=reduce?0:now/1000;for(const q of pts){const X=((q.x-p*.16*q.z+Math.sin(t*.22*q.s+q.k)*.012)%1.1+1.1)%1.1-.05,Y=((q.y-t*.011*q.s)%1.1+1.1)%1.1-.05,r=q.r*q.z*(W<821?.7:1.15);x.globalAlpha=.25+.4*q.s;x.drawImage(cell,X*W-r+mx*10*q.z,Y*H-r+my*8*q.z,r*2,r*2)}x.globalAlpha=1}
 /* ---------- mist: a pure function of scroll, so it breathes back when scrolling up ---------- */
-const puff=[[255,255,255,.55],[246,213,223,.45]].map(q=>{const c=mk(128,128),k=c.getContext('2d'),o=a=>`rgba(${q[0]},${q[1]},${q[2]},${a})`;k.fillStyle=rg(k,64,64,64,[[0,o(q[3])],[.45,o(q[3]*.55)],[1,o(0)]]);k.fillRect(0,0,128,128);return c});
-const fr=rnd(31),FG=Array.from({length:120},(_,i)=>({s:i%2?1:-1,b:fr()*.55,u:fr(),v:fr(),r:.5+fr(),k:fr()*6.3,c:fr()>.42?0:1,seam:i%4===0}));
+/* cloud textures: layered value noise inside a soft disc, so the mist has folds and wisps instead of flat blobs */
+const puff=[[255,255,255],[255,255,255],[255,226,236],[246,205,220]].map((col,q)=>{const n=176,c=mk(n,n),k=c.getContext('2d'),im=k.createImageData(n,n),R=rnd(91+q*37),G=64,v=Float32Array.from({length:G*G},R),at=(X,Y)=>{const i=Math.floor(X),j=Math.floor(Y),a=X-i,b=Y-j,u=a*a*(3-2*a),w=b*b*(3-2*b),f=(p,o)=>v[((j+o)%G+G)%G*G+((i+p)%G+G)%G];return(f(0,0)*(1-u)+f(1,0)*u)*(1-w)+(f(0,1)*(1-u)+f(1,1)*u)*w},fb=(X,Y)=>{let s=0,a=.5;for(let o=0;o<5;o++){s+=a*at(X,Y);X*=2.03;Y*=2.03;a*=.5}return s};
+ for(let Y=0;Y<n;Y++)for(let X=0;X<n;X++){const u=X/n*2-1,w=Y/n*2-1,wx=fb(u*2.2+9,w*2.2+4),wy=fb(u*2.2+2,w*2.2+17),f=fb(u*2.4+wx*2.6+5,w*2.4+wy*2.6+5),e=C(1-Math.hypot(u,w)*(1.02+.35*(wx-.5)),0,1),i=(Y*n+X)*4;im.data[i]=col[0];im.data[i+1]=col[1];im.data[i+2]=col[2];im.data[i+3]=255*C((f-.3)*2.5,0,1)*e*e*(3-2*e)}k.putImageData(im,0,0);return c});
+/* kind 0 jets from the door gap, 1 rolls along the floor, 2 rises in plumes */
+const fr=rnd(31),FG=Array.from({length:84},(_,i)=>({s:i%2?1:-1,t:i%7<2?0:i%7<5?1:2,u:fr(),v:fr(),r:.7+fr()*.8,k:fr(),q:.75+fr()*.6,c:Math.floor(fr()*4)}));
 let fogOn=false;
 function fog(t,now,z,ox){const on=t>0&&t<1;if(!on){if(fogOn){fx.clearRect(0,0,fg.width,fg.height);fg.style.visibility='hidden';fogOn=false}return}if(!fogOn){fg.style.visibility='visible';fogOn=true}
- const w=fg.width,h=fg.height,q=w/W,grow=C(t/.4,0,1),out=1-E(C((t-.4)/.52,0,1)),k=1+(z-1)*.35,dcx=(g.cx+ox)*q,dby=Math.min(h*1.02,(g.by+(z-1)*H*.05)*q),dw=g.dw*q,dh=g.dh*q,tm=reduce?0:now/1000;fx.clearRect(0,0,w,h);
- for(const p of FG){const a=C((grow-p.b*.7)/.42,0,1);if(a<=0)continue;const e=1-Math.pow(1-a,2),drift=C((t-.4)/.6,0,1),r=dh*(.1+.2*e+.34*drift)*p.r*k;
-  const X=dcx+p.s*(p.seam?dw*.05*p.u+dw*e*p.u*.5:dw*(.04+(1.5*e+1.3*drift)*p.u))*k+Math.sin(tm*.5+p.k)*dw*.05,Y=dby-(p.seam?dh*p.v*.95*e:dh*(.02+.3*p.v*e))*k-drift*dh*.5*p.v+Math.cos(tm*.4+p.k)*dh*.03;
-  fx.globalAlpha=Math.min(1,e*1.3)*out*(p.seam?.27:.38)*(.55+p.v*.6);fx.drawImage(puff[p.c],X-r*1.25,Y-r,r*2.5,r*2)}fx.globalAlpha=1}
+ const w=fg.width,h=fg.height,q=w/W,grow=E(C(t/.34,0,1)),out=1-E(C((t-.42)/.5,0,1)),dr=C((t-.4)/.6,0,1),k=1+(z-1)*.3,cx=(g.cx+ox)*q,by=Math.min(h*1.03,(g.by+(z-1)*H*.05)*q),dw=g.dw*q*k,dh=g.dh*q*k,tm=reduce?3:now/1000;fx.clearRect(0,0,w,h);
+ for(const p of FG){const L=(tm*(p.t===0?.3:.17)*p.q+p.k)%1,b=C((grow-p.u*.35)/.5,0,1);if(!b)continue;let X,Y,r,a;const sw=Math.sin(tm*.7+p.k*12);
+  if(p.t===0){X=cx+p.s*dw*(.02+.34*L*p.u*b+.5*dr*p.u);Y=by-dh*(.06+1.02*L*(.45+.55*p.v))*b;r=dh*(.09+.34*L)*p.r;a=.5}
+  else if(p.t===1){X=cx+p.s*dw*(.06+(.35+1.75*p.u)*Math.pow(L,.7)*b+1.1*dr*p.u);Y=by-dh*(.03+.2*L*p.v+.35*dr*p.v)+sw*dh*.02;r=dh*(.13+.36*L)*p.r;a=.72}
+  else{X=cx+p.s*dw*(.1+.95*p.u*b+.9*dr*p.u)+sw*dw*.07;Y=by-dh*(.08+(.35+.75*p.v)*L*b+.4*dr*p.v);r=dh*(.15+.46*L)*p.r;a=.42}
+  fx.globalAlpha=C(a*b*(g.m?.5:1.12)*Math.pow(Math.sin(L*Math.PI),.75)*out,0,1);if(fx.globalAlpha<.012)continue;fx.save();fx.translate(X,Y);fx.rotate(p.k*6.3+p.s*(L*1.5+tm*.05));fx.drawImage(puff[p.c],-r*1.25,-r*1.25,r*2.5,r*2.5);fx.restore()}fx.globalAlpha=1}
 /* ---------- compose ---------- */
-function size(){W=innerWidth;H=cv.clientHeight||innerHeight;d=Math.min(devicePixelRatio||1,W<821?1.5:1.25);cv.width=W*d;cv.height=H*d;fg.width=W/4;fg.height=H/4;geo();fc=fcN=null;makeTile();dirty=true}
+function size(){W=innerWidth;H=cv.clientHeight||innerHeight;d=Math.min(devicePixelRatio||1,W<821?1.5:1.25);cv.width=W*d;cv.height=H*d;fg.width=W/3.2;fg.height=H/3.2;geo();fc=fcN=null;makeTile();dirty=true}
 const cache=k=>{const c=mk(W*d,H*d),q=c.getContext('2d');q.scale(d,d);facade(q,k);return c};
 function paint(now){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;let z=1,ox=0;
  if(P<1){const t=P,o=E(C(t/.42,0,1)),k=E(C((t-.16)/.6,0,1)),zE=Math.max(W/g.dw*1.12,H/g.dh*1.25);z=Math.pow(zE,k);ox=(W/2-g.cx)*E(C(t/.5,0,1));const ey=g.dt+g.dh*.56;
@@ -95,6 +100,6 @@ function paint(now){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;let z=1,ox=0;
  fog(P<1?P:0,now,z,ox)}
 window.S3={draw(a,b,t,X,Y){const n=a+(b>a?t:0);if(n!==P||X!==mx||Y!==my)dirty=true;P=n;mx=X;my=Y},end(n){END=n},pan(f){pan=f;dirty=true}};
 size();let sw=W,sh=H;addEventListener('resize',()=>{if(innerWidth===sw&&Math.abs(innerHeight-sh)<120&&innerWidth<821)return;size();sw=W;sh=H});
-document.fonts&&document.fonts.load('500 20px Jost').then(()=>{fc=fcN=null;makeTile();dirty=true});
+document.fonts&&document.fonts.load('800 20px Jost').then(()=>{fc=fcN=null;makeTile();dirty=true});
 let last=0;(function f(now){requestAnimationFrame(f);if(document.hidden||window.S3off||(!dirty&&(reduce||now-last<48)))return;last=now;dirty=false;paint(now)})(0);
 dispatchEvent(new Event('s3'))})();
