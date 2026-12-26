@@ -75,12 +75,12 @@ const pr=rnd(7),pts=Array.from({length:24},()=>({x:pr(),y:pr(),r:3+pr()*12,z:.3+
 function cells(now,p){const t=reduce?0:now/1000;for(const q of pts){const X=((q.x-p*.16*q.z+Math.sin(t*.22*q.s+q.k)*.012)%1.1+1.1)%1.1-.05,Y=((q.y-t*.011*q.s)%1.1+1.1)%1.1-.05,r=q.r*q.z*(W<821?.7:1.15);x.globalAlpha=.25+.4*q.s;x.drawImage(cell,X*W-r+mx*10*q.z,Y*H-r+my*8*q.z,r*2,r*2)}x.globalAlpha=1}
 /* ---------- mist: a pure function of scroll, so it breathes back when scrolling up ---------- */
 /* cloud textures: layered value noise inside a soft disc, so the mist has folds and wisps instead of flat blobs */
-const puff=[[255,255,255],[255,255,255],[255,226,236],[246,205,220]].map((col,q)=>{const n=176,c=mk(n,n),k=c.getContext('2d'),im=k.createImageData(n,n),R=rnd(91+q*37),G=64,v=Float32Array.from({length:G*G},R),at=(X,Y)=>{const i=Math.floor(X),j=Math.floor(Y),a=X-i,b=Y-j,u=a*a*(3-2*a),w=b*b*(3-2*b),f=(p,o)=>v[((j+o)%G+G)%G*G+((i+p)%G+G)%G];return(f(0,0)*(1-u)+f(1,0)*u)*(1-w)+(f(0,1)*(1-u)+f(1,1)*u)*w},fb=(X,Y)=>{let s=0,a=.5;for(let o=0;o<5;o++){s+=a*at(X,Y);X*=2.03;Y*=2.03;a*=.5}return s};
+let puff=null;const makePuff=()=>[[255,255,255],[255,255,255],[255,226,236],[246,205,220]].map((col,q)=>{const n=112,c=mk(n,n),k=c.getContext('2d'),im=k.createImageData(n,n),R=rnd(91+q*37),G=64,v=Float32Array.from({length:G*G},R),at=(X,Y)=>{const i=Math.floor(X),j=Math.floor(Y),a=X-i,b=Y-j,u=a*a*(3-2*a),w=b*b*(3-2*b),f=(p,o)=>v[((j+o)%G+G)%G*G+((i+p)%G+G)%G];return(f(0,0)*(1-u)+f(1,0)*u)*(1-w)+(f(0,1)*(1-u)+f(1,1)*u)*w},fb=(X,Y)=>{let s=0,a=.5;for(let o=0;o<5;o++){s+=a*at(X,Y);X*=2.03;Y*=2.03;a*=.5}return s};
  for(let Y=0;Y<n;Y++)for(let X=0;X<n;X++){const u=X/n*2-1,w=Y/n*2-1,wx=fb(u*2.2+9,w*2.2+4),wy=fb(u*2.2+2,w*2.2+17),f=fb(u*2.4+wx*2.6+5,w*2.4+wy*2.6+5),e=C(1-Math.hypot(u,w)*(1.02+.35*(wx-.5)),0,1),i=(Y*n+X)*4;im.data[i]=col[0];im.data[i+1]=col[1];im.data[i+2]=col[2];im.data[i+3]=255*C((f-.3)*2.5,0,1)*e*e*(3-2*e)}k.putImageData(im,0,0);return c});
 /* kind 0 jets from the door gap, 1 rolls along the floor, 2 rises in plumes */
 const fr=rnd(31),FG=Array.from({length:84},(_,i)=>({s:i%2?1:-1,t:i%7<2?0:i%7<5?1:2,u:fr(),v:fr(),r:.7+fr()*.8,k:fr(),q:.75+fr()*.6,c:Math.floor(fr()*4)}));
 let fogOn=false;
-function fog(t,now,z,ox){const on=t>0&&t<1;if(!on){if(fogOn){fx.clearRect(0,0,fg.width,fg.height);fg.style.visibility='hidden';fogOn=false}return}if(!fogOn){fg.style.visibility='visible';fogOn=true}
+function fog(t,now,z,ox){const on=t>0&&t<1;if(!on){if(fogOn){fx.clearRect(0,0,fg.width,fg.height);fg.style.visibility='hidden';fogOn=false}return}puff=puff||makePuff();if(!fogOn){fg.style.visibility='visible';fogOn=true}
  const w=fg.width,h=fg.height,q=w/W,grow=E(C(t/.34,0,1)),out=1-E(C((t-.42)/.5,0,1)),dr=C((t-.4)/.6,0,1),k=1+(z-1)*.3,cx=(g.cx+ox)*q,by=Math.min(h*1.03,(g.by+(z-1)*H*.05)*q),dw=g.dw*q*k,dh=g.dh*q*k,tm=reduce?3:now/1000;fx.clearRect(0,0,w,h);
  for(const p of FG){const L=(tm*(p.t===0?.3:.17)*p.q+p.k)%1,b=C((grow-p.u*.35)/.5,0,1);if(!b)continue;let X,Y,r,a;const sw=Math.sin(tm*.7+p.k*12);
   if(p.t===0){X=cx+p.s*dw*(.02+.34*L*p.u*b+.5*dr*p.u);Y=by-dh*(.06+1.02*L*(.45+.55*p.v))*b;r=dh*(.09+.34*L)*p.r;a=.5}
@@ -88,9 +88,9 @@ function fog(t,now,z,ox){const on=t>0&&t<1;if(!on){if(fogOn){fx.clearRect(0,0,fg
   else{X=cx+p.s*dw*(.1+.95*p.u*b+.9*dr*p.u)+sw*dw*.07;Y=by-dh*(.08+(.35+.75*p.v)*L*b+.4*dr*p.v);r=dh*(.15+.46*L)*p.r;a=.42}
   fx.globalAlpha=C(a*b*(g.m?.5:1.12)*Math.pow(Math.sin(L*Math.PI),.75)*out,0,1);if(fx.globalAlpha<.012)continue;fx.save();fx.translate(X,Y);fx.rotate(p.k*6.3+p.s*(L*1.5+tm*.05));fx.drawImage(puff[p.c],-r*1.25,-r*1.25,r*2.5,r*2.5);fx.restore()}fx.globalAlpha=1}
 /* ---------- compose ---------- */
-function size(){W=innerWidth;H=cv.clientHeight||innerHeight;d=Math.min(devicePixelRatio||1,W<821?1.5:1.25);cv.width=W*d;cv.height=H*d;fg.width=W/3.2;fg.height=H/3.2;geo();fc=fb=fcN=null;makeTile();dirty=true;prep()}
+function size(){W=innerWidth;H=cv.clientHeight||innerHeight;d=Math.min(devicePixelRatio||1,W<821?1.5:1);cv.width=W*d;cv.height=H*d;fg.width=W/3.2;fg.height=H/3.2;geo();fc=fb=fcN=null;makeTile();dirty=true;prep()}
 /* the facade is drawn once and then only scaled; a 2x copy keeps it crisp while the camera moves in */
-const cache=(k,u)=>{const c=mk(W*d*u,H*d*u),q=c.getContext('2d');q.scale(d*u,d*u);facade(q,k);return c};let warm=0;const prep=()=>{clearTimeout(warm);warm=setTimeout(()=>{fb=fb||cache(0,2);x.drawImage(fb,0,0,1,1);dirty=true},500)};
+const cache=(k,u)=>{const c=mk(W*d*u,H*d*u),q=c.getContext('2d');q.scale(d*u,d*u);facade(q,k);return c};let warm=0;const prep=()=>{clearTimeout(warm);warm=setTimeout(()=>{fb=fb||cache(0,2);x.drawImage(fb,0,0,1,1);dirty=true;setTimeout(()=>{puff=puff||makePuff();puff.forEach(q=>fx.drawImage(q,0,0,1,1));fx.clearRect(0,0,9,9)},250)},700)};
 function paint(now){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;let z=1,ox=0;
  if(P<1){const t=P,o=E(C(t/.42,0,1)),k=E(C((t-.16)/.6,0,1)),zE=Math.max(W/g.dw*1.12,H/g.dh*1.25);z=Math.pow(zE,k);ox=(W/2-g.cx)*E(C(t/.5,0,1));const ey=g.dt+g.dh*.56;
   if(k<1){const s=.56+.44*k;x.save();if(z<zE*.98){x.beginPath();const l=g.cx+ox-g.dw/2*z-2,T=ey+(g.dt-ey)*z-2;x.rect(l,T,g.dw*z+4,g.dh*z+4);x.clip()}x.translate(g.cx+ox,ey);x.scale(s,s);x.translate(-W/2,-H*.62-(ey-H*.62)*k/s);x.fillStyle='#3d2418';x.fillRect(-W,-H,W*3,H*3);lab(1);x.restore();
@@ -101,6 +101,6 @@ function paint(now){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;let z=1,ox=0;
  fog(P<1?P:0,now,z,ox)}
 window.S3={draw(a,b,t,X,Y){const n=a+(b>a?t:0);if(n!==P||X!==mx||Y!==my)dirty=true;P=n;mx=X;my=Y},end(n){END=n},pan(f){pan=f;dirty=true}};
 size();let sw=W,sh=H;addEventListener('resize',()=>{if(innerWidth===sw&&Math.abs(innerHeight-sh)<120&&innerWidth<821)return;size();sw=W;sh=H});
-document.fonts&&document.fonts.load('800 20px Jost').then(()=>{fc=fb=fcN=null;makeTile();dirty=true;prep()});
+document.fonts&&!document.fonts.check('800 20px Jost')&&document.fonts.load('800 20px Jost').then(()=>{fc=fb=fcN=null;makeTile();dirty=true;prep()});
 let last=0;(function f(now){requestAnimationFrame(f);if(document.hidden||window.S3off||(!dirty&&(reduce||now-last<48)))return;last=now;dirty=false;paint(now)})(0);
 dispatchEvent(new Event('s3'))})();

@@ -8,9 +8,12 @@ const rooms=$$('.room'),N=rooms.length,LABB=7,FLOW=6,GAL=11,HUB=12,SIM=9,BOOK=10
 
 /* ================= AVATAR: one small canvas, redrawn only when the pose changes ================= */
 const avC=$('#avc'),ax=avC.getContext('2d'),guide=$('#guide'),FR={};avC.width=600;avC.height=1137;
+let movedAt=-1e9;
 const POSES={wave:'pose-wave',talk:'pose-talk',smile:'pose-smile',bow:'pose-bow',happy:'pose-happy'};for(let i=0;i<20;i++)POSES['w'+i]='walkv-'+i;for(let i=0;i<16;i++)POSES['b'+i]='backv-'+i;
 let pose='',flip=1,drawn='';
-const load=async k=>{const im=new Image();im.src=`img/${POSES[k]}.webp`;try{await im.decode();FR[k]=window.createImageBitmap?await createImageBitmap(im):im}catch(e){return}if(k===pose)paint()};
+/* frames arrive at the size they are shown and touch the GPU one by one while nothing moves, so the first walk does not stutter */
+const warmQ=[],wc=document.createElement('canvas').getContext('2d');wc.canvas.width=wc.canvas.height=2;setInterval(()=>{if(warmQ.length&&!document.hidden&&performance.now()-movedAt>400)wc.drawImage(warmQ.shift(),0,0,2,2)},70);
+const load=async k=>{const im=new Image();im.src=`img/${POSES[k]}.webp`;try{await im.decode();if(window.createImageBitmap){const w=Math.min(600,Math.max(avC.width,240)),o={resizeWidth:w,resizeHeight:Math.round(w*1137/600),resizeQuality:'high'};FR[k]=await createImageBitmap(im,o).catch(()=>im);warmQ.push(FR[k])}else FR[k]=im}catch(e){return}if(k===pose)paint()};
 (async()=>{await Promise.all(['wave','smile','talk'].map(load));
  /* every fourth step of both walks first, so a walk is never missing on a slow line */
  const q=Object.keys(POSES).filter(k=>!FR[k]),n=k=>/^[wb]\d/.test(k)?+k.slice(1)%4?(+k.slice(1)%2?3:2):0:1;q.sort((a,b)=>n(a)-n(b));await Promise.all([0,1,2,3,4].map(async()=>{while(q.length)await load(q.shift())}))})();
@@ -186,7 +189,7 @@ const cam3=(a,b,t)=>{if(window.S3)S3.draw(a,b,t,mx,my)};
 addEventListener('s3',()=>{force=true});if(window.S3)force=true;
 let tY=scrollY,sY=tY,mx=0,my=0,tmx=0,tmy=0,lastT=0,walk=0,wf=0,dir=1;
 /* walking state: last world position, leftover movement, time of the last real step */
-let lx=null,ly=0,ls=1,accX=0,accD=0,movedAt=-1e9,face=1,exitX=0,deep=false;const IDLE=130;
+let lx=null,ly=0,ls=1,accX=0,accD=0,face=1,exitX=0,deep=false;const IDLE=130;
 const st=(e,p,v)=>{if(e['_'+p]!==v){e['_'+p]=v;e.style[p]=v}};
 function jumpTo(i){cancelAnimationFrame(run);run=0;const y=stayY(i);scrollTo(0,y);tY=sY=y;lx=null;movedAt=-1e9}
 addEventListener('scroll',()=>{tY=scrollY;hint.classList.toggle('off',tY>40);nextLabel()},{passive:true});
