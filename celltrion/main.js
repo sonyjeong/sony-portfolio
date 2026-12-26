@@ -23,7 +23,7 @@ function setPose(k,f){if(f!==undefined)flip=f;if(k===pose)return;pose=k;paint()}
 let smileUntil=0,waveUntil=0,bowUntil=0;setInterval(()=>{if(!reduce)smileUntil=performance.now()+1500},6500);
 
 const bubble=$('#dialog'),say=$('#say'),rest=$('#rest');let typing=null,bw=0,bh=0;
-function talk(t){clearInterval(typing);bubble.classList.toggle('hide',!t);if(!t)return;say.textContent='';rest.textContent=t;bubble.style.width=!mob()&&curStay===2?'20vw':'';bw=bubble.offsetWidth;bh=bubble.offsetHeight;
+function talk(t){clearInterval(typing);bubble.classList.toggle('hide',!t);if(!t)return;say.textContent='';rest.textContent=t;bubble.style.width=!mob()&&curStay===3?'17vw':'';bw=bubble.offsetWidth;bh=bubble.offsetHeight;
  if(reduce){say.textContent=t;rest.textContent='';return}let i=0;typing=setInterval(()=>{i+=2;say.textContent=t.slice(0,i);rest.textContent=t.slice(i);if(i>=t.length)clearInterval(typing)},50)}
 function hush(){clearInterval(typing);bubble.classList.add('hide')}
 /* green neon tube with running light, and two lotus lamps clipped on it */
@@ -144,16 +144,16 @@ const SAY=['햇살같이 환한 미소로 반겨주는, 늘 빛나는 사람','�
 
 [['#l1',0,5],['#l2',5,11],['#l3',11,16]].forEach(([q,a,b])=>{const li=h=>SAY.slice(a,b).map(t=>`<li${h?' aria-hidden="true"':''}>${t}</li>`).join('');$(q).innerHTML=li(0)+li(1)});
 /* history blind */
-const scr=$('#screen'),cordSvg=$('#cord'),cordL=$('#cordL'),cordH=$('#cordH'),sitEl=$('.hub .sit');let blind0=0,blindK=-1,cg=null;
-function blind(now){if(!blind0){blind0=now;const c=cordSvg.getBoundingClientRect(),s=scr.getBoundingClientRect(),i=sitEl.getBoundingClientRect();cg=[s.left+18-c.left,s.top+14-c.top,i.left+i.width*.755-c.left,i.top+i.height*.168-c.top]}
- const k=reduce?1:ease(clamp((now-blind0-150)/1000,0,1));if(k===blindK)return;blindK=k;scr.style.setProperty('--k',k.toFixed(4));scr.classList.toggle('open',k>.9);const hy=cg[3]+(k>0&&k<1?Math.sin(now/70)*4+6:0);[['x1',cg[0]],['y1',cg[1]],['x2',cg[2]],['y2',hy]].forEach(a=>cordL.setAttribute(...a));cordL.style.strokeDashoffset=(-k*160).toFixed(1);cordH.setAttribute('cx',cg[2]);cordH.setAttribute('cy',hy)}
+const scr=$('#screen'),cordSvg=$('#cord'),cordL=$('#cordL'),cordH=$('#cordH');let blind0=0,blindK=-1,cg=null;
+function blind(now){if(!blind0){blind0=now;/* the cord hangs in the empty track right of the screen, never over her */const x=VW-(mob()?6:13),y=scr.offsetTop;cg=[x,y+14,x,y+scr.offsetHeight*.4]}
+ const k=reduce?1:ease(clamp((now-blind0-150)/1000,0,1));if(k===blindK)return;blindK=k;scr.style.setProperty('--k',k.toFixed(4));scr.classList.toggle('open',k>.9);const hy=cg[3]-(1-k)*VH*.16+(k>0&&k<1?Math.sin(now/70)*3:0);[['x1',cg[0]],['y1',cg[1]],['x2',cg[2]],['y2',hy]].forEach(a=>cordL.setAttribute(...a));cordL.style.strokeDashoffset=(-k*160).toFixed(1);cordH.setAttribute('cx',cg[2]);cordH.setAttribute('cy',hy)}
 function blindReset(){blind0=0;blindK=-1;scr.style.setProperty('--k',0);scr.classList.remove('open')}
 
 /* ================= WORLD ================= */
 /* which way the camera travels from room i to i+1 (1 right, -1 left): panels and walk follow it */
 /* +1: she travels right, -1: left. Taken from where she really stands in the two rooms; the wall behind her pans by the same table */
 let WAY=[];const FREE=s=>s!=='none'&&s!=='hub';
-const sideX=s=>mob()?({hero:50,hub:16,L:16,R:16,P:16,C:50,none:50}[s]):({hero:83,hub:19,L:17,R:83,P:38,C:50,none:83}[s]);
+const sideX=s=>mob()?({hero:50,hub:16,L:16,R:16,P:16,C:50,none:50}[s]):({hero:83,hub:19,L:17,R:83,P:34,C:50,none:83}[s]);
 const el=rooms.map((r,i)=>({r,ct:r.querySelector('.ct'),side:r.dataset.side,say:r.dataset.say,pose:r.dataset.pose,name:r.dataset.name}));
 let segs=[],total=0,PANW=0;
 const panAt=P=>{let v=0;for(let i=1;i<N-1&&i<P;i++)v+=WAY[i]*Math.min(1,P-i);return v};
@@ -199,6 +199,7 @@ function frame(now){
  const pm=mx,pn=my,km=1-Math.pow(.92,dt/16.7);mx+=(tmx-mx)*km;my+=(tmy-my)*km;if(Math.abs(tmx-mx)<.003)mx=tmx;if(Math.abs(tmy-my)<.003)my=tmy;
  const seg=segAt(sY),t=clamp((sY-seg.y0)/(seg.y1-seg.y0),0,1),moved=force||sY!==was||mx!==pm||my!==pn,stay=seg.type==='stay';
  if(window.MORPH){const mv=stay?seg.i===MO:seg.i===MO||seg.i===MO-1;MORPH.on(mv);if(mv)MORPH.set(stay?t:seg.i===MO?1:0);window.S3off=stay&&seg.i===MO}
+ if(window.GLOBE)GLOBE.on(stay&&seg.i===3||!stay&&(seg.i===2||seg.i===3));
  if(stay){const i=seg.i;if(i===ROAD){showScene(clamp(Math.floor(t*NSC),0,NSC-1))}else if(i===FLOW)flowTick(now);else if(i===LABB)ladTick(now);else if(i===SIM)drawSim(now);else if(i===BOOK&&now-ft>2800&&!dlg.open){ft=now;flipNext()}else if(i===GAL)drawGal(t);else if(i===HUB)blind(now)}
  document.documentElement.classList.toggle('flat',stay&&el[seg.i].side==='hero');
  let pz='talk',f=1;const ex0=exitX;{const inDoor=!stay&&seg.kind==='door';exitX+=((inDoor&&dir<0?1:0)-exitX)*(1-Math.pow(.9,dt/16.7));if(!inDoor)exitX=0}if(Math.abs(exitX-ex0)>.002)force=true;
@@ -217,13 +218,13 @@ function frame(now){
      /* on the way out she comes forward on a diagonal, towards where she stands outside */
      if(t<.76)gx+=bump*exitX*(m0?9:11)}
    else if(!FREE(A.side))gx=lerp(xb-14,xb,ease(clamp((t-.45)/.55,0,1)));else if(!FREE(B.side))gx=xa+ease(t)*16}
-  const BS=x=>mob()?(x==='hero'||x==='C'?1.06:1):({hero:1.12,C:.6}[x]||1),S=gs*(stay?BS(side):seg.kind==='door'?lerp(1.12,1,clamp(t/.3,0,1)):lerp(BS(el[seg.i].side),BS(side),t));
+  const BS=x=>mob()?(x==='hero'||x==='C'?1.06:1):({hero:1.12,C:.6,P:.6}[x]||1),S=gs*(stay?BS(side):seg.kind==='door'?lerp(1.12,1,clamp(t/.3,0,1)):lerp(BS(el[seg.i].side),BS(side),t));
   {const P=stay?seg.i:seg.i+t,wx=gx/100*VW+(P>=1&&P<N-1?panAt(P)*PANW:0),wy=lift/100*gz,hidden=op<.02||(!stay&&seg.kind==='door'&&t>=.76);
    if(lx!==null&&!hidden){const dx=wx-lx,dy=wy-ly,dz=(gs-ls)*gz*.6,dist=Math.hypot(dx,dy,dz);
     if(dist<VW*.5){accX+=dx;accD+=dist;if(accD>.5){movedAt=now;if(Math.abs(accX)>.5)face=accX>0?1:-1;walk+=accD;accX=accD=0;const step=Math.max(8,gz*.036*Math.max(.35,gs));while(walk>step){walk-=step;wf=(wf+1)%80}}}}
    lx=wx;ly=wy;ls=gs}
   guide.style.transform=`translate3d(${(gx/100*VW).toFixed(1)}px,${(lift/100*gz).toFixed(1)}px,0) translateX(-50%) scale(${S.toFixed(3)})`;st(guide,'opacity',op);st(av,'pointerEvents',op>.5?'auto':'none');st(veil,'opacity',vl);
-  if(stay&&!mob()&&side!=='none'){const hub=side==='hub',cxp=hub?VW*.12:gx/100*VW,top=hub?VH*.17:VH*.965-gz*S*.985,L=clamp(cxp-bw/2,12,VW-bw-12);bubble.classList.add('head');bubble.style.transform=`translate3d(${L.toFixed(0)}px,${Math.max(58,top-bh-14).toFixed(0)}px,0)`;bubble.style.setProperty('--tx',clamp(cxp-L,26,bw-26)+'px')}else if(mob()){bubble.classList.remove('head');bubble.style.transform=''}
+  if(stay&&!mob()&&side!=='none'){const hub=side==='hub',cxp=hub?VW*.12:gx/100*VW,top=hub?VH*.17:VH*.965-gz*S*.985,L=clamp(cxp-bw/2,12,VW-bw-12);const beside=side==='P';bubble.classList.toggle('head',!beside);if(beside)bubble.style.transform=`translate3d(${(cxp+gz*S*.24).toFixed(0)}px,${(VH*.63).toFixed(0)}px,0)`;else bubble.style.transform=`translate3d(${L.toFixed(0)}px,${Math.max(58,top-bh-14).toFixed(0)}px,0)`;bubble.style.setProperty('--tx',clamp(cxp-L,26,bw-26)+'px')}else if(mob()){bubble.classList.remove('head');bubble.style.transform=''}
  }
  /* legs move only while she really moves; otherwise she stands still, facing us or the content */
  if(now-movedAt<IDLE){if(deep&&dir>0)setPose('b'+wf%16,1);else setPose('w'+wf%20,face)}
