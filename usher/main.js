@@ -249,7 +249,7 @@
     });
     rqList.innerHTML = D.reqs.map(r => `<div class="rq" data-r="${r.id}"><div>문의자 ${r.id}<small><em class="lg-${r.l}">${LN[r.l]}</em> · 희망 ${r.t} · <span class="chn">${CHN[r.ch]}</span></small></div><span class="st">대기</span></div>`).join('');
     sConf.textContent = '0'; sConf.className = 'r'; sDone.textContent = '0/' + D.reqs.length; sLog.textContent = '0';
-    logEl.innerHTML = '<div class="empty show">버튼을 눌러 확정 방식을 비교해 보세요.</div>';
+    logEl.innerHTML = '<div class="empty show">버튼을 누르시면 확정 방식을 비교하실 수 있습니다.</div>';
   }
   function chip(key, label, cls) {
     const c = cells[key]; if (!c) return;
@@ -321,7 +321,7 @@
       who: '조교 → 상담 조교·매니저',
       body: `${v('매니저')}님, 오늘 상담 일정 공유드립니다.\n\n· ${v('19:00')} ${v('문의자 A')} · ${v('영어')} · ${v('상담 조교')}\n· ${v('20:00')} ${v('문의자 E')} · ${v('영어')} · ${v('상담 조교')}\n\n변경 사항: ${v('문의자 E 19:00 → 20:00 (정원 3명 초과)')}\n문의 내용: ${v('상담 시트 링크')}\n\n확인이 필요하시면 말씀 부탁드립니다.`,
       pts: [
-        ['1', '요점 위주', '시간순 한 줄 요약으로, 바쁜 상담 담당도 일정과 문의자를 한눈에 확인합니다.'],
+        ['1', '요점 위주', '시간순 한 줄 요약으로, 상담 담당자가 일정과 문의자를 한눈에 확인할 수 있습니다.'],
         ['2', '변경 사항은 따로', '조정된 일정과 사유를 별도 줄로 표시해 놓치지 않게 합니다.'],
         ['3', '자료는 한 번에', '문의 내용이 적힌 시트 위치를 함께 전달해, 추가 확인 없이 상담을 준비하게 합니다.']
       ]
