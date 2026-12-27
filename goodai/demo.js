@@ -35,7 +35,7 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(!id)r
 
 /* messages by reader */
 const MSG={
-cand:['채용 담당 → 후보자',`<u>지원자 A</u>님, 안녕하세요.
+cand:['채용 담당 → 지원자',`<u>지원자 A</u>님, 안녕하세요.
 구다이글로벌 채용 담당자입니다.
 
 1차 면접 일정을 안내드립니다.
@@ -58,7 +58,7 @@ If you need to reschedule, please let us know by <u>Tuesday, January 5</u>.
 We look forward to meeting you.
 
 Best regards,
-Recruiting Team`,[['‘까지’의 뜻을 정확하게',['Please reply until January 5.','Please let us know by January 5.']],['명령처럼 들리지 않게',['You must come to interview.','We would like to invite you to an interview.']],['해외 후보자를 위한 시간 표기',['14:00','2:00 PM (KST)']]]],
+Recruiting Team`,[['‘까지’의 뜻을 정확하게',['Please reply until January 5.','Please let us know by January 5.']],['명령처럼 들리지 않게',['You must come to interview.','We would like to invite you to an interview.']],['해외 지원자를 위한 시간 표기',['14:00','2:00 PM (KST)']]]],
 intv:['채용 담당 → 현업·면접관',`<u>면접관 B</u>님, 오늘 면접 일정 공유드립니다.
 
 · <u>14:00</u> <u>지원자 A</u> · <u>글로벌 마케팅</u>
