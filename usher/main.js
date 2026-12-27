@@ -9,7 +9,7 @@
   /* ---------- film frames (progressive load) ---------- */
   const N = 318;
   const small = Math.min(innerWidth, innerHeight) < 700 || (navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || ''));
-  const dir = small ? '../kakao-recruit/media/seq-m/' : '../kakao-recruit/media/seq/';
+  const dir = small ? 'files/seq-m/' : 'files/seq/';
   const frames = new Array(N);
   const bar = $('#loader .lb i');
   let loadedFirst = 0, firstPassN = 0;
@@ -351,7 +351,7 @@
 
   /* ---------- lightbox (certs + brochure) ---------- */
   const lb = $('#lb'), lbImg = $('#lb img'), cnt = $('#lb .cnt');
-  const pages = Array.from({ length: 23 }, (_, i) => `../kakao-recruit/assets/brochure/p-${String(i + 1).padStart(2, '0')}.jpg`);
+  const pages = Array.from({ length: 23 }, (_, i) => `files/brochure/p-${String(i + 1).padStart(2, '0')}.jpg`);
   let pi = -1;
   const showPage = i => { pi = (i + pages.length) % pages.length; lbImg.src = pages[pi]; cnt.textContent = `${pi + 1} / ${pages.length}`; };
   const close = () => { lb.classList.remove('on', 'book-on'); pi = -1; };

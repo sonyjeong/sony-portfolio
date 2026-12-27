@@ -8,7 +8,7 @@ const seen=new Map(),io=new IntersectionObserver(es=>es.forEach(e=>seen.set(e.ta
 const watch=el=>{io.observe(el);return()=>seen.get(el)};
 const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-H))};
 /* ---------- gallery ---------- */
-const M='../thefounders/media/';
+const M='files/gallery/';
 const IT={
  dream:{s:'poster-dreamhouse.webp',r:864/1222,t:'드림하우스 테마 포스터',d:'2회차 네트워킹 행사. 지점 마스코트 고양이를 주인공으로 직접 제작했습니다.'},
  party:{v:'live-party.mp4',s:'live-party.webp',r:960/540,t:'네트워킹 행사 현장',d:'처음 만난 참석자들이 함께 어울리는 현장입니다.'},
