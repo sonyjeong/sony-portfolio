@@ -134,3 +134,4 @@ dialog{border:0;padding:0;color:var(--ink);background:none;margin:auto}dialog::b
 #toast{position:fixed;z-index:60;left:50%;top:calc(18px + env(safe-area-inset-top));width:min(420px,calc(100vw - 32px));transform:translate(-50%,-160%);padding:15px 20px;border-radius:18px;background:var(--ink);color:#40101f;font-weight:700;text-align:center;box-shadow:0 16px 40px #000a;transition:transform .45s cubic-bezier(.2,1.2,.4,1)}#toast.on{transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #pass{scroll-margin-top:96px}
+#toast:not(.on){box-shadow:none;visibility:hidden}
