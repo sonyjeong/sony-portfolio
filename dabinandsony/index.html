@@ -5,108 +5,108 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dabin & Sony — NYE Pajama Party 2027</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#2B0202">
+<meta name="theme-color" content="#1a0208">
 <meta property="og:title" content="너에게 온 VIP 초대장 💋">
 <meta property="og:description" content="2026.12.31 → 2027.01.01 Pajama Party">
-<meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/dabinandsony/img/og.jpg">
+<meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/dabinandsony/img/og2.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Gowun+Batang:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Space+Mono:wght@400;700&family=Syne:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/velvet.webp">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="locked">
-<div id="sky" aria-hidden="true"></div>
-<canvas id="fx" aria-hidden="true"></canvas>
 
-<!-- 사운드트랙 -->
-<button id="cd" aria-expanded="false" aria-controls="drawer" aria-label="사운드트랙 열기"><i class="disc"></i><b>SOUNDTRACK</b></button>
-<div id="drawer" aria-hidden="true"><p>Neon Drift <span>Wizhum</span></p><div id="embed"></div><small>재생 버튼을 누르고 창을 닫아도 음악은 계속 나와요</small></div>
-
-<!-- SCENE 1 : 봉투 -->
 <div id="env">
-  <div class="flap l"></div><div class="flap r"></div><div class="flap b"></div><div class="flap t"></div>
-  <svg id="emboss" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-  <p class="to">To. Dabin</p>
-  <button id="seal" aria-label="봉투 열기"><span class="h1"></span><span class="h2"></span></button>
-  <p class="tap">TAP THE SEAL TO UNLOCK<br>YOUR VIP PASS</p>
+  <div class="flap l"><i></i></div><div class="flap r"><i></i></div><div class="flap b"><i></i></div>
+  <div class="flap t"><i></i><p>To. Dabin</p></div>
+  <button id="seal" aria-label="왁스 실을 눌러 봉투 열기"><span class="h1"></span><span class="h2"></span></button>
+  <p class="tap">왁스 실을 눌러서 열어줘</p>
 </div>
 
+<button id="mini" aria-label="음악 플레이어 열기"><i class="vinyl"></i></button>
+
 <main>
-<section id="s1">
-  <p class="mono">2026.12.31 — 2027.01.01</p>
-  <h1>Dabin <em>&amp;</em> Sony</h1>
-  <p class="sub">New Year’s Eve Pajama Party</p>
-  <div class="hero"><img class="cut" src="img/cut.webp" width="900" height="1338" alt="크리스마스트리 프레임으로 찍은 다빈과 소니의 네컷사진"></div>
-  <button class="pill playcd">CD를 눌러서 Neon Drift 틀고 읽어줘</button>
-  <article class="letter">
-    <p>올해 진짜 열심히 달려오느라 너무너무 고생 많았어 내 사랑 🥹💖</p>
-    <p>우리가 어디에 있든, 각자 아무리 바쁘게 지내도 막상 만나면 어제 본 것처럼 너무 편하게 수다 떨 수 있는 게 얼마나 큰 축복인지 몰라 ✨</p>
-    <p>각자 좀 어둡고 힘든 시기를 지날 때도 같이 있으면 어이없게 빵 터졌던 에피소드들이 바로바로 떠오르고, 뭘 보든 '아 맞다 그때!' 하고 웃을 수 있는 기억들이 있다는 게 진짜 큰 행운이야 🍀🤍</p>
-    <p>요즘 내가 취준에 알바까지 하느라 너한테 더 많은 선물도 해주고, 같이 훌쩍 여행도 떠나고 싶은데 그러지 못해서 늘 미안하고 아쉽더라구 ㅠㅠ</p>
-    <p>그래도 내 옆에 너라는 친구가 있다는 게 얼마나 큰 선물인지, 너를 얼마나 사랑하는지 말로는 다 담을 수가 없어 🫶🏻</p>
-    <p>내년엔 내가 꼭 멋지게 취뽀해서 우리 더 좋은 곳 많이 가고, 훨씬 더 많은 추억 꾹꾹 눌러 담자!! 💐🥂💃🏻</p>
-    <p>우리 이대로 2027년으로 제일 예쁘고 핫하게 입장하자!! 💋</p>
-    <p>항상 고맙구 마니마니 사랑해ㅐㅐ 💗🧸✨</p>
-  </article>
-  <div class="gift">
-    <h2>A Bouquet For My Bestie 💐</h2>
-    <button class="cta" id="bq">TAP TO RECEIVE YOUR 2027 BOUQUET 💐</button>
-    <div id="bouquet" hidden><svg viewBox="0 0 400 470" role="img" aria-label="장미와 작약 꽃다발"></svg>
-      <p class="tag">2027년엔 꽃길만 걷고, 내가 꼭 취뽀해서 진짜 꽃다발이랑 여행 다 해줄게! Love you forever 💖</p></div>
+<!-- ACT 1 -->
+<section id="act1">
+  <div id="hero-gta-bg" aria-hidden="true"><img src="img/night.webp" alt=""></div>
+  <header class="title">
+    <p class="script">Dabin &amp; Sony</p>
+    <h1><span>New Year’s Eve</span><span class="big">Pajama Party</span></h1>
+    <p class="date">2026.12.31 → 2027.01.01</p>
+  </header>
+
+  <div class="mood">
+    <h2>Set the mood first 🎧</h2>
+    <p>노래 먼저 틀고 스크롤 내려줘 ✨</p>
+    <div class="playhold"><i class="vinyl lg"></i><div id="player"><button id="pclose" aria-label="플레이어 닫기">✕</button><div id="embed"></div></div></div>
   </div>
+
+  <div class="spread">
+    <figure class="cut"><img src="img/cut.webp" width="900" height="1338" alt="크리스마스트리 프레임으로 찍은 다빈과 소니의 네컷사진"></figure>
+    <article class="letter">
+      <p>올해 진짜 열심히 달려오느라 너무너무 고생 많았어 내 사랑 🥹💖</p>
+      <p>우리가 어디에 있든, 각자 아무리 바쁘게 지내도 막상 만나면 어제 본 것처럼 너무 편하게 수다 떨 수 있는 게 얼마나 큰 축복인지 몰라 ✨</p>
+      <p>각자 좀 어둡고 힘든 시기를 지날 때도 같이 있으면 어이없게 빵 터졌던 에피소드들이 바로바로 떠오르고, 뭘 보든 '아 맞다 그때!' 하고 웃을 수 있는 기억들이 있다는 게 진짜 큰 행운이야 🍀🤍</p>
+      <p>요즘 내가 취준에 알바까지 하느라 너한테 더 많은 선물도 해주고, 같이 훌쩍 여행도 떠나고 싶은데 그러지 못해서 늘 미안하고 아쉽더라구 ㅠㅠ</p>
+      <p>그래도 내 옆에 너라는 친구가 있다는 게 얼마나 큰 선물인지, 너를 얼마나 사랑하는지 말로는 다 담을 수가 없어 🫶🏻</p>
+      <p>내년엔 내가 꼭 멋지게 취뽀해서 우리 더 좋은 곳 많이 가고, 훨씬 더 많은 추억 꾹꾹 눌러 담자!! 💐🥂💃🏻</p>
+      <p>우리 이대로 2027년으로 제일 예쁘고 핫하게 입장하자!! 💋</p>
+      <p>항상 고맙구 마니마니 사랑해ㅐㅐ 💗🧸✨</p>
+    </article>
+  </div>
+
+  <button class="voucher tilt" id="voucher" aria-label="꽃잎 날리기">
+    <img src="img/flower.webp" alt="">
+    <span class="vt"><b>A Virtual Bouquet &amp; 2027 Promise 💐</b><span>2027년엔 꽃길만 걷고, 내가 꼭 취뽀해서 진짜 꽃다발이랑 여행 다 해줄게!</span><small>눌러서 꽃잎 날리기</small></span>
+    <span id="petals" aria-hidden="true"></span>
+  </button>
 </section>
 
-<!-- SCENE 2 : 포토부스 + 필름 -->
-<section id="s2">
-  <h2>Our 2026 Recap</h2>
-  <div class="booth">
-    <i class="disc big"></i>
-    <div class="machine">
-      <button id="print">PRESS TO PRINT<br>2026 RECAP</button>
-      <div class="slot"></div>
-      <div class="chute"><div id="strip">
-        <img src="img/f1.webp" alt="네컷 1"><img src="img/f2.webp" alt="네컷 2"><img src="img/f3.webp" alt="네컷 3"><img src="img/f4.webp" alt="네컷 4">
-        <p>2026.12.31 - 2027.01.01</p></div></div>
-    </div>
-  </div>
-  <div class="film" id="film" tabindex="0" aria-label="추억 필름 갤러리"></div>
-  <p class="cap">100+ Unforgettable Moments with My Bestie<br>Ready for 2027?</p>
+<!-- ACT 2 -->
+<section id="act2">
+  <div class="ah"><h2>Our 2026 Highlights</h2><p class="badge"><b id="cnt">100</b>+ MEMORIES ARCHIVED</p></div>
+  <div class="rows"><div class="mq" id="r1"></div><div class="mq" id="r2"></div></div>
+  <p class="hint">사진을 누르면 크게 볼 수 있어</p>
 </section>
 
-<!-- SCENE 3 : 컨시어지 -->
-<section id="s3">
-  <h2>VIP Concierge</h2>
-  <p class="sub">뚝섬역 우리집 체크인. 성수랑 서울숲은 걸어서, 코스는 네 맘대로</p>
+<!-- ACT 3 -->
+<section id="act3">
+  <h2>Plan our night</h2>
+  <p class="lead">뚝섬역 우리집 체크인. 성수랑 서울숲은 걸어서 가자. 아래 순서대로 눌러주기만 하면 돼!</p>
+  <nav id="steps" aria-label="진행 순서">
+    <a href="#t1"><i>🕒</i><b>접선 시간</b><span>택 1</span></a>
+    <a href="#t2"><i>🍽️</i><b>성수 맛집</b><span>복수 선택</span></a>
+    <a href="#t3"><i>🛌</i><b>파자마 핏</b><span>택 1</span></a>
+    <a href="#t4"><i>💌</i><b>메모 적고</b><span>전송!</span></a>
+  </nav>
 
-  <h3>Check-in Time <span>12월 31일, 몇 시에 올래?</span></h3>
-  <div class="two" id="time"></div>
-
-  <h3>Lunch, Dinner &amp; Dessert <span>끌리는 곳 여러 개 골라도 돼</span></h3>
-  <div class="tabs" id="tabs"></div>
-  <div class="spots" id="spots"></div>
-  <p class="note">연말이라 영업시간이 다를 수 있으니까 가기 전에 네이버지도에서 확인하자!</p>
-
-  <h3>Pajama Dress Code <span>그날 밤 우리 핏은?</span></h3>
-  <div class="three" id="dress"></div>
-
-  <button class="cta" id="lock">LOCK IN OUR NYE PLAN ✨</button>
-  <p id="msg" role="status"></p>
-  <div id="pass" hidden></div>
+  <div class="step" id="t1"><h3>몇 시에 만날까?</h3><p class="lead">12월 31일, 하나만 골라줘</p><div class="time" id="time"></div></div>
+  <div class="step" id="t2"><h3>어디 갈까?</h3><p class="multi">✨ 복수 선택 가능 (가고 싶은 곳 다 골라줘!)</p>
+    <div class="tabs" id="tabs"></div><div class="spots" id="spots"></div>
+    <p class="note">연말이라 영업시간이 다를 수 있으니까 가기 전에 지도에서 확인하자!</p></div>
+  <div class="step" id="t3"><h3>그날 밤 우리 핏은?</h3><p class="lead">파자마 무드 하나만 골라줘</p><div class="fits" id="fits"></div></div>
+  <div class="step" id="t4"><h3>마지막으로 한마디!</h3>
+    <label for="note">💬 다빈이가 소니에게 남기는 메모 / 추가하고 싶은 코스나 야식</label>
+    <textarea id="note" maxlength="500" placeholder="예: 갓잇이랑 제이드앤워터 무조건 가자! 밤에 엽떡이나 와인도 콜!"></textarea>
+    <button class="cta" id="send">확정하고 소니에게 결과 보내기 💌</button><p id="msg" role="status"></p>
+    <div id="pass" hidden></div></div>
 </section>
 
-<!-- SCENE 4 : 첫 일출 -->
-<section id="s4">
-  <div class="fin">
-    <p class="mono" id="cl">2027까지</p>
-    <div id="count" class="count"></div>
-    <h2>Chasing the First Sunrise</h2>
-    <p>밤새 수다 떨다가 2027년 첫 해까지 같이 보기. 서울 일출은 아침 7시 47분쯤이야.</p>
-    <button class="pill playcd">Neon Drift 틀고 드라이브 가자</button>
+<!-- ACT 4 -->
+<section id="act4">
+  <div id="gta6-sunrise-visual"><div id="sunrise-gta-bg"></div><i class="flare"></i></div>
+  <div class="poster">
+    <div><p class="script">2027, here we come</p><h2>State of Seoul</h2><p class="chase">Chasing 2027 Sunrise</p></div>
+    <div class="low"><div id="count" role="timer"></div><p><b>07:47 AM</b> — Chasing the First Sunrise of 2027. Windows down, Neon Drift playing, bestie by my side.</p></div>
   </div>
-  <svg id="city" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <p class="end">See you in 2027, 내 사랑 💋</p>
 </section>
 </main>
-<script src="main.js"></script>
+
+<button id="picked" hidden></button>
+<div id="toast" role="status"></div>
+<dialog id="lb" aria-label="사진 크게 보기"><img alt=""><button class="x" aria-label="닫기">✕</button><button class="pv" aria-label="이전 사진">‹</button><button class="nx" aria-label="다음 사진">›</button><p></p></dialog>
+<dialog id="share" aria-label="보낼 메시지"><h3>소니한테 보내줘 💖</h3><p id="sinfo"></p><textarea id="raw" readonly aria-label="보낼 메시지"></textarea><button class="cta" id="again">다시 복사하기</button><button class="ghost" id="sclose">탑승권 보기</button></dialog>
+<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="main.js?v=3"></script>
 </body>
 </html>
