@@ -329,6 +329,7 @@ body{color:var(--ink)}.dark{background:var(--dk)}.rd{color:var(--r)}
 .ban h2 .pill{position:relative;top:-.16em}.kpi:nth-child(2){grid-template-columns:1.15fr 1fr}
 @media(max-width:760px){.hs .hv{display:none}.hs{right:84px;font-size:14.5px}.hs b{flex:none}}
 .px{overflow:hidden}.px i:last-child{margin-right:0}
+.room{height:540vh}
 </style>
 </head>
 <body>
@@ -703,6 +704,7 @@ if(matchMedia('(hover:hover)').matches&&!RM)$$('.kpi').forEach(k=>{k.style.trans
 
 /* ---------- gallery ---------- */
 const M=(/vercel\.app$|^localhost$|^127\./.test(location.hostname)?'..':'https://sony-jeong-portfolio.vercel.app')+'/thefounders/media/';$$('[data-m]').forEach(e=>e.src=M+e.dataset.m);
+const DU=n=>n===1?M.replace('/thefounders/media/','/apr-cx/')+'deck-01.jpg':M.replace('/thefounders/media/','/assets/deck/')+`s-${String(n).padStart(2,'0')}.jpg`;
 const IT={
  dream:{s:'poster-dreamhouse.webp',r:864/1222,t:'드림하우스 테마 포스터',d:'2회차 네트워킹 행사. 지점 마스코트 고양이를 주인공으로 직접 제작했습니다.'},
  party:{v:'live-party.mp4',s:'live-party.webp',r:960/540,t:'네트워킹 행사 현장',d:'처음 만난 참석자들이 함께 어울리는 현장입니다.'},
@@ -711,11 +713,12 @@ const IT={
  casino:{s:'poster-casino.webp',r:906/1400,t:'카지노 테마 포스터',d:'4회차 네트워킹 행사 홍보 포스터입니다.'},
  cover:{s:'herald-cover.webp',r:504/716,t:'영자신문사 매거진 No.81',d:'국장으로 발간한 매거진입니다. 2022년 12월호.',pdf:'herald-81.pdf'},
  site:{s:'herald-site.webp',r:1400/811,t:'수습기자 모집 웹사이트',d:'매거진 열람과 기자 지원을 한곳에서 할 수 있도록 Wix로 제작했습니다.'},
+ deck:{u:DU(14),r:16/9,t:'글로벌 마케터 경진대회 발표 자료',d:'시장 규모와 토론토의 악취 민원을 근거로 캐나다 진출을 제안해 최우수상을 받았습니다. 14~15쪽이 시장 선정 근거입니다.',pages:18,at:14,f:DU},
  bro:{s:'brochure/p-01.webp',r:760/984,t:'영문 안내 브로슈어',d:'장학·인턴십 정보를 학생이 찾기 쉽도록 23쪽으로 재구성했습니다. 편집 툴은 Visme입니다.',pages:23}};
 const CE=[['diploma','동국대학교 학위증','경제학과 졸업, 2026.08'],['opic','OPIc AL','2026.09 취득'],['sqld','SQLD','SQL 개발자, 2026.06 취득'],['lang-edu','외국어교육관리사 1급','컬쳐컴플렉스 평생교육원, 2026.03 (민간자격)'],['intern','미국 인턴십 수료증','EducanSpire, 2022.01 – 02'],['award','글로벌 마케터 경진대회 최우수상','강릉원주대학교, 2021.12'],['samsung','삼성금융아카데미 7기','삼성생명, 2025.01'],['uvic','캐나다 UVic 수료증','집중 영어 과정, 2023.07 – 08'],['pyeongchang','평창동계올림픽 통역 봉사','강릉역 영어 안내, 2018.02']];
 const MK=['opic','diploma','lang-edu','sqld','award'],CU=k=>(MK.includes(k)?M.replace('/thefounders/media/','/apr-cx/'):M)+`cert-${k}.webp`;CE.forEach(c=>IT[c[0]]={u:CU(c[0]),s:`cert-${c[0]}.webp`,t:c[1],d:c[2]});
-const keys=['dream','party','xmas','live','casino','cover','site','bro'],rail=$('#rail'),room=$('#room'),roomOn=watch(room);
-rail.innerHTML=keys.map(k=>{const i=IT[k];return`<button type="button" data-open="${k}" aria-label="${i.t} 크게 보기" style="--r:${i.r}">${i.v?`<video src="${M+i.v}" poster="${M+i.s}" muted loop playsinline preload="none"></video>`:`<img src="${M+i.s}" alt="" loading="lazy">`}</button>`}).join('');
+const keys=['dream','party','xmas','live','casino','deck','cover','site','bro'],rail=$('#rail'),room=$('#room'),roomOn=watch(room);
+rail.innerHTML=keys.map(k=>{const i=IT[k];return`<button type="button" data-open="${k}" aria-label="${i.t} 크게 보기" style="--r:${i.r}">${i.v?`<video src="${M+i.v}" poster="${M+i.s}" muted loop playsinline preload="none"></video>`:`<img src="${i.u||M+i.s}" alt="" loading="lazy">`}</button>`}).join('');
 $('#shelf').innerHTML=CE.map(c=>`<button type="button" data-open="${c[0]}"><span class="im"><img src="${CU(c[0])}" alt="" loading="lazy"></span><b>${c[1]}</b></button>`).join('');
 {let h='';for(let i=-14;i<=14;i++)h+=`<path d="M${500+i*36} 0L${500+i*190} 300"/>`;for(let k=0;k<9;k++){const y=300*(k/9)**2;h+=`<path d="M0 ${y}H1000"/>`}$('#floor').innerHTML=`<g fill="none" stroke="#94A3B8" stroke-width="1" vector-effect="non-scaling-stroke">${h}</g>`}
 const ri=[...rail.children];let gs=0,cur=-1,off=[];
@@ -727,10 +730,10 @@ function drawRoom(){const g=prog(room)*(ri.length-1);gs+=(g-gs)*(RM?1:.12);const
 
 /* ---------- dialog ---------- */
 const dlg=$('#dlg');let page=1,it;
-function show(){const b=it.pages?`brochure/p-${String(page).padStart(2,'0')}.webp`:it.s;$('#dm').innerHTML=it.v?`<video src="${M+it.v}" poster="${M+it.s}" controls autoplay muted loop playsinline></video>`:`<img src="${it.u||M+b}" alt="${it.t}">`;$('#pn').textContent=`${page} / ${it.pages||1}`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;it=IT[b.dataset.open];page=1;$('#dh').textContent=it.t;$('#dp').textContent=it.d;$('#pg').hidden=!it.pages;$('#da').hidden=!it.pdf;if(it.pdf)$('#da').href=M+it.pdf;show();dlg.showModal()});
+function show(){const b=it.f?'':it.pages?`brochure/p-${String(page).padStart(2,'0')}.webp`:it.s,u=it.f?it.f(page):it.u;$('#dm').innerHTML=it.v?`<video src="${M+it.v}" poster="${M+it.s}" controls autoplay muted loop playsinline></video>`:`<img src="${u||M+b}" alt="${it.t}">`;$('#pn').textContent=`${page} / ${it.pages||1}`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;it=IT[b.dataset.open];page=it.at||1;$('#dh').textContent=it.t;$('#dp').textContent=it.d;$('#pg').hidden=!it.pages;$('#da').hidden=!it.pdf;if(it.pdf)$('#da').href=M+it.pdf;show();dlg.showModal()});
 const turn=n=>{if(!it?.pages)return;page=(page-1+n+it.pages)%it.pages+1;show()};
-$('#pv').onclick=()=>turn(-1);$('#nx').onclick=()=>turn(1);$('#dx').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>$('#dm').innerHTML='';
+$('#pv').onclick=()=>turn(-1);$('#nx').onclick=()=>turn(1);$('#dx').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>{if(!dlg.open)$('#dm').innerHTML=''};
 dlg.onkeydown=e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)};
 
 /* animated line icons */
@@ -750,7 +753,7 @@ const nav=$('.nav'),flow=[['.s1','d'],['.ban','l'],['.s2 .head','l'],['.deck','l
 function navTone(){let c='';for(const[e,k]of flow){const r=e.getBoundingClientRect();if(r.top<30&&r.bottom>30)c=k}if(c!==nt){nt=c;nav.classList.toggle('d',c==='d');nav.classList.toggle('l',c==='l')}}
 /* next scene button: stops on every scene, scrolling slowly enough to see the transitions */
 const top=(e,f=0)=>{let y=f*(e.offsetHeight-H);for(let n=e;n;n=n.offsetParent)y+=n.offsetTop;return Math.round(y)};
-const stops=()=>[['핵심 지표',top($('#why'))+H*.02],['주요 성과',top($('.kpis'))-Math.max(70,(H-$('.kpis').offsetHeight)/2)],['다음 장면',top(ban,.75)],['시장 분석 데모',top($('#demo1'))-90],['상담 가이드 데모',top($('#demo2'))-90],['실행 계획',top($('#plan'))+H*.04],...(flat?cards.map((c,i)=>[`경험 ${i+1}`,top(c)-70]):[.02,.3,.56,.92].map((f,i)=>[`경험 ${i+1}`,top($('.deck'),f)])),['행사 자료',top(room,.02)],['행사 현장',top(room,3/7)],['발간 자료',top(room,.93)],['이력',top($('#record'))+H*.04],['증빙 자료',top($('.certs'))],['해주신 말씀',top($('#say'))],['마무리',document.documentElement.scrollHeight-H]];
+const stops=()=>[['핵심 지표',top($('#why'))+H*.02],['주요 성과',top($('.kpis'))-Math.max(70,(H-$('.kpis').offsetHeight)/2)],['다음 장면',top(ban,.75)],['시장 분석 데모',top($('#demo1'))-90],['상담 가이드 데모',top($('#demo2'))-90],['실행 계획',top($('#plan'))+H*.04],...(flat?cards.map((c,i)=>[`경험 ${i+1}`,top(c)-70]):[.02,.3,.56,.92].map((f,i)=>[`경험 ${i+1}`,top($('.deck'),f)])),['행사 자료',top(room,.02)],['행사 현장',top(room,3/8)],['대회 발표 자료',top(room,5/8)],['발간 자료',top(room,.93)],['이력',top($('#record'))+H*.04],['증빙 자료',top($('.certs'))],['해주신 말씀',top($('#say'))],['마무리',document.documentElement.scrollHeight-H]];
 const nb=$('#next');let run=0,nl='';
 function nextStop(){return stops().find(s=>s[1]>scrollY+12)}
 setInterval(()=>{if(run)return;const s=nextStop(),l=s?s[0]:'처음으로';if(l!==nl){nl=l;$('#nn').textContent=l;nb.classList.toggle('up',!s);nb.setAttribute('aria-label',s?`다음 장면: ${l}`:l)}},180);
