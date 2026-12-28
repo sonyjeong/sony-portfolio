@@ -26,10 +26,11 @@ float l=dot(c,vec3(.33));vec3 nt=mix(vec3(l),c,.62)*vec3(.72,.34,.92);nt=pow(nt,
 c+=(j-.5)*.035;gl_FragColor=vec4(c,1.);}`;
 const roadImg=new Image();roadImg.src=A('img/road.webp?v=5');
 const drives=[];
-const drive=(cv,o)=>{const g=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!g){cv.classList.add('flat');return}
+const flat=(cv,o)=>{const b=document.createElement('div');b.className='flatbg';cv.replaceWith(b);const go=()=>{const w=b.clientWidth,h=b.clientHeight,V=view(w,h,o.f),k=w/V.vw;b.style.backgroundImage=`url(${roadImg.src})`;b.style.backgroundSize=`${1200*k}px auto`;b.style.backgroundPosition=`${w/2-600*k}px ${h*V.f-1222*k}px`;if(o.ng)b.style.filter='saturate(.75) hue-rotate(-28deg) brightness(.72)';o.after?.({w,h,V,T:0})};go();new ResizeObserver(go).observe(b)};
+const drive=(cv,o)=>{const g=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!g){flat(cv,o);return}
   const mk=(y,s)=>{const x=g.createShader(y);g.shaderSource(x,s);g.compileShader(x);return x},P=g.createProgram();
   g.attachShader(P,mk(g.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));g.attachShader(P,mk(g.FRAGMENT_SHADER,FS));g.linkProgram(P);
-  if(!g.getProgramParameter(P,g.LINK_STATUS)){cv.classList.add('flat');return}
+  if(!g.getProgramParameter(P,g.LINK_STATUS)){flat(cv,o);return}
   g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'p');g.vertexAttribPointer(g.getAttribLocation(P,'p'),2,g.FLOAT,false,0,0);
   g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
   g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,roadImg);

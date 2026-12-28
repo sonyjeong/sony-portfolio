@@ -266,3 +266,5 @@ dl{margin:0;padding:20px 22px 24px;display:grid;grid-template-columns:1fr 1fr;ga
 .pool{background:radial-gradient(circle,#fff0c833,#ff9ec51c 45%,transparent 68%)}.beam{background:linear-gradient(#fff6dc66,#ffc4dc24 55%,transparent)}.beam.s1,.beam.s2{opacity:.32}
 .poster h2 .echo{color:#fff}
 #gift{background:none}
+.flatbg{position:absolute;inset:0;background-color:#1a0620;background-repeat:repeat-x}
+@media(min-width:600px) and (max-width:899px){#act1{--hz:640px;--rw:560px}}
