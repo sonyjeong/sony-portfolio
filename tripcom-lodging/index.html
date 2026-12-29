@@ -340,7 +340,6 @@ body{color:var(--ink)}.dark{background:var(--dk)}.rd{color:var(--r)}
 .hero h1{font-size:clamp(31px,3.55vw,52px);line-height:1.26;font-weight:800;letter-spacing:-.045em;text-wrap:balance}.hero h1 em{font-style:normal;color:var(--r)}
 .hsub{font-size:clamp(17px,1.35vw,19.5px);line-height:1.7;font-weight:500;color:#36506D;margin-top:22px}
 .hb{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:30px;font-weight:700}.hb a{text-underline-offset:5px}.hb .b1{background:var(--b2);color:#fff;text-decoration:none;border-radius:12px;padding:12px 24px}.hb .b1:hover{background:#0F2942}
-.hv2{position:relative;padding-bottom:96px}.film{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(40,125,250,.25),0 0 90px rgba(40,125,250,.42),0 40px 70px -30px rgba(15,41,66,.5)}.film video{width:100%;aspect-ratio:16/9;object-fit:cover;cursor:pointer}.film small{position:absolute;left:14px;top:12px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(15,41,66,.62);border-radius:7px;padding:3px 9px}
 .pass{position:absolute;right:-6px;bottom:0;width:min(350px,88%);background:#fff;border-radius:18px;box-shadow:0 30px 54px -20px rgba(15,41,66,.5),0 0 0 1px rgba(15,41,66,.08);rotate:-2.5deg;transition:rotate .5s var(--e);overflow:hidden}.pass:hover{rotate:0deg}
 .ph{background:var(--b2);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:11px 18px}.ph b{font:800 16px var(--en);letter-spacing:.01em}.ph span{font-size:13.5px;font-weight:600}
 .pass dl{padding:12px 18px 8px}.pass dl div{display:grid;grid-template-columns:92px 1fr;align-items:baseline;padding:3.5px 0}.pass dt{font:700 12px var(--en);color:#5B728C}.pass dd{font-size:16px;font-weight:800;letter-spacing:-.02em}.pass dd span{font-weight:600;color:#5B728C;font-size:14.5px}.pass .go::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gd);margin-right:7px}
@@ -359,29 +358,53 @@ body{color:var(--ink)}.dark{background:var(--dk)}.rd{color:var(--r)}
 @media(max-width:1100px){.hg{grid-template-columns:1fr;gap:38px}.hero h1{font-size:clamp(28px,5.4vw,50px)}.cx .bubble{min-height:0}}
 @media(max-width:960px){.nm{width:auto}}
 @media(max-width:760px){.nr{padding:2px 16px}.live span{display:none}.live{padding:7px 16px;font-size:12px;letter-spacing:0;gap:7px}.nav .me{font-size:13.5px}.hero{padding:108px 0 60px}.hero h1{font-size:28px}.hero .tag{font-size:14px;margin-bottom:12px}.pass{right:0;width:300px}.hv2{padding-bottom:196px}.film{border-radius:16px}.ban h2{font-size:15vw}.vch{flex-direction:column;align-items:flex-start}.alert{padding:12px 16px}.sb .bar{padding:14px 16px}.vch{padding:20px 16px}.cx .seg{display:grid;grid-template-columns:1fr;width:100%}.cx .seg button{min-height:44px;text-align:left}}
+
+/* ---------- skyline opening and closing ---------- */
+.sky{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.nav.d{background:linear-gradient(#0A1628,rgba(10,22,40,.86))}
+.hero{position:relative;isolation:isolate;background:#0A1628;color:#fff;padding:120px 0 80px}.hero .sky{z-index:-1}.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,22,40,.8),rgba(10,22,40,.42) 48%,rgba(10,22,40,0) 74%)}.hero>.sky{z-index:-2}
+.hero .w{max-width:max(1240px,66vw)}.hg{grid-template-columns:1.12fr 1fr;gap:4vw}
+.hero .tag{color:#CFE2FF;font-size:clamp(15px,1vw,22px)}.hero h1{font-size:clamp(31px,3.7vw,92px);text-shadow:0 2px 26px rgba(10,22,40,.55)}.hero h1 em{color:#9CC7FF}.hsub{color:#E3EDFB;font-size:clamp(17px,1.3vw,30px);max-width:33em;text-shadow:0 1px 14px rgba(10,22,40,.7)}.hb{font-size:clamp(17px,1.05vw,24px)}.hb .b1{background:#fff;color:#0F2942}.hb .b1:hover{background:var(--gd)}
+.hero :focus-visible,.end :focus-visible{outline-color:var(--gd)}
+.stagep{perspective:1300px;display:grid;justify-items:center;padding:10px 0}
+.pass{position:relative;right:auto;bottom:auto;display:block;text-align:left;width:22.5em;max-width:100%;font-size:clamp(16px,1.03vw,25px);line-height:1.35;color:#fff;background:linear-gradient(170deg,#143466,#0B1B36 55%);border-radius:1.6em;overflow:hidden;rotate:none;transform:rotateX(var(--rx,5deg)) rotateY(var(--ry,-13deg)) rotateZ(2deg);transition:transform .8s var(--e);box-shadow:0 0 0 1px rgba(255,255,255,.28),0 0 5em rgba(40,125,250,.6),0 3.2em 5em -1.4em rgba(4,10,22,.9);animation:flo 7s ease-in-out infinite}.pass:hover{rotate:none}.pass.hv{transition-duration:.18s}@keyframes flo{50%{translate:0 -10px}}
+.pass>span{display:block}.pass i,.pass em{font-style:normal}
+.pt0{position:relative;height:12.6em;padding:1.35em 1.5em;isolation:isolate}.pt0 .sky{z-index:-1}.pt0::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(10,22,40,.5),rgba(10,22,40,0) 45%,rgba(11,27,54,.92))}
+.pk{display:block;font:700 .8em var(--en);letter-spacing:.05em;color:#DCEAFF}.pt0>b{display:block;font:800 1.72em/1.2 var(--en);letter-spacing:-.03em;margin-top:.12em}
+.rte{position:absolute;left:1.5em;right:1.5em;bottom:.6em;display:flex;align-items:center;gap:.8em;font:800 1.02em var(--en)}.rte u{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--gd) 0 7px,transparent 7px 12px);position:relative}.rte u::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--gd);box-shadow:0 0 14px 3px rgba(255,180,0,.8);animation:trv 4.5s ease-in-out infinite}@keyframes trv{0%{left:0}80%,100%{left:calc(100% - 10px)}}
+.pf{display:grid!important;grid-template-columns:1fr 1fr;gap:1.15em 1em;padding:1.35em 1.5em 1.5em}.pf>span:last-child{grid-column:2}.pf small{display:block;font:700 max(12px,.72em) var(--en);color:#FFCB57;letter-spacing:.03em}.pf b{display:block;font-size:1.3em;font-weight:800;letter-spacing:-.03em;margin-top:.1em}.pf em{display:block;font-size:max(13px,.84em);color:#BFD3EE;font-weight:500}.pf .ok{font:800 1.02em/1.3 var(--en);letter-spacing:-.02em;margin-top:.3em}
+.stamp{position:absolute;right:1.1em;top:4.5em;font:800 1.02em var(--en);color:#FFCB57;border:.16em solid #FFCB57;border-radius:.6em;padding:.3em .75em;rotate:-11deg;opacity:0;background:rgba(11,27,54,.6)}.pass.hit .stamp{opacity:1;animation:vs .55s both var(--e)}
+.pbar{position:relative;border-top:2px dashed rgba(255,255,255,.38);display:flex!important;align-items:center;gap:1.2em;padding:1.1em 1.5em 1.3em}.pbar::before,.pbar::after{content:"";position:absolute;top:-.72em;width:1.4em;height:1.4em;border-radius:50%;background:#1A4483}.pbar::before{left:-.8em}.pbar::after{right:-.8em}.pbar i{flex:1;height:2.5em;background:repeating-linear-gradient(90deg,#FFD98A 0 2px,transparent 2px 5px,#FFD98A 5px 9px,transparent 9px 11px,#FFD98A 11px 12px,transparent 12px 16px)}.pbar small{font:700 max(12px,.74em) var(--en);color:#DCEAFF}
+.glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,30%) var(--gy,0%),rgba(255,255,255,.3),transparent 42%);pointer-events:none}
+.lg{margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;width:100%;border:2px solid #0F2942;border-radius:14px;padding:4px;gap:4px;background:#fff}.lg button{min-height:54px;font:800 19px "Pretendard Variable",Pretendard,sans-serif;border-radius:9px;transition:background-color .2s,color .2s}.lg button:hover{background:#DCE8F8}.lg .on,.lg .on:hover{background:var(--b2);color:#fff}
+.end{height:100svh;min-height:600px;border:0;background:#0A1628;isolation:isolate}.end::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 46% at 50% 42%,rgba(10,22,40,.62),transparent)}.end .sky{z-index:-1}
+.ct{background:none;box-shadow:none;border-radius:0;padding:0;text-align:center;top:41%;width:min(1500px,calc(100% - 40px))}.ct h2{font-size:clamp(27px,3.7vw,84px);text-wrap:balance;text-shadow:0 2px 30px rgba(10,22,40,.75)}.ct .ee{margin:0 0 22px;font:800 clamp(13px,1vw,21px) var(--en);letter-spacing:.06em;color:#FFCB57}.ct a{text-shadow:0 1px 16px rgba(10,22,40,.9)}
+footer{background:#0A1628;color:#BFD3EE;border:0}
+@media(max-width:1100px){.hg{grid-template-columns:1fr;gap:46px}.hero::before{background:rgba(10,22,40,.42)}.hero h1{font-size:clamp(28px,5.4vw,56px)}}
+@media(max-width:760px){.hero{padding:112px 0 84px}.hero h1{font-size:29px}.pass{font-size:15.5px}.ct .ee{font-size:12.5px;letter-spacing:.02em}}
+@media(prefers-reduced-motion:reduce){.pass.hit .stamp{opacity:1}}
 </style>
 </head>
 <body>
-<header class="nav l"><div class="live" lang="en"><i></i>SEOUL DESK · LIVE B2B PARTNER SUPPORT <span>// KR &amp; EN BILINGUAL</span></div><div class="nr"><a class="me" href="#top">SONY JEONG</a>
+<header class="nav d"><div class="live" lang="en"><i></i>SEOUL DESK · LIVE B2B PARTNER SUPPORT <span>// KR &amp; EN BILINGUAL</span></div><div class="nr"><a class="me" href="#top">SONY JEONG</a>
   <nav aria-label="페이지 이동"><a href="#why">지표</a><a href="#demo">데모</a><a href="#plan">계획</a><a href="#work">경험</a><a href="#proof">자료</a><a href="#record">이력</a></nav></div>
 </header>
 
 <main>
-<section class="hero" id="top"><div class="w hg">
+<section class="hero" id="top"><canvas class="sky" aria-hidden="true"></canvas><div class="w hg">
   <div class="htx">
     <p class="tag">Lodging Support Intern - Korea (MJ003875) 지원 · 정수현</p>
     <h1>체크인 전 정확한 확인 한 번이 <em>파트너 호텔과 여행객의 신뢰</em>를 지킵니다.</h1>
     <p class="hsub">7,303건의 문의 회신과 예약 확정 방식을 개선한 경험으로, 트립닷컴 파트너 호텔의 예약·시스템·프로모션 운영을 빈틈없이 지원하겠습니다.</p>
     <p class="hb"><a class="b1" href="#demo">데모 보기</a><a href="mailto:sonyjsunny@gmail.com">sonyjsunny@gmail.com</a></p>
   </div>
-  <div class="hv2">
-    <div class="film"><video id="hero" src="hero.mp4" poster="hero.jpg" muted playsinline autoplay preload="auto" aria-label="아바타가 화면 밖으로 나와 사무실을 걸어오며 인사하는 영상"></video><small>AI 생성 · 아바타 Canva, 영상 Dreamina</small></div>
-    <aside class="pass" aria-label="지원자 요약 카드">
-      <div class="ph"><b lang="en">CHECK-IN PASS</b><span lang="en">Partner Support</span></div>
-      <dl><div><dt>GUEST</dt><dd>정수현 <span lang="en">Sony Jeong</span></dd></div><div><dt>INQUIRIES</dt><dd>7,303건 회신</dd></div><div><dt>ENGLISH</dt><dd>OPIc AL · 미국 11년</dd></div><div><dt>CHECK-IN</dt><dd class="go">즉시 출근 가능</dd></div></dl>
-      <div class="pb"><i aria-hidden="true"></i><span>MJ003875 · SEOUL</span></div>
-    </aside>
-  </div>
+  <div class="stagep"><button type="button" class="pass" id="pass" aria-label="지원자 요약 카드. 누르면 확인 도장이 찍힙니다">
+    <span class="pt0"><canvas class="sky" data-mini aria-hidden="true"></canvas><span class="pk" lang="en">TRIP.COM PARTNER SUPPORT</span><b lang="en">CHECK-IN PASS</b><span class="rte" lang="en"><i>INQUIRY</i><u></u><i>CHECK-IN</i></span></span>
+    <span class="pf"><span><small>GUEST</small><b>정수현</b><em lang="en">Sony Jeong</em></span><span><small>INQUIRIES</small><b>7,303건</b><em>2년간 문의 회신</em></span><span><small>ENGLISH</small><b>OPIc AL</b><em>미국 거주 11년</em></span><span><small>STATUS</small><b class="ok" lang="en">READY FOR CHECK-IN</b></span></span>
+    <span class="stamp" lang="en" aria-hidden="true">READY ✓</span>
+    <span class="pbar"><i aria-hidden="true"></i><small lang="en">MJ003875 · SEOUL</small></span>
+    <span class="glare" aria-hidden="true"></span>
+  </button></div>
 </div></section>
 
 <section class="s1 dark" id="why"><div class="w">
@@ -421,7 +444,7 @@ body{color:var(--ink)}.dark{background:var(--dk)}.rd{color:var(--r)}
   <div class="panel cx" id="cx">
     <div class="bar"><div class="seg" id="cxSeg" role="group" aria-label="파트너 문의 상황"><button type="button" data-k="mis" class="on">① 예약 정보 불일치</button><button type="button" data-k="sys">② 엑스트라넷·시스템 안내</button><button type="button" data-k="pro">③ 신규 프로모션 제안</button><button type="button" data-k="esc">④ 체크인 당일 긴급 상황</button></div></div>
     <div class="cxg">
-      <div class="pv"><div class="in" id="cxIn"></div><h4><i>1</i>파트너 응답 스크립트<span class="lg" id="lgSeg" role="group" aria-label="답변 언어"><button type="button" data-l="en" class="on">EN</button><button type="button" data-l="ko">KR</button></span></h4><div class="bubble" id="cxMsg" lang="en"></div></div>
+      <div class="pv"><div class="in" id="cxIn"></div><h4><i>1</i>파트너 응답 스크립트</h4><div class="lg" id="lgSeg" role="group" aria-label="답변 언어"><button type="button" data-l="en" class="on" lang="en">English</button><button type="button" data-l="ko">한국어</button></div><div class="bubble" id="cxMsg" lang="en"></div></div>
       <div class="rt"><h4><i>2</i>필수 확인 체크리스트</h4><ul id="cxChk"></ul><p class="pr"><span><i id="cxBar"></i></span><em id="cxCnt" aria-live="polite"></em></p>
         <h4><i>3</i>유관 부서 협업 전달</h4><div class="esc" id="cxEsc" aria-live="polite"></div></div>
     </div>
@@ -467,7 +490,7 @@ body{color:var(--ink)}.dark{background:var(--dk)}.rd{color:var(--r)}
     <article class="card">
       <div class="tx"><p class="hr">기록 · 인수인계</p><h3>멈춘 매거진 발간을 재개하고,<br>운영 기준을 문서로 인계했습니다</h3><p class="wh">강릉원주대 영자신문사 국장 · EducanSpire 원격 인턴</p>
         <ul><li data-ic="book">전임 국장의 공백으로 중단된 상반기 매거진까지, <strong>하반기에 두 권을 모두 발간</strong>했습니다.</li><li data-ic="doc">기자별 연락처와 직급, 승급 기준을 <strong>한 문서에 정리</strong>해 후임에게 인계했습니다.</li><li data-ic="pen">미국 스타트업 인턴 때 장학·인턴십 정보를 분류해 <strong>영문 브로슈어 2종</strong>(23쪽·17쪽)으로 제작했습니다.</li></ul></div>
-      <div class="vz st"><button type="button" data-open="site"><img data-m="herald-site.webp" alt="수습기자 모집 웹사이트"></button><button type="button" data-open="cover"><img data-m="herald-cover.webp" alt="영자신문사 매거진 표지"></button><button type="button" data-open="bro"><img data-m="brochure/p-01.webp" alt="영문 브로슈어 표지"></button><p>누르면 크게 볼 수 있습니다</p></div>
+      <div class="vz st"><button type="button" data-open="site"><img src="https://sony-jeong-portfolio.vercel.app/thefounders/media/herald-site.webp" alt="수습기자 모집 웹사이트"></button><button type="button" data-open="cover"><img src="https://sony-jeong-portfolio.vercel.app/thefounders/media/herald-cover.webp" alt="영자신문사 매거진 표지"></button><button type="button" data-open="bro"><img src="https://sony-jeong-portfolio.vercel.app/thefounders/media/brochure/p-01.webp" alt="영문 브로슈어 표지"></button><p>누르면 크게 볼 수 있습니다</p></div>
     </article>
   </div></div>
 </section>
@@ -494,8 +517,8 @@ body{color:var(--ink)}.dark{background:var(--dk)}.rd{color:var(--r)}
   </div>
   <div class="say" id="say"><h2 class="w">함께한 동료와 회원들이 해주신 말씀</h2><p class="w">인스타그램 스토리 질문에 보내 주신 답변입니다</p>
     <div class="lanes"><ul id="l1"></ul><ul id="l2"></ul><ul id="l3"></ul></div></div>
-  <div class="end"><svg id="facade" aria-hidden="true"></svg>
-    <div class="ct"><h2>체크인 전에 먼저 확인해,<br>파트너 호텔이 믿고 문의하시도록 돕겠습니다.</h2><a href="mailto:sonyjsunny@gmail.com">sonyjsunny@gmail.com</a></div></div>
+  <div class="end"><canvas class="sky" aria-hidden="true"></canvas>
+    <div class="ct"><p class="ee" lang="en">NOW ENTERING · TRIP.COM PARTNER SUPPORT</p><h2>체크인 전에 먼저 확인해,<br>파트너 호텔이 믿고 문의하시도록<br class="m"> 돕겠습니다.</h2><a href="mailto:sonyjsunny@gmail.com">sonyjsunny@gmail.com</a></div></div>
   <footer>© 2026 정수현 (Sony Jeong). Trip.com Lodging Support Intern - Korea (MJ003875) 지원을 위해 만든 개인 포트폴리오이며, 회사와 무관한 비공식 페이지입니다. 데모의 호텔, 예약, 답변은 모두 가상의 예시입니다.</footer>
 </section>
 </main>
@@ -513,8 +536,55 @@ const seen=new Map(),io=new IntersectionObserver(es=>es.forEach(e=>seen.set(e.ta
 const watch=el=>{io.observe(el);return()=>seen.get(el)};
 const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/Math.max(1,r.height-H))};
 
-/* ---------- hero: plays once, holds the greeting, replays on press ---------- */
-{const v=$('#hero');if(RM){v.removeAttribute('autoplay');v.pause()}v.onclick=()=>{v.currentTime=0;v.play().catch(()=>{})}}
+/* ---------- dusk skyline, drawn in code: the same view opens and closes the page ---------- */
+const skies=[];
+function makeSky(cv){
+ const mini='mini'in cv.dataset,g=cv.getContext('2d'),S={cv,on:mini,p:0,mx:0};let w=0,h=0,d=1,hz=0,stars=[],bok=[],L=[],back,front,win=[],sprite={};
+ const layer=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
+ const dot=(col)=>{if(sprite[col])return sprite[col];const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),q=x.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,`rgba(${col},.75)`);q.addColorStop(.55,`rgba(${col},.42)`);q.addColorStop(.8,`rgba(${col},.3)`);q.addColorStop(1,`rgba(${col},0)`);x.fillStyle=q;x.fillRect(0,0,128,128);return sprite[col]=c};
+ S.size=()=>{const W0=cv.clientWidth,H0=cv.clientHeight;if(!W0||!H0)return;d=Math.min(devicePixelRatio||1,W0>1700?1:1.5);const nw=Math.round(W0*d),nh=Math.round(H0*d);if(nw===w&&Math.abs(nh-h)<90*d&&w)return;w=cv.width=nw;h=cv.height=nh;hz=h*(mini?.8:.79);sd=mini?5:11;
+  let x;[back,x]=layer();let q=x.createLinearGradient(0,0,0,hz);[[0,'#0A1628'],[.34,'#0E2247'],[.62,'#1B4C9E'],[.82,'#287DFA'],[.93,'#8FB8F5'],[1,'#FFD08A']].forEach(a=>q.addColorStop(...a));x.fillStyle=q;x.fillRect(0,0,w,hz);
+  const sx=w*(mini?.5:.62),R=Math.max(w,h);q=x.createRadialGradient(sx,hz,0,sx,hz,R*.42);q.addColorStop(0,'rgba(255,214,140,.95)');q.addColorStop(.18,'rgba(255,190,110,.5)');q.addColorStop(.5,'rgba(120,170,255,.2)');q.addColorStop(1,'rgba(40,125,250,0)');x.fillStyle=q;x.fillRect(0,0,w,hz);
+  /* thin evening clouds */
+  for(let i=0;i<(mini?3:9);i++){const cx=rnd()*w,cy=hz*(.52+rnd()*.38),cw=w*(.12+rnd()*.2),chh=h*(.004+rnd()*.008);q=x.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,'rgba(255,226,190,.42)');q.addColorStop(1,'rgba(255,226,190,0)');x.save();x.translate(cx,cy);x.scale(cw,chh);x.fillStyle=q;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()}
+  S.sx=sx;
+  /* three rows of buildings, lighter in the distance */
+  L=[];win=[];const u=Math.max(h*.9,w*.34)*(mini?1.1:1);
+  [['#5D8DDB',.10,.2,.026,.05],['#24508F',.13,.27,.03,.062],['#0C1F3D',.09,.31,.04,.085]].forEach(([col,a,b,m,n],k)=>{const[c,y]=layer();let X=-w*.05;y.fillStyle=col;const near=k===2;
+   while(X<w*1.05){const bw=(m+rnd()*(n-m))*u,mid=Math.abs(X/w-(mini?.5:.62)),dip=near?.42+Math.min(1,mid*2.1)*.75:.7+Math.max(0,.35-mid)*.9,bh=(a+rnd()*(b-a))*u*dip,top=hz-bh,kind=rnd();y.fillStyle=col;
+    y.beginPath();if(kind<.2){y.moveTo(X,hz);y.lineTo(X,top+bw*.35);y.lineTo(X+bw,top);y.lineTo(X+bw,hz)}else if(kind<.36){y.moveTo(X,hz);y.lineTo(X,top+bw*.5);y.quadraticCurveTo(X+bw/2,top-bw*.25,X+bw,top+bw*.5);y.lineTo(X+bw,hz)}else if(kind<.52){y.rect(X,top+bh*.18,bw,bh);y.rect(X+bw*.18,top,bw*.64,bh)}else y.rect(X,top,bw,bh+2);y.fill();
+    if(kind>.8){y.fillRect(X+bw*.48,top-bh*.16,Math.max(1,d),bh*.17);if(near)win.push([X+bw*.48,top-bh*.16,2.6*d,rnd()*6,1])}
+    /* lit windows */
+    if(k){const s=(near?6.2:5)*d*(mini?.6:1),gx=s*1.75,gy=s*2.05;for(let yy=top+bw*.55+s;yy<hz-s*2;yy+=gy)for(let xx=X+s;xx<X+bw-s*1.4;xx+=gx){const v=rnd();if(v<(near?.3:.2)){y.fillStyle=v<.05?'rgba(150,196,255,.8)':`rgba(255,${200+rnd()*36|0},${120+rnd()*60|0},${near?.4+rnd()*.55:.25+rnd()*.35})`;y.fillRect(xx,yy,s*.85,s);if(near&&rnd()<.05)win.push([xx,yy,s*.85,rnd()*6,0])}}}
+    X+=bw+(rnd()<.3?bw*.18:0)}
+   L.push(c)});
+  /* water that carries the lights */
+  [front,x]=layer();q=x.createLinearGradient(0,hz,0,h);q.addColorStop(0,'#2B62B8');q.addColorStop(.22,'#15376F');q.addColorStop(1,'#0A1628');x.fillStyle=q;x.fillRect(0,hz,w,h-hz);
+  x.save();x.globalAlpha=.42;x.translate(0,hz*2);x.scale(1,-1);x.beginPath();x.rect(0,hz-(h-hz),w,h-hz);x.clip();x.drawImage(L[1],0,0);x.drawImage(L[2],0,0);x.restore();
+  q=x.createRadialGradient(sx,hz,0,sx,hz,w*.2);q.addColorStop(0,'rgba(255,205,130,.85)');q.addColorStop(1,'rgba(255,205,130,0)');x.fillStyle=q;x.fillRect(0,hz,w,h-hz);
+  stars=Array.from({length:mini?26:Math.min(230,w/7|0)},()=>[rnd()*w,Math.pow(rnd(),1.5)*hz*.62,(.5+rnd()*1.25)*d,rnd()*6.3,.6+rnd()*1.8]);
+  const cs=['255,190,90','255,214,150','90,160,255','160,200,255'];bok=Array.from({length:mini?5:W0<700?18:36},()=>({x:rnd(),y:.55+rnd()*.5,r:(mini?5:10+rnd()*rnd()*58)*d,c:cs[rnd()*4|0],s:.3+rnd(),f:rnd()*6.3,a:.16+rnd()*.42}));S.draw(performance.now())};
+ S.draw=now=>{if(!w)return;const T=RM?4:now/1000,k=S.mx;g.globalCompositeOperation='source-over';g.globalAlpha=1;g.drawImage(back,0,0);
+  g.fillStyle='#fff';for(const s of stars){g.globalAlpha=.25+.7*Math.pow(.5+.5*Math.sin(T*s[4]+s[3]),2);g.fillRect(s[0]-k*4*d,s[1],s[2],s[2])}
+  /* beams from the horizon */
+  if(!mini){g.globalCompositeOperation='lighter';for(let i=0;i<7;i++){const a=-Math.PI/2+(i-3)*.34+Math.sin(T*.13+i*1.7)*.12,l=h*1.05,b=.028+.018*Math.sin(i*2.3),o=.1+.07*Math.sin(T*.35+i*2);const q=g.createRadialGradient(S.sx,hz,0,S.sx,hz,l);q.addColorStop(0,`rgba(${i%2?'120,180,255':'255,206,140'},${o*2.1})`);q.addColorStop(1,'rgba(40,125,250,0)');g.globalAlpha=1;g.fillStyle=q;g.beginPath();g.moveTo(S.sx,hz);g.lineTo(S.sx+Math.cos(a-b)*l,hz+Math.sin(a-b)*l);g.lineTo(S.sx+Math.cos(a+b)*l,hz+Math.sin(a+b)*l);g.fill()}
+   /* one flight crossing the evening */
+   const p=(T/26+.12)%1,X=w*(-.1+p*1.2),Y=hz*(.36-p*.2);const q=g.createLinearGradient(X-w*.16,Y+w*.013,X,Y);q.addColorStop(0,'rgba(255,255,255,0)');q.addColorStop(1,'rgba(255,240,215,.75)');g.strokeStyle=q;g.lineWidth=1.5*d;g.beginPath();g.moveTo(X-w*.16,Y+w*.013*1.6);g.lineTo(X,Y);g.stroke();g.globalAlpha=Math.sin(T*5)>.2?1:.35;g.drawImage(dot('255,214,150'),X-7*d,Y-7*d,14*d,14*d)}
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;L.forEach((c,i)=>g.drawImage(c,-k*(i+1)*6*d,0));
+  for(const v of win){const a=v[4]?(Math.sin(T*2.2+v[3])>.3?1:.15):.5+.5*Math.sin(T*.8+v[3]);g.globalAlpha=a;const X=v[0]-k*18*d;if(v[4]){g.drawImage(dot('255,140,90'),X-6*d,v[1]-6*d,12*d,12*d)}else{g.fillStyle='#FFE3A6';g.fillRect(X,v[1],v[2],v[2]*1.15)}}
+  g.globalAlpha=1;g.drawImage(front,0,0);
+  /* shimmer on the water */
+  g.globalCompositeOperation='lighter';for(let i=0;i<(mini?10:46);i++){const y=(i+.5)/(mini?10:46),yy=hz+(h-hz)*y*y,ww=w*(.02+y*.16)*(.6+.4*Math.sin(T*1.3+i*1.9)),xx=S.sx+Math.sin(T*.7+i*2.4)*w*(.008+y*.05);g.globalAlpha=(1-y*.7)*(.2+.22*Math.sin(T*1.7+i*3.1)**2);g.fillStyle='#FFD79A';g.fillRect(xx-ww/2,yy,ww,Math.max(1,(1+y*1.6)*d))}
+  /* bokeh drifting up */
+  for(const b of bok){const y=((b.y-T*.006*b.s)%1.1+1.1)%1.1,X=(b.x+Math.sin(T*.12*b.s+b.f)*.02)*w-k*(b.r*.5),r=b.r;g.globalAlpha=b.a*cl((y-.34)*3)*(.65+.35*Math.sin(T*.8*b.s+b.f));g.drawImage(dot(b.c),X-r,y*h-r,r*2,r*2)}
+  g.globalAlpha=1;g.globalCompositeOperation='source-over'};
+ new ResizeObserver(S.size).observe(cv);if(!mini)new IntersectionObserver(([e])=>S.on=e.isIntersecting,{rootMargin:'60px'}).observe(cv);S.mini=mini;S.size();skies.push(S)}
+$$('canvas.sky').forEach(makeSky);let mxT=0,mxS=0,skT=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mxT=e.clientX/W-.5},{passive:true});
+function drawSkies(now){if(RM||document.hidden||now-skT<30)return;skT=now;mxS+=(mxT-mxS)*.06;for(const s of skies)if(s.on&&!s.mini){s.mx=mxS;s.draw(now)}}
+/* pass: leans toward the pointer, and a press stamps it */
+{const p=$('#pass'),st=p.parentElement;st.addEventListener('pointermove',e=>{if(RM||e.pointerType!=='mouse')return;const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.setProperty('--rx',(-y*16).toFixed(2)+'deg');p.style.setProperty('--ry',(x*22).toFixed(2)+'deg');p.style.setProperty('--gx',(x*100+50).toFixed(0)+'%');p.style.setProperty('--gy',(y*100+50).toFixed(0)+'%');p.classList.add('hv')});
+ st.addEventListener('pointerleave',()=>{p.classList.remove('hv');for(const k of['--rx','--ry'])p.style.removeProperty(k)});
+ p.onclick=()=>{p.classList.remove('hit');p.offsetWidth;p.classList.add('hit')};setTimeout(()=>p.classList.add('hit'),RM?0:1100)}
 /* ---------- banner: letters fill as the page moves, one red letter leading ---------- */
 const ban=$('#ban'),banOn=watch(ban),chs=[];$$('#banT [data-w]').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<i aria-hidden="true">${c}</i>`).join('');chs.push(...w.children)});
 {const n=W<700?18:44;let s='';for(let i=0;i<n;i++){const v=Math.sin(i*12.9)*43758.5,r=v-Math.floor(v);s+=`<i style="--h:${(.15+r*r*.85).toFixed(2)}"></i>`}$('#px').innerHTML=s}
@@ -625,10 +695,7 @@ const SAY=['햇살같이 환한 미소로 반겨주는, 늘 빛나는 사람','�
  '항상 밝고, 컬컴의 활기찬 분위기를 유지하는 데 핵심적인 역할을 했습니다','경청 및 공감을 잘 해줌! 또, 일 머리가 좋아서 누구보다 빠르게','Always super friendly, kind, welcoming. Someone I knew would be helpful!!','부담없이 곁을 내어주는 방법을 아는 사람','모르는 걸 물어봐도 친절하게 대답해주시는 좋은 분','주말 아침마다 기분좋게 인사해주는, 괜히 말 한 번이라도 더 걸고 싶었던 조교','늘 해피바이러스 뿜뿜한 러블리 조교','밝고 긍정적이고 에너지가 넘치는'];
 [['#l1',0],['#l2',5],['#l3',11]].forEach(([q,k],n)=>{const l=SAY.slice(k,[5,11,16][n]),li=h=>l.map(t=>`<li${h?' aria-hidden="true"':''}>${t}</li>`).join('');$(q).innerHTML=li(0)+li(1)+li(1)+li(1)});
 
-/* closing facade */
-function facade(){const f=$('#facade'),w=f.clientWidth,h=f.clientHeight,n=Math.max(6,Math.round(w/110)),s=w/n,r=s*.62;f.setAttribute('viewBox',`0 0 ${w} ${h}`);let o='';for(let y=0;y*r<h;y++)for(let x=0;x<n;x++)o+=`<rect x="${(x*s+7).toFixed(1)}" y="${(y*r+7).toFixed(1)}" width="${(s-14).toFixed(1)}" height="${(r-14).toFixed(1)}"/>`;f.innerHTML=o}
-
-const nav=$('.nav'),flow=[['.hero','l'],['.s1','d'],['.ban','l'],['.s2 .head','l'],['.deck','l'],['.s5','l'],['.s6','l'],['.s3','l'],['.s4','l']].map(([s,c])=>[$(s),c]);let nt='';
+const nav=$('.nav'),flow=[['.hero','d'],['.s1','d'],['.ban','l'],['.s2 .head','l'],['.deck','l'],['.s5','l'],['.s6','l'],['.s3','l'],['.s4','l'],['.end','d']].map(([s,c])=>[$(s),c]);let nt='';
 function navTone(){let c='l';for(const[e,k]of flow){const r=e.getBoundingClientRect();if(r.top<30&&r.bottom>30)c=k}if(c!==nt){nt=c;nav.classList.toggle('d',c==='d');nav.classList.toggle('l',c==='l')}}
 /* next scene button: stops on every scene, scrolling slowly enough to see the transitions */
 const top=(e,f=0)=>{let y=f*(e.offsetHeight-H);for(let n=e;n;n=n.offsetParent)y+=n.offsetTop;return Math.round(y)};
@@ -640,13 +707,13 @@ function glide(y){cancelAnimationFrame(run);const a=scrollY,d=y-a,ms=RM?1:cl(Mat
 function stop(){cancelAnimationFrame(run);run=0;document.documentElement.style.scrollBehavior=''}
 nb.onclick=()=>{const s=nextStop();if(s)glide(s[1]);else glide(0)};['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,ev=>{if(run&&ev.target!==nb)stop()},{passive:true}));
 let lw=0,lh=0;
-function size(){W=innerWidth;H=innerHeight;if(W===lw&&Math.abs(H-lh)<120&&W<700)return;lw=W;lh=H;mode();measure();facade()}
+function size(){W=innerWidth;H=innerHeight;if(W===lw&&Math.abs(H-lh)<120&&W<700)return;lw=W;lh=H;mode();measure()}
 const fresh=()=>zs.forEach(o=>{o.y=undefined;o.t=-1});new ResizeObserver(fresh).observe(document.body);
 /* looping icons and rows rest while they are off screen */
 const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)),{rootMargin:'60px'});$$('.ic,.mi,.lanes').forEach(e=>rest.observe(e));
 size();addEventListener('resize',size);addEventListener('load',measure);
 function loop(now){const dt=Math.min(60,now-lt);lt=now;if(v1On())stepDots(dt);
- if(banOn())drawBan();zs.forEach(flyIn);
+ drawSkies(now);if(banOn())drawBan();zs.forEach(flyIn);
  navTone();if(deckOn()||qs===0)drawDeck();if(simOn())drawSim(now);if(roomOn())drawRoom();if(globeOn()&&!RM||!mer.innerHTML)globe(now);
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
