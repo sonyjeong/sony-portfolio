@@ -52,7 +52,7 @@ const burst=(x,y,n)=>{if(calm)return;for(let i=0;i<n;i++){const d=document.creat
   gsap.set(d,{x,y,scale:R(.3,1.2)});gsap.to(d,{x:x+Math.cos(a)*v,y:y+Math.sin(a)*v+R(20,120),scale:0,duration:R(.9,1.8),ease:'power3.out',onComplete:()=>d.remove()})}};
 let opened=false;
 $('#seal').onclick=()=>{if(opened)return;opened=true;gsap.killTweensOf('#seal,.cover');const r=$('#seal').getBoundingClientRect();
-  const done=()=>{env.remove();$('#night').remove();document.body.classList.remove('locked');document.body.classList.add('lit');main.inert=false;start()};
+  const done=()=>{gsap.set('.title .echo',{clearProps:'opacity'});env.remove();$('#night').remove();document.body.classList.remove('locked');document.body.classList.add('lit');main.inert=false;start()};
   if(calm)return done();
   burst(r.x+r.width/2,r.y+r.height/2,50);
   const bright=document.createElement('i');bright.className='flash';env.append(bright);
@@ -83,22 +83,25 @@ const drawT=()=>{const im=arms[Math.round(clamp(arm,0,1)*(AF-1))],W=960,H=690;if
   tc.restore();tc.rotate(spin);const r=rx*.335;tc.drawImage(label,-r,-r,r*2,r*2);tc.restore()};
 const stepT=dt=>{const g=play?1:0;av+=((g-arm)*26-av*8.5)*dt;arm=clamp(arm+av*dt,0,1);if((arm===0&&av<0)||(arm===1&&av>0))av=0;const want=play&&arm>.55?3.5:0;om+=(want-om)*Math.min(1,dt*1.7);spin+=om*dt;
   mini.firstChild.style.transform=`rotate(${spin}rad)`;if(om>.01||Math.abs(av)>.001||Math.abs(g-arm)>.002||dirty){dirty=false;drawT()}drawEq(dt)};
-/* 네온 이퀄라이저 : Spotify 재생 상태에 맞춰 움직이는 파형 */
+/* 네온 이퀄라이저 : 유튜브가 실제로 재생 중일 때만 움직이는 파형 */
 const eq=$('#eq'),eg=eq.getContext('2d'),NB=22,lv=new Float32Array(NB);let et=0;
 const drawEq=dt=>{const q=Math.min(devicePixelRatio,2),w=Math.round(eq.clientWidth*q),h=Math.round(eq.clientHeight*q);if(eq.width!==w||eq.height!==h){eq.width=w;eq.height=h}eg.clearRect(0,0,w,h);if(play)et+=dt;const T=et;
   for(let i=0;i<NB;i++){let v=.05;if(play&&arm>.8){const b=T*104/60,k=Math.exp(-(b%1)*4),z=Math.exp(-((b*2)%1)*5);v=.16+.5*k*Math.exp(-i/5)+.34*z*Math.exp(-Math.pow((i-14)/5,2))+.24*Math.abs(Math.sin(T*2.1+i*.9)*Math.sin(T*3.3+i*1.7))}
     lv[i]+=(v-lv[i])*Math.min(1,dt*(v>lv[i]?22:8));const bw=w/NB,bh=Math.max(3*q,lv[i]*h*.92),x=i*bw,c=eg.createLinearGradient(0,h,0,0);c.addColorStop(0,'#FF2E93');c.addColorStop(.55,'#E5C158');c.addColorStop(1,'#00F0FF');eg.fillStyle=c;for(let y=0;y<bh;y+=5*q)eg.fillRect(x+bw*.18,h-y-3.4*q,bw*.64,3.4*q)}};
 const ui=m=>{tt.setAttribute('aria-pressed',play);tt.setAttribute('aria-label',play?'레코드 일시정지':'레코드 재생');mini.classList.toggle('off',!play);$('#ttmsg').textContent=m||(play?'레코드를 다시 누르면 멈춰':'레코드를 누르면 음악이 나와 ✨')};
-/* Spotify : 레코드를 누르면 재생되고, Spotify에서 재생해도 바늘이 따라 움직인다 */
-const ALB='79LPNTd0vh1OuPd0Acauu7';let sp=null,want=false,hintT;
-const plain=()=>{if(sp)return;$('#embed').innerHTML=`<iframe title="Spotify: Neon Drift - Wizhum" src="https://open.spotify.com/embed/album/${ALB}?utm_source=generator&theme=0" width="100%" height="152" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`};
-window.onSpotifyIframeApiReady=A=>A.createController($('#embed').firstElementChild,{uri:'spotify:album:'+ALB,width:'100%',height:152,theme:'dark'},c=>{sp=c;c.addListener('playback_update',e=>{const d=e.data,on=!d.isPaused;if(on){clearTimeout(hintT);want=true}else if(want&&d.duration>0&&d.position>=d.duration-600){c.seek(0);c.resume?.();return}if(on!==play){play=on;ui()}})});
-{const j=document.createElement('script');j.src='https://open.spotify.com/embed/iframe-api/v1';j.async=true;j.onerror=plain;document.body.append(j);setTimeout(plain,9000)}
-const toggle=()=>{if(!sp){ui('Spotify에서 ▶ 버튼을 눌러줘');return}want=!play;play?sp.pause():(sp.resume??sp.play).call(sp);if(want){clearTimeout(hintT);hintT=setTimeout(()=>{if(!play)ui('Spotify에서 ▶ 버튼을 한 번 눌러줘')},1800)}};
+/* 유튜브 공식 IFrame Player : 재생 중(PLAYING)일 때만 바늘이 내려오고 레코드가 돈다 */
+const VID='_IwGx42YIyw';let yt=null,hintT;
+const ytErr=c=>{play=false;ui(c===101||c===150?'이 영상은 여기서 재생이 막혀 있어. 아래 링크로 들어줘!':'영상을 불러오지 못했어. 아래 링크로 들어줘!')};
+window.onYouTubeIframeAPIReady=()=>{const p=new YT.Player('ytp',{videoId:VID,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,controls:1,...(location.protocol.startsWith('http')?{origin:location.origin}:{})},events:{
+  onReady:()=>{yt=p;p.getIframe().title='YouTube: Wizhum - Neon Drift'},
+  onStateChange:e=>{const S=YT.PlayerState;if(e.data===S.ENDED){p.seekTo(0);p.playVideo();return}if(e.data===S.BUFFERING)return;const on=e.data===S.PLAYING;if(on)clearTimeout(hintT);if(on!==play){play=on;ui()}},
+  onError:e=>ytErr(e.data)}})};
+{const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.async=true;j.onerror=()=>ytErr(0);document.body.append(j)}
+const toggle=()=>{if(!yt){ui('플레이어를 불러오는 중이야. 잠깐만!');return}if(play){yt.pauseVideo();return}yt.playVideo();clearTimeout(hintT);hintT=setTimeout(()=>{if(!play)ui('아래 영상 화면을 한 번 눌러줘 ▶')},2200)};
 tt.onclick=mini.onclick=toggle;ui();
 
 /* ── 손잡고 달리는 두 사람 ── */
-const rc=$('#run'),rg=rc.getContext('2d'),RF=20,rims=Array.from({length:RF},(_,i)=>{const m=new Image();m.src=A(`img/run/${i}.webp?v=8`);return m});
+const rc=$('#run'),rg=rc.getContext('2d'),RF=20,rims=Array.from({length:RF},(_,i)=>{const m=new Image();m.src=A(`img/run/${i}.webp?v=11`);return m});
 const runP={p:0};let rt=0,ron2=false,parts=[],lastF=-1;
 const drawR=dt=>{const q=Math.min(devicePixelRatio,2),W=rc.clientWidth,H=rc.clientHeight;if(rc.width!==Math.round(W*q)||rc.height!==Math.round(H*q)){rc.width=Math.round(W*q);rc.height=Math.round(H*q)}rg.setTransform(q,0,0,q,0,0);rg.clearRect(0,0,W,H);
   rt+=dt*1.42;const f=Math.floor(rt*RF)%RF,im=rims[f];if(!im.complete||!im.naturalWidth)return;const s=1-.42*runP.p,w=W*s,h=w*im.naturalHeight/im.naturalWidth,x=(W-w)/2+Math.sin(rt*1.1)*W*.006,gy=H*.66-H*.10*runP.p,y=gy-h*.955,al=1-Math.max(0,runP.p-.75)*4;
@@ -118,7 +121,7 @@ if(calm){rims[0].onload=()=>drawR(0);arms[0].decode?.().then(drawT).catch(()=>{}
 const start=()=>{
   ScrollTrigger.create({trigger:'.mood',start:'bottom top',onEnter:()=>mini.classList.add('on'),onLeaveBack:()=>{mini.classList.remove('on')}});
   $$('.step').forEach((e,i)=>ScrollTrigger.create({trigger:e,start:'top 60%',end:'bottom 60%',onToggle:s=>{if(s.isActive)zone=i;else if(zone===i)zone=-1;badge()}}));
-  ScrollTrigger.create({trigger:'#act3',start:'top 20%',end:'bottom 20%',onToggle:s=>mini.classList.toggle('low',s.isActive)});
+  ScrollTrigger.create({trigger:'#act3',start:'top 20%',end:'bottom 20%',onToggle:s=>[mini,$('#jump')].forEach(e=>e.classList.toggle('low',s.isActive))});
   if(calm)return;
   gsap.to(hero,{zm:1.9,sp:1.3,ease:'none',scrollTrigger:{trigger:'#act1',start:'top top',end:'bottom top',scrub:.4}});
   gsap.to(runP,{p:1,ease:'none',scrollTrigger:{trigger:'#act1',start:'top top',end:'bottom 25%',scrub:.4}});
@@ -127,13 +130,13 @@ const start=()=>{
   gsap.from('#bq',{scale:.86,y:90,opacity:0,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:'#stage',start:'top 70%',onEnter:()=>petal(18)}});
   const dn={v:0};gsap.to(dn,{v:851,duration:2.2,ease:'power2.out',scrollTrigger:{trigger:'#stage',start:'top 70%'},onUpdate:()=>$('#d851').textContent=Math.round(dn.v)});
   $$('.letter p').forEach(p=>gsap.from(p,{y:22,opacity:0,duration:.9,ease:'power2.out',scrollTrigger:{trigger:p,start:'top 94%'}}));
-  $$('.promise>*,.ah>*,#act3>h2,.step h3').forEach(e=>gsap.from(e,{y:46,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 94%'}}));
+  $$('.promise>*,.ah>*,#act3>h2,.step h3').forEach(e=>gsap.from(e,{y:46,duration:.8,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 94%'}}));
   gsap.fromTo('.cam',{rotationX:16,z:-300},{rotationX:-2,z:0,ease:'none',scrollTrigger:{trigger:'#room',start:'top bottom',end:'center center',scrub:.5}});
   const n={v:0};gsap.to(n,{v:103,duration:1.8,ease:'power2.out',scrollTrigger:{trigger:'#act2',start:'top 60%'},onUpdate:()=>$('#cnt').textContent=Math.round(n.v)});
   gsap.timeline({scrollTrigger:{trigger:'#act4',start:'top top',end:'bottom bottom',scrub:.5}})
    .fromTo(fin,{zm:1,sp:.3,cs:1},{zm:1.32,sp:1.25,cs:.9,ease:'none',duration:1},0)
    .fromTo('.pt1',{y:0},{y:-14,duration:1,ease:'none'},0);
-  gsap.from('.pt1 h2>*,.met',{x:-90,opacity:0,stagger:.12,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#act4',start:'top 40%'}});
+  gsap.from('.pt1 h2,.pt1 .echo,.met',{x:-46,stagger:.12,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#act4',start:'top 40%'}});
 };
 const clock=()=>{const s=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul'});$$('.clock').forEach(e=>e.textContent=s);$('#kmh').textContent=String(Math.round(40+fin.sp*88+Math.sin(Date.now()/900)*3)).padStart(3,'0')};setInterval(clock,500);clock();
 
@@ -196,19 +199,19 @@ lb.onclick=e=>{if(e.target===lb)lb.close()};
 /* 플래너 */
 const Q=[['12:00','점심부터'],['13:00','낮 1시 추천'],['14:30','카페부터'],['18:00','저녁부터']];
 const fmt=t=>{const[h,m]=t.split(':').map(Number);return`${h<12?'오전':'오후'} ${h%12||12}:${String(m).padStart(2,'0')}`},full=()=>`12월 31일 ${fmt(st.t)} (${st.t})`;
-const C=['전체','양식/와인','일식/우동/카츠','멕시칸','한식/아시안/분식','디저트/티'];
+const C=['전체','양식/브런치/와인','일식/우동/카츠','멕시칸','한식/아시안/분식','☕ 카페/디저트'];
 const S=[
 [1,'마야 (Maya)','감성 공간에서 즐기는 파스타, 뇨끼 & 스테이크','뚝섬역·성수역 도보권','xKzveYP3'],
 [1,'서울숲포도피자 성수','서울숲 감성 아지트 피자 & 내추럴 와인','서울숲4길','GnC5oOPw'],
 [1,'투파인드피터 서울성수점','코지하고 세련된 이탈리안 다이닝','성수동','GEu5DFcI'],
 [1,"사델스서울 (Sadelle's Seoul)",'뉴욕 감성 올데이 브런치 & 다이닝','연무장길','FN7ZRQl1'],
-[1,'카리스 성수 (Caris)','무드 있는 성수 감성 다이닝','성수동','FUiRjW08'],
+[2,'카리스 성수 (Caris)','무드 있는 일식 다이닝','성수동','FUiRjW08'],
 [2,'호호식당 성수','따뜻한 일본 가정식, 사케동, 가츠나베 & 스테이크 정식','서울숲4길','56a4z6jM'],
 [2,'사토규카츠 성수직영점','입에서 녹는 프리미엄 규카츠 다이닝','연무장길','IM4vcB16'],
 [2,'화화돈 성수점','두툼하고 퀄리티 높은 프리미엄 돈카츠','성수동','FshjoPb6'],
 [2,'소바마에','정갈하고 깊은 맛의 수타 소바 & 우동 다이닝','왕십리로4길','xuIs25Yx'],
 [2,'고우성수','연말 밤 무드 낭낭한 프리미엄 이자카야','성수동','F3orRRnu'],
-[2,'선채 성수','아늑하고 프라이빗한 무드의 일식 다이닝','성수동','x3HRC4Ic'],
+[4,'선채 성수','아늑하고 프라이빗한 무드의 한식·아시안 다이닝','성수동','x3HRC4Ic'],
 [3,'갓잇 서울숲점 (GOD EAT)','파히타, 타코, 엔칠라다 & 칵테일','뚝섬역 7번출구 2분','FXKlCApj'],
 [3,'갓잇 성수홀리워터점','연무장길 힙한 멕시칸 플래터','연무장길','Ge3bOcnb'],
 [3,'더타코부스 NYC 성수점','뉴욕 스트릿 감성 타코 & 퀘사디아','성수동','FjbztHJN'],
@@ -219,9 +222,21 @@ const S=[
 [4,'웅칼 성수','깊고 진한 국물의 칼국수 맛집','성수동','5yWn2zne'],
 [4,'꾸아 성수본점','현지 감성 가득한 프리미엄 베트남 요리','성수동','xiv5XHZP'],
 [4,'또보겠지떡볶이집 성수말랑쉼표점','즉떡 & 버터갈릭 감튀!','뚝섬역 7번출구 바로 앞','FM6k5efw'],
-[5,'제이드앤워터 성수 LCDC점','고혹적이고 럭셔리한 티 & 디저트 라운지','LCDC 4층','GiajO6nZ'],
-[5,'핫쵸 성수점','달콤하고 힙한 디저트 스팟','성수동','5VAPSYxJ'],
-[5,'사우나미 성수','유니크한 콘셉트의 성수 핫플','성수동','FfBe7qqt']];
+[1,'제이드앤워터 성수 LCDC점','LCDC 4층의 고혹적인 브런치 & 티 라운지','LCDC 4층','GiajO6nZ'],
+[2,'핫쵸 성수점','힙한 무드의 일식 스팟','성수동','5VAPSYxJ'],
+[4,'사우나미 성수','유니크한 콘셉트의 성수 핫플','성수동','FfBe7qqt'],
+[1,'기러기둥지 성수','트러플 크림 뇨끼 & 와인, 아늑한 오두막 무드','연무장길','GgO3ftqy'],
+['5 1','팬톤 클래식','낮엔 커피, 밤엔 와인 & 위스키 하이볼','뚝섬로9길','FuEX8325'],
+[5,'하우스오브바이닐 성수점','LP 음악 들으면서 쉬는 레트로 카페','아차산로7길 2층','G58ELsoR'],
+[5,'비아트 성수','티라미수 & 바질 시트러스 아이스티','아차산로5길 2층','FiLYiAqs'],
+[5,'이트앤드링크 성수','수다 떨기 좋은 넓고 조용한 카페','성수일로8길','G3hdJN0t'],
+[5,'더 하우스 오브 테라로사 서울','테라로사 스페셜티 커피','성수이로24길','5g4g6SfA'],
+[5,'따우전드 성수점','연무장1길 1층 카페','연무장1길','FHlNXa0v'],
+[5,'도토리오븐','연무장길 디저트 카페','연무장길','5v3l8R1I'],
+[5,'클래식 해례커피 성수본점','연무장길 1층 커피 스팟','연무장길','5BkV6K5h'],
+[5,'베커린 성수점','1, 2층으로 된 카페','연무장5가길','xk1VLuAI'],
+[5,'팀홀튼 밴프 타운 성수점','캐나다에서 온 커피 & 도넛','아차산로9길','5dhN5Nnd'],
+[5,'왓어브레드 성수점','성수이로 1층 빵 & 커피','성수이로26길','xKy6lXc1']];
 const F=[['Sultry Lounge & Wine','레드 와인/칵테일 한잔하며 무드 있게 딥토크 & 음악 감상','silk','Sultry Lounge'],['00s Y2K Girlie Vibe','핀터레스트 감성 인증샷, 팩 & 폴라로이드로 텐션 업','y2k','00s Y2K Girlie'],['Ultra Cozy Healing','따끈한 야식 시켜놓고 이불 속 영화/예능 정주행','cozy','Ultra Cozy'],['Midnight Neon Drive','새벽 공기 마시며 창문 열고 한강/서울숲 야경 드라이브','drive','Midnight Drive']];
 const mix=()=>st.d.map(i=>F[i][3]).join(' + ');
 let sent=false,st={t:'13:00',s:[],d:[],n:''},tab=0,zone=-1;
@@ -232,7 +247,7 @@ const setT=t=>{st.t=t;save();paint();if(!$('#pass').hidden)pass()},shift=d=>{con
 $('#time').onclick=e=>{const b=e.target.closest('[data-dt]');if(b)shift(+b.dataset.dt);else if(e.target.closest('#ap'))shift(720)};
 $('#quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b)setT(b.dataset.q)};$('#tin').oninput=e=>{if(e.target.value)setT(e.target.value.slice(0,5))};
 $('#tabs').innerHTML=C.map((c,i)=>`<button data-t="${i}">${c}</button>`).join('');
-$('#spots').innerHTML=S.map((s,i)=>`<div class="card" data-c="${s[0]}"><button class="pick" data-k="s" data-i="${i}"><b>${s[1]}</b><span>${s[2]}</span></button><a href="https://naver.me/${s[4]}" target="_blank" rel="noopener" aria-label="${s[1]} 지도 보기">지도 보기 ↗</a></div>`).join('');
+$('#spots').innerHTML=S.map((s,i)=>[s,i]).sort((a,b)=>parseInt(a[0][0])-parseInt(b[0][0])).map(([s,i])=>`<div class="card" data-c="${s[0]}"><button class="pick" data-k="s" data-i="${i}"><b>${s[1]}</b><span>${s[2]}</span></button><a href="https://naver.me/${s[4]}" target="_blank" rel="noopener" aria-label="${s[1]} 지도 보기">지도 보기 ↗</a></div>`).join('');
 $('#fits').innerHTML=F.map((f,i)=>`<button data-k="d" data-i="${i}" style="background-image:url(${A(`img/${f[2]}.webp?v=7`)})"><div><b>${f[0]}</b><span>${f[1]}</span></div></button>`).join('');
 
 const badge=()=>{const b=$('#picked'),m=zone===2;b.hidden=!((zone===1&&st.s.length)||(m&&st.d.length));b.textContent=m?`무드 ${st.d.length}개 믹스! 다음으로 ↓`:`${st.s.length}곳 골랐어! 다음으로 ↓`};
@@ -242,7 +257,7 @@ const fits=$('#fits');fits.insertAdjacentHTML('afterbegin','<svg id="link" aria-
 const beamL=()=>{const o=fits.getBoundingClientRect(),c=st.d.map(i=>{const b=fits.querySelector(`[data-i="${i}"]`);return[b.offsetLeft+b.offsetWidth/2,b.offsetTop+b.offsetHeight/2]});let d='';c.forEach((p,i)=>{if(!i)d=`M${p}`;else{const a=c[i-1],k=i%2?1:-1,mx=(a[0]+p[0])/2+(Math.abs(a[0]-p[0])<5?k*46:0),my=(a[1]+p[1])/2+(Math.abs(a[1]-p[1])<5?k*46:0);d+=`Q${mx} ${my} ${p}`}});if(c.length>2)d+=`L${c[0]}`;$$('#link path').forEach(p=>p.setAttribute('d',c.length>1?d:''));$('#mix').textContent=st.d.length?`오늘 밤 무드: ${mix()}`:''};
 new ResizeObserver(()=>beamL()).observe(fits);
 const paint=()=>{const hm=st.t.split(':');$('#ap').textContent=+hm[0]<12?'오전':'오후';$('#hh').textContent=hm[0]%12||12;$('#mm').textContent=hm[1];if($('#tin').value!==st.t)$('#tin').value=st.t;$('#tsum').textContent=full()+'에 만나!';$$('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===st.t));$$('[data-k]').forEach(b=>{const k=b.dataset.k,i=+b.dataset.i,v=st[k].includes(i);b.setAttribute('aria-pressed',v);(k==='s'?b.parentNode:b).classList.toggle('on',v)});
-  $$('#tabs button').forEach((b,i)=>{b.classList.toggle('on',i===tab);b.setAttribute('aria-pressed',i===tab)});$$('#spots .card').forEach(c=>c.style.display=!tab||+c.dataset.c===tab?'':'none');
+  $$('#tabs button').forEach((b,i)=>{b.classList.toggle('on',i===tab);b.setAttribute('aria-pressed',i===tab)});$$('#spots .card').forEach(c=>c.style.display=!tab||c.dataset.c.split(' ').includes(String(tab))?'':'none');
   [fmt(st.t),st.s.length&&st.s.length+'곳 ✓',st.d.length&&st.d.length+'개 ✓',sent&&'완료 ✓'].forEach((v,i)=>{const a=$$('#steps a')[i];a.classList.toggle('ok',!!v);a.querySelector('span').textContent=v||['택 1','복수 선택','믹스 가능','전송!'][i]});badge();beamL();$('.prog s').style.width=[1,st.s.length,st.d.length,sent].filter(Boolean).length*25+'%'};
 $('#act3').addEventListener('click',e=>{const b=e.target.closest('[data-k]'),t=e.target.closest('[data-t]'),a=e.target.closest('#steps a');
   if(a){e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})}
@@ -267,6 +282,11 @@ $('#send').onclick=async()=>{const m=[!st.s.length&&['가고 싶은 곳','#t2'],
 $('#again').onclick=async()=>told(await copy($('#raw').value));
 $('#share').addEventListener('close',()=>{ScrollTrigger.refresh();const p=$('#pass');p.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});if(!calm)gsap.from(p,{rotationX:-60,y:60,opacity:0,transformPerspective:900,duration:.9,ease:'back.out(1.3)'});burst(innerWidth/2,innerHeight/2,40)});
 $('#sclose').onclick=()=>$('#share').close();
+
+/* 바로가기 */
+const jp=$('#jump'),jo=v=>{jp.classList.toggle('open',v);$('#jbtn').setAttribute('aria-expanded',v)};$('#jbtn').onclick=()=>jo(!jp.classList.contains('open'));
+jp.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();jo(false);$(a.getAttribute('href')).scrollIntoView({behavior:calm?'auto':'smooth'})});
+document.addEventListener('click',e=>{if(!e.target.closest('#jump'))jo(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')jo(false)});
 
 /* 카운트다운 (한국시간) */
 const NY=Date.parse('2027-01-01T00:00:00+09:00');
