@@ -360,23 +360,34 @@ h1 .echo{-webkit-text-fill-color:#fff}h1 .two{-webkit-text-fill-color:var(--gold
 #tick p{margin-top:6px;font-size:15px;color:var(--soft);word-break:keep-all}#tick img{display:block;width:auto;max-width:100%;max-height:56dvh;margin:16px auto 0;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}#tick .cta{margin-top:18px}
 #pass .psave{width:calc(100% - 40px);margin:4px auto 26px}
 
-/* v21 : 올영 카트 */
-#shop{position:relative;padding:90px 20px 110px;background:linear-gradient(var(--bg),#2b0a20 45%,var(--bg))}
-#shop>*{max-width:1180px;margin-left:auto;margin-right:auto}#shop h2{font-size:clamp(44px,12vw,96px);line-height:1}#shop .lead{margin-top:14px}
-.stagebtn{position:relative;display:block;width:100%;margin-top:28px;padding:0;border-radius:28px;overflow:hidden;border:1px solid transparent;background:linear-gradient(#240917,#240917) padding-box,var(--holo) border-box;box-shadow:0 0 50px #ff2e9355}
-#shopcv{display:block;width:100%;height:clamp(330px,94vw,560px)}
+/* v22 : 플랜 안의 해리포터 에디션 구경 + 플로팅 장바구니 */
+.sub{padding-top:84px;scroll-margin-top:20px}.sub .lead{margin-top:14px}.tag{display:inline-block;margin-bottom:12px;padding:6px 14px;border-radius:20px;background:#ff2e93;color:#fff;font-weight:800;font-size:14px;line-height:1.4;box-shadow:0 0 22px #ff2e9399}
+.sub h3{font-size:clamp(25px,6.6vw,38px);line-height:1.3;font-weight:800;margin:0}
+.stagebtn{position:relative;display:block;width:100%;margin-top:26px;padding:0;border-radius:28px;overflow:hidden;border:1px solid transparent;background:linear-gradient(#240917,#240917) padding-box,var(--holo) border-box;box-shadow:0 0 50px #ff2e9344}
+#shopcv{display:block;width:100%;height:clamp(300px,84vw,480px)}
 .tap2{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 12px 9px 17px;border-radius:30px;background:#240917e6;color:#fff;font:700 15px/1.3 var(--ko);box-shadow:0 0 0 1px #ff8cc8,0 0 22px #ff2e9388}
 b.cnt{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#ff2e93;color:#fff;font:800 14px/1 var(--ko)}
-.popup{display:flex;gap:12px;margin-top:20px;padding:16px 18px;border-radius:20px;background:#ffffff12;font-size:16px;line-height:1.6;word-break:keep-all}.popup a,#shop .note a{color:var(--gold);font-weight:700;white-space:nowrap}
-#hps .ic{display:block;font-style:normal;font-size:32px;line-height:1.2;margin-bottom:8px}#hps .won{display:block;margin-top:10px;font-style:normal;font-weight:800;font-size:17px;color:var(--gold)}
-#shop>.cta{display:block;margin-top:26px}
-#ridecv{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}#act4 .poster,#act4 .hud{pointer-events:none}
-#ridebtn{position:absolute;z-index:6;padding:0;background:none;border:0;border-radius:30px}#ridebtn .tap2{bottom:auto;top:73%;left:66%}
+.popup{display:flex;gap:12px;margin-top:20px;padding:16px 18px;border-radius:20px;background:#2a0f22;font-size:16px;line-height:1.6;word-break:keep-all}.popup a,#shop .note a{color:var(--gold);font-weight:700;white-space:nowrap}
+#hps{margin-top:22px}#hps .ic{display:block;font-style:normal;font-size:32px;line-height:1.2;margin-bottom:8px}#hps .won{display:block;margin-top:10px;font-style:normal;font-weight:700;font-size:15px;color:var(--gold)}
 #jump nav .bagbtn{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:0 12px 0 11px;border-radius:30px;background:#ff2e9333;color:#fff;font:700 14px var(--ko);white-space:nowrap}#jump nav .bagbtn .cnt{display:inline-grid;padding:0 6px;font:800 13px/1 var(--ko);color:#fff}
+#fcart{display:none}
+@media(max-width:899px){#jump{display:flex;gap:8px;align-items:center}#fcart{display:flex;align-items:center;gap:7px;min-height:48px;padding:0 12px 0 14px;border-radius:26px;font-size:19px;border:1px solid transparent;background:linear-gradient(#240917,#240917) padding-box,var(--holo) border-box;box-shadow:0 0 22px #ff2e9366}#jump nav .bagbtn{display:none}}
 #cart{width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px 20px;border-radius:26px;border:1px solid transparent;background:linear-gradient(#240917,#240917) padding-box,var(--holo) border-box;color:#fff}
-#cart section{margin-top:18px;padding:0;background:none;min-height:0}#cart h4{font:800 16px/1.4 var(--ko);color:var(--gold)}#cart ul{list-style:none;margin:6px 0 0;padding:0}#cart li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;border-bottom:1px solid #ffffff1c;font-size:16px;line-height:1.4;word-break:keep-all}
-#cart li em{display:block;font-style:normal;font-size:14px;color:var(--soft)}#cart li button{flex:none;width:44px;height:44px;background:none;border:0;color:#ff9bd2;font-size:16px}#cart section p{margin-top:6px;font-size:15px;color:var(--soft)}.go{background:none;border:0;padding:8px 4px;color:#ff9bd2;font:700 15px var(--ko);text-decoration:underline}
-#cart .sum{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:15px}#cart .sum b{color:var(--gold);font-size:18px}#cmsg{min-height:24px;margin-top:16px;font-size:15px;color:#ffc2e2;word-break:keep-all}#cart .cta{margin-top:8px;width:100%}#cart .cta:disabled{opacity:.45}
-@media(max-width:899px){#jump nav .bagbtn{min-height:38px;font-size:13px;padding:0 9px;gap:7px}}
-.mw{margin-top:8px}#hps{margin-top:22px}@media(min-width:900px){#shop{padding-left:5vw;padding-right:max(190px,13vw)}#shopcv{height:clamp(420px,66svh,900px)}}
-#act4 .low p{text-shadow:0 1px 3px #14040c,0 0 12px #14040c}
+#cart section{margin-top:18px}#cart h4{margin:0;font:800 16px/1.4 var(--ko);color:var(--gold)}#cart ul{list-style:none;margin:4px 0 0;padding:0}#cart li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;margin:0;border-bottom:1px solid #ffffff1c;font-size:16px;line-height:1.4;word-break:keep-all}
+#cart li em{display:block;font-style:normal;font-size:14px;color:var(--soft)}#cart li button{flex:none;min-width:44px;height:44px;background:none;border:0;color:#ff9bd2;font-size:16px}#cart section p{margin:4px 0 0;font-size:15px;color:var(--soft);white-space:pre-line;overflow-wrap:anywhere}.go{background:none;border:0;padding:8px 4px;color:#ff9bd2;font:700 15px var(--ko);text-decoration:underline}
+#cmsg{min-height:24px;margin-top:16px;font-size:15px;color:#ffc2e2;word-break:keep-all}#cart .cta{margin-top:8px;width:100%}#cart .cta:disabled{opacity:.45}
+
+/* 중간 섹션 배경 : 몽환적인 네온 빛줄기 (transform/opacity만 움직여서 가볍게) */
+#act3,#gift{isolation:isolate}
+.warp{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 260px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(transparent,#000 260px,#000 calc(100% - 260px),transparent)}
+.warp>div{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}.warp i{position:absolute;display:block;animation-play-state:paused!important}.warp.go i{animation-play-state:running!important}
+.warp .au{left:-30%;top:-10%;width:110vmax;height:80vmax;background:radial-gradient(closest-side,#ff2e9340,#b0207a1f 55%,transparent);animation:au 19s ease-in-out infinite alternate}
+.warp .au.b{left:auto;right:-35%;top:35%;background:radial-gradient(closest-side,#7a3cff42,#4b1fae1f 55%,transparent);animation-duration:25s;animation-direction:alternate-reverse}
+.warp .rb{left:0;top:16%;width:max(200vw,2400px);height:46vh;opacity:.5;background:repeat-x 0 50%/max(100vw,1200px) 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 200C200 60 400 60 600 200S1000 340 1200 200' stroke='%23ff2e93' stroke-opacity='.10' stroke-width='46'/%3E%3Cpath d='M0 200C200 60 400 60 600 200S1000 340 1200 200' stroke='%23ff2e93' stroke-opacity='.20' stroke-width='18'/%3E%3Cpath d='M0 200C200 60 400 60 600 200S1000 340 1200 200' stroke='%23ff9bd2' stroke-opacity='.75' stroke-width='3'/%3E%3Cpath d='M0 230C200 110 400 110 600 230S1000 350 1200 230' stroke='%23b48cff' stroke-opacity='.55' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");animation:rb 17s linear infinite}
+.warp .rb.b{top:50%;height:36vh;opacity:.38;filter:hue-rotate(-48deg);animation-duration:26s;animation-direction:reverse}
+.warp .st{left:0;top:var(--y);width:var(--w);height:var(--h,3px);border-radius:50%;opacity:0;background:linear-gradient(90deg,transparent,#a56bff66 30%,#ff2e93cc 75%,#ffe3f3 97%,#fff);box-shadow:0 0 18px 2px #ff2e9355;animation:st var(--t) cubic-bezier(.45,.05,.75,.6) var(--d) infinite}
+.s1{--y:12%;--w:46vw;--t:5.2s;--d:0s}.s2{--y:26%;--w:70vw;--h:5px;--t:7.4s;--d:1.7s}.s3{--y:39%;--w:34vw;--h:2px;--t:4.3s;--d:3.1s}.s4{--y:52%;--w:60vw;--t:6.6s;--d:.8s}.s5{--y:63%;--w:80vw;--h:6px;--t:8.8s;--d:4.2s}.s6{--y:74%;--w:38vw;--h:2px;--t:4.7s;--d:2.4s}.s7{--y:85%;--w:56vw;--t:6.1s;--d:5s}.s8{--y:94%;--w:44vw;--h:2px;--t:5.5s;--d:1.2s}.s9{--y:104%;--w:66vw;--h:4px;--t:7.9s;--d:3.6s}
+@keyframes au{to{transform:translate3d(16vw,14vh,0) scale(1.18)}}@keyframes rb{to{transform:translate3d(calc(max(100vw,1200px)*-1),0,0)}}
+@keyframes st{0%{transform:rotate(-9deg) translate3d(-90vw,0,0) scaleX(.5);opacity:0}18%{opacity:.62}70%{opacity:.5}88%,100%{transform:rotate(-9deg) translate3d(125vw,0,0) scaleX(1.5);opacity:0}}
+#act3 .lead,#act3 .note,#act3 h2,#act3 h3,#gift p{text-shadow:0 1px 10px #14040c,0 0 3px #14040c}
+@media(prefers-reduced-motion:reduce){.warp i{animation:none!important}.warp .st{display:none}}
