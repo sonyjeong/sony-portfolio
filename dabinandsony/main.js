@@ -375,8 +375,12 @@ const drawPass=async()=>{const W=1080,P=72,ko='Pretendard,"Apple SD Gothic Neo",
   return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('blob')),'image/png'))};
 let pfile=null,purl='';const psave=async b=>{const l=b.textContent;b.disabled=true;b.textContent='탑승권 뽑는 중... 🎫';try{const bl=await drawPass();pfile=new File([bl],'dabin-sony-nye-2027.png',{type:'image/png'});if(purl)URL.revokeObjectURL(purl);purl=URL.createObjectURL(bl);const m=$('#tick img');m.src=purl;await m.decode?.().catch(()=>{});if($('#share').open)$('#share').close();$('#tick').showModal();$('#tick').scrollTop=0}catch(e){toast('이미지를 못 만들었어 ㅠㅠ 탑승권을 캡처해줘!')}b.disabled=false;b.textContent=l};
 document.addEventListener('click',e=>{const b=e.target.closest('.psave');if(b)psave(b)});
-$('#tsave').onclick=async()=>{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[pfile]})){try{await navigator.share({files:[pfile]});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=purl;a.download=pfile.name;document.body.append(a);a.click();a.remove();toast('저장이 안 되면 탑승권을 길게 눌러서 저장해줘!')};
+const keep=async(f,u)=>{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();toast('저장이 안 되면 탑승권을 길게 눌러서 저장해줘!')};
+$('#tsave').onclick=()=>keep(pfile,purl);
+/* 확정된 예약 내역 : 아이콘을 누르면 탑승권이 뜬다 (저장용 파일은 열 때 미리 받아둔다) */
+{const d=$('#resv');let f=null,u='';$$('.resv').forEach(b=>b.onclick=async()=>{d.showModal();d.scrollTop=0;if(!calm)gsap.fromTo('#resv img',{rotationX:-55,y:50,opacity:0,transformPerspective:1000},{rotationX:0,y:0,opacity:1,duration:.8,ease:'back.out(1.3)'});if(!f)try{const r=await fetch(A('img/pass.png?v=26'));if(!r.ok)throw 0;const bl=await r.blob();f=new File([bl],'dabin-sony-nye-2027.png',{type:'image/png'});u=URL.createObjectURL(bl)}catch(e){}});
+$('#rsave').onclick=()=>f?keep(f,u):toast('탑승권을 길게 눌러서 저장해줘!');$('#rclose').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 $('#tclose').onclick=()=>$('#tick').close();
 let toT;const toast=s=>{const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>t.classList.remove('on'),4500)};
 const OK='결과가 복사됐어! 지금 바로 카톡창에 붙여넣기 해서 소니한테 보내줘 💖';
