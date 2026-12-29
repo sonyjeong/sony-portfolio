@@ -197,7 +197,7 @@ let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:tr
 lb.onclick=e=>{if(e.target===lb)lb.close()};
 
 /* 플래너 */
-const Q=[['12:00','점심부터'],['13:00','낮 1시 추천'],['14:30','카페부터'],['18:00','저녁부터']];
+const Q=[['13:00','브레이크 타임 제한 안 받는 점심부터 스타트 🍽️'],['15:00','커피 수혈부터 시작 ☕']];
 const fmt=t=>{const[h,m]=t.split(':').map(Number);return`${h<12?'오전':'오후'} ${h%12||12}:${String(m).padStart(2,'0')}`},full=()=>`12월 31일 ${fmt(st.t)} (${st.t})`;
 const C=['전체','양식/브런치/와인','일식/우동/카츠','멕시칸','한식/아시안/분식','☕ 카페/디저트'];
 const S=[
@@ -237,7 +237,7 @@ const S=[
 [5,'베커린 성수점','1, 2층으로 된 카페','연무장5가길','xk1VLuAI'],
 [5,'팀홀튼 밴프 타운 성수점','캐나다에서 온 커피 & 도넛','아차산로9길','5dhN5Nnd'],
 [5,'왓어브레드 성수점','성수이로 1층 빵 & 커피','성수이로26길','xKy6lXc1']];
-const F=[['Sultry Lounge & Wine','레드 와인/칵테일 한잔하며 무드 있게 딥토크 & 음악 감상','silk','Sultry Lounge'],['00s Y2K Girlie Vibe','핀터레스트 감성 인증샷, 팩 & 폴라로이드로 텐션 업','y2k','00s Y2K Girlie'],['Ultra Cozy Healing','따끈한 야식 시켜놓고 이불 속 영화/예능 정주행','cozy','Ultra Cozy'],['Midnight Neon Drive','새벽 공기 마시며 창문 열고 한강/서울숲 야경 드라이브','drive','Midnight Drive']];
+const F=[['Sultry Lounge & Wine','레드 와인/칵테일 한잔하며 무드 있게 딥토크 & 음악 감상','silk','Sultry Lounge'],['00s Y2K Girlie Vibe','핀터레스트 감성 인증샷, 팩 & 폴라로이드로 텐션 업','y2k','00s Y2K Girlie'],['Ultra Cozy Healing','따끈한 야식 시켜놓고 이불 속 영화/예능 정주행','cozy','Ultra Cozy'],['Vodka Home Bar','소니네 보드카 3병으로 칵테일 직접 말아 마시는 홈바 오픈 🍸','vodka','Vodka Home Bar']];
 const mix=()=>st.d.map(i=>F[i][3]).join(' + ');
 let sent=false,st={t:'13:00',s:[],d:[],n:''},tab=0,zone=-1;
 try{const o=JSON.parse(localStorage.getItem('nye27'));if(o&&Array.isArray(o.s))st={t:/^([01]\d|2[0-3]):[0-5]\d$/.test(o.t)?o.t:'13:00',s:o.s.filter(i=>S[i]),d:(Array.isArray(o.d)?o.d:[o.d]).filter(i=>F[i]),n:typeof o.n==='string'?o.n:''}}catch(e){}

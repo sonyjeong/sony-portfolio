@@ -294,3 +294,23 @@ h1 .echo{-webkit-text-fill-color:#fff}h1 .two{-webkit-text-fill-color:var(--gold
 @media(min-width:900px){#act1{padding-bottom:84px}#player{bottom:60px}}
 @media(min-width:900px) and (max-width:1250px){.mood h2{font-size:28px}.mood{max-width:calc(100% - 420px)}.mood .deck{max-width:100%}}
 @media(min-width:900px){#jump{left:50%;transform:translateX(-50%)}#jump nav{left:50%;transform:translate(-50%,12px)}#jump.open nav{transform:translate(-50%,0)}}
+
+/* v14 : 폰·태블릿 전용 글씨체 (Bodoni Moda) */
+@font-face{font-family:Bodoni;font-weight:700;font-style:italic;src:url(fonts/bodoni-moda-latin-700-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bodoni;font-weight:600;src:url(fonts/bodoni-moda-latin-600-normal.woff2) format("woff2");font-display:swap}
+.quick{max-width:560px;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.quick button{padding:10px 12px;border-radius:16px;min-height:44px}.quick b{font-size:15px}.quick span{font-size:13px;line-height:1.45;word-break:keep-all;margin-top:2px}
+@media(max-width:899px){
+ h1,h2,.poster h2.neon,.met .echo,.fits b,.ptop b{font-family:Bodoni,var(--ko);font-weight:700;font-style:italic;letter-spacing:-.015em}
+ .hud b,.clock,.date,.badge,.bloom,.time strong,.leg,.ah h2 span,#count,#lb p,.clockset b,.clockset>i{font-family:Bodoni,var(--ko);font-weight:600;font-style:normal;letter-spacing:0}
+ .hud{font-family:var(--ko);font-weight:700;letter-spacing:.04em}.hud b{font-size:22px}
+ #print,#lcd{font-family:var(--ko);font-weight:800}
+ h1{font-size:clamp(58px,18.4vw,130px);line-height:.98}
+ .date{font-size:clamp(19px,5.3vw,26px)}
+ .fits b{font-size:clamp(25px,7vw,32px);line-height:1.1}
+ #count{font-size:clamp(32px,9.6vw,52px)}
+ .poster h2.neon{font-size:clamp(36px,11.6vw,78px);line-height:1.04;color:#fff3d0;-webkit-text-fill-color:#fff3d0;filter:none;background:none;text-shadow:0 0 5px #ffb0dc,0 0 18px #ff2e93,0 0 44px #ff2e93,0 2px 4px #3a063099}
+ .met{margin-top:20px}.met .echo{display:block;font-size:clamp(54px,18.2vw,130px);line-height:1;letter-spacing:-.03em;color:#fff;margin:0 0 14px;text-shadow:0 0 6px #ff9bd2,0 0 22px #ff2e93,0 0 60px #ff2e93,0 2px 4px #3a063099}
+ .met .echo::before,.met .echo::after{display:none}
+ .pinned{height:100vh;height:100lvh}.poster{padding-bottom:calc(84px + 100lvh - 100svh + env(safe-area-inset-bottom))}
+}
+@media(max-width:899px){.fits button[data-i="3"]{min-height:290px;background-size:auto 88%;background-position:center top;background-color:#14040c}#act4 .hud em{display:block;max-width:150px}}
