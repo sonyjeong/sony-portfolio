@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/dabinandsony/img/og5.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="img/ivory.webp?v=5">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body class="locked">
 
@@ -52,7 +52,7 @@
 </section>
 
 <section id="gift">
-  <div class="warp" aria-hidden="true"><div><canvas class="drive"></canvas><i class="au"></i><i class="au b"></i><i class="rb"></i><i class="rb b"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><i class="st s4"></i><i class="st s5"></i><i class="st s6"></i><i class="st s7"></i><i class="st s8"></i><i class="st s9"></i></div></div>
+  <div class="warp" aria-hidden="true"><div><canvas class="drive"></canvas><i class="au"></i><i class="au b"></i><i class="ms"></i><i class="ms b"></i></div></div>
   <div class="booth" id="booth">
     <div class="bm"><img src="img/booth.webp?v=8" width="1100" height="430" alt=""><b id="lcd">READY</b></div>
     <div class="out"><figure class="strip" id="film"><img src="img/cut.webp" width="900" height="1338" alt="크리스마스트리 프레임으로 찍은 다빈과 소니의 네컷사진"></figure></div>
@@ -87,7 +87,7 @@
 
 <!-- ACT 3 -->
 <section id="act3">
-  <div class="warp" aria-hidden="true"><div><canvas class="drive"></canvas><i class="au"></i><i class="au b"></i><i class="rb"></i><i class="rb b"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><i class="st s4"></i><i class="st s5"></i><i class="st s6"></i><i class="st s7"></i><i class="st s8"></i><i class="st s9"></i></div></div>
+  <div class="warp" aria-hidden="true"><div><i class="au"></i><i class="au b"></i><i class="ms"></i><i class="ms b"></i></div></div>
   <h2>Plan our night</h2>
   <p class="lead">뚝섬역 우리집 체크인. 성수랑 서울숲은 걸어서 가자. 아래 순서대로 눌러주기만 하면 돼!</p>
   <nav id="steps" class="holo" aria-label="진행 순서"><i class="prog"><s></s></i>
@@ -95,6 +95,8 @@
     <a href="#t2"><i>🍽️</i><b>성수 맛집</b><span>복수 선택</span></a>
     <a href="#t3"><i>🥂</i><b>파티 무드</b><span>믹스 가능</span></a>
     <a href="#t4"><i>💌</i><b>메모 적고</b><span>전송!</span></a>
+    <button id="dock" class="bagbtn" type="button" aria-label="장바구니 : 지금까지 고른 내역 보기"><b>장바구니</b><span></span></button>
+    <button id="buggy" class="bagbtn" type="button" tabindex="-1" aria-hidden="true"><canvas></canvas><b class="cnt">0</b></button>
   </nav>
 
   <div class="step" id="t1"><h3>몇 시에 만날까?</h3><p class="lead">12월 31일, 다빈이가 만나고 싶은 시간으로 직접 골라줘! 아래 두 개는 소니 추천 💡</p><div class="clockset holo" id="time">
@@ -137,13 +139,12 @@
 
 <div id="jump"><nav aria-label="메뉴"><b>MENU</b><a href="#act1"><i>🎧</i>음악 듣기</a><a href="#letter"><i>💌</i>편지 읽기</a><a href="#act2"><i>📸</i>사진 보기</a><a href="#act3"><i>🥂</i>플랜 짜기</a><a href="#act4"><i>🌅</i>첫 일출</a><button class="bagbtn" type="button"><i>🛒</i>장바구니 <b class="cnt">0</b></button></nav><button id="fcart" class="bagbtn" type="button" aria-label="지금까지 고른 내역 보기">🛒<b class="cnt">0</b></button><button id="jbtn" aria-expanded="true" aria-label="메뉴 열고 닫기"><i>☰</i><span>메뉴</span></button></div>
 <button id="picked" hidden></button>
-<button id="buggy" class="bagbtn" type="button" aria-label="지금까지 고른 내역 보기. 다빈이가 탄 카트를 소니가 밀고 있어"><canvas></canvas><b class="cnt">0</b></button>
 <div id="shot" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <dialog id="lb" aria-label="사진 크게 보기"><img alt=""><button class="x" aria-label="닫기">✕</button><button class="pv" aria-label="이전 사진">‹</button><button class="nx" aria-label="다음 사진">›</button><p></p></dialog>
 <dialog id="cart" aria-label="지금까지 고른 내역"><h3>지금까지 고른 거 🛒</h3><div id="cbody"></div><p id="cmsg" role="status"></p><button class="cta" id="csend">이대로 소니한테 보내기 💌</button><button class="ghost" id="cclose">닫기</button></dialog>
 <dialog id="share" aria-label="보낼 메시지"><h3>소니한테 보내줘 💖</h3><p id="sinfo"></p><textarea id="raw" readonly aria-label="보낼 메시지"></textarea><button class="cta" id="again">다시 복사하기</button><button class="ghost psave" type="button">탑승권 이미지로 저장 🎫</button><button class="ghost" id="sclose">탑승권 보기</button></dialog>
 <dialog id="tick" aria-label="탑승권 이미지"><h3>우리 탑승권 나왔어 🎫</h3><p>아래 버튼을 누르거나, 이미지를 길게 눌러서 저장해줘!</p><img alt="다빈이가 고른 플랜이 담긴 NYE VIP 탑승권"><button class="cta" id="tsave">사진으로 저장하기</button><button class="ghost" id="tclose">닫기</button></dialog>
-<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="main.js?v=24"></script>
+<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="main.js?v=25"></script>
 </body>
 </html>

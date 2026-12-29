@@ -103,7 +103,7 @@ dialog{border:0;padding:0;color:var(--ink);background:none;margin:auto}dialog::b
 
 /* ACT 3 */
 #act3{padding:90px 24px 120px;max-width:1160px;margin:auto}
-#act3::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:linear-gradient(#ff2e9314 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,#ff2e9314 1px,transparent 1px) 50% 0/56px 100%,radial-gradient(60% 900px at 85% 25%,#6a0d3f66,transparent),radial-gradient(60% 900px at 5% 70%,#0a4a5a55,transparent)}
+#act3::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:radial-gradient(70% 900px at 80% 20%,#4a123866,transparent),radial-gradient(70% 900px at 10% 70%,#2c164f66,transparent)}
 #steps{position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);margin:34px -10px 0;border-radius:22px;box-shadow:0 14px 40px #000b,0 0 30px #e5c15830;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:linear-gradient(#1d0713f0,#1d0713f0) padding-box,var(--holo) border-box}
 .prog{position:absolute;left:18px;right:18px;bottom:0;height:3px;border-radius:3px;background:#ffffff1f}.prog s{display:block;height:100%;width:0;border-radius:3px;background:var(--holo);box-shadow:0 0 12px var(--pink);transition:width .6s cubic-bezier(.2,.9,.3,1)}
 #steps a{padding:11px 2px 14px;text-align:center;text-decoration:none;color:var(--ink);line-height:1.35}
@@ -379,14 +379,8 @@ b.cnt{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:
 .warp>div{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}.warp i{position:absolute;display:block;animation-play-state:paused!important}.warp.go i{animation-play-state:running!important}
 .warp .au{left:-30%;top:-10%;width:110vmax;height:80vmax;background:radial-gradient(closest-side,#ff2e9340,#b0207a1f 55%,transparent);animation:au 19s ease-in-out infinite alternate}
 .warp .au.b{left:auto;right:-35%;top:35%;background:radial-gradient(closest-side,#7a3cff42,#4b1fae1f 55%,transparent);animation-duration:25s;animation-direction:alternate-reverse}
-.warp .rb{left:0;top:16%;width:max(200vw,2400px);height:46vh;opacity:.5;background:repeat-x 0 50%/max(100vw,1200px) 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 200C200 60 400 60 600 200S1000 340 1200 200' stroke='%23ff2e93' stroke-opacity='.10' stroke-width='46'/%3E%3Cpath d='M0 200C200 60 400 60 600 200S1000 340 1200 200' stroke='%23ff2e93' stroke-opacity='.20' stroke-width='18'/%3E%3Cpath d='M0 200C200 60 400 60 600 200S1000 340 1200 200' stroke='%23ff9bd2' stroke-opacity='.75' stroke-width='3'/%3E%3Cpath d='M0 230C200 110 400 110 600 230S1000 350 1200 230' stroke='%23b48cff' stroke-opacity='.55' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");animation:rb 17s linear infinite}
-.warp .rb.b{top:50%;height:36vh;opacity:.38;filter:hue-rotate(-48deg);animation-duration:26s;animation-direction:reverse}
-.warp .st{left:0;top:var(--y);width:var(--w);height:var(--h,3px);border-radius:50%;opacity:0;background:linear-gradient(90deg,transparent,#a56bff66 30%,#ff2e93cc 75%,#ffe3f3 97%,#fff);box-shadow:0 0 18px 2px #ff2e9355;animation:st var(--t) cubic-bezier(.45,.05,.75,.6) var(--d) infinite}
-.s1{--y:12%;--w:46vw;--t:5.2s;--d:0s}.s2{--y:26%;--w:70vw;--h:5px;--t:7.4s;--d:1.7s}.s3{--y:39%;--w:34vw;--h:2px;--t:4.3s;--d:3.1s}.s4{--y:52%;--w:60vw;--t:6.6s;--d:.8s}.s5{--y:63%;--w:80vw;--h:6px;--t:8.8s;--d:4.2s}.s6{--y:74%;--w:38vw;--h:2px;--t:4.7s;--d:2.4s}.s7{--y:85%;--w:56vw;--t:6.1s;--d:5s}.s8{--y:94%;--w:44vw;--h:2px;--t:5.5s;--d:1.2s}.s9{--y:104%;--w:66vw;--h:4px;--t:7.9s;--d:3.6s}
-@keyframes au{to{transform:translate3d(16vw,14vh,0) scale(1.18)}}@keyframes rb{to{transform:translate3d(calc(max(100vw,1200px)*-1),0,0)}}
-@keyframes st{0%{transform:rotate(-9deg) translate3d(-90vw,0,0) scaleX(.5);opacity:0}18%{opacity:.62}70%{opacity:.5}88%,100%{transform:rotate(-9deg) translate3d(125vw,0,0) scaleX(1.5);opacity:0}}
-#act3 .lead,#act3 .note,#act3 h2,#act3 h3,#gift .promise p{text-shadow:0 1px 10px #14040c,0 0 3px #14040c}
-@media(prefers-reduced-motion:reduce){.warp i{animation:none!important}.warp .st{display:none}}
+@keyframes au{to{transform:translate3d(16vw,14vh,0) scale(1.18)}}#act3 .lead,#act3 .note,#act3 h2,#act3 h3,#gift .promise p{text-shadow:0 1px 10px #14040c,0 0 3px #14040c}
+@media(prefers-reduced-motion:reduce){.warp i{animation:none!important}}
 
 /* v23 : 책장 */
 .book{position:relative;height:462px;margin-top:22px;border-radius:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#3a0d28;box-shadow:0 0 0 7px #3a0d28,0 0 0 8px #e5c158,0 0 46px #ff2e9366,0 26px 50px #0009}
@@ -402,18 +396,11 @@ b.cnt{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:
 .bnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px}.bnav button{width:52px;height:52px;border-radius:50%;border:0;font:700 28px/1 var(--ko);color:#14040c;background:var(--gold);box-shadow:0 0 22px #e5c15866}.bnav button:disabled{opacity:.3}.bnav span{min-width:62px;text-align:center;font-weight:700}
 .book.two .pg{width:50%;right:auto}.book.two .pg.R{left:50%}.book.two .pg:not(.R){border-radius:10px 4px 4px 10px;background:linear-gradient(270deg,#5a2c1259,transparent 40px),linear-gradient(#fffaf0cc,#fffaf0cc),url(img/ivory.webp?v=5) center/cover;padding:18px 34px 30px 24px}.book.two .pg.R{padding:18px 24px 30px 34px}.book.two .pg.cover{padding:0;background:#240917}
 @media(min-width:760px){.book{height:560px}.hi{gap:20px}.hi>img{width:44%;max-width:236px}.hi b{font-size:18px}.hi span,.hi em{font-size:15px}.cover b{font-size:46px}}
-/* 따라다니는 카트 */
-#buggy{position:fixed;z-index:26;left:6px;bottom:calc(8px + env(safe-area-inset-bottom));width:134px;height:118px;padding:0;border:0;background:none;opacity:0;visibility:hidden;transform:translateX(-120%);transition:transform .55s cubic-bezier(.2,.9,.3,1.1),opacity .3s,visibility .55s,bottom .3s}
-#buggy.on{opacity:1;visibility:visible;transform:none}#buggy canvas{display:block;width:100%;height:100%}#buggy .cnt{position:absolute;right:0;top:0;box-shadow:0 0 12px #ff2e93}
-.pk #buggy{bottom:calc(68px + env(safe-area-inset-bottom))}
 .fly{position:fixed;z-index:60;left:0;top:0;width:64px;height:64px;border-radius:12px;object-fit:cover;pointer-events:none;font-style:normal;font-size:46px;line-height:64px;text-align:center}img.fly{box-shadow:0 0 0 3px #fff,0 0 24px #ff2e93}
 @media(max-width:899px){.bg-on #fcart{display:none}}
-@media(min-width:900px){#buggy{left:14px;bottom:14px;width:230px;height:200px}.pk #buggy{bottom:14px}#buggy .cnt{right:14px;top:10px}}
-@media(prefers-reduced-motion:reduce){#buggy{transition:none}}
-
 /* v24 : 중간 배경 = 첫 장의 도로가 잔잔하게 이어진다 (화면 전체 폭) */
 #gift{overflow:visible}.warp canvas,.warp .flatbg{position:absolute;inset:0;width:100%;height:100%;opacity:.62}#act3 .warp canvas,#act3 .warp .flatbg{opacity:.34}
-#gift .warp{-webkit-mask-image:linear-gradient(transparent,#000 160px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(transparent,#000 160px,#000 calc(100% - 260px),transparent)}#gift .warp .rb{opacity:.28}#gift .warp .rb.b{opacity:.2}
+#gift .warp{-webkit-mask-image:linear-gradient(transparent,#000 160px,#000 calc(100% - 260px),transparent);mask-image:linear-gradient(transparent,#000 160px,#000 calc(100% - 260px),transparent)}
 .letter,.letter p{text-shadow:none!important}
 /* FAME 뒤 홀로그램 골드 스타 */
 .fm{position:relative;display:inline-block;isolation:isolate;font-weight:inherit;text-shadow:0 2px 10px #14040cd9,0 0 3px #14040c}
@@ -422,3 +409,18 @@ b.cnt{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:
 .star.t1,.star.t2{width:.55em;margin:0;left:102%;top:-32%;animation:tw 3.4s ease-in-out infinite}.star.t2{width:.36em;left:-9%;top:92%;animation-delay:1.5s}
 @keyframes sway{0%,100%{transform:perspective(900px) rotateY(-24deg) rotateZ(-5deg)}50%{transform:perspective(900px) rotateY(24deg) rotateZ(5deg)}}@keyframes gleam{0%,25%{background-position:130% 0}70%,100%{background-position:-60% 0}}@keyframes tw{0%,100%{transform:scale(.7) rotate(-14deg);opacity:.55}50%{transform:scale(1.15) rotate(12deg);opacity:1}}
 @media(prefers-reduced-motion:reduce){.star,.star::after{animation:none!important}}
+
+/* v25 : 안개 배경 + 메뉴바로 들어가는 카트 */
+.warp .au{background:radial-gradient(closest-side,#c2568f2b,#8a2f6a14 55%,transparent)}.warp .au.b{background:radial-gradient(closest-side,#7f5bd02b,#4f34a014 55%,transparent)}
+.warp .ms{left:0;top:-6%;width:max(300vw,3600px);height:112%;opacity:.40;background:url(img/mist.webp?v=25) 0 0/max(100vw,1200px) 100% repeat-x;animation:mist 90s linear infinite}
+.warp .ms.b{top:12%;height:100%;opacity:.26;background-size:max(150vw,1800px) 100%;animation-duration:140s;animation-direction:reverse;animation-name:mistb}
+@keyframes mist{to{transform:translate3d(calc(max(100vw,1200px)*-1),0,0)}}@keyframes mistb{to{transform:translate3d(calc(max(150vw,1800px)*-1),0,0)}}
+#gift .warp canvas,#gift .warp .flatbg{opacity:.42}
+#steps{grid-template-columns:repeat(4,1fr) 1.05fr}
+#dock{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 2px 14px;min-width:0;min-height:84px;border:0;background:none;color:inherit;border-left:1px solid #ffffff1a}#steps #dock span{line-height:1.35}#dock.ok span{color:#14040c;background:var(--gold);border-radius:9px;padding:1px 7px;font-weight:800}
+#buggy{position:absolute;left:0;top:0;z-index:2;padding:0;border:0;background:none;transform-origin:0 0;will-change:transform}#buggy canvas{display:block;width:100%;height:100%}#buggy .cnt{position:absolute;right:4%;top:2%;min-width:30px;height:30px;border-radius:15px;font-size:17px;box-shadow:0 0 14px #ff2e93;transition:opacity .2s}#buggy.in .cnt{opacity:0}#buggy.in{pointer-events:none}
+@media(max-width:899px){.bg-on #fcart{display:none}#steps{margin-top:206px}#steps b{font-size:13px;letter-spacing:-.05em}#steps span{font-size:12px}}
+@media(min-width:900px){#act3{padding-top:170px}}
+#steps #buggy .cnt{display:grid}#dock b{display:none}#dock span{position:relative;z-index:3}
+@media(max-width:899px){#dock{padding-bottom:12px}#dock:not(.ok) span{text-shadow:0 0 6px #14040c,0 0 3px #14040c}}
+@media(min-width:900px){#dock{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 0 0 50%}#steps #dock b{display:block}}
