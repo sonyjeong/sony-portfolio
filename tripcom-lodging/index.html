@@ -383,10 +383,15 @@ footer{background:#0A1628;color:#BFD3EE;border:0}
 @media(max-width:1100px){.hg{grid-template-columns:1fr;gap:46px}.hero::before{background:rgba(10,22,40,.42)}.hero h1{font-size:clamp(28px,5.4vw,56px)}}
 @media(max-width:760px){.hero{padding:112px 0 84px}.hero h1{font-size:29px}.pass{font-size:15.5px}.ct .ee{font-size:12.5px;letter-spacing:.02em}}
 @media(prefers-reduced-motion:reduce){.pass.hit .stamp{opacity:1}}
+
+/* language switch */
+.live{padding:6px 28px}.live em{font-style:normal}.lang{margin-left:auto;display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(255,255,255,.14)}.nav .lang a{display:grid;place-items:center;min-width:104px;min-height:40px;padding:0 18px;border-radius:9px;font:800 16.5px "Pretendard Variable",Pretendard,sans-serif;color:#fff;letter-spacing:0}.nav nav.lang a,.nav nav.lang a:last-child{padding:0 18px}.nav .lang a:hover{background:rgba(255,255,255,.18);text-decoration:none}.nav .lang .on,.nav .lang .on:hover{background:#fff;color:#0F2942}
+.hero{padding-top:146px}
+@media(max-width:760px){.live{padding:6px 12px 6px 16px}.live em{display:none}.nav .lang a{min-width:84px;min-height:40px;font-size:15.5px}.nav nav.lang a,.nav nav.lang a:last-child{padding:0 12px}.hero{padding-top:128px}}
 </style>
 </head>
 <body>
-<header class="nav d"><div class="live" lang="en"><i></i>SEOUL DESK · LIVE B2B PARTNER SUPPORT <span>// KR &amp; EN BILINGUAL</span></div><div class="nr"><a class="me" href="#top">SONY JEONG</a>
+<header class="nav d"><div class="live" lang="en"><i></i>SEOUL DESK <em>· LIVE B2B PARTNER SUPPORT</em> <span>// KR &amp; EN BILINGUAL</span><nav class="lang" id="lang" aria-label="Language"><a href="./" class="on" aria-current="true">한국어</a><a href="en/" lang="en" hreflang="en">English</a></nav></div><div class="nr"><a class="me" href="#top">SONY JEONG</a>
   <nav aria-label="페이지 이동"><a href="#why">지표</a><a href="#demo">데모</a><a href="#plan">계획</a><a href="#work">경험</a><a href="#proof">자료</a><a href="#record">이력</a></nav></div>
 </header>
 
@@ -717,6 +722,9 @@ function loop(now){const dt=Math.min(60,now-lt);lt=now;if(v1On())stepDots(dt);
  navTone();if(deckOn()||qs===0)drawDeck();if(simOn())drawSim(now);if(roomOn())drawRoom();if(globeOn()&&!RM||!mer.innerHTML)globe(now);
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+/* switching language keeps the reader at the same scene */
+{const K='tl-pos',secs=()=>[...$$('main>section'),$('.end')];try{const v=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K);if(v){const go=()=>{const e=secs()[v[0]];document.documentElement.style.scrollBehavior='auto';scrollTo(0,top(e)+v[1]*e.offsetHeight);document.documentElement.style.scrollBehavior=''};go();addEventListener('load',go);setTimeout(go,350)}}catch(e){}
+ $$('#lang a').forEach(a=>a.addEventListener('click',()=>{try{const L=secs();let i=0;L.forEach((e,n)=>{if(e.getBoundingClientRect().top<=120)i=n});sessionStorage.setItem(K,JSON.stringify([i,Math.max(0,-L[i].getBoundingClientRect().top/L[i].offsetHeight)]))}catch(e){}}))}
 };
 if(document.fonts?.load)Promise.race([document.fonts.load('800 46px "Montserrat Variable"','TRIP'),new Promise(r=>setTimeout(r,900))]).then(start,start);else start();
 
