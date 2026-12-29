@@ -268,8 +268,35 @@ $('#note').value=st.n;$('#note').oninput=e=>{st.n=e.target.value;save()};paint()
 
 const text=()=>['💌 다빈이의 NYE 파자마 파티 플랜','','📅 12/31 → 1/1 뚝섬역 소니네',`🕒 접선 시간: ${full()}`,`🍽️ 가고 싶은 곳 ${st.s.length}곳`,...st.s.map(i=>'  · '+S[i][1]),`🥂 파티 무드: ${mix()}`,...(st.n.trim()?['','💬 '+st.n.trim()]:[]),'','2027년 제일 예쁘고 핫하게 입장하자!! 💋'].join('\n');
 const pass=()=>{const p=$('#pass');if(!st.s.length||!st.d.length){p.hidden=true;return}
-  p.innerHTML=`<div class="ptop"><b>NYE VIP BOARDING PASS</b><div class="leg">2026<i></i>2027</div></div><dl><div><dt>탑승객</dt><dd>DABIN & SONY</dd></div><div><dt>탑승구</dt><dd>뚝섬역 소니네</dd></div><div><dt>날짜</dt><dd>12.31 → 01.01</dd></div><div><dt>접선 시간</dt><dd>${full()}</dd></div><div class="w"><dt>코스</dt><dd>${st.s.map(i=>S[i][1]).join('\n')}</dd></div><div class="w"><dt>파티 무드</dt><dd>${mix()}</dd></div><div class="w memo"><dt>다빈이의 한마디</dt><dd></dd></div></dl><div class="bar"></div>`;
+  p.innerHTML=`<div class="ptop"><b>NYE VIP BOARDING PASS</b><div class="leg">2026<i></i>2027</div></div><dl><div><dt>탑승객</dt><dd>DABIN & SONY</dd></div><div><dt>탑승구</dt><dd>뚝섬역 소니네</dd></div><div><dt>날짜</dt><dd>12.31 → 01.01</dd></div><div><dt>접선 시간</dt><dd>${full()}</dd></div><div class="w"><dt>코스</dt><dd>${st.s.map(i=>S[i][1]).join('\n')}</dd></div><div class="w"><dt>파티 무드</dt><dd>${mix()}</dd></div><div class="w memo"><dt>다빈이의 한마디</dt><dd></dd></div></dl><div class="bar"></div><button class="cta psave" type="button">탑승권 이미지로 저장 🎫</button>`;
   const m=p.querySelector('.memo');if(st.n.trim())m.lastChild.textContent=st.n.trim();else m.remove();p.hidden=false};
+/* 탑승권을 이미지(PNG)로 그려서 저장 */
+const pimg=u=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=u});
+const drawPass=async()=>{const W=1080,P=72,ko='Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif',all=text()+full()+'탑승객구날짜접선시간코스파티무드다빈이의한마디뚝섬역소니네';
+  const [bg,girls]=await Promise.all([pimg(A('img/road.webp?v=6')),pimg(A('img/run2/4.webp?v=16'))]);
+  await Promise.all([['800 60px Syne','NYE'],['600 60px Orbitron','2027'],['700 40px Pretendard',all],['600 30px Pretendard',all]].map(f=>document.fonts.load(...f).catch(()=>{})));
+  const c=document.createElement('canvas'),g=c.getContext('2d'),F=(w,z,f)=>g.font=`${w} ${z}px ${f}`;
+  const wrap=(t,w)=>{const o=[];for(const para of t.split('\n')){let l='';for(const k of para.match(/\S+\s*|\s+/g)||['']){if(g.measureText((l+k).trimEnd()).width<=w){l+=k;continue}if(l.trim()){o.push(l.trimEnd());l=''}if(g.measureText(k.trimEnd()).width<=w)l=k;else for(const ch of k){if(g.measureText(l+ch).width>w){o.push(l);l=''}l+=ch}}o.push(l.trimEnd())}return o};
+  F(700,40,ko);const rows=[['코스',wrap(st.s.map(i=>S[i][1]).join('\n'),W-P*2)],['파티 무드',wrap(mix(),W-P*2)]];if(st.n.trim())rows.push(['다빈이의 한마디',wrap(st.n.trim(),W-P*2)]);
+  const HH=760,top=HH+70,H=top+300+rows.reduce((a,x)=>a+62+x[1].length*56+38,0)+190;c.width=W;c.height=H;
+  g.beginPath();g.roundRect?g.roundRect(6,6,W-12,H-12,56):g.rect(6,6,W-12,H-12);g.save();g.clip();
+  let q=g.createLinearGradient(0,HH,0,H);q.addColorStop(0,'#2b0a20');q.addColorStop(1,'#16040e');g.fillStyle=q;g.fillRect(0,0,W,H);
+  g.drawImage(bg,0,690,1200,1200*HH/W,0,0,W,HH);const gw=700,gh=gw*girls.naturalHeight/girls.naturalWidth;g.drawImage(girls,(W-gw)/2,HH-gh-20,gw,gh);
+  q=g.createLinearGradient(0,0,0,HH);q.addColorStop(0,'#2a0632cc');q.addColorStop(.32,'#2a063200');q.addColorStop(.72,'#2b0a2000');q.addColorStop(1,'#2b0a20');g.fillStyle=q;g.fillRect(0,0,W,HH);
+  g.textBaseline='alphabetic';g.fillStyle='#fff';g.shadowColor='#ff2e93';g.shadowBlur=26;let z=66;do F(800,z--,'Syne,sans-serif');while(g.measureText('NYE VIP BOARDING PASS').width>W-P*2);g.fillText('NYE VIP BOARDING PASS',P,130);
+  F(600,84,'Orbitron,sans-serif');g.fillText('2026',P,HH-14);g.textAlign='right';g.fillText('2027',W-P,HH-14);g.textAlign='left';g.shadowBlur=0;
+  g.strokeStyle='#e5c158';g.lineWidth=7;g.setLineDash([7,11]);g.beginPath();g.moveTo(P+262,HH-44);g.lineTo(W-P-262,HH-44);g.stroke();g.setLineDash([]);
+  const cell=(k,v,x,y)=>{F(600,28,ko);g.fillStyle='#e5c158';g.fillText(k,x,y);F(700,40,ko);g.fillStyle='#fff6f0';(Array.isArray(v)?v:[v]).forEach((l,n)=>g.fillText(l,x,y+56+n*56))};
+  let y=top+10;cell('탑승객','DABIN & SONY',P,y);cell('탑승구','뚝섬역 소니네',W/2+20,y);y+=140;cell('날짜','12.31 → 01.01',P,y);cell('접선 시간',fmt(st.t),W/2+20,y);y+=140;
+  for(const[k,v]of rows){cell(k,v,P,y);y+=62+v.length*56+38}
+  g.fillStyle='#e5c158';let x=P,n=0;const B=[4,9,3,14,5,3,11,6];while(x<W-P){const w=B[n%8];g.fillRect(x,H-160,Math.min(w,W-P-x),92);x+=w+B[(n*3+2)%8]*.8+3;n++}
+  g.restore();q=g.createLinearGradient(0,0,W,H);q.addColorStop(0,'#ff2e93');q.addColorStop(.5,'#e5c158');q.addColorStop(1,'#00f0ff');g.strokeStyle=q;g.lineWidth=6;g.stroke();
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('blob')),'image/png'))};
+let pfile=null,purl='';const psave=async b=>{const l=b.textContent;b.disabled=true;b.textContent='탑승권 뽑는 중... 🎫';try{const bl=await drawPass();pfile=new File([bl],'dabin-sony-nye-2027.png',{type:'image/png'});if(purl)URL.revokeObjectURL(purl);purl=URL.createObjectURL(bl);const m=$('#tick img');m.src=purl;await m.decode?.().catch(()=>{});if($('#share').open)$('#share').close();$('#tick').showModal();$('#tick').scrollTop=0}catch(e){toast('이미지를 못 만들었어 ㅠㅠ 탑승권을 캡처해줘!')}b.disabled=false;b.textContent=l};
+document.addEventListener('click',e=>{const b=e.target.closest('.psave');if(b)psave(b)});
+$('#tsave').onclick=async()=>{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[pfile]})){try{await navigator.share({files:[pfile]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=purl;a.download=pfile.name;document.body.append(a);a.click();a.remove();toast('저장이 안 되면 탑승권을 길게 눌러서 저장해줘!')};
+$('#tclose').onclick=()=>$('#tick').close();
 let toT;const toast=s=>{const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>t.classList.remove('on'),4500)};
 const OK='결과가 복사됐어! 지금 바로 카톡창에 붙여넣기 해서 소니한테 보내줘 💖';
 const old=()=>{const a=$('#raw');a.focus();a.select();a.setSelectionRange(0,a.value.length);try{return document.execCommand('copy')}catch(e){return false}};
