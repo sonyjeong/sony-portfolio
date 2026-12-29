@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/dabinandsony/img/og5.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="img/ivory.webp?v=5">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body class="locked">
 
@@ -21,7 +21,7 @@
   <div class="cover">
     <div class="ct"><p class="foil big">To. Dabin</p><p class="foil sm">New Year’s Eve Pajama Party</p></div>
     <button id="seal" aria-label="왁스 실을 눌러 초대장 열기"><span class="h1"></span><span class="h2"></span></button>
-    <p class="tap">왁스 실을 눌러서 열어줘</p>
+    <p class="tap">왁스 실을 눌러서 열어줘</p><p class="view">PC·노트북으로 보는 게 젤 예쁜데 모바일로 봐도 돼! 둘 다 봥 ㅎㅎㅎㅎ</p>
   </div>
   <i class="rim"></i>
 </div>
@@ -63,7 +63,7 @@
     <span id="petals" aria-hidden="true"></span>
     <div class="promise"><p>2024년 8월 31일부터 오늘까지, 우리가 알게 된 851일만큼 한 송이씩.</p><p>2027년엔 꽃길만 걷고, 내가 꼭 취뽀해서 진짜 꽃다발이랑 여행 다 해줄게!</p></div>
   </div>
-  <article class="letter"><h2>To. Dabin</h2>
+  <article id="letter" class="letter"><h2>To. Dabin</h2>
     <p>올해 진짜 열심히 달려오느라 너무너무 고생 많았어 내 사랑 🥹💖</p>
     <p>우리가 어디에 있든, 각자 아무리 바쁘게 지내도 막상 만나면 어제 본 것처럼 너무 편하게 수다 떨 수 있는 게 얼마나 큰 축복인지 몰라 ✨</p>
     <p>각자 좀 어둡고 힘든 시기를 지날 때도 같이 있으면 어이없게 빵 터졌던 에피소드들이 바로바로 떠오르고, 뭘 보든 '아 맞다 그때!' 하고 웃을 수 있는 기억들이 있다는 게 진짜 큰 행운이야 🍀🤍</p>
@@ -79,9 +79,9 @@
 
 <!-- ACT 2 -->
 <section id="act2">
-  <div class="ah"><div><h2>Our Hall of Fame <span>2024.08.31 — 2026</span></h2><p>우리가 함께한 모든 레전드 순간들</p></div><p class="badge"><b id="cnt">103</b> MEMORIES</p></div>
+  <div class="ah"><div><h2>Our Hall of Fame <span>2024.08.31 — 2026</span></h2><p class="pickd">추리고 추린, 우리가 함께 기록한 순간들 📸</p></div></div>
   <div class="room" id="room"><div class="cam"><div class="pan" id="pan"><div class="plane wall" id="wall"></div><div class="plane floor" id="floor"></div></div></div><i class="beam s1"></i><i class="beam s2"></i><i class="beam" id="beam"></i><i class="pool"></i></div>
-  <p class="hint">옆으로 밀면 103장 전부 볼 수 있어. 누르면 크게!</p>
+  <p class="hint">옆으로 밀면 더 많은 순간이 나와. 누르면 크게!</p>
 </section>
 
 <!-- ACT 3 -->
@@ -117,21 +117,21 @@
 <!-- ACT 4 -->
 <section id="act4">
   <div class="pinned">
-  <div id="gta6-sunrise-visual"><canvas class="drive" id="sunrise-gta-bg"></canvas><img id="car" src="img/car.webp?v=5" alt=""></div>
+  <div id="gta6-sunrise-visual"><canvas class="drive" id="sunrise-gta-bg"></canvas><canvas id="run2" role="img" aria-label="털모자를 쓴 다빈이와 퍼 자켓을 입은 소니가 손을 잡고 술병을 든 채 일출을 향해 달려가는 뒷모습"></canvas></div>
   <div class="hud" aria-hidden="true"><span><em>2027 NEW YEAR'S SUNRISE TIME //</em><b>07:47 AM</b></span><span><b id="kmh">000</b> KM/H</span></div>
   <div class="poster">
-    <div class="pt1"><h2 class="neon">THE CITY THAT GAVE ME YOU</h2><p class="met"><b class="echo" data-t="- SEOUL -">- SEOUL -</b>(우리 쟈기 다빈 만난 도시)</p></div>
+    <div class="pt1"><h2 class="neon">ENTERING 2027 TOGETHER</h2><p class="met"><b class="echo" data-t="- SEOUL -">- SEOUL -</b>(우리 쟈기 다빈 만난 도시)</p></div>
     <div class="low"><div id="count" role="timer"></div><p><b>07:47 AM</b> — First Sunrise of 2027. Neon Drift playing, bestie by my side.</p></div>
   </div></div>
 </section>
 </main>
 
-<div id="jump"><nav aria-label="바로가기"><a href="#act1">🎧 처음 · 음악</a><a href="#gift">💐 네컷 · 꽃다발 · 편지</a><a href="#act2">📸 사진 103장</a><a href="#act3">🥂 우리 플랜 짜기</a><a href="#act4">🌅 서울 첫 일출</a></nav><button id="jbtn" aria-expanded="false" aria-label="바로가기 메뉴"><i>☰</i><span>바로가기</span></button></div>
+<div id="jump"><nav aria-label="메뉴"><b>MENU</b><a href="#act1"><i>🎧</i>음악 듣기</a><a href="#letter"><i>💌</i>편지 읽기</a><a href="#act2"><i>📸</i>사진 보기</a><a href="#act3"><i>🥂</i>플랜 짜기</a><a href="#act4"><i>🌅</i>첫 일출</a></nav><button id="jbtn" aria-expanded="true" aria-label="메뉴 열고 닫기"><i>☰</i><span>메뉴</span></button></div>
 <button id="picked" hidden></button>
 <div id="shot" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <dialog id="lb" aria-label="사진 크게 보기"><img alt=""><button class="x" aria-label="닫기">✕</button><button class="pv" aria-label="이전 사진">‹</button><button class="nx" aria-label="다음 사진">›</button><p></p></dialog>
 <dialog id="share" aria-label="보낼 메시지"><h3>소니한테 보내줘 💖</h3><p id="sinfo"></p><textarea id="raw" readonly aria-label="보낼 메시지"></textarea><button class="cta" id="again">다시 복사하기</button><button class="ghost" id="sclose">탑승권 보기</button></dialog>
-<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="main.js?v=14"></script>
+<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="main.js?v=17"></script>
 </body>
 </html>
