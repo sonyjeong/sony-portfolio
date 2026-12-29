@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/dabinandsony/img/og5.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="img/ivory.webp?v=5">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body class="locked">
 
@@ -114,25 +114,38 @@
     <div id="pass" hidden></div></div>
 </section>
 
+<!-- 올영 -->
+<section id="shop">
+  <h2>Olive Young Run</h2>
+  <p class="lead">12월 31일부터 올영에서 해리포터 콜라보 판매 시작! 소니가 예쁜 것만 골라왔으니까 구경하고 카트에 담아줘 🛒</p>
+  <button class="bagbtn stagebtn" type="button" aria-label="장바구니 열기. 소니가 은색 카트를 밀고 단발머리 다빈이가 물건을 담는 모습"><canvas id="shopcv"></canvas><span class="tap2">카트 눌러서 담은 거 보기 <b class="cnt">0</b></span></button>
+  <p class="popup">🏰 <span>올리브영N 성수 1층에 <b>호그와트 신년 연회장 팝업</b>도 31일에 열려. 소니네 가기 전에 들르자! <a href="https://www.sentv.co.kr/article/view/sentv202612230088" target="_blank" rel="noopener">기사 보기 ↗</a></span></p>
+  <div class="mw"><p class="multi">✨ 갖고 싶은 거 다 눌러줘! (복수 선택 가능)</p></div>
+  <div class="spots" id="hps"></div>
+  <p class="note">가격은 12월 29일 올영 온라인몰에 나온 최저가야. 옵션이나 기획세트, 매장 재고에 따라 다를 수 있어! <a href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%ED%95%B4%EB%A6%AC%ED%8F%AC%ED%84%B0" target="_blank" rel="noopener">올영에서 전체 보기 ↗</a></p>
+  <button class="cta bagbtn" type="button">장바구니 확인하기 🛒</button>
+</section>
+
 <!-- ACT 4 -->
 <section id="act4">
   <div class="pinned">
-  <div id="gta6-sunrise-visual"><canvas class="drive" id="sunrise-gta-bg"></canvas><canvas id="run2" role="img" aria-label="털모자를 쓴 다빈이와 퍼 자켓을 입은 소니가 손을 잡고 술병을 든 채 일출을 향해 달려가는 뒷모습"></canvas></div>
+  <div id="gta6-sunrise-visual"><canvas class="drive" id="sunrise-gta-bg"></canvas><canvas id="ridecv"></canvas></div>
   <div class="hud" aria-hidden="true"><span><em>2027 NEW YEAR'S SUNRISE TIME //</em><b>07:47 AM</b></span><span><b id="kmh">000</b> KM/H</span></div>
   <div class="poster">
     <div class="pt1"><h2 class="neon">ENTERING 2027 TOGETHER</h2><p class="met"><b class="echo" data-t="- SEOUL -">- SEOUL -</b>(우리 쟈기 다빈 만난 도시)</p></div>
     <div class="low"><div id="count" role="timer"></div><p><b>07:47 AM</b> — First Sunrise of 2027. Neon Drift playing, bestie by my side.</p></div>
-  </div></div>
+  </div><button id="ridebtn" class="bagbtn" type="button" aria-label="장바구니 열기. 다빈이가 올라탄 은색 카트를 소니가 밀며 핑크 네온 빛줄기를 뿜고 달리는 모습"><span class="tap2">카트 눌러봐 <b class="cnt">0</b></span></button></div>
 </section>
 </main>
 
-<div id="jump"><nav aria-label="메뉴"><b>MENU</b><a href="#act1"><i>🎧</i>음악 듣기</a><a href="#letter"><i>💌</i>편지 읽기</a><a href="#act2"><i>📸</i>사진 보기</a><a href="#act3"><i>🥂</i>플랜 짜기</a><a href="#act4"><i>🌅</i>첫 일출</a></nav><button id="jbtn" aria-expanded="true" aria-label="메뉴 열고 닫기"><i>☰</i><span>메뉴</span></button></div>
+<div id="jump"><nav aria-label="메뉴"><b>MENU</b><a href="#act1"><i>🎧</i>음악 듣기</a><a href="#letter"><i>💌</i>편지 읽기</a><a href="#act2"><i>📸</i>사진 보기</a><a href="#act3"><i>🥂</i>플랜 짜기</a><a href="#shop"><i>🏰</i>올영 구경</a><a href="#act4"><i>🌅</i>첫 일출</a><button class="bagbtn" type="button"><i>🛒</i>장바구니 <b class="cnt">0</b></button></nav><button id="jbtn" aria-expanded="true" aria-label="메뉴 열고 닫기"><i>☰</i><span>메뉴</span></button></div>
 <button id="picked" hidden></button>
 <div id="shot" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 <dialog id="lb" aria-label="사진 크게 보기"><img alt=""><button class="x" aria-label="닫기">✕</button><button class="pv" aria-label="이전 사진">‹</button><button class="nx" aria-label="다음 사진">›</button><p></p></dialog>
+<dialog id="cart" aria-label="장바구니"><h3>지금까지 담은 거 🛒</h3><div id="cbody"></div><p id="cmsg" role="status"></p><button class="cta" id="csend">소니한테 장바구니 보내기 💌</button><button class="ghost" id="cclose">닫기</button></dialog>
 <dialog id="share" aria-label="보낼 메시지"><h3>소니한테 보내줘 💖</h3><p id="sinfo"></p><textarea id="raw" readonly aria-label="보낼 메시지"></textarea><button class="cta" id="again">다시 복사하기</button><button class="ghost psave" type="button">탑승권 이미지로 저장 🎫</button><button class="ghost" id="sclose">탑승권 보기</button></dialog>
 <dialog id="tick" aria-label="탑승권 이미지"><h3>우리 탑승권 나왔어 🎫</h3><p>아래 버튼을 누르거나, 이미지를 길게 눌러서 저장해줘!</p><img alt="다빈이가 고른 플랜이 담긴 NYE VIP 탑승권"><button class="cta" id="tsave">사진으로 저장하기</button><button class="ghost" id="tclose">닫기</button></dialog>
-<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="main.js?v=20"></script>
+<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="main.js?v=21"></script>
 </body>
 </html>
