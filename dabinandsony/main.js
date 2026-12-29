@@ -91,17 +91,17 @@ const drawEq=dt=>{const q=Math.min(devicePixelRatio,2),w=Math.round(eq.clientWid
 const ui=m=>{tt.setAttribute('aria-pressed',play);tt.setAttribute('aria-label',play?'레코드 일시정지':'레코드 재생');mini.classList.toggle('off',!play);$('#ttmsg').textContent=m||(play?'레코드를 다시 누르면 멈춰':'레코드를 누르면 음악이 나와 ✨')};
 /* 유튜브 공식 IFrame Player : 재생 중(PLAYING)일 때만 바늘이 내려오고 레코드가 돈다 */
 const VID='_IwGx42YIyw';let yt=null,hintT;
-const ytErr=c=>{play=false;ui(c===101||c===150?'이 영상은 여기서 재생이 막혀 있어. 아래 링크로 들어줘!':'영상을 불러오지 못했어. 아래 링크로 들어줘!')};
+const ytErr=c=>{clearTimeout(hintT);play=false;ui(c===101||c===150?'이 영상은 여기서 재생이 막혀 있어. 아래 링크로 들어줘!':'영상을 불러오지 못했어. 아래 링크로 들어줘!')};
 window.onYouTubeIframeAPIReady=()=>{const p=new YT.Player('ytp',{videoId:VID,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,controls:1,...(location.protocol.startsWith('http')?{origin:location.origin}:{})},events:{
   onReady:()=>{yt=p;p.getIframe().title='YouTube: Wizhum - Neon Drift'},
   onStateChange:e=>{const S=YT.PlayerState;if(e.data===S.ENDED){p.seekTo(0);p.playVideo();return}if(e.data===S.BUFFERING)return;const on=e.data===S.PLAYING;if(on)clearTimeout(hintT);if(on!==play){play=on;ui()}},
   onError:e=>ytErr(e.data)}})};
 {const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.async=true;j.onerror=()=>ytErr(0);document.body.append(j)}
-const toggle=()=>{if(!yt){ui('플레이어를 불러오는 중이야. 잠깐만!');return}if(play){yt.pauseVideo();return}yt.playVideo();clearTimeout(hintT);hintT=setTimeout(()=>{if(!play)ui('아래 영상 화면을 한 번 눌러줘 ▶')},2200)};
+const toggle=()=>{if(!yt){ui('플레이어를 불러오는 중이야. 잠깐만!');return}if(play){yt.pauseVideo();return}yt.playVideo();clearTimeout(hintT);hintT=setTimeout(()=>{if(!play)ui('영상 화면을 한 번 눌러줘 ▶ 안 나오면 유튜브 앱 링크로!')},2200)};
 tt.onclick=mini.onclick=toggle;ui();
 
 /* ── 손잡고 달리는 두 사람 ── */
-const rc=$('#run'),rg=rc.getContext('2d'),RF=20,rims=Array.from({length:RF},(_,i)=>{const m=new Image();m.src=A(`img/run/${i}.webp?v=11`);return m});
+const rc=$('#run'),rg=rc.getContext('2d'),RF=20,rims=Array.from({length:RF},(_,i)=>{const m=new Image();m.src=A(`img/run/${i}.webp?v=13`);return m});
 const runP={p:0};let rt=0,ron2=false,parts=[],lastF=-1;
 const drawR=dt=>{const q=Math.min(devicePixelRatio,2),W=rc.clientWidth,H=rc.clientHeight;if(rc.width!==Math.round(W*q)||rc.height!==Math.round(H*q)){rc.width=Math.round(W*q);rc.height=Math.round(H*q)}rg.setTransform(q,0,0,q,0,0);rg.clearRect(0,0,W,H);
   rt+=dt*1.42;const f=Math.floor(rt*RF)%RF,im=rims[f];if(!im.complete||!im.naturalWidth)return;const s=1-.42*runP.p,w=W*s,h=w*im.naturalHeight/im.naturalWidth,x=(W-w)/2+Math.sin(rt*1.1)*W*.006,gy=H*.66-H*.10*runP.p,y=gy-h*.955,al=1-Math.max(0,runP.p-.75)*4;
