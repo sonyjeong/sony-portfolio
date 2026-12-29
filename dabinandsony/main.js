@@ -275,14 +275,14 @@ const OK='결과가 복사됐어! 지금 바로 카톡창에 붙여넣기 해서
 const old=()=>{const a=$('#raw');a.focus();a.select();a.setSelectionRange(0,a.value.length);try{return document.execCommand('copy')}catch(e){return false}};
 const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(e){return old()}};
 /* 소니 메일로 전송 (FormSubmit). 실패하면 카톡 붙여넣기로 안내 */
-const mail=async()=>{const k=new AbortController(),t=setTimeout(()=>k.abort(),12000);try{const r=await fetch('https://formsubmit.co/ajax/sonyjsunny@gmail.com',{method:'POST',signal:k.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'💌 다빈이의 NYE 파자마 파티 플랜 도착!',_template:'box',_captcha:'false','접선 시간':full(),'가고 싶은 곳':st.s.map(i=>S[i][1]).join(', '),'파티 무드':mix(),'다빈이의 한마디':st.n.trim()||'(없음)'})});const d=await r.json();return r.ok&&String(d.success)==='true'}catch(e){return false}finally{clearTimeout(t)}};
+let why='';const mail=async()=>{const k=new AbortController(),t=setTimeout(()=>k.abort(),12000);try{const r=await fetch('https://formsubmit.co/ajax/sonyjsunny@gmail.com',{method:'POST',signal:k.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'💌 다빈이의 NYE 파자마 파티 플랜 도착!',_template:'box',_captcha:'false','접선 시간':full(),'가고 싶은 곳':st.s.map(i=>S[i][1]).join(', '),'파티 무드':mix(),'다빈이의 한마디':st.n.trim()||'(없음)'})});const x=await r.text();why=r.status+' '+x.slice(0,300);const d=JSON.parse(x);return r.ok&&String(d.success)==='true'}catch(e){why+=' / '+e.name+': '+e.message;return false}finally{clearTimeout(t)}};
 const told=ok=>{$('#sinfo').textContent=ok?'이미 복사돼 있어. 카톡창에 붙여넣기만 하면 돼!':'자동 복사가 안 됐어. 아래 글을 길게 눌러서 복사해줘!';if(ok)toast(OK)};
 $('#send').onclick=async()=>{const m=[!st.s.length&&['가고 싶은 곳','#t2'],!st.d.length&&['파티 무드','#t3']].filter(Boolean);
   if(m.length){$('#msg').textContent=m.map(x=>x[0]).join(', ')+'만 더 골라줘!';toast(m[0][0]+'부터 골라줘!');$(m[0][1]).scrollIntoView({behavior:calm?'auto':'smooth'});return}
   $('#msg').textContent='';sent=true;save();pass();paint();const s=text();$('#raw').value=s;const c=copy(s),btn=$('#send'),lab=btn.textContent;btn.disabled=true;btn.textContent='소니한테 보내는 중... 💌';
   const ok=await mail();btn.disabled=false;btn.textContent=lab;const cp=await c;$('#share h3').textContent=ok?'소니한테 도착했어 💖':'소니한테 보내줘 💖';$('#share').showModal();
   if(ok){$('#sinfo').textContent='메일로 바로 보냈어! 이제 아무것도 안 해도 돼. 카톡으로도 보내고 싶으면 아래 글을 붙여넣어줘.';toast('소니한테 전송 완료! 31일에 만나 💖')}
-  else{told(cp);$('#sinfo').textContent='메일 전송이 안 됐어 ㅠㅠ '+$('#sinfo').textContent}};
+  else{told(cp);$('#sinfo').textContent='메일 전송이 안 됐어 ㅠㅠ '+$('#sinfo').textContent+(location.search.includes('test')?' ['+why+']':'')}};
 $('#again').onclick=async()=>told(await copy($('#raw').value));
 $('#share').addEventListener('close',()=>{ScrollTrigger.refresh();const p=$('#pass');p.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});if(!calm)gsap.from(p,{rotationX:-60,y:60,opacity:0,transformPerspective:900,duration:.9,ease:'back.out(1.3)'});burst(innerWidth/2,innerHeight/2,40)});
 $('#sclose').onclick=()=>$('#share').close();
