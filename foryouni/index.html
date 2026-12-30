@@ -10,11 +10,11 @@
 <meta name="theme-color" content="#140a22">
 <meta property="og:title" content="유니 언니 전용 퍼스트 클래스 탑승권 ✈️">
 <meta property="og:description" content="AUSTRALIA (OOL / CNS) ↔ SEOUL (ICN)">
-<meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/foryouni/img/og.jpg?v=6">
+<meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/foryouni/img/og.jpg?v=7">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@900&display=swap">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="lock">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -24,7 +24,6 @@
 <!-- 1. 탑승권 -->
 <section id="pass" class="stage">
   <div id="porthole" aria-hidden="true"><i></i></div>
-  <h1 id="hello" class="ht"><span>Hello Youni</span> ✨</h1>
   <div id="card" class="absolute left-1/2 z-10">
     <article class="bp" aria-label="유니 언니의 퍼스트 클래스 탑승권">
       <div class="sheen" aria-hidden="true"></div>
@@ -36,11 +35,13 @@
       </div>
       <dl><div><dt>Passenger</dt><dd>YOUNI HWANG</dd></div><div class="text-right"><dt>Seat</dt><dd>1A</dd></div><div><dt>Route</dt><dd>AUSTRALIA (OOL / CNS) ↔ SEOUL (ICN)</dd></div></dl>
       <i class="tear" aria-hidden="true"></i>
+      <p id="ear"><i aria-hidden="true">🎧</i><span>최고의 경험을 위해 이어폰을 끼거나 소리를 켜고 감상해 주세요! <small>(Turn on sound for the best experience)</small></span></p>
       <button id="bar" aria-label="바코드를 눌러 체크인하고 음악 재생"><canvas width="1200" height="260"></canvas><i class="laser"></i></button>
       <p id="prompt">TAP BARCODE TO CHECK IN &amp; PLAY SOUNDTRACK 📲</p>
       <p id="verified" aria-live="polite">BOARDING VERIFIED ✈️</p>
     </article>
   </div>
+  <h1 id="hello" class="ht"><span>Hello Youni</span> ✨</h1>
   <p id="cap" class="absolute z-10 left-0 right-0 text-center px-6" aria-live="polite"></p>
 </section>
 
@@ -102,9 +103,9 @@
 </section>
 
 <!-- 5C. 케언즈 × 서울 불꽃놀이 -->
-<section id="finale" class="stage"><p class="land l">Cairns</p><p class="land r">Seoul</p><div id="hny"><p class="ht"><span>HAPPY NEW YEAR! <br>LET'S DO IT!!!!</span></p><p class="ht k"><span>하고 싶은 거 다 하자!!! I</span> ❤️ <span>YOU</span></p></div>
+<section id="finale" class="stage"><p class="land l">Cairns</p><p class="land r">Seoul</p><div id="hny"><p class="fw"><span>HAPPY NEW YEAR!</span> <br><span>LET'S DO IT!!!!</span></p><p class="fw k"><span>하고 싶은 거 다 하자!!!</span> <br class="m"><span>I</span> <i>❤️</i> <span>YOU</span></p></div>
   <div id="fx" aria-hidden="true"></div>
-  <header id="end"><div id="poses" role="group" aria-label="포즈"><button data-p="0" aria-pressed="true">🌌 머리 맞대고</button><button data-p="1" aria-pressed="false">💗 무릎베개</button></div><h2 class="ht"><span>DISTANCE MAKES NO DIFFERENCE.</span> <br><span>WE ALL SEE THE SAME STAR —</span> <br class="m"><span>AND TO ME, THAT IS YOU,</span> <br><span>SHINING SO BRIGHT AND BEAUTIFUL,</span> <br class="m"><b><span>YOUNI 언니</span> ✨</b></h2></header></section>
+  <header id="end"><div id="poses" role="group" aria-label="포즈"><button data-p="0" aria-pressed="true">🌌 머리 맞대고</button><button data-p="1" aria-pressed="false">💗 무릎베개</button></div><h2>DISTANCE MAKES NO DIFFERENCE. <br>WE ALL SEE THE SAME STAR — <br class="m">AND TO ME, THAT IS <em>YOU</em>, <br>SHINING SO BRIGHT AND BEAUTIFUL, <br class="m"><b><em>YOUNI 언니</em> ✨</b></h2></header></section>
 </div>
 </div>
 </main>
@@ -119,6 +120,6 @@
 
 <dialog id="lb" aria-label="사진 크게 보기"><div class="glass"><img id="lbi" alt=""><button id="lbx" aria-label="닫기">✕</button><button id="lbp" aria-label="이전 사진">‹</button><button id="lbn" aria-label="다음 사진">›</button><p id="lbc"></p></div></dialog>
 <noscript><p style="color:#fff;padding:40px">자바스크립트를 켜면 볼 수 있어요.</p></noscript>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>
