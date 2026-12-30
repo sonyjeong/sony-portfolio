@@ -10,11 +10,11 @@
 <meta name="theme-color" content="#140a22">
 <meta property="og:title" content="유니 언니 전용 퍼스트 클래스 탑승권 ✈️">
 <meta property="og:description" content="CAIRNS (CNS) ➔ VIA BRISBANE (BNE) ➔ SEOUL (ICN)">
-<meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/foryouni/img/og.jpg?v=10">
+<meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/foryouni/img/og.jpg?v=11">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body class="lock">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -62,6 +62,7 @@
   <div id="curt"><h2 class="neon">ON THE WAY TO<br>OUR BEST MOMENTS</h2><button id="pull" class="holo gold">커튼 열고 들어가기 🥂🔥</button></div>
   <div id="views" role="group" aria-label="카메라 뷰" hidden><button data-v="wide" aria-pressed="true">🔭 광각 전체 뷰</button><button data-v="front" aria-pressed="false">💃🏻 정면 뷰</button><button data-v="drone" aria-pressed="false">🛸 드론 항공 뷰</button></div>
   <p id="vhint" hidden>👆🏻 마우스 드래그/터치로 360° 각도 조절 • 바닥/벽 사진 누르면 크게 보기 📸</p>
+  <div id="djbar" class="open" hidden><button id="djt" aria-expanded="true">🎧 CLUB DJ TRACKS <span>⌄</span></button><div class="trk" data-set="club" role="group" aria-label="클럽 노래 고르기"></div></div>
   <div id="moves" role="group" aria-label="댄스 동작" hidden><button data-m="twerk">🍑 트월킹</button><button data-m="table">💃🏻 테이블 올라가기</button></div>
 </section>
 
@@ -116,11 +117,13 @@
 <aside id="player" aria-label="음악 플레이어">
   <div class="scr"><div id="yt"></div></div>
   <div class="meta"><b id="tname">Twilight — Darci</b><span id="tmsg"></span><div class="ctl"><button id="pp" aria-label="재생 또는 일시정지">재생</button><a id="ytl" href="https://youtu.be/cBaKGjxsZn4" target="_blank" rel="noopener">YT ↗</a></div></div>
+  <button id="dj" aria-label="노래 고르기" aria-expanded="false" aria-controls="drawer">🎧</button>
   <button id="fold" aria-label="플레이어 크기 바꾸기" aria-expanded="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+  <div id="drawer" hidden><b>🎧 CLUB DJ TRACKS</b><div class="trk" data-set="club"></div><b>✈️ STORY TRACKS</b><div class="trk" data-set="story"></div></div>
 </aside>
 
 <dialog id="lb" aria-label="사진 크게 보기"><div class="glass"><img id="lbi" alt=""><button id="lbx" aria-label="닫기">✕</button><button id="lbp" aria-label="이전 사진">‹</button><button id="lbn" aria-label="다음 사진">›</button><p id="lbc"></p></div></dialog>
 <noscript><p style="color:#fff;padding:40px">자바스크립트를 켜면 볼 수 있어요.</p></noscript>
-<script type="module" src="app.js?v=10"></script>
+<script type="module" src="app.js?v=11"></script>
 </body>
 </html>
