@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/dabinandsony/img/og5.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preload" as="image" href="img/ivory.webp?v=5">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body class="locked">
 
@@ -139,16 +139,24 @@
   </div>
   <div class="sk-body">
     <div id="skform" hidden><form id="skf" class="gl" novalidate autocomplete="off">
-      <label for="sname">이름 또는 별명</label><input id="sname" type="text" maxlength="12" placeholder="예: 다빈" aria-describedby="e-sname"><p class="er" id="e-sname"></p>
+      <label for="sname">이름 또는 별명</label><input id="sname" type="text" maxlength="12" placeholder="리포트에 쓸 이름" aria-describedby="e-sname"><p class="er" id="e-sname"></p>
       <span class="lb" id="lsx">성별 <small>(대운 방향 계산용)</small></span><div class="seg" role="radiogroup" aria-labelledby="lsx"><label><input type="radio" name="sx" value="F"><span>여성</span></label><label><input type="radio" name="sx" value="M"><span>남성</span></label></div><p class="er" id="e-sx"></p>
       <label for="sbirth">생년월일</label><input id="sbirth" type="text" inputmode="numeric" maxlength="14" placeholder="20010514 또는 2001-05-14" aria-describedby="e-sbirth"><div class="seg" role="radiogroup" aria-label="양력 음력"><label><input type="radio" name="cal" value="s" checked><span>양력</span></label><label><input type="radio" name="cal" value="l"><span>음력</span></label><label><input type="radio" name="cal" value="l2"><span>음력(윤달)</span></label></div><p class="er" id="e-sbirth"></p>
       <label for="stime">태어난 시간 <small>(24시간제, 태어난 곳의 시계 기준)</small></label><input id="stime" type="text" inputmode="numeric" maxlength="5" placeholder="14:30" aria-describedby="e-stime"><label class="ck"><input id="sunk" type="checkbox"><span>태어난 시 모름</span></label><p class="er" id="e-stime"></p>
       <label for="scity">태어난 국가와 도시</label><input id="scity" type="text" maxlength="40" placeholder="대한민국 서울 · 호주 케언즈 · 미국 뉴욕" aria-describedby="chint e-scity"><p class="hn" id="chint"></p><p class="er" id="e-scity"></p>
-      <button class="cta" id="sksub" type="submit">🔮 코코 도사에게 심층 사주 풀이 받기</button>
+      <button class="cta" id="sksub" type="submit">🔮 코코 도사의 구슬 스캔 & 운명의 타로 3장 뽑기</button>
       <p class="hn">입력한 정보는 이 기기에서만 계산하고 저장하거나 보내지 않아.</p>
     </form></div>
+    <div id="sktaro" hidden></div>
     <div id="skrep" hidden></div>
   </div>
+</section>
+<section id="lucky">
+  <p class="k">2027 NEW YEAR LUCKY DRAW</p><h2>코코의 천상 럭키드로우</h2><p class="l">캡슐 하나에 올해의 행운 부적 한 장. 옆에 있는 친구랑 번갈아 뽑아서 비교해봐!</p>
+  <div class="ld"><div class="mc"><canvas id="ldc" role="img" aria-label="코코의 천상 럭키드로우 캡슐 머신"></canvas><div id="ldcap" aria-hidden="true"></div></div>
+  <div class="ldr"><label for="ldn">누가 뽑을 차례야?</label><input id="ldn" type="text" maxlength="10" placeholder="이름 (안 적어도 돼)"><button class="cta" id="ldgo">🎰 2027 럭키드로우 뽑기</button>
+  <div id="ldout" hidden><img id="ldimg" alt=""><button class="cta" id="ldsave">부적 이미지 저장</button><button class="ghost" id="ldre">🔄 다시 뽑기 (무제한)</button></div></div></div>
+  <div id="ldcmp" hidden><h3>부적 비교하기</h3><p class="l">최근에 뽑은 순서대로 최대 4장. 누르면 크게 볼 수 있어.</p><div></div></div>
 </section>
 <div id="skorb" hidden role="status"><div class="orb"><i></i><i></i><i></i></div><p id="orbt"></p></div>
 <dialog id="skcard" aria-label="VIP 사주 결과 카드"><h3>VIP 사주 결과 카드 🔮</h3><img alt="천상 신전 VIP 사주 결과 카드"><button class="cta" id="skdl">이미지 저장하기</button><button class="ghost" id="skclose">닫기</button></dialog>
@@ -164,7 +172,7 @@
 </section>
 </main>
 
-<div id="jump"><nav aria-label="메뉴"><b>MENU</b><a href="#act1"><i>🎧</i>음악 듣기</a><a href="#letter"><i>💌</i>편지 읽기</a><a href="#act2"><i>📸</i>사진 보기</a><a href="#act3"><i>🥂</i>플랜 짜기</a><a href="#sky"><i>🔮</i>코코 사주 보기</a><a href="#act4"><i>🌅</i>첫 일출</a><button class="resv" type="button"><i>🎫</i>예약 내역 보기</button><button class="bagbtn" type="button"><i>🛒</i>장바구니 <b class="cnt">0</b></button></nav><button id="jbtn" aria-expanded="true" aria-label="메뉴 열고 닫기"><i>☰</i><span>메뉴</span></button></div>
+<div id="jump"><nav aria-label="메뉴"><b>MENU</b><a href="#act1"><i>🎧</i>음악 듣기</a><a href="#letter"><i>💌</i>편지 읽기</a><a href="#act2"><i>📸</i>사진 보기</a><a href="#act3"><i>🥂</i>플랜 짜기</a><a href="#sky"><i>🔮</i>코코 사주 보기</a><a href="#lucky"><i>🎰</i>럭키드로우</a><a href="#act4"><i>🌅</i>첫 일출</a><button class="resv" type="button"><i>🎫</i>예약 내역 보기</button><button class="bagbtn" type="button"><i>🛒</i>장바구니 <b class="cnt">0</b></button></nav><button id="jbtn" aria-expanded="true" aria-label="메뉴 열고 닫기"><i>☰</i><span>메뉴</span></button></div>
 <button id="picked" hidden></button>
 <div id="shot" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
@@ -173,6 +181,6 @@
 <dialog id="cart" aria-label="지금까지 고른 내역"><h3>지금까지 고른 거 🛒</h3><div id="cbody"></div><p id="cmsg" role="status"></p><button class="cta" id="csend">이대로 소니한테 보내기 💌</button><button class="ghost" id="cclose">닫기</button></dialog>
 <dialog id="share" aria-label="보낼 메시지"><h3>소니한테 보내줘 💖</h3><p id="sinfo"></p><textarea id="raw" readonly aria-label="보낼 메시지"></textarea><button class="cta" id="again">다시 복사하기</button><button class="ghost psave" type="button">탑승권 이미지로 저장 🎫</button><button class="ghost" id="sclose">탑승권 보기</button></dialog>
 <dialog id="tick" aria-label="탑승권 이미지"><h3>우리 탑승권 나왔어 🎫</h3><p>아래 버튼을 누르거나, 이미지를 길게 눌러서 저장해줘!</p><img alt="다빈이가 고른 플랜이 담긴 NYE VIP 탑승권"><button class="cta" id="tsave">사진으로 저장하기</button><button class="ghost" id="tclose">닫기</button></dialog>
-<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="main.js?v=29"></script><script src="lunar-ko.min.js"></script><script src="saju-core.js?v=29"></script><script src="saju-text.js?v=29"></script><script src="sky.js?v=29"></script>
+<script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script><script src="main.js?v=29"></script><script src="lunar-ko.min.js"></script><script src="saju-core.js?v=30"></script><script src="saju-text.js?v=30"></script><script src="tarot.js?v=30"></script><script src="saju-love.js?v=30"></script><script src="saju-report.js?v=30"></script><script src="sky.js?v=30"></script><script src="draw.js?v=30"></script>
 </body>
 </html>
