@@ -63,16 +63,16 @@ new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;if(on)load();if(
 const cap=(s)=>{const c=$('#skcap');if(!s){c.classList.remove('on');return}c.innerHTML=s;c.classList.add('on')};
 const seated=()=>{sec.classList.add('sk-on');cap('');$('#skskip').hidden=true;$('#skform').hidden=false;window.ScrollTrigger?.refresh()};
 let tl=null;const ride=()=>{if(tl)return;load();sec.classList.add('sk-go');$('#skskip').hidden=false;$('.sk-stage').scrollIntoView({behavior:calm?'auto':'smooth'});
-  const fin=()=>{Object.assign(V,{asc:1,heli:1,fly:1,str:0,wh:0,tem:1,z:0,open:1,smoke:0,inn:1,seat:1});gsap.set('#coco',{autoAlpha:1,y:0,scale:1});gsap.set('#skbub',{autoAlpha:1,y:0,scale:1});seated();setTimeout(()=>draw(0),500)};
+  const fin=()=>{Object.assign(V,{asc:1,heli:1,fly:1,str:0,wh:0,tem:1,z:0,open:1,smoke:0,inn:1,seat:1});gsap.set('#coco,#duo',{autoAlpha:1,y:0,scale:1});gsap.set('#skbub',{autoAlpha:1,y:0,scale:1});seated();setTimeout(()=>draw(0),500)};
   if(calm){tl=1;fin();return}
   tl=gsap.timeline({onComplete:seated});
   tl.call(()=>cap('PHASE 1<b>노을 위로, 이륙 🚁</b>'),null,.2).to(V,{heli:1,duration:2.6,ease:'power2.out'},.1).to(V,{str:1,duration:1.2},1).to(V,{asc:1,duration:4.6,ease:'power2.inOut'},.9).to(V,{fly:1,duration:1.7,ease:'power2.in'},4.1).to(V,{wh:1,duration:.7,ease:'power1.in'},5.1)
    .set(V,{tem:1},5.8).to(V,{str:.0,duration:.5},5.6).call(()=>cap('PHASE 2<b>구름 위 크리스탈 신전</b>'),null,5.9).to(V,{wh:0,duration:1.1,ease:'power1.out'},5.85).to(V,{z:.80,duration:5.2,ease:'power1.inOut'},5.8)
    .call(()=>cap('PHASE 3<b>유리문이 열린다...</b>'),null,9.9).to(V,{open:1,duration:2.2,ease:'power2.inOut'},10).to(V,{smoke:1,duration:1.2},10.4).to(V,{z:.985,duration:2.2,ease:'power2.in'},11.2).to(V,{wh:.92,duration:.8,ease:'power2.in'},12.6)
    .set(V,{inn:1,z:0},13.4).to(V,{wh:0,duration:1.5,ease:'power1.out'},13.45).to(V,{smoke:0,duration:.6},13.6).to(V,{seat:1,duration:1.8,ease:'power2.out'},13.6).call(()=>cap('PHASE 4<b>코코 도사 등장</b>'),null,13.9)
-   .fromTo('#coco',{autoAlpha:0,y:40,scale:.92},{autoAlpha:1,y:0,scale:1,duration:1.8,ease:'power2.out'},14).call(()=>cap(''),null,16).fromTo('#skbub',{autoAlpha:0,scale:.8,y:16},{autoAlpha:1,scale:1,y:0,duration:.6,ease:'back.out(1.6)'},16);
+   .fromTo('#coco',{autoAlpha:0,y:40,scale:.92},{autoAlpha:1,y:0,scale:1,duration:1.8,ease:'power2.out'},14).fromTo('#duo',{autoAlpha:0,y:70,scale:.92},{autoAlpha:1,y:0,scale:1,duration:1.6,ease:'power2.out'},14.5).call(()=>cap(''),null,16).fromTo('#skbub',{autoAlpha:0,scale:.8,y:16},{autoAlpha:1,scale:1,y:0,duration:.6,ease:'back.out(1.6)'},16);
   $('#skskip').onclick=()=>{tl.kill();puffs=[];fin()}};
-$('#skgo').onclick=ride;gsap.set('#coco,#skbub',{autoAlpha:0});
+$('#skgo').onclick=ride;gsap.set('#coco,#duo,#skbub',{autoAlpha:0});
 
 /* ── 입력 ── */
 const F=$('#skf'),err=(id,m)=>{const e=$('#e-'+id);e.textContent=m;const f=$('#'+id);if(f)f.setAttribute('aria-invalid',!!m);return!!m};

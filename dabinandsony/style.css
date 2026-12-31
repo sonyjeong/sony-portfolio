@@ -503,3 +503,12 @@ b.cnt{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:
 @media(min-width:900px){.ld{display:grid;grid-template-columns:400px 440px;justify-content:center;align-items:center;gap:50px}.mc{width:400px}#ldcmp div{grid-template-columns:repeat(4,1fr);max-width:900px}}
 @media(prefers-reduced-motion:reduce){.holo{animation:none}}
 .ldr{width:100%}@media(min-width:900px){#ldcmp div{display:flex;justify-content:center}#ldcmp button{width:210px}}
+/* v31 : 코코 도사 맞은편의 다빈 & 소니 */
+#coco{right:auto;margin:0;--ch:46%;--cx:33%;height:var(--ch);bottom:19%;left:var(--cx);margin-left:calc(max(100svh,660px)*-.136)}
+#coco .cc{position:absolute;left:-55%;bottom:-17%;width:210%;height:auto;max-width:none;filter:none;animation:none}
+#duo{position:absolute;z-index:2;bottom:5%;left:64%;height:60%;aspect-ratio:879/898;margin-left:calc(max(100svh,660px)*-.293);pointer-events:none}#duo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 30px #a0286966);animation:skf 6.4s 1s ease-in-out infinite}
+#sky .sk-stage #skskip,#sky .sk-stage #skbub{z-index:4}
+@media(min-width:720px) and (min-aspect-ratio:7/5){#skbub{right:auto;left:calc(33% - 220px);width:440px}}
+@media(min-aspect-ratio:1/1) and (min-height:1201px){#coco{margin-left:-163px}#duo{margin-left:-352px}}
+@media(max-width:719px),(max-aspect-ratio:7/5){#coco{left:0;right:0;margin:0 auto;height:29%;bottom:47%}#duo{left:0;right:0;margin:0 auto;height:auto;width:min(82%,37svh);bottom:7%}#skbub{top:5%;padding:13px 18px;font-size:15px;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){#duo img{animation:none}}
