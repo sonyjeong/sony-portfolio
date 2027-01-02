@@ -7,15 +7,16 @@
 <meta name="description" content="첫 접점의 문턱을 낮추고 반응 데이터로 전환을 만드는 지원자 정수현의 포트폴리오입니다.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="정수현 · 밀크터치 국내 인플루언서 마케팅 인턴 지원">
-<meta property="og:description" content="무드로 고르는 SNS 진열대와 댓글로 뽑는 다음 릴스 소재를 직접 눌러 보실 수 있습니다.">
+<meta property="og:description" content="추구미별 메이크업 레시피와 댓글로 뽑는 다음 릴스 소재를 직접 눌러 보실 수 있습니다.">
 <meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/milktouch/img/og.jpg">
 <meta name="theme-color" content="#E6D7F2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 11l4-7h8l4 7v17H8z' fill='%23E89AB2'/%3E%3Cpath d='M8 16h16v7H8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="preload" as="image" href="img/f/c10.webp">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas><canvas id="palm" aria-hidden="true"></canvas><canvas id="dust" aria-hidden="true"></canvas><canvas id="glit2" aria-hidden="true"></canvas>
+<div id="sky" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/sky-m.webp"><img src="img/sky-pc.webp" alt="" decoding="async"></picture></div><canvas id="dust" aria-hidden="true"></canvas><canvas id="glit2" aria-hidden="true"></canvas>
 <a class="sr" href="#intro">본문으로 바로 가기</a>
 
 <header class="bar" id="bar">
@@ -26,14 +27,17 @@
     <button id="bgm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg>BGM <b>OFF</b></button>
   </div>
 </header>
-<div class="player" id="player" hidden></div>
+<div class="player" id="player"><div id="ytp"></div><p hidden>이 브라우저에서는 곡을 재생할 수 없습니다. <a href="https://youtu.be/XYQbsvf9UiI" target="_blank" rel="noopener">유튜브에서 듣기</a></p></div>
 
 <main>
 <!-- OPENING -->
 <section class="open" id="top" data-state="idle" data-sky=".62">
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <button class="carton" id="carton" type="button" aria-label="우유갑을 눌러 이야기 열기"></button>
-  <div class="diary"><p class="dstamp" aria-hidden="true">2027<i></i>MILKTOUCH ARCHIVE</p><button class="btn" id="open" type="button">Open My Story ✨</button></div>
+  <div class="studio" aria-hidden="true"><i class="g g1"></i><i class="g g2"></i><i class="g g3"></i><div class="floor"></div></div>
+  <canvas id="veil" aria-hidden="true"></canvas>
+  <div class="cart" aria-hidden="true"><canvas id="car"></canvas><canvas id="carR"></canvas></div>
+  <i id="drop" aria-hidden="true"></i><div id="rip" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="carton" id="carton" type="button" aria-label="milktouch 우유갑. 국내 인플루언서 마케팅 인턴(채용연계형) 지원자 정수현. 눌러서 이야기 열기"></button>
+  <button class="btn" id="open" type="button">Open My Story ✨</button>
   <div class="reveal-sky" id="skytxt">
     <div class="rt">
       <h1>순수한 바탕 위에 <br>당신만의 무드를 <br>한 방울 더할 때, <br><em>가장 나다운 빛</em>이 <br class="pc">완성됩니다.</h1>
@@ -51,6 +55,7 @@
       <h2 class="h1">첫 접점의 문턱을 낮추고,<br>반응 데이터로<br><em>전환을 만듭니다</em></h2>
       <p class="lead">처음 온 분이 왜 망설이는지 살펴보고, 그 이유를 다음 안내와 콘텐츠에 반영해 왔습니다. 영어회화 스터디에서 2년간 다진 이 방식을 밀크터치의 크리에이터 협업에 활용하고자 합니다.</p>
     </div>
+    <div class="figure"><img src="img/av-body.webp" alt="오트밀 니트와 화이트 슬랙스를 입은 지원자 정수현 3D 아바타" loading="lazy"></div>
   </div>
   <div class="nums">
     <div class="num rv"><b data-n="7303">7,303<i>건</i></b><p>2년간 신규 문의 회신</p><small>2026년 상반기 조교 중 최다 회신</small></div>
@@ -62,13 +67,14 @@
 <!-- 02 -->
 <section id="why" class="sec" data-sky=".08">
   <div class="wrap sheet"><p class="idx" aria-hidden="true"><b>02.</b> Why MilkTouch</p><div class="vel"><p class="stamp" aria-hidden="true">2027 · MILKTOUCH ARCHIVE</p>
+    <p class="line">다이소 전용 라인 · 3,000원으로 경험한 첫 구매 문턱의 힘</p>
     <h2 class="h2">3,000원으로 시작한 경험이<br><u>밀크터치를 다시 보게</u> 했습니다</h2>
     <div class="dear rv">
-      <div class="ghost3 stage" data-g="dear" role="img" aria-label="디어씽 하이라이터를 표현한 3D 그래픽"><img src="img/g-dear.webp" alt=""></div>
+      <div class="stage" data-tilt role="img" aria-label="디어씽 하이라이터를 표현한 3D 그래픽"><img src="img/g-dear.webp" alt=""></div>
       <div>
         <h3>디어씽 글로우 이펙트 3D 하이라이터</h3>
         <p>다이소에서 3,000원에 구매했습니다. 무스처럼 부드럽고, 가루 날림 없이 펄이 촘촘하게 밀착되었습니다. 부담 없이 시작한 제품이 만족스러우니 같은 브랜드의 다음 제품에도 눈길이 갔습니다.</p>
-        <ol class="path"><li><b>디어씽</b>부담 없는 첫 구매</li><li><b>러브 포션</b>펄이 주는 재미</li><li><b>듀오 밤</b>광을 겹쳐 완성</li></ol>
+        <ol class="path"><li><b>가격</b>부담 없는 첫 구매</li><li><b>질감</b>기대를 넘은 만족</li><li><b>관심</b>브랜드의 다음 제품으로</li></ol>
       </div>
     </div>
 
@@ -90,21 +96,28 @@
     <div class="labtop"><div><h2 class="h1">직접 눌러 보는<br>마케팅 랩</h2><p class="lead">입사 후 맡게 될 크리에이터 섭외와 가이드 작성, 반응 정리를 두 가지 체험으로 만들었습니다.</p></div></div>
 
     <article class="lab">
-      <header><h3><span class="en">Lab A</span> 무드로 고르는 SNS 진열대</h3><p>고객이 원하는 분위기와 상황에 맞춰 제품을 겹쳐 봅니다. 무드를 고르면 조합과 촬영 가이드가 함께 바뀝니다.</p></header>
-      <div class="tabs moods" role="tablist" aria-label="무드" id="tabs"></div>
-      <div class="moodg" id="moodp" role="tabpanel">
-        <div><div class="ghost3 stage" id="show" data-g="m0" role="img"></div><p class="caps" id="caps"></p><ol class="layer" id="layer"></ol></div>
-        <div class="flip" id="flip" data-tilt><button class="ff" id="ff" type="button"></button><div class="fb2" id="gcard"></div></div>
+      <header><h3><span class="en">Lab A</span> 나의 추구미별 밀크터치 레시피 프린트</h3><p>무드와 바르는 방법을 고르면, 레이어링 사용법과 크리에이터 촬영 가이드가 담긴 레시피가 출력됩니다. 이 랩은 색조 제품인 글로우 레이어 듀오 밤과 러브 포션 샤인 글로스만 다룹니다.</p></header>
+      <div class="maker" id="maker">
+        <div>
+          <div class="step"><h4><b>Step 1</b> 추구미 무드 선택</h4><div id="mood" role="group" aria-label="무드"><button type="button"><b>Casual Daily</b>청순 꾸안꾸</button><button type="button"><b>Night Out</b>글램 파티 룩</button><button type="button"><b>Professional Chic</b>세련된 오피스 시크</button></div></div>
+          <div class="step"><h4><b>Step 2</b> 레이어링 방법 선택</h4>
+            <div class="opt"><p>치크 베이스</p><div role="group" aria-label="치크 베이스"><button type="button" data-k="c" data-v="1" aria-pressed="false"><img src="img/g-blush01.webp" alt="" loading="lazy">01 쉬폰 핑크</button><button type="button" data-k="c" data-v="3" aria-pressed="false"><img src="img/g-blush03.webp" alt="" loading="lazy">03 샌디 애프리콧</button></div></div>
+            <div class="opt"><p>바르는 위치</p><div role="group" aria-label="바르는 위치"><button type="button" data-k="p" data-v="c" aria-pressed="false">광대 중앙 톡톡</button><button type="button" data-k="p" data-v="s" aria-pressed="false">광대 외곽 사선 블렌딩</button></div></div>
+            <div class="opt"><p>하이라이터</p><div role="group" aria-label="하이라이터 레이어링"><button type="button" data-k="h" data-v="n" aria-pressed="false">양볼 블러셔 단독</button><button type="button" data-k="h" data-v="h" aria-pressed="false"><img src="img/g-high01.webp" alt="" loading="lazy">오른쪽 볼만 겹침</button></div></div>
+            <div class="opt"><p>립 피니시</p><div role="group" aria-label="립 피니시"><button type="button" data-k="l" data-v="6" aria-pressed="false"><img src="img/g-love06.webp" alt="" loading="lazy">06 모블리</button><button type="button" data-k="l" data-v="7" aria-pressed="false"><img src="img/g-love07.webp" alt="" loading="lazy">07 플럼 포션</button></div></div>
+          </div>
+        </div>
+        <div class="mirror"><div><img id="mir" src="img/r/r1ch6.webp" alt=""><span id="ml">왼쪽 볼 · 블러셔 단독</span><span id="mr"></span></div><p>고른 조합이 바로 적용됩니다. 좌우는 화면 기준이며, 표현을 위한 3D 그래픽이라 실제 발색과 다를 수 있습니다.</p></div>
       </div>
-      <div class="cmp"><div class="cmpt"><h4 id="cmph"></h4><p id="cmpp"></p></div><div class="cmpv"><div class="ph-main" id="ph-main"></div><label class="rng"><span>단독</span><input type="range" id="glow" min="0" max="100" value="80" aria-label="오른쪽 레이어링 강도"><span>레이어링</span></label></div></div>
-      <p class="fine">무드 조합과 가이드는 지원자가 구상한 예시입니다. 레이어링 비교는 질감을 표현한 그래픽으로, 실제 발색과는 다를 수 있습니다.</p>
+      <div class="prn" id="prn"><div class="slot"><i class="led" aria-hidden="true"></i><p>Step 3<small>고른 조합을 레시피로 출력합니다</small></p><button class="btn" id="print" type="button">Print My Glow Recipe 🧾✨</button></div><div class="out" id="out" aria-live="polite"></div></div>
+      <p class="fine">무드 조합과 촬영 가이드는 지원자가 구상한 예시입니다.</p>
     </article>
   </div></div>
 
   <article class="labB" id="labB" data-sky="1">
     <div class="wrap">
       <header><h3><span class="en">Lab B</span> 댓글 버블을 터뜨려 다음 릴스 소재 뽑기</h3><p>떠다니는 댓글을 누르면 숏폼 기획안으로 바뀝니다. <b id="cnt">0 / 5</b></p></header>
-      <div class="bubs" id="bubs"><canvas id="bub3" aria-hidden="true"></canvas></div>
+      <div class="bubs" id="bubs"></div>
       <div class="plan" id="plan" aria-live="polite"><p class="empty">궁금한 댓글을 하나 골라 톡 터뜨려 보세요</p></div>
       <p class="fine">댓글은 고객이 물을 만한 내용을 가정해 작성한 예시입니다.</p>
     </div>
@@ -165,5 +178,5 @@
 </main>
 
 <dialog id="dlg"><div class="dh"><div><b id="dt"></b><p id="dd"></p></div><button type="button" id="dx" aria-label="닫기">✕</button></div><div id="dm"></div><div class="dp" id="dp"><button type="button" id="pv">이전</button><span id="pn"></span><button type="button" id="nx">다음</button></div></dialog>
-<script src="tex.js?v=12"></script><script src="main.js?v=12"></script><script src="bg.js?v=12"></script><script src="scene.js?v=12" defer></script>
+<script src="main.js?v=20" defer></script><script src="lab.js?v=20" defer></script><script src="fx.js?v=20" defer></script><script src="bgm.js?v=20" defer></script>
 </body></html>
