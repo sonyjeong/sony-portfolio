@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정수현 · 밀크터치 국내 인플루언서 마케팅 인턴 지원 포트폴리오</title>
+<meta name="description" content="첫 접점의 문턱을 낮추고 반응 데이터로 전환을 만드는 지원자 정수현의 포트폴리오입니다.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="정수현 · 밀크터치 국내 인플루언서 마케팅 인턴 지원">
+<meta property="og:description" content="톤으로 고르는 SNS 진열대와 댓글로 뽑는 다음 릴스 소재를 직접 눌러 보실 수 있습니다.">
+<meta property="og:image" content="https://sony-jeong-portfolio.vercel.app/milktouch/img/og.jpg">
+<meta name="theme-color" content="#FFFDFB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 11l4-7h8l4 7v17H8z' fill='%23E89AB2'/%3E%3Cpath d='M8 16h16v7H8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="sr" href="#intro">본문으로 바로 가기</a>
+
+<header class="bar" id="bar">
+  <a class="me" href="#top">정수현</a>
+  <nav aria-label="섹션 이동"><a href="#why">Why</a><a href="#lab">Lab</a><a href="#work">경험</a><a href="#record">이력</a><a href="#contact">연락처</a></nav>
+  <div class="ctl">
+    <button id="skip" type="button">Skip Intro ↓</button>
+    <button id="bgm" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg>BGM <b>OFF</b></button>
+  </div>
+</header>
+<div class="player" id="player" hidden></div>
+
+<main>
+<!-- OPENING -->
+<section class="open" id="top" data-state="idle">
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="stage" id="stage">
+    <button class="carton" id="carton" type="button" aria-label="우유갑을 기울여 오팔 펄 쏟기">
+      <svg viewBox="0 0 300 430" aria-hidden="true">
+        <defs>
+          <linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFF6F7"/></linearGradient>
+          <linearGradient id="cs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3D3DC"/><stop offset="1" stop-color="#E7BAC8"/></linearGradient>
+          <linearGradient id="cp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9DDE6"/><stop offset="1" stop-color="#EFB3C6"/></linearGradient>
+        </defs>
+        <path d="M232 128l46-20v292l-46 22z" fill="url(#cs)"/>
+        <path d="M232 128L206 54l44-12 28 66z" fill="#E3AFC0"/>
+        <path d="M22 128L54 54h152l26 74z" fill="url(#cp)"/>
+        <path d="M54 54V24h152v30z" fill="#FFF"/><path d="M206 54V24l44-9v27z" fill="#F4DCE3"/>
+        <path d="M54 33h152M206 33l44-9" stroke="#EFC4D1" stroke-width="2" fill="none"/>
+        <path d="M22 128h210v294H22z" fill="url(#cf)"/>
+        <path d="M22 236c36-26 66 14 105 0s66-28 105-4v190H22z" fill="url(#cp)"/>
+        <path d="M232 232c16-16 30-10 46-22v190l-46 22z" fill="#DE9DB3"/>
+        <text x="127" y="170" class="c-logo">milktouch</text>
+        <text x="127" y="194" class="c-s">국내 인플루언서 마케팅 인턴</text>
+        <text x="127" y="212" class="c-s">(채용연계형)</text>
+        <text x="127" y="274" class="c-n">정수현</text>
+        <text x="127" y="294" class="c-s">Sony Jeong</text>
+        <rect x="40" y="308" width="174" height="98" rx="8" fill="#FFFDFB"/>
+        <text x="52" y="328" class="c-h">지원자 성분표</text><path d="M52 335h150" stroke="#2A2829" stroke-width="2"/>
+        <g class="c-r"><text x="52" y="353">첫 접점 설계</text><text x="202" y="353" text-anchor="end">100%</text>
+        <text x="52" y="373">문의 회신</text><text x="202" y="373" text-anchor="end">7,303건</text>
+        <text x="52" y="393">홍보물 조회수</text><text x="202" y="393" text-anchor="end">지점 1·2위</text></g>
+      </svg>
+      <i id="spout"></i>
+    </button>
+    <div class="glass" id="glass" aria-hidden="true">
+      <svg viewBox="0 0 120 170"><defs><linearGradient id="op" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3EC"/><stop offset=".3" stop-color="#E4D5FA"/><stop offset=".55" stop-color="#CFEBF5"/><stop offset=".8" stop-color="#FFEBCB"/><stop offset="1" stop-color="#FAC3D4"/></linearGradient><clipPath id="gc"><path d="M16 12h88l-9 140q-1 8-9 8H34q-8 0-9-8z"/></clipPath></defs>
+      <g clip-path="url(#gc)"><rect id="fill" x="0" y="160" width="120" height="160" fill="url(#op)"/></g>
+      <path d="M12 8h96l-10 146q-1 10-11 10H33q-10 0-11-10z" fill="rgba(255,255,255,.28)" stroke="#E5CFD6" stroke-width="3"/><path d="M26 24l7 112" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></svg>
+    </div>
+    <p class="hint" id="hint">우유갑을 눌러 기울여 보세요</p>
+  </div>
+  <div class="reveal-sky" id="skytxt">
+    <div class="stars3"><svg class="lines" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M60 60L250 100 380 12 500 70 625 8 760 92 940 40"/></svg>
+      <figure><svg viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD0DE"/><stop offset=".5" stop-color="#E79BC0"/><stop offset="1" stop-color="#C9B6F2"/></linearGradient></defs><g transform="rotate(-14 50 65)"><rect x="36" y="6" width="28" height="48" rx="7" fill="#FFF6F8"/><rect x="33" y="56" width="34" height="66" rx="10" fill="url(#gl)"/><rect x="38" y="62" width="6" height="52" rx="3" fill="#fff" opacity=".65"/><g fill="#fff"><circle cx="54" cy="74" r="2"/><circle cx="58" cy="92" r="1.6"/><circle cx="50" cy="104" r="2.2"/></g></g></svg><figcaption>러브 포션<br>샤인 글로스</figcaption></figure>
+      <figure><svg viewBox="0 0 100 130" aria-hidden="true"><g transform="rotate(18 50 65)"><path d="M38 24q0-14 12-16 12 0 12 12v10H38z" fill="#F08FA0"/><rect x="35" y="29" width="30" height="74" rx="5" fill="#FFF9FA"/><path d="M35 64h30" stroke="#EBC7D2" stroke-width="2"/><path d="M38 103h24v10q-1 12-13 12-11-1-11-10z" fill="#FFE9D6"/><path d="M42 106l8 14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg><figcaption>글로우 레이어<br>듀오 밤</figcaption></figure>
+      <figure><svg viewBox="0 0 100 130" aria-hidden="true"><defs><radialGradient id="hl" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#FFE7CF"/><stop offset="1" stop-color="#F2BFC9"/></radialGradient></defs><ellipse cx="50" cy="76" rx="42" ry="38" fill="#F3D3DC"/><ellipse cx="50" cy="71" rx="42" ry="38" fill="#FFF7F8"/><ellipse cx="50" cy="71" rx="32" ry="29" fill="url(#hl)"/><path d="M32 78q18-26 38-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg><figcaption>디어씽<br>3D 하이라이터</figcaption></figure>
+    </div>
+    <h1>밀크터치<br>국내 인플루언서 마케팅 인턴<br>지원자 정수현입니다</h1>
+    <a class="btn light" href="#intro">포트폴리오 보기</a>
+    <button class="again" id="again" type="button">다시 쏟기</button>
+  </div>
+</section>
+
+<!-- 01 -->
+<section id="intro" class="sec">
+  <div class="wrap introg">
+    <div>
+      <h2 class="h1">첫 접점의 문턱을 낮추고,<br>반응 데이터로<br><em>전환을 만듭니다</em></h2>
+      <p class="lead">처음 온 분이 왜 망설이는지 살펴보고, 그 이유를 다음 안내와 콘텐츠에 반영해 왔습니다. 영어회화 스터디에서 2년간 다진 이 방식을 밀크터치의 크리에이터 협업에 활용하고자 합니다.</p>
+    </div>
+    <div class="av" data-av="wave"></div>
+  </div>
+  <div class="wrap nums">
+    <div class="num rv"><b data-n="7303">7,303<i>건</i></b><p>2년간 신규 문의 회신</p><small>2026년 상반기 조교 중 최다 회신</small></div>
+    <div class="num rv"><b>5% → 7%</b><p>상담 예약 전환율</p><small>첫 통화 스크립트를 재구성한 결과</small></div>
+    <div class="num rv"><b>+66.7<i>%</i></b><p>네트워킹 행사 참석 인원</p><small>4회 공동 기획, 1회 90명 → 3회 150명</small></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="why" class="sec cream">
+  <div class="wrap">
+    <h2 class="h2">3,000원으로 시작한 경험이<br>밀크터치를 다시 보게 했습니다</h2>
+    <div class="dear rv">
+      <div class="swatch" aria-hidden="true"><svg viewBox="0 0 420 300"><defs><linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3D3"/><stop offset="1" stop-color="#F0C9B4"/></linearGradient><linearGradient id="sw1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6D9A8"/><stop offset=".45" stop-color="#FFF9EC"/><stop offset="1" stop-color="#F0C98F"/></linearGradient><linearGradient id="sw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3B9CB"/><stop offset=".5" stop-color="#FFF5F9"/><stop offset="1" stop-color="#E9A6C0"/></linearGradient></defs><rect width="420" height="300" fill="url(#arm)"/><g stroke-linecap="round" fill="none"><path d="M70 120Q200 76 350 104" stroke="url(#sw1)" stroke-width="44"/><path d="M76 206Q210 164 346 192" stroke="url(#sw2)" stroke-width="44"/><path d="M100 104Q200 76 320 92M110 190Q210 164 318 178" stroke="#fff" stroke-width="5" opacity=".75"/></g><g id="glit" fill="#fff"></g></svg><span>발색을 표현한 일러스트입니다</span></div>
+      <div>
+        <h3>디어씽 글로우 이펙트 3D 하이라이터</h3>
+        <p>다이소에서 3,000원에 구매했습니다. 무스처럼 부드럽고, 가루 날림 없이 펄이 촘촘하게 밀착되었습니다. 부담 없이 시작한 제품이 만족스러우니 같은 브랜드의 다음 제품에도 눈길이 갔습니다.</p>
+        <ol class="path"><li><b>디어씽</b>부담 없는 첫 구매</li><li><b>러브 포션</b>펄이 주는 재미</li><li><b>듀오 밤</b>광을 겹쳐 완성</li></ol>
+      </div>
+    </div>
+
+    <div class="shelfhd">
+      <h2 class="h2">같은 콘텐츠라도<br>진열 방식이 다르면 달라집니다</h2>
+      <p>H&amp;B 매장이 순위와 가격을 비교하게 한다면, 브랜드의 SNS는 ‘나의 톤에 맞는 컬러를 찾는 진열대’가 될 수 있습니다. 버튼을 눌러 비교해 보세요.</p>
+    </div>
+    <div class="seg" role="group" aria-label="진열 방식"><button type="button" data-m="rank" aria-pressed="true">순위로 비교</button><button type="button" data-m="tone" aria-pressed="false">톤으로 진열</button></div>
+    <div class="shelf" id="shelf" data-m="rank"></div>
+    <p class="shelfnote" id="shelfnote" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="lab" class="sec">
+  <div class="wrap">
+    <div class="labtop"><div><h2 class="h1">직접 눌러 보는<br>마케팅 랩</h2><p class="lead">입사 후 맡게 될 크리에이터 섭외와 가이드 작성, 반응 정리를 두 가지 체험으로 만들었습니다.</p></div><div class="av small" data-av="point"></div></div>
+
+    <article class="lab">
+      <header><h3>Lab A. 당신의 톤이 빛나는 SNS 진열대</h3><p>톤과 컬러를 고르면 크리에이터 피드와 촬영 가이드가 함께 바뀝니다.</p></header>
+      <div class="tabs" role="tablist" aria-label="퍼스널 톤" id="tabs"></div>
+      <div class="labA">
+        <div class="phone"><div class="ph-top"><span id="ph-ic"></span><div><b id="ph-nm"></b><small id="ph-ds"></small></div></div>
+          <div class="ph-main" id="ph-main"></div>
+          <label class="rng"><span>블러셔만</span><input type="range" id="glow" min="0" max="100" value="70" aria-label="오른쪽 볼 하이라이터 강도"><span>하이라이터까지</span></label>
+          <div class="ph-grid" id="ph-grid"></div>
+        </div>
+        <div class="guide">
+          <div class="chips" id="shades" role="group" aria-label="듀오 밤 컬러"></div>
+          <div class="gcard" id="gcard" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="four"><p>한 가지 컬러를 네 가지 톤이 소개하면 이렇게 보입니다</p><div id="four"></div></div>
+      <p class="fine">크리에이터는 모두 가상 인물이며, 톤과 컬러의 조합은 지원자가 구상한 예시입니다. 실제 발색이나 공식 퍼스널 컬러 진단과는 다릅니다.</p>
+    </article>
+  </div>
+
+  <article class="labB" id="labB">
+    <div class="wrap">
+      <header><h3>Lab B. 댓글 버블을 터뜨려 다음 릴스 소재 뽑기</h3><p>떠다니는 댓글을 누르면 숏폼 기획안으로 바뀝니다. <b id="cnt">0 / 5</b></p></header>
+      <div class="bubs" id="bubs"></div>
+      <div class="plan" id="plan" aria-live="polite"><p class="empty">궁금한 댓글을 하나 골라 톡 터뜨려 보세요</p></div>
+      <p class="fine">댓글은 고객이 물을 만한 내용을 가정해 작성한 예시입니다.</p>
+    </div>
+  </article>
+</section>
+
+<!-- 04 -->
+<section id="work" class="sec">
+  <div class="wrap">
+    <h2 class="h1">현장에서 직접<br>실행한 경험입니다</h2>
+    <div class="job"><div class="jhd"><h3>컬컴 신촌점 조교</h3><p>평생교육원 영어회화 스터디<br>2024.08 – 2026.12</p></div>
+      <div class="jbd">
+        <h4>처음 만난 게스트를 연결해<br>참석자를 90명에서 150명으로 늘렸습니다</h4>
+        <p>기존 행사는 아는 사람끼리만 어울리는 경우가 많았습니다. 같은 그림을 가진 짝을 찾아 미니게임에 참여하는 ‘짝 그림 미션’을 만들고, 조기 마감이 아쉽다는 의견은 다음 회차에 반영했습니다. 홍보물은 생성형 AI와 Canva로 마스코트가 매회 등장하는 시리즈로 제작했습니다. 움직이는 포스터 2편은 지점 인스타그램 조회수 1·2위를 기록했습니다.</p>
+        <div class="bars" aria-label="회차별 참석 인원"><div style="--h:60"><b>90</b><i></i><span>1회</span></div><div style="--h:73"><b>110</b><i></i><span>2회</span></div><div style="--h:100" class="top"><b>150</b><i></i><span>3회</span></div><div style="--h:53"><b>80</b><i></i><span>4회<br>설 연휴 직전</span></div></div>
+        <div class="rail" id="rail"></div>
+        <p class="to">크리에이터가 바로 이해할 수 있는 콘텐츠 가이드로 이어집니다.</p>
+
+        <h4>첫 통화에서 끊기는 이유를 찾아<br>예약 전환율을 높였습니다</h4>
+        <p>첫인사를 광고 전화로 오해해 통화를 마치시는 분이 많아 안내 순서를 바꿨습니다. 예약하지 않은 사유는 타 지점 희망, 사정상 거절, 허수로 나눠 시트에 기록했고, 허수가 많은 광고는 매니저님께 알려 운영에 반영되도록 했습니다. 일본어 스터디가 생긴 뒤에는 언어별 상담 시간을 공용 템플릿으로 정리했습니다.</p>
+        <div class="talk"><div class="bf"><small>바꾸기 전</small><p>“안녕하세요, 컬컴입니다.”</p></div><div class="af"><small>바꾼 뒤</small><p>“○○님 되시죠?”</p><p>“영어회화 스터디 컬컴 신촌점입니다.”</p><p>“1분만 통화 가능하실까요?”</p></div></div>
+        <p class="to">크리에이터에게 보내는 첫 제안과 일정 조율, DB 관리로 이어집니다.</p>
+      </div>
+    </div>
+    <div class="job"><div class="jhd"><h3>EducanSpire 마케팅 인턴</h3><p>미국 교육 스타트업, 비대면<br>2022.01 – 2022.02</p></div>
+      <div class="jbd edu"><div><h4>흩어진 정보를 한눈에 읽히는<br>영문 브로슈어로 바꿨습니다</h4><p>구글 시트에 나열된 장학·인턴십 정보를 정리해 23쪽과 17쪽 브로슈어 2종으로 완성했습니다. 처음에는 미리캔버스로 만들었으나, 상사의 권고로 현지에서 더 많이 쓰는 Visme를 단기간에 익혀 디자인을 통일했습니다.</p></div>
+      <button class="book" type="button" data-open="bro" aria-label="영문 브로슈어 23쪽 보기"><img src="img/brochure/p-08.webp" alt="" loading="lazy"><img src="img/brochure/p-05.webp" alt="" loading="lazy"><img src="img/brochure/p-01.webp" alt="영문 브로슈어 표지" loading="lazy"><span>23쪽 넘겨 보기</span></button></div>
+    </div>
+    <div class="letter rv"><div class="pass" aria-hidden="true"><div><small>FROM</small><b>SEOUL</b></div><svg viewBox="0 0 24 24"><path d="M2 13l20-8-7 16-3-7z"/></svg><div><small>TO</small><b>YOU</b></div><i></i></div>
+      <div><h3>한 사람을 위한 새해 편지</h3><p>멀리 있는 지인에게 보낸 인터랙티브 웹 편지입니다. 탑승권으로 체크인해 별을 누르면 메시지가 열리는 흐름을 기획하고, 생성형 AI로 제작했습니다. 이 포트폴리오도 같은 방식으로 만들었습니다.</p></div></div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="record" class="sec cream">
+  <div class="wrap">
+    <h2 class="h1">이력</h2>
+    <dl class="tbl">
+      <div><dt>학력</dt><dd><p><b>동국대학교(서울) 경제학과 졸업</b><span>2024.03 – 2026.08 · 4.05 / 4.5</span></p><p><b>국립강릉원주대학교 국제통상학과 (편입 전)</b><span>2021.03 – 2024.02 · 4.48 / 4.5</span></p></dd></div>
+      <div><dt>수상 · 활동</dt><dd><p><b>교내 글로벌마케팅대회 최우수상</b><span>강릉원주대 · 2021.12</span></p><p><b>강릉원주대 영자신문사 국장</b><span>2022.09 – 2023</span></p><p><b>삼성금융아카데미 7기 수료</b><span>2025.01</span></p></dd></div>
+      <div><dt>어학 · 자격</dt><dd><p><b>OPIc AL</b><span>2026.09</span></p><p><b>SQLD (SQL 개발자)</b><span>2026.06</span></p><p><b>미국 메릴랜드주 거주</b><span>약 11년</span></p></dd></div>
+      <div><dt>활용 툴</dt><dd class="tools"><span>Google Sheets</span><span>Notion</span><span>Canva</span><span>Visme</span><span>Instagram</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span></dd></div>
+    </dl>
+    <h3 class="h3">증빙 자료</h3>
+    <div class="certs" id="certs"></div>
+    <div class="fbhd"><h3 class="h3">함께한 동료와 회원분들의 말씀</h3><div><button type="button" id="fp" aria-label="이전 말씀">←</button><button type="button" id="fn" aria-label="다음 말씀">→</button></div></div>
+    <div class="fb" id="fb" tabindex="0" aria-label="추천사 목록"></div>
+    <p class="fine">인스타그램 스토리 질문에 보내 주신 답변을 그대로 옮겼습니다.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap cg"><div><h2 class="h1">처음 만난 고객이<br>다시 찾고 싶어지는<br>콘텐츠를 기획하겠습니다</h2><p>끝까지 읽어 주셔서 감사합니다.</p>
+    <div class="ct"><a href="mailto:sonyjsunny@gmail.com">sonyjsunny@gmail.com</a><a href="tel:01051922077">010-5192-2077</a></div></div>
+    <div class="av" data-av="thanks"></div></div>
+  <footer class="wrap">지원자 정수현이 만든 비공식 개인 포트폴리오이며, 밀크터치 및 올리브인터내셔널이 제작하거나 운영하는 페이지가 아닙니다. 제품 그림은 직접 그린 개념 일러스트입니다.</footer>
+</section>
+</main>
+
+<dialog id="dlg"><div class="dh"><div><b id="dt"></b><p id="dd"></p></div><button type="button" id="dx" aria-label="닫기">✕</button></div><div id="dm"></div><div class="dp" id="dp"><button type="button" id="pv">이전</button><span id="pn"></span><button type="button" id="nx">다음</button></div></dialog>
+<script src="art.js"></script><script src="main.js"></script>
+</body></html>
