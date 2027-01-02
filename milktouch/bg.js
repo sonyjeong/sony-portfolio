@@ -1,7 +1,7 @@
 /* living sky: pastel galaxy above, neon sunset sea below, stardust and cursor glitter */
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,c=document.getElementById('bg'),gl=c.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power'});
-const R=(a,b)=>a+Math.random()*(b-a),S=window.SKY={n:.08,to:.08,mx:.5,my:.5,x:.5,y:.5};let W,H,U={};
+const R=(a,b)=>a+Math.random()*(b-a),S=window.SKY={n:.08,to:.08,mx:.5,my:.5,x:.5,y:.5};let W,H,U={};if(!gl)document.documentElement.classList.add('nogl');
 if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o},p=gl.createProgram();
  gl.attachShader(p,sh(35633,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
  gl.attachShader(p,sh(35632,`precision highp float;uniform vec2 r,m;uniform float t,n,s;
