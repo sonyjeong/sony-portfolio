@@ -1,10 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches,R=(a,b)=>a+Math.random()*(b-a);
 const PEARL=['#FFC6D9','#D9C6FF','#BFE8F7','#FFE2AE','#C9F2DC','#FFD3C2','#FFFFFF'],open=$('#top'),bar=$('#bar');
-const TONE=[{k:'봄 웜 라이트',b:'#FFE9CF',skin:'#FBDDC6'},{k:'여름 쿨 라이트',b:'#DFE6FB',skin:'#F8DAD5'},{k:'가을 웜 뮤트',b:'#EBD6BE',skin:'#E6BC98'},{k:'겨울 쿨 브라이트',b:'#E4D3F4',skin:'#F2D0CB'}];
-/* image slots: drop a file at the given path and it replaces the fallback */
-$$('img[data-fb]').forEach(i=>{const f=()=>{if(i.dataset.fb){i.src=i.dataset.fb;i.dataset.fb=''}};i.onerror=f;if(i.complete&&!i.naturalWidth)f()});
-{const i=$('[data-sw-fb]'),f=()=>{const d=$('#dearimg');d.innerHTML=Swatch.tag(660,470,'#F9DAC8',[{x:.47,y:.33,l:.5,w:.125,a:-.13,c:'#F6DDAA',pearl:1.1,cov:.85},{x:.53,y:.69,l:.5,w:.125,a:-.13,c:'#F2AFC4',pearl:1.1,cov:.85}],3);Swatch.hydrate(d)};i.onload=()=>$('.cap0').remove();i.onerror=f;if(i.complete&&!i.naturalWidth)f()}
 /* 3D tilt with a moving sheen */
 if(!RM&&matchMedia('(hover:hover)').matches)$$('[data-tilt]').forEach(e=>{e.addEventListener('pointermove',v=>{const b=e.getBoundingClientRect(),x=(v.clientX-b.left)/b.width-.5,y=(v.clientY-b.top)/b.height-.5;e.style.setProperty('--rx',-y*12+'deg');e.style.setProperty('--ry',x*16+'deg');e.style.setProperty('--sx',x*100+50+'%')});e.addEventListener('pointerleave',()=>['--rx','--ry','--sx'].forEach(k=>e.style.removeProperty(k)))});
 $('#skip').onclick=()=>$('#intro').scrollIntoView();
@@ -27,41 +23,49 @@ bg.onclick=()=>{const on=!isOn();bg.setAttribute('aria-pressed',on);bg.querySele
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
 
-/* ---- shelf: rank <-> tone ---- */
-const SH=[['쉬폰 핑크','#F5A3B8'],['허니 데이지','#F4B08A'],['샌디 애프리콧','#EE9173'],['더스티 모브','#C88499'],['베리 플래시','#D8476F']];
-const one=(s,p,x=.5,l=.48,w=.19)=>[{x,y:.5,l,w,a:-.2,c:SH[s][1],pearl:p}];
-const shelf=$('#shelf'),ORD=[2,0,3,1,1,3,0,2,3,2,1,0],cnt=[0,0,0,0];
-const cards=ORD.map((t,i)=>{const n=cnt[t]++,e=document.createElement('div');e.className='pol';e.style.setProperty('--t',[-2.5,1.8,-1.2,2.6,1.4,-2][i%6]+'deg');const s=(t+n*2)%5;e.innerHTML=`<em>${i+1}</em><div class="im" style="background:${TONE[t].b}">${Swatch.tag(300,225,TONE[t].skin,one(s,1),n*4+t+1)}</div><p>${SH[s][0]}<span>듀오 밤</span></p>`;e._k=[i,t+n*4];return e});
-const heads=TONE.map(t=>{const e=document.createElement('div');e.className='colhd';e.style.background=t.b;e.textContent=t.k;return e});
-const NOTE={rank:'순위대로 놓으면 무엇이 인기 있는지는 보이지만, 나에게 어울리는 컬러는 하나씩 눌러 봐야 압니다.',tone:'톤별로 모으면 고객이 자신과 닮은 얼굴을 따라 내려가며 컬러를 고를 수 있습니다.'};
-function arrange(m){const a=cards.map(c=>c.getBoundingClientRect());shelf.dataset.m=m;const i=+(m==='tone');shelf.append(...heads,...[...cards].sort((x,y)=>x._k[i]-y._k[i]));$('#shelfnote').textContent=NOTE[m];Swatch.hydrate(shelf);
+/* ---- shelf: rank <-> mood ---- */
+const A='/assets/',MOOD=[
+ {k:'Casual Daily',s:'꾸안꾸 · 출근길 5분 컷',b:'linear-gradient(120deg,#FFE4EC,#FFF3E6)',t:'맑고 투명한 데일리 광채',
+  show:[[A+'duo-balm-01.png','듀오 밤 01 쉬폰 핑크'],[A+'dearthing.png','디어씽 3D 하이라이터']],
+  lay:[['글로우 레이어 듀오 밤','01 쉬폰 핑크를 볼 가운데에 가볍게'],['디어씽 3D 하이라이터','광대 위와 콧대에 얇게 한 번 더']],
+  g:[['콘텐츠','겟레디윗미(GRWM) 숏폼, 20초 안팎'],['추천 대상','출근이나 등교 준비를 일상처럼 보여 주는 크리에이터'],['촬영 환경','아침 창가의 자연광, 손거울 높이의 구도'],['핵심 컷','볼에 두드리는 손끝, 이어서 하이라이터가 닿는 순간의 광을 근접 촬영'],['후킹 멘트','“알람 다섯 번 끈 날, 볼이랑 광만 챙겼어요”'],['기록 항목','저장 수, 완주율, 제품 조합을 묻는 댓글']],
+  ch:'볼은 생기, 그 위는 광',cp:'왼쪽은 쉬폰 핑크만, 오른쪽은 하이라이터를 한 겹 더한 모습입니다.',sk:'#FBDDC9',c:'#EE9EA0',hc:'#FBE3D8',lb:['블러셔만','하이라이터까지']},
+ {k:'Night Out',s:'파티 · 조명 아래 글램 룩',b:'linear-gradient(120deg,#F3D0E6,#D9C6F8)',t:'조명 아래 반짝이는 오팔 펄',
+  show:[['img/lp-lip06.webp','06 모블리'],['img/lp-gl06.webp','러브 포션 샤인 글로스'],['img/lp-lip07.webp','07 플럼 포션'],['img/lp-gl07.webp','러브 포션 샤인 글로스']],
+  lay:[['러브 포션 샤인 글로스','06 모블리 또는 07 플럼 포션을 입술 전체에'],['디어씽 3D 하이라이터','입술산과 광대에 포인트로']],
+  g:[['콘텐츠','입술 클로즈업 릴스, 15초 안팎'],['추천 대상','질감 근접 촬영과 파티 메이크업을 자주 올리는 크리에이터'],['촬영 환경','어두운 공간에서 작은 조명을 좌우로 움직이며 촬영'],['핵심 컷','조명 각도에 따라 바뀌는 일곱 가지 펄의 반사광과 유리알 같은 볼륨'],['후킹 멘트','“조명 켜지는 순간을 위해 바르는 글로스”'],['기록 항목','반복 재생 수, 06과 07 중 선호 컬러 댓글']],
+  ch:'글로스 위에 겹치는 빛',cp:'왼쪽은 플럼 계열 글로스만, 오른쪽은 펄과 하이라이터까지 더한 모습입니다.',sk:'#F4CFC6',c:'#A84A68',hc:'#F6C9DE',lb:['글로스만','하이라이터까지']},
+ {k:'Professional Chic',s:'세련된 오피스 · 미팅 룩',b:'linear-gradient(120deg,#F6DDCF,#E9DDF3)',t:'차분한 컬러에 은은한 윤기',
+  show:[[A+'duo-balm-03.png','듀오 밤 03 샌디 애프리콧'],[A+'duo-balm-03.png','블러셔','50% 0%'],[A+'duo-balm-03.png','하이라이터','50% 100%']],
+  lay:[['왼쪽 볼','03 샌디 애프리콧 블러셔 단독'],['오른쪽 볼','블러셔 위에 반대쪽 하이라이터를 레이어링']],
+  g:[['콘텐츠','양볼 비교 릴스, 20초 안팎'],['추천 대상','오피스 룩과 단정한 메이크업을 꾸준히 소개하는 크리에이터'],['촬영 환경','자연광 근접 촬영 필수. 얼굴을 천천히 좌우로 돌리며 촬영'],['핵심 컷','왼쪽 볼은 블러셔 단독, 오른쪽 볼은 하이라이터 레이어링. 각도에 따른 광채 차이를 비교'],['후킹 멘트','“미팅 전 3분, 스틱 하나로 끝냈습니다”'],['기록 항목','저장 수, 지속력과 컬러를 묻는 댓글']],
+  ch:'왼쪽 볼과 오른쪽 볼의 차이',cp:'스틱 하나로 블러셔 단독과 하이라이터 레이어링을 나란히 비교합니다.',sk:'#F6D6C3',c:'#B98880',hc:'#F7CFB2',lb:['왼쪽 볼 · 블러셔 단독','오른쪽 볼 · 레이어링']}];
+/* [mood, image, caption, object-position, zoom] */
+const shelf=$('#shelf'),CD=[[1,'img/lp-gl06.webp','러브 포션 06 모블리','50% 70%'],[0,A+'dearthing.png','디어씽 하이라이터','20% 80%',1.5],[2,A+'duo-balm-03.png','듀오 밤 03 샌디 애프리콧','50% 0%'],[1,'img/lp-lip07.webp','07 플럼 포션 립','50%'],[0,A+'duo-balm-01.png','듀오 밤 01 쉬폰 핑크','50% 0%'],[2,A+'duo-balm-03.png','03 블러셔 질감','0% 30%',1.7],[1,'img/lp-pearl.webp','일곱 가지 펄 질감','50%'],[2,A+'duo-balm-03.png','03 하이라이터 질감','0% 66%',1.9],[0,A+'duo-balm-01.png','01 하이라이터 질감','0% 62%',1.9]];
+const cards=CD.map((c,i)=>{const e=document.createElement('div');e.className='pol';e.style.setProperty('--t',[-1.8,1.4,-1,1.8,1.1,-1.5][i%6]+'deg');e.innerHTML=`<em>${i+1}</em><div class="im"><img src="${c[1]}" alt="" loading="lazy" style="object-position:${c[3]};transform-origin:${c[3]};${c[4]?`transform:scale(${c[4]})`:''}"></div><p>${c[2]}</p>`;e._k=[i,c[0]*10+i/10];return e});
+const heads=MOOD.map(t=>{const e=document.createElement('div');e.className='colhd';e.style.background=t.b;e.innerHTML=`<b>${t.k}</b><span>${t.s}</span>`;return e});
+const NOTE={rank:'순위대로 놓으면 무엇이 인기 있는지는 보이지만, 오늘의 나에게 어떤 조합이 맞는지는 알기 어렵습니다.',mood:'무드로 모으면 고객이 상황을 먼저 고르고, 어울리는 제품 조합을 한 번에 만날 수 있습니다.'};
+function arrange(m){const a=cards.map(c=>c.getBoundingClientRect());shelf.dataset.m=m;const i=+(m==='mood'),o=[...cards].sort((x,y)=>x._k[i]-y._k[i]);
+ if(i){const col=[0,1,2].map(k=>o.filter((_,j)=>j/3>=k&&j/3<k+1));shelf.append(...heads,...[0,1,2].flatMap(r=>col.map(c=>c[r])))}else shelf.append(...heads,...o);$('#shelfnote').textContent=NOTE[m];
  if(!RM)cards.forEach((c,j)=>{const b=c.getBoundingClientRect();if(a[j].width)c.animate([{transform:`translate(${a[j].left-b.left}px,${a[j].top-b.top}px)`},{transform:'none'}],{duration:850,delay:j*28,easing:'cubic-bezier(.22,.9,.3,1)',fill:'backwards'})})}
 arrange('rank');$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));arrange(b.dataset.m)});
 
-/* ---- lab A ---- */
-const CR=[
- {n:'봄이의 데일리',d:'과즙 메이크업 · 출근 룩',s:2,who:'맑은 피부 표현과 생기 있는 컬러를 자주 올리는 크리에이터',sc:'창가 자연광, 오전 시간대. 볼을 화면의 절반 이상 채워 촬영',pt:'노란 기가 도는 피부에 애프리콧이 어떻게 스며드는지 보여 주기'},
- {n:'하늘의 쿨톤 노트',d:'여쿨 비교 발색 · 데일리',s:0,who:'바르기 전과 후를 한 화면에 비교해 온 크리에이터',sc:'흐린 날 창가나 그늘의 부드러운 자연광. 보정 필터는 끄고 촬영',pt:'바른 직후와 시간이 지난 뒤의 붉은 기를 같은 자리에서 비교하기'},
- {n:'가을 서랍',d:'뮤트 음영 · 필름 무드',s:3,who:'차분한 음영 메이크업을 꾸준히 기록하는 크리에이터',sc:'늦은 오후의 낮은 햇빛. 얼굴을 천천히 돌리며 촬영',pt:'뮤트한 컬러 위에 광을 더해도 들떠 보이지 않는지 확인하기'},
- {n:'선명한 겨울',d:'또렷한 포인트 · 파티 룩',s:4,who:'또렷한 포인트 메이크업과 질감 클로즈업이 강한 크리에이터',sc:'밝은 창가에서 정면과 45도 각도를 이어서 촬영',pt:'선명한 베리 컬러의 양 조절과 광의 대비를 함께 보여 주기'}];
-let T=0,S=CR[0].s;const glow=()=>{const e=$('#ph-main .hi');if(e)e.style.opacity=$('#glow').value/100};
-$('#tabs').innerHTML=TONE.map((t,i)=>`<button type="button" role="tab" id="tb${i}" style="--b:${t.b}">${t.k}</button>`).join('');
-$('#shades').innerHTML=SH.map((s,i)=>`<button type="button" style="--c:${s[1]}"><i></i>${s[0]}</button>`).join('');
-const guide=()=>{const c=CR[T];return[['추천 대상',c.who],['촬영 환경','자연광 근접 촬영 필수. '+c.sc],['핵심 컷','왼쪽 볼은 블러셔 단독 발색, 오른쪽 볼은 하이라이터 레이어링. 각도에 따른 광채 차이를 강조'],['톤 포인트',c.pt],['기록 항목','발송일, 업로드일, 저장 수, 컬러 관련 댓글 질문']]};
-const flip=$('#flip'),turnCard=v=>{flip.classList.toggle('on',v);$('#ff').inert=v;$('#gcard').inert=!v};$('#ff').onclick=()=>{turnCard(true);$('#bk').focus({preventScroll:true})};
-function draw(){const c=CR[T],t=TONE[T],C=SH[S][1];$$('#tabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i===T);b.tabIndex=i===T?0:-1});$$('#shades button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S));
- $('#ph-ic').innerHTML=Swatch.tag(80,80,t.skin,one(S,1),2);$('#ph-nm').textContent=c.n;$('#ph-ds').textContent=c.d;
- const two=p=>[{x:.27,y:.5,l:.27,w:.2,a:-.5,c:C},{x:.74,y:.5,l:.27,w:.2,a:-.5,c:C,pearl:p}];
- $('#ph-main').innerHTML=Swatch.tag(480,408,t.skin,two(0),5)+Swatch.tag(480,408,t.skin,two(1.25),5,'hi')+'<span class="l">블러셔만</span><span class="r">하이라이터까지</span>';glow();
- $('#ph-grid').innerHTML=[[one(S,1,.5,.5,.3),8],[[{x:.5,y:.3,l:.4,w:.13,c:C},{x:.5,y:.7,l:.4,w:.13,c:'#FFF0E2',pearl:1.3,cov:.6}],9],[one(S,.5,.5,.3,.34),12]].map(x=>Swatch.tag(200,200,t.skin,x[0],x[1])).join('');
- $('#ff').innerHTML=Swatch.tag(600,440,t.skin,[{x:.5,y:.46,l:.62,w:.25,a:-.24,c:C,pearl:1.15}],6)+`<span><small>${t.k}</small><b>글로우 레이어 듀오 밤<br>${SH[S][0]}</b><em>카드를 뒤집어 촬영 가이드 보기</em></span>`;
- $('#gcard').innerHTML=`<h4>글로우 레이어 듀오 밤 · ${SH[S][0]}<br>촬영 가이드</h4><dl>${guide().map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl><p class="acts"><button class="btn" type="button" id="cp">가이드 복사하기</button><button class="ghost" type="button" id="bk">앞면 보기</button></p>`;
+/* ---- lab A: moods ---- */
+let T=0;const glow=()=>{const e=$('#ph-main .hi');if(e)e.style.opacity=$('#glow').value/100},flip=$('#flip'),turnCard=v=>{flip.classList.toggle('on',v);$('#ff').inert=v;$('#gcard').inert=!v};
+$('#tabs').innerHTML=MOOD.map((t,i)=>`<button type="button" role="tab" id="tb${i}" style="--b:${t.b}"><b>${t.k}</b><span>${t.s}</span></button>`).join('');
+$('#ff').onclick=()=>{turnCard(true);$('#bk').focus({preventScroll:true})};
+function draw(){const t=MOOD[T];$$('#tabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i===T);b.tabIndex=i===T?0:-1});turnCard(false);
+ const s=$('#show');s.className='show n'+t.show.length;s.innerHTML=t.show.map(x=>`<figure><img src="${x[0]}" alt="${x[1]} 제품 사진"${x[2]?` style="object-position:${x[2]}"`:''}><figcaption>${x[1]}</figcaption></figure>`).join('');
+ $('#layer').innerHTML=t.lay.map((x,i)=>`<li><i>${i+1}</i><div><b>${x[0]}</b><span>${x[1]}</span></div></li>`).join('');
+ const hero=T===1?'img/lp-pearl.webp':t.show[0][0];
+ $('#ff').innerHTML=`<img class="bgim m${T}" src="${hero}" alt=""><span><small>${t.s}</small><b class="enb">${t.k}</b><strong>${t.t}</strong><em>카드를 뒤집어 촬영 가이드 보기</em></span>`;
+ $('#gcard').innerHTML=`<h4><span class="enb">${t.k}</span> 촬영 가이드</h4><dl>${t.g.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl><p class="acts"><button class="btn" type="button" id="cp">가이드 복사하기</button><button class="ghost" type="button" id="bk">앞면 보기</button></p>`;
  $('#bk').onclick=()=>{turnCard(false);$('#ff').focus({preventScroll:true})};
- $('#cp').onclick=async e=>{const tx=`[글로우 레이어 듀오 밤 · ${SH[S][0]}] ${t.k} 크리에이터 촬영 가이드\n`+guide().map(x=>`- ${x[0]}: ${x[1]}`).join('\n');try{await navigator.clipboard.writeText(tx);e.target.textContent='복사했습니다'}catch{e.target.textContent='복사하지 못했습니다'}setTimeout(()=>e.target.textContent='가이드 복사하기',1800)};
- $('#four').innerHTML=TONE.map((x,i)=>`<figure style="background:${x.b}">${Swatch.tag(300,230,x.skin,one(S,1),20+i)}<figcaption>${x.k}</figcaption></figure>`).join('');Swatch.hydrate($('#lab'))}
-turnCard(false);
-$$('#tabs button').forEach((b,i)=>{b.onclick=()=>{T=i;S=CR[i].s;draw()};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){T=(T+d+4)%4;S=CR[T].s;draw();$('#tb'+T).focus()}}});
-$$('#shades button').forEach((b,i)=>b.onclick=()=>{S=i;draw()});$('#glow').oninput=glow;draw();
+ $('#cp').onclick=async e=>{const tx=`[${t.k} · ${t.s}] 크리에이터 촬영 가이드\n`+t.lay.map((x,i)=>`${i+1}. ${x[0]}: ${x[1]}`).join('\n')+'\n'+t.g.map(x=>`- ${x[0]}: ${x[1]}`).join('\n');try{await navigator.clipboard.writeText(tx);e.target.textContent='복사했습니다'}catch{e.target.textContent='복사하지 못했습니다'}setTimeout(()=>e.target.textContent='가이드 복사하기',1800)};
+ $('#cmph').textContent=t.ch;$('#cmpp').textContent=t.cp;
+ const two=(hi)=>[{x:.26,y:.5,l:.42,w:.23,a:-.3,c:t.c,cov:.9},{x:.75,y:.5,l:.42,w:.23,a:-.3,c:t.c,cov:.9},...(hi?[{x:.76,y:.45,l:.34,w:.135,a:-.3,c:t.hc,pearl:T===1?1.7:1.2,cov:.72}]:[])];
+ $('#ph-main').innerHTML=Swatch.tag(720,330,t.sk,two(0),5)+Swatch.tag(720,330,t.sk,two(1),5,'hi')+`<span class="l">${t.lb[0]}</span><span class="r">${t.lb[1]}</span>`;glow();Swatch.hydrate($('#ph-main'))}
+$$('#tabs button').forEach((b,i)=>{b.onclick=()=>{T=i;draw()};b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){T=(T+d+3)%3;draw();$('#tb'+T).focus()}}});$('#glow').oninput=glow;draw();
 
 /* ---- lab B ---- */
 const BU=[
@@ -85,8 +89,11 @@ CE.forEach(c=>IT[c[0]]={s:'cert-'+c[0],t:c[1],d:c[2]});
 $('#rail').innerHTML=['xmas','dream','casino','party','live'].map(k=>{const i=IT[k];return`<button type="button" data-open="${k}" aria-label="${i.t} 크게 보기">${i.v?`<video src="img/${i.s}.mp4" poster="img/${i.s}.webp" muted loop playsinline preload="none"></video>`:`<img src="img/${i.s}.webp" alt="" loading="lazy">`}</button>`}).join('');
 const vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!RM?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});$$('#rail video').forEach(v=>vo.observe(v));
 $('#certs').innerHTML=CE.map(c=>`<button type="button" data-open="${c[0]}"><img src="img/cert-${c[0]}.webp" alt="" loading="lazy">${c[1]}</button>`).join('');
-const SAY=['일을 찾아서 하는 적극적인 사람','경청 및 공감을 잘 해줌! 또, 일 머리가 좋아서 누구보다 빠르게','Always super friendly, kind, welcoming. Someone I knew would be helpful!!','정말 섬세하고 다정하면서 일잘러','항상 밝고, 컬컴의 활기찬 분위기를 유지하는 데 핵심적인 역할을 했습니다','믿을 수 있는 조교님!','부담없이 곁을 내어주는 방법을 아는 사람','언제나 맑은 웃음과! 사람들을 편하게 해주려고 노력하는 모습이 좋았어요','몸을 두, 세 개로 쪼갤 각오로 주어진 일을 다하려는 인상적인 조교'];
-const fb=$('#fb');fb.innerHTML=SAY.map(s=>`<blockquote>${s}</blockquote>`).join('');const go=d=>fb.scrollBy({left:d*344,behavior:RM?'auto':'smooth'});$('#fp').onclick=()=>go(-1);$('#fn').onclick=()=>go(1);
+const SAY=['햇살같이 환한 미소로 반겨주는, 늘 빛나는 사람','일을 찾아서 하는 적극적인 사람','경청 및 공감을 잘 해줌! 또, 일 머리가 좋아서 누구보다 빠르게','Always super friendly, kind, welcoming. Someone I knew would be helpful!!','정말 섬세하고 다정하면서 일잘러','모르는 걸 물어봐도 친절하게 대답해주시는 좋은 분','항상 밝고, 컬컴의 활기찬 분위기를 유지하는 데 핵심적인 역할을 했습니다','믿을 수 있는 조교님!','부담없이 곁을 내어주는 방법을 아는 사람','언제나 맑은 웃음과! 사람들을 편하게 해주려고 노력하는 모습이 좋았어요','You were always brightening the mood and fun to chat with','몸을 두, 세 개로 쪼갤 각오로 주어진 일을 다하려는 인상적인 조교','주말 아침마다 기분좋게 인사해주는, 괜히 말 한 번이라도 더 걸고 싶었던 조교','늘 밝은 웃음으로 컬컴을 환하게 밝혀주는 햇살 같은 사람'];
+const fb=$('#fb');fb.innerHTML=[SAY.slice(0,7),SAY.slice(7)].map((r,i)=>`<div class="lane${i?' rev':''}">${[0,1].map(k=>`<ul${k?' aria-hidden="true"':''}>${r.map(s=>`<li>${s}</li>`).join('')}</ul>`).join('')}</div>`).join('');
+/* touch: tap pauses, tap again resumes */
+fb.addEventListener('click',()=>{if(!matchMedia('(hover:hover)').matches)fb.classList.toggle('stop')});
+new IntersectionObserver(([e])=>fb.classList.toggle('off',!e.isIntersecting)).observe(fb);
 const dlg=$('#dlg');let it,pg=1;const show=()=>{$('#dm').innerHTML=it.v?`<video src="img/${it.s}.mp4" poster="img/${it.s}.webp" controls autoplay muted loop playsinline></video>`:`<img src="img/${it.pages?'brochure/p-'+String(pg).padStart(2,'0'):it.s}.webp" alt="${it.t}">`;$('#pn').textContent=`${pg} / ${it.pages||1}`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;it=IT[b.dataset.open];pg=1;$('#dt').textContent=it.t;$('#dd').textContent=it.d;$('#dp').hidden=!it.pages;show();dlg.showModal()});
 const turn=n=>{if(it?.pages){pg=(pg-1+n+it.pages)%it.pages+1;show()}};$('#pv').onclick=()=>turn(-1);$('#nx').onclick=()=>turn(1);$('#dx').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>$('#dm').innerHTML='';dlg.onkeydown=e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)};
