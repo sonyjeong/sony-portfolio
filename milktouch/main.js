@@ -32,7 +32,13 @@ new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis&&P.length)run()}).o
 new IntersectionObserver(([e])=>{bar.classList.toggle('on',!e.isIntersecting);night()},{rootMargin:'-84px 0px 0px'}).observe(open);
 
 /* ---- bgm ---- */
-const bg=$('#bgm'),pl=$('#player');bg.onclick=()=>{const on=bg.getAttribute('aria-pressed')!=='true';bg.setAttribute('aria-pressed',on);bg.querySelector('b').textContent=on?'ON':'OFF';pl.hidden=!on;pl.innerHTML=on?'<iframe src="https://www.youtube-nocookie.com/embed/XYQbsvf9UiI?autoplay=1&loop=1&playlist=XYQbsvf9UiI&playsinline=1" title="배경 음악 플레이어" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>':''};
+/* original ambient pad + bells, synthesised in the browser */
+let ac,mg,bt,nb=0;const CH=[[220,277.18,329.63,415.3],[185,220,277.18,329.63],[146.83,220,277.18,369.99],[164.81,246.94,293.66,415.3]],BE=[554.37,659.25,739.99,830.61,987.77,1108.73];
+function tone(f,t,d,g,ty){const o=ac.createOscillator(),v=ac.createGain();o.type=ty;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+(d>3?1.8:.02));v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(mg);o.start(t);o.stop(t+d+.1)}
+function bar4(){const t=ac.currentTime+.05;CH[nb++%4].forEach((f,i)=>{tone(f,t,7.5,.05,'triangle');tone(f*1.003,t,7.5,.03,'sine')});for(let i=0;i<5;i++)tone(BE[Math.random()*6|0],t+i*1.15+R(0,.3),2.6,.035,'sine')}
+const bg=$('#bgm');bg.onclick=()=>{const on=bg.getAttribute('aria-pressed')!=='true';bg.setAttribute('aria-pressed',on);bg.querySelector('b').textContent=on?'ON':'OFF';
+ if(on){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=0;const lp=ac.createBiquadFilter();lp.frequency.value=2400;mg.connect(lp).connect(ac.destination)}ac.resume();mg.gain.cancelScheduledValues(0);mg.gain.setTargetAtTime(.8,ac.currentTime,.4);bar4();bt=setInterval(bar4,6000)}
+ else{clearInterval(bt);mg.gain.cancelScheduledValues(0);mg.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>bg.getAttribute('aria-pressed')==='false'&&ac.suspend(),900)}};
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
 

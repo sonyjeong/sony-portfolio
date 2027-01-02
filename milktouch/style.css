@@ -15,7 +15,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}a{colo
 .me{font-weight:800}.bar nav{display:flex;gap:20px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s}.bar.on nav{opacity:1;pointer-events:auto}
 .ctl{margin-left:auto;display:flex;gap:8px}.ctl button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border-radius:99px;background:rgba(255,255,255,.72);border:1px solid var(--line);color:var(--ink);font:700 14px var(--n);white-space:nowrap}
 .ctl svg{width:17px;fill:none;stroke:currentColor;stroke-width:2}.ctl [aria-pressed=true]{background:var(--rose);border-color:var(--rose)}.bar.on #skip{display:none}
-.player{position:fixed;right:18px;bottom:18px;z-index:30;width:240px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(43,38,64,.3)}.player iframe{display:block;width:240px;height:200px;border:0}
 /* opening */
 .open{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(60% 50% at 50% 55%,#FDEBF0,transparent),var(--milk);touch-action:pan-y}
 .sky{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease;background:linear-gradient(#2B2640 0,#5E4E86 30%,#B8A1D9 58%,#F4A29E 84%,#FBD9CF 94%,#FFFDFB)}
